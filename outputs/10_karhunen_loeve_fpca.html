@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 10 — The Karhunen–Loève Expansion and Functional
+PCA</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-10-the-karhunenloève-expansion-and-functional-pca"
+id="toc-chapter-10-the-karhunenloève-expansion-and-functional-pca">Chapter
+10 — The Karhunen–Loève Expansion and Functional PCA</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#the-karhunenloève-theorem"
+id="toc-the-karhunenloève-theorem">1. The Karhunen–Loève theorem</a>
+<ul>
+<li><a href="#definition-1.1-principal-component-scores"
+id="toc-definition-1.1-principal-component-scores">Definition 1.1
+(principal component scores)</a></li>
+<li><a href="#proposition-1.2-scores-are-centered-and-uncorrelated"
+id="toc-proposition-1.2-scores-are-centered-and-uncorrelated">Proposition
+1.2 (scores are centered and uncorrelated)</a></li>
+<li><a href="#theorem-1.3-karhunenloève-expansion"
+id="toc-theorem-1.3-karhunenloève-expansion">Theorem 1.3 (Karhunen–Loève
+expansion)</a></li>
+</ul></li>
+<li><a href="#optimality-the-eigenbasis-is-the-best-basis"
+id="toc-optimality-the-eigenbasis-is-the-best-basis">2. Optimality: the
+eigenbasis is the best basis</a>
+<ul>
+<li><a href="#theorem-2.2-optimality-of-the-eigenfunctions"
+id="toc-theorem-2.2-optimality-of-the-eigenfunctions">Theorem 2.2
+(optimality of the eigenfunctions)</a></li>
+<li><a href="#lemma-2.1-ky-fan-maximum-principle"
+id="toc-lemma-2.1-ky-fan-maximum-principle">Lemma 2.1 (Ky Fan maximum
+principle)</a></li>
+</ul></li>
+<li><a href="#functional-pca-in-practice"
+id="toc-functional-pca-in-practice">3. Functional PCA in
+practice</a></li>
+<li><a href="#estimation-empirical-functional-pca"
+id="toc-estimation-empirical-functional-pca">4. Estimation: empirical
+functional PCA</a>
+<ul>
+<li><a href="#procedure-4.1-sample-fpca"
+id="toc-procedure-4.1-sample-fpca">Procedure 4.1 (sample fPCA)</a></li>
+<li><a href="#theorem-4.2-consistency-of-empirical-fpca"
+id="toc-theorem-4.2-consistency-of-empirical-fpca">Theorem 4.2
+(consistency of empirical fPCA)</a></li>
+</ul></li>
+<li><a href="#worked-examples" id="toc-worked-examples">5. Worked
+examples</a>
+<ul>
+<li><a href="#example-5.1-karhunenloève-of-brownian-motion"
+id="toc-example-5.1-karhunenloève-of-brownian-motion">Example 5.1
+(Karhunen–Loève of Brownian motion)</a></li>
+<li><a href="#example-5.2-brownian-bridge"
+id="toc-example-5.2-brownian-bridge">Example 5.2 (Brownian
+bridge)</a></li>
+</ul></li>
+<li><a href="#the-gaussian-case-independent-coordinates"
+id="toc-the-gaussian-case-independent-coordinates">6. The Gaussian case:
+independent coordinates</a>
+<ul>
+<li><a href="#proposition-6.1-gaussian-scores-are-independent"
+id="toc-proposition-6.1-gaussian-scores-are-independent">Proposition 6.1
+(Gaussian scores are independent)</a></li>
+</ul></li>
+<li><a
+href="#the-cloud-on-the-horizon-phase-variation-inflates-the-spectrum"
+id="toc-the-cloud-on-the-horizon-phase-variation-inflates-the-spectrum">7.
+The cloud on the horizon: phase variation inflates the spectrum</a>
+<ul>
+<li><a
+href="#example-7.1-a-one-parameter-shift-family-is-infinite-dimensional-to-fpca"
+id="toc-example-7.1-a-one-parameter-shift-family-is-infinite-dimensional-to-fpca">Example
+7.1 (a one-parameter shift family is “infinite-dimensional” to
+fPCA)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapters-1112"
+id="toc-what-we-built-and-the-bridge-to-chapters-1112">8. What we built,
+and the bridge to Chapters 11–12</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="chapter-10-the-karhunenloève-expansion-and-functional-pca">Chapter
+10 — The Karhunen–Loève Expansion and Functional PCA</h1>
+<p><em>Here the spectral theorem of Part I becomes the workhorse of
+statistics. Chapter 9 showed the covariance operator <span
+class="math inline">\(\mathcal C\)</span> is compact, positive,
+self-adjoint, and trace-class — diagonalizable into eigenfunctions <span
+class="math inline">\(e_k\)</span> with eigenvalues <span
+class="math inline">\(\lambda_k\)</span>. This chapter pushes the
+diagonalization into the random function itself: every second-order
+random function expands as <span class="math inline">\(X = \mu + \sum_k
+\sqrt{\lambda_k}\,\xi_k\,e_k\)</span>, a fixed orthonormal basis of
+eigenfunctions weighted by <strong>uncorrelated</strong> random scores.
+This is the <strong>Karhunen–Loève expansion</strong>, and it is
+<strong>optimal</strong>: no other orthonormal basis represents the data
+as well in fewer dimensions. That optimality is <strong>functional
+principal component analysis</strong> — the single most used method in
+FDA. We also meet the example that breaks it: a mere time-shift inflates
+the number of components without bound, which is why Part III must
+rebuild the geometry.</em></p>
+<p><strong>Prerequisites.</strong> <a
+href="07_compact_spectral.md">Chapter 7</a> (spectral theorem,
+Rayleigh/min–max, optimal truncation), <a
+href="09_random_functions.md">Chapter 9</a> (mean, covariance operator,
+<span class="math inline">\(\langle\mathcal C h,h\rangle =
+\operatorname{Var}\langle
+X,h\rangle\)</span>, trace <span class="math inline">\(=\)</span> total
+variance, estimation).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The <strong>KL
+theorem</strong> (Theorem 1.3): <span class="math inline">\(X = \mu +
+\sum_k \xi_k e_k\)</span> with uncorrelated scores <span
+class="math inline">\(\xi_k = \langle X-\mu, e_k\rangle\)</span> of
+variance <span class="math inline">\(\lambda_k\)</span>, the truncation
+error being exactly the tail <span class="math inline">\(\sum_{k&gt;K}
+\lambda_k\)</span>. The <strong>optimality theorem</strong> (Theorem
+2.2): the eigenfunctions are the <em>best</em> orthonormal basis for
+<span class="math inline">\(K\)</span>-dimensional approximation —
+equivalently the directions of maximal variance — which is the
+definition of PCA. Everything else is interpretation, estimation, and
+the cautionary time-shift example (§7).</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Multivariate PCA diagonalizes the covariance matrix <span
+class="math inline">\(\Sigma\)</span> of a random vector and
+re-expresses the data in the eigenvector basis, where coordinates are
+uncorrelated and ordered by variance; keeping the top few is optimal
+dimension reduction. We now do exactly this for a random function, with
+<span class="math inline">\(\Sigma\)</span> replaced by the covariance
+operator <span class="math inline">\(\mathcal C\)</span>. The
+eigenvectors become <strong>eigenfunctions</strong> (principal component
+<em>curves</em>), the variances become eigenvalues <span
+class="math inline">\(\lambda_k\)</span>, and the data points become
+<strong>scores</strong> <span class="math inline">\(\xi_k\)</span>. The
+result is both a <em>representation</em> of the random function (the KL
+expansion) and a <em>method</em> (functional PCA). Because <span
+class="math inline">\(L^2[0,1] \cong \ell^2\)</span> (Chapter 4), this
+is genuinely PCA — only the coordinates are functions.</p>
+<p>Throughout, <span class="math inline">\(X\)</span> is second-order
+with mean <span class="math inline">\(\mu\)</span> and covariance
+operator <span class="math inline">\(\mathcal
+C\)</span>, whose eigenpairs (Chapter 7 applied via Chapter 9) are <span
+class="math inline">\((\lambda_k, e_k)\)</span> with <span
+class="math inline">\(\lambda_1 \ge \lambda_2 \ge \cdots \ge 0\)</span>,
+<span class="math inline">\(\sum_k \lambda_k = \mathbb{E}\|X -
+\mu\|^2 &lt; \infty\)</span>, and <span
+class="math inline">\((e_k)\)</span> orthonormal.</p>
+<hr />
+<h2 id="the-karhunenloève-theorem">1. The Karhunen–Loève theorem</h2>
+<h3 id="definition-1.1-principal-component-scores">Definition 1.1
+(principal component scores)</h3>
+<p>The <strong>scores</strong> of <span class="math inline">\(X\)</span>
+are the random variables <span class="math display">\[
+\xi_k = \langle X - \mu,\, e_k\rangle, \qquad k = 1, 2, \dots
+\]</span> — the coordinates of the centered random function in the
+eigenbasis.</p>
+<h3
+id="proposition-1.2-scores-are-centered-and-uncorrelated">Proposition
+1.2 (scores are centered and uncorrelated)</h3>
+<p><span class="math inline">\(\mathbb{E}\xi_k = 0\)</span>, and <span
+class="math inline">\(\mathbb{E}[\xi_j\xi_k] =
+\lambda_k\,\delta_{jk}\)</span>. Thus the scores are uncorrelated, with
+<span class="math inline">\(\operatorname{Var}(\xi_k) =
+\lambda_k\)</span>. The <strong>standardized scores</strong> <span
+class="math inline">\(\zeta_k = \xi_k/\sqrt{\lambda_k}\)</span> (for
+<span class="math inline">\(\lambda_k &gt; 0\)</span>) are uncorrelated
+with unit variance.</p>
+<p><em>Proof.</em> <span class="math inline">\(\mathbb{E}\xi_k =
+\langle\mathbb{E}(X-\mu), e_k\rangle = 0\)</span>. For the covariance,
+by the definition of <span class="math inline">\(\mathcal C\)</span>
+(Chapter 9, Definition 3.1) and <span class="math inline">\(\mathcal C
+e_k = \lambda_k e_k\)</span>, <span class="math display">\[
+\mathbb{E}[\xi_j\xi_k] = \mathbb{E}[\langle X-\mu, e_j\rangle\langle
+X-\mu, e_k
+\rangle] = \langle \mathcal C e_k, e_j\rangle = \lambda_k\langle e_k,
+e_j\rangle =
+\lambda_k\,\delta_{jk}. \qquad\blacksquare
+\]</span></p>
+<h3 id="theorem-1.3-karhunenloève-expansion">Theorem 1.3 (Karhunen–Loève
+expansion)</h3>
+<p>Every second-order random function satisfies <span
+class="math display">\[
+X = \mu + \sum_{k=1}^\infty \xi_k\, e_k = \mu + \sum_{k=1}^\infty
+\sqrt{\lambda_k}\,\zeta_k\, e_k,
+\]</span> the series converging in mean square: writing <span
+class="math inline">\(\hat X_K = \mu + \sum_{k=1}^K \xi_k
+e_k\)</span>, <span class="math display">\[
+\mathbb{E}\,\big\|X - \hat X_K\big\|^2 = \sum_{k &gt; K}\lambda_k
+\xrightarrow[K\to\infty]{} 0 .
+\]</span></p>
+<p><em>Proof.</em> First, <span class="math inline">\(X - \mu\)</span>
+lies almost surely in <span class="math inline">\((\ker\mathcal C)^\perp
+=
+\overline{\operatorname{span}}\{e_k : \lambda_k &gt; 0\}\)</span>.
+Indeed, let <span class="math inline">\(P\)</span> be the projection
+onto <span class="math inline">\(\ker\mathcal C\)</span>; for any
+orthonormal basis <span class="math inline">\((f_j)\)</span> of <span
+class="math inline">\(\ker\mathcal
+C\)</span>, <span class="math display">\[
+\mathbb{E}\|P(X-\mu)\|^2 = \sum_j \mathbb{E}\langle X-\mu, f_j\rangle^2
+= \sum_j
+\langle\mathcal C f_j, f_j\rangle = 0
+\]</span> (since <span class="math inline">\(\mathcal C f_j =
+0\)</span>), so <span class="math inline">\(P(X-\mu) = 0\)</span> a.s.
+Hence <span class="math inline">\(X - \mu\)</span> lies a.s. in the
+closed span of the eigenfunctions with <span
+class="math inline">\(\lambda_k &gt; 0\)</span>, where <span
+class="math inline">\((e_k)\)</span> is an orthonormal basis; expanding
+there (Theorem 3.2 of Ch. 4, applied within that closed subspace) gives
+<span class="math inline">\(X - \mu = \sum_k \xi_k e_k\)</span> a.s. Now
+<span class="math inline">\(\hat X_K - \mu =
+\sum_{k\le K}\xi_k e_k\)</span> is the projection of <span
+class="math inline">\(X - \mu\)</span> onto <span
+class="math inline">\(\operatorname{span}\{e_1,\dots,e_K\}\)</span>, so
+by Pythagoras and Proposition 1.2 (the <span
+class="math inline">\(\mathbb{E}\)</span>–<span
+class="math inline">\(\sum\)</span> interchange by monotone convergence,
+Theorem 4.1 of Ch. 5, the partial sums being nonnegative), <span
+class="math display">\[
+\mathbb{E}\|X - \hat X_K\|^2 = \mathbb{E}\Big\|\sum_{k&gt;K}\xi_k
+e_k\Big\|^2 =
+\sum_{k&gt;K}\mathbb{E}\xi_k^2 = \sum_{k&gt;K}\lambda_k \to 0,
+\]</span> the tail of the convergent series <span
+class="math inline">\(\sum_k\lambda_k = \mathbb{E}\|X-\mu\|^2\)</span>.
+<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the meaning of the expansion).</strong> The KL
+expansion separates the <strong>deterministic</strong> from the
+<strong>random</strong>: the eigenfunctions <span
+class="math inline">\(e_k\)</span> are fixed curves (the <em>modes of
+variation</em>), and all randomness lives in the scalar scores <span
+class="math inline">\(\xi_k\)</span>, which are uncorrelated and ordered
+by variance <span class="math inline">\(\lambda_k\)</span>. A random
+function is thus a fixed mean plus a random combination of fixed
+shape-templates. This is the functional analogue of writing a random
+vector in its principal-axis coordinates, and it is the cleanest
+possible description of a second-order random function: the coordinates
+do not interact (they are uncorrelated), and they are sorted so that the
+first few carry almost all the variability.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1.</strong> Prove Proposition 1.2 and deduce that
+the standardized scores <span class="math inline">\(\zeta_k\)</span> are
+uncorrelated with unit variance.</p>
+<p><strong>Exercise 2.</strong> Show <span class="math inline">\(X - \mu
+\in (\ker\mathcal C)^\perp\)</span> almost surely (the first step of
+Theorem 1.3), and explain why eigenfunctions with <span
+class="math inline">\(\lambda_k = 0\)</span> never appear in the
+expansion.</p>
+</blockquote>
+<hr />
+<h2 id="optimality-the-eigenbasis-is-the-best-basis">2. Optimality: the
+eigenbasis is the best basis</h2>
+<p>The KL basis is not merely <em>a</em> representation; it is the
+<em>optimal</em> one. This is the theorem that makes functional PCA the
+method of choice.</p>
+<h3 id="theorem-2.2-optimality-of-the-eigenfunctions">Theorem 2.2
+(optimality of the eigenfunctions)</h3>
+<p>Among all orthonormal systems <span
+class="math inline">\((\varphi_k)_{k\ge1}\)</span> in <span
+class="math inline">\(H\)</span>, the rank-<span
+class="math inline">\(K\)</span> approximation <span
+class="math display">\[
+\hat X_K^{\varphi} = \mu + \sum_{k=1}^K \langle X-\mu,
+\varphi_k\rangle\,\varphi_k
+\]</span> has mean-square error minimized by the eigenfunctions <span
+class="math inline">\(\varphi_k = e_k\)</span>, with minimum value <span
+class="math inline">\(\sum_{k&gt;K}\lambda_k\)</span>: <span
+class="math display">\[
+\min_{(\varphi_k)\ \text{orthonormal}} \mathbb{E}\big\|X - \hat
+X_K^{\varphi}\big\|^2
+= \sum_{k&gt;K}\lambda_k,
+\qquad\text{attained at } \varphi_k = e_k .
+\]</span> Equivalently (the <strong>variance-maximization</strong>
+form), <span class="math inline">\(e_1\)</span> maximizes <span
+class="math inline">\(\operatorname{Var}\langle X-\mu,
+\varphi\rangle\)</span> over unit <span
+class="math inline">\(\varphi\)</span>, and <span
+class="math inline">\(e_k\)</span> maximizes it over unit <span
+class="math inline">\(\varphi \perp e_1,\dots,e_{k-1}\)</span>.</p>
+<p>The proof needs the sum-of-top-eigenvalues extension of the Rayleigh
+principle, which we isolate and prove.</p>
+<h3 id="lemma-2.1-ky-fan-maximum-principle">Lemma 2.1 (Ky Fan maximum
+principle)</h3>
+<p><em>Let <span class="math inline">\(T\)</span> be a compact positive
+self-adjoint operator on <span class="math inline">\(H\)</span> with
+eigenpairs <span class="math inline">\((\lambda_j, e_j)\)</span>, <span
+class="math inline">\(\lambda_1 \ge \lambda_2 \ge
+\cdots \ge 0\)</span>. For every <span class="math inline">\(K\)</span>
+and every orthonormal <span class="math inline">\(\varphi_1, \dots,
+\varphi_K
+\in H\)</span>,</em> <span class="math display">\[
+\sum_{k=1}^K \langle T\varphi_k, \varphi_k\rangle \;\le\; \sum_{j=1}^K
+\lambda_j ,
+\]</span> <em>with equality at <span class="math inline">\(\varphi_k =
+e_k\)</span>.</em></p>
+<p><em>Proof.</em> As in Theorem 5.1 of Chapter 7, the spectral
+expansion gives <span class="math inline">\(\langle
+T\varphi_k, \varphi_k\rangle = \sum_j \lambda_j |\langle\varphi_k,
+e_j\rangle|^2\)</span> for each <span class="math inline">\(k\)</span>.
+Summing over <span class="math inline">\(k \le K\)</span> and
+interchanging the (nonnegative) sums, <span class="math display">\[
+\sum_{k=1}^K \langle T\varphi_k,\varphi_k\rangle = \sum_j \lambda_j\,
+s_j,
+\qquad s_j := \sum_{k=1}^K |\langle \varphi_k, e_j\rangle|^2 .
+\]</span> The weights <span class="math inline">\(s_j\)</span> satisfy
+two constraints: <span class="math inline">\(0 \le s_j \le 1\)</span>,
+since <span class="math inline">\((\varphi_k)_{k\le K}\)</span> is
+orthonormal and Bessel’s inequality (Theorem 2.1 of Ch. 4, with the
+roles swapped) gives <span class="math inline">\(\sum_k |\langle e_j,
+\varphi_k\rangle|^2
+\le \|e_j\|^2 = 1\)</span>; and <span class="math inline">\(\sum_j s_j
+\le K\)</span>, since for each <span class="math inline">\(k\)</span>,
+Bessel gives <span class="math inline">\(\sum_j |\langle\varphi_k,
+e_j\rangle|^2 \le \|\varphi_k\|^2 = 1\)</span>. For any such weights,
+<span class="math display">\[
+\sum_j \lambda_j s_j - \sum_{j\le K}\lambda_j
+= \sum_{j \le K}\lambda_j (s_j - 1) + \sum_{j&gt;K}\lambda_j s_j
+\le \lambda_K\sum_{j\le K}(s_j - 1) + \lambda_K\sum_{j&gt;K}s_j
+= \lambda_K\Big(\sum_j s_j - K\Big) \le 0 ,
+\]</span> using <span class="math inline">\(\lambda_j \ge
+\lambda_K\)</span> against <span class="math inline">\(s_j - 1 \le
+0\)</span> for <span class="math inline">\(j \le K\)</span>, and <span
+class="math inline">\(\lambda_j \le \lambda_K\)</span> against <span
+class="math inline">\(s_j \ge 0\)</span> for <span
+class="math inline">\(j &gt; K\)</span>. Taking <span
+class="math inline">\(\varphi_k =
+e_k\)</span> gives <span class="math inline">\(s_j = 1\)</span> for
+<span class="math inline">\(j \le K\)</span> and <span
+class="math inline">\(0\)</span> otherwise, attaining <span
+class="math inline">\(\sum_{j\le K}\lambda_j\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><em>Proof of Theorem 2.2.</em> Let <span class="math inline">\(V =
+\operatorname{span}\{\varphi_1,\dots,
+\varphi_K\}\)</span>; then <span class="math inline">\(\hat X_K^\varphi
+- \mu = P_V(X-\mu)\)</span>, so by Pythagoras (Theorem 4.4(2) of Ch. 3)
+and the expectation, <span class="math display">\[
+\mathbb{E}\|X - \hat X_K^\varphi\|^2 = \mathbb{E}\|X-\mu\|^2 -
+\mathbb{E}\|P_V(X-\mu)\|^2
+= \sum_j \lambda_j - \sum_{k=1}^K \mathbb{E}\langle X-\mu,
+\varphi_k\rangle^2
+= \sum_j\lambda_j - \sum_{k=1}^K \langle\mathcal C\varphi_k,
+\varphi_k\rangle .
+\]</span> Minimizing the error is therefore maximizing <span
+class="math inline">\(\sum_{k=1}^K \langle\mathcal
+C\varphi_k,\varphi_k\rangle\)</span> over orthonormal <span
+class="math inline">\(K\)</span>-tuples. By the Ky Fan lemma just proved
+(applicable: <span class="math inline">\(\mathcal C\)</span> is compact,
+positive, self-adjoint by Theorems 3.2–3.4 of Ch. 9), this maximum is
+<span class="math inline">\(\sum_{k=1}^K\lambda_k\)</span>, attained at
+<span class="math inline">\(\varphi_k = e_k\)</span>. Hence the minimal
+error is <span class="math inline">\(\sum_j\lambda_j - \sum_{k\le K}
+\lambda_k = \sum_{k&gt;K}\lambda_k\)</span>. The variance-maximization
+form is the <span class="math inline">\(K=1\)</span> case and its
+iteration, using <span class="math inline">\(\langle\mathcal
+C\varphi,\varphi\rangle =
+\operatorname{Var}\langle X-\mu,\varphi\rangle\)</span> (Chapter 9,
+Theorem 3.3). <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (two definitions of PCA, one theorem).</strong>
+Theorem 2.2 unifies the two textbook descriptions of principal
+components. The <strong>best-approximation</strong> view: the first
+<span class="math inline">\(K\)</span> eigenfunctions span the <span
+class="math inline">\(K\)</span>-dimensional subspace that captures the
+most variance / leaves the least reconstruction error — <em>Eckart–Young
+for random functions</em>. The <strong>maximal-variance</strong> view:
+<span class="math inline">\(e_1\)</span> is the direction along which
+the data vary most, <span class="math inline">\(e_2\)</span> the most
+among directions orthogonal to <span class="math inline">\(e_1\)</span>,
+and so on. These are the same thing, and both are the spectral theorem
+of Chapter 7 read through the identity <span
+class="math inline">\(\langle\mathcal C\varphi,\varphi\rangle =
+\operatorname{Var}\langle X,\varphi\rangle\)</span>. <em>This is why
+fPCA is canonical</em>: it is simultaneously the optimal compression and
+the maximal-variance decomposition.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Verify the truncation-error identity
+<span class="math inline">\(\mathbb{E}\|X - \hat X_K\|^2
+= \sum_{k&gt;K}\lambda_k\)</span> for the KL (<span
+class="math inline">\(\varphi_k = e_k\)</span>) directly from Theorem
+1.3.</p>
+<p><strong>Exercise 4.</strong> Prove the <span
+class="math inline">\(K=1\)</span> optimality fully: <span
+class="math inline">\(e_1 = \arg\max_{\|\varphi\|=1}
+\operatorname{Var}\langle X-\mu, \varphi\rangle\)</span>, with maximum
+<span class="math inline">\(\lambda_1\)</span>. (This needs only
+Rayleigh, Chapter 7 Theorem 5.1 — no Ky Fan.)</p>
+</blockquote>
+<hr />
+<h2 id="functional-pca-in-practice">3. Functional PCA in practice</h2>
+<p>The KL expansion is a recipe for turning curves into numbers and
+back.</p>
+<p><strong>Dimension reduction.</strong> Each curve <span
+class="math inline">\(X_i\)</span> becomes its score vector <span
+class="math inline">\((\xi_{i1},\dots,\xi_{iK}) \in
+\mathbb{R}^K\)</span> — a <em>finite</em> summary that, by Theorem 2.1,
+loses the least possible information. All of multivariate statistics
+(regression, clustering, classification, testing) then runs on the
+scores, and the results pull back to functions through the <span
+class="math inline">\(e_k\)</span>. Functional data analysis is, in this
+precise sense, multivariate analysis in the optimal coordinates.</p>
+<p><strong>Modes of variation.</strong> The <span
+class="math inline">\(k\)</span>-th eigenfunction is visualized by
+perturbing the mean along it, <span class="math display">\[
+\mu \;\pm\; c\sqrt{\lambda_k}\;e_k \qquad(\text{e.g. } c = 1\text{ or
+}2),
+\]</span> showing the dominant ways the data depart from the mean. (For
+growth curves, <span class="math inline">\(e_1\)</span> typically
+encodes overall size, <span class="math inline">\(e_2\)</span> the
+timing/intensity of the growth spurt — though see §7 for the
+caveat.)</p>
+<p><strong>Proportion of variance and choice of <span
+class="math inline">\(K\)</span>.</strong> Since <span
+class="math inline">\(\sum_k\lambda_k\)</span> is the total variance,
+the fraction explained by the first <span
+class="math inline">\(K\)</span> components is <span
+class="math inline">\(\sum_{k\le K}
+\lambda_k / \sum_j\lambda_j\)</span>, and $1 - $ this is the relative
+truncation error (Theorem 2.2). The <strong>scree plot</strong> of <span
+class="math inline">\(\lambda_k\)</span> guides the choice of <span
+class="math inline">\(K\)</span> — keep enough components to reach, say,
+<span class="math inline">\(95\%\)</span> of variance, or to the “elbow”
+of the plot.</p>
+<blockquote>
+<p><strong>Exercise 5.</strong> Given a spectrum <span
+class="math inline">\((\lambda_k)\)</span>, write the proportion of
+variance explained by <span class="math inline">\(K\)</span> components
+and the squared reconstruction error of <span class="math inline">\(\hat
+X_K\)</span>. For <span class="math inline">\(\lambda_k =
+2^{-k}\)</span>, how many components reach <span
+class="math inline">\(99\%\)</span>?</p>
+<p><strong>Exercise 6.</strong> Using Parseval, show that for two curves
+<span class="math inline">\(\|X_i - X_j\|^2 =
+\sum_k(\xi_{ik} - \xi_{jk})^2\)</span>, so that Euclidean distance
+between <strong>score vectors</strong> approximates <span
+class="math inline">\(L^2\)</span> distance between
+<strong>curves</strong> (exactly, in the limit; up to truncation for
+finite <span class="math inline">\(K\)</span>). Conclude clustering on
+scores <span class="math inline">\(\approx\)</span> clustering on
+curves.</p>
+</blockquote>
+<hr />
+<h2 id="estimation-empirical-functional-pca">4. Estimation: empirical
+functional PCA</h2>
+<p>In practice <span class="math inline">\(\mu, \mathcal C\)</span> are
+unknown and estimated from a sample <span
+class="math inline">\(X_1,\dots,
+X_n\)</span> (Chapter 9, §5).</p>
+<h3 id="procedure-4.1-sample-fpca">Procedure 4.1 (sample fPCA)</h3>
+<ol type="1">
+<li>Compute the sample mean <span class="math inline">\(\bar
+X_n\)</span> and sample covariance operator <span
+class="math inline">\(\widehat{\mathcal C}_n\)</span> (Chapter 9,
+Definition 5.1).</li>
+<li>Eigen-decompose <span class="math inline">\(\widehat{\mathcal
+C}_n\)</span>: eigenvalues <span class="math inline">\(\hat\lambda_1 \ge
+\cdots\)</span> and eigenfunctions <span class="math inline">\(\hat e_1,
+\hat e_2, \dots\)</span> (a finite-rank, <span class="math inline">\(\le
+n-1\)</span>, problem — Exercise 7 of Chapter 9).</li>
+<li>Compute scores <span class="math inline">\(\hat\xi_{ik} = \langle
+X_i - \bar X_n, \hat e_k\rangle\)</span>, and reconstruct <span
+class="math inline">\(\hat X_i = \bar X_n + \sum_{k\le
+K}\hat\xi_{ik}\hat e_k\)</span>.</li>
+</ol>
+<h3 id="theorem-4.2-consistency-of-empirical-fpca">Theorem 4.2
+(consistency of empirical fPCA)</h3>
+<p>If <span class="math inline">\(\mathbb{E}\|X\|^4 &lt; \infty\)</span>
+and the nonzero eigenvalues are distinct, then as <span
+class="math inline">\(n\to\infty\)</span>, <span
+class="math inline">\(\hat\lambda_k \to \lambda_k\)</span> and <span
+class="math inline">\(\hat e_k \to e_k\)</span> (up to sign), and the
+scores <span class="math inline">\(\hat\xi_{ik} \to \xi_{ik}\)</span>,
+in probability.</p>
+<p><em>Proof.</em> Write <span class="math inline">\(\Delta_n :=
+\|\widehat{\mathcal C}_n - \mathcal C\|\)</span> (operator norm). By
+Chapter 9, Theorem 5.3, and <span class="math inline">\(\|T\| \le
+\|T\|_{\mathrm{HS}}\)</span> (Definition 7.1 of Ch. 6), <span
+class="math inline">\(\Delta_n \to 0\)</span> in probability.</p>
+<p><em>Step 1 (eigenvalues — in-book, via Weyl’s inequality).</em> Both
+<span class="math inline">\(\mathcal C\)</span> and <span
+class="math inline">\(\widehat{\mathcal C}_n\)</span> are compact,
+positive, self-adjoint (Theorems 3.2–3.4 and Exercise 7 of Ch. 9), so
+Courant–Fischer (Theorem 5.1 and Exercise 8 of Ch. 7) applies to both;
+for the finite-rank <span class="math inline">\(\widehat{\mathcal
+C}_n\)</span>, pad its eigenvalue list with zeros — the min–max identity
+continues to hold, since any <span class="math inline">\(V\)</span> of
+dimension beyond the rank meets the kernel in a nonzero vector. For
+every unit <span class="math inline">\(x\)</span>, <span
+class="math inline">\(\langle \widehat{\mathcal C}_n x, x\rangle \le
+\langle \mathcal C x,
+x\rangle + \Delta_n\)</span>; taking <span
+class="math inline">\(\min\)</span> over unit <span
+class="math inline">\(x \in V\)</span> and then <span
+class="math inline">\(\max\)</span> over <span
+class="math inline">\(\dim V = k\)</span> gives <span
+class="math inline">\(\hat\lambda_k \le \lambda_k + \Delta_n\)</span>,
+and symmetrically <span class="math inline">\(\lambda_k \le
+\hat\lambda_k + \Delta_n\)</span>. Thus <span
+class="math inline">\(|\hat\lambda_k - \lambda_k| \le
+\Delta_n \to 0\)</span> in probability.</p>
+<p><em>Step 2 (eigenfunctions — the chapter’s one import).</em> We cite
+the <strong>Davis–Kahan theorem</strong> (Davis–Kahan 1970; see also
+Bhatia, <em>Matrix Analysis</em>, §VII): for compact self-adjoint
+operators <span class="math inline">\(A, B\)</span> on <span
+class="math inline">\(H\)</span> and a simple eigenvalue <span
+class="math inline">\(\lambda_k(A)\)</span> with spectral gap <span
+class="math inline">\(\delta_k := \min_{j\ne k}|\lambda_k -
+\lambda_j| &gt; 0\)</span>, unit eigenvectors <span
+class="math inline">\(e_k\)</span> of <span
+class="math inline">\(A\)</span> and <span class="math inline">\(\hat
+e_k\)</span> of <span class="math inline">\(B\)</span> (for the <span
+class="math inline">\(k\)</span>-th eigenvalues) satisfy <span
+class="math display">\[
+\min_{\pm}\ \|\hat e_k \mp e_k\| \;\le\; \frac{2^{3/2}\,\|B -
+A\|}{\delta_k} .
+\]</span> Distinctness of the nonzero eigenvalues makes each <span
+class="math inline">\(\delta_k &gt; 0\)</span>, so with <span
+class="math inline">\(A = \mathcal C\)</span>, <span
+class="math inline">\(B = \widehat{\mathcal C}_n\)</span>: <span
+class="math inline">\(\hat e_k \to e_k\)</span> up to sign, in
+probability. (The sign ambiguity is intrinsic — <span
+class="math inline">\(e_k\)</span> and <span
+class="math inline">\(-e_k\)</span> are both unit eigenvectors. This
+perturbation bound is the only fact in this chapter not proved from the
+book’s own results.)</p>
+<p><em>Step 3 (scores — in-book).</em> Choosing the signs of <span
+class="math inline">\(\hat e_k\)</span> so that <span
+class="math inline">\(\|\hat e_k - e_k\| \to 0\)</span>, Cauchy–Schwarz
+gives <span class="math display">\[
+|\hat\xi_{ik} - \xi_{ik}|
+= \big|\langle X_i - \bar X_n, \hat e_k\rangle - \langle X_i - \mu,
+e_k\rangle\big|
+\le \|X_i - \bar X_n\|\,\|\hat e_k - e_k\| + \|\bar X_n - \mu\| ,
+\]</span> and both terms tend to <span class="math inline">\(0\)</span>
+in probability (<span class="math inline">\(\|\bar X_n - \mu\| \to
+0\)</span> by Theorem 5.2 of Ch. 9; <span class="math inline">\(\|X_i -
+\bar X_n\| \le \|X_i - \mu\| + \|\bar X_n - \mu\|\)</span> is bounded in
+probability). <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>In practice (how it is actually computed).</strong> Two
+routes, both reducing fPCA to matrix algebra — legitimate because <span
+class="math inline">\(L^2 \cong \ell^2\)</span> (Chapter 4). <strong>(i)
+Basis expansion:</strong> represent each curve in a fixed basis (Fourier
+or splines, Chapters 4, 11), <span class="math inline">\(X_i \approx
+\sum_\ell a_{i\ell}\psi_\ell\)</span>; then <span
+class="math inline">\(\widehat{\mathcal C}_n\)</span> becomes a matrix
+in the coefficients <span class="math inline">\(a_{i\ell}\)</span>, and
+its matrix eigenvectors give the eigenfunction coefficients.
+<strong>(ii) Discretization:</strong> sample the curves on a common grid
+<span class="math inline">\(t_1,\dots,t_p\)</span> to form an <span
+class="math inline">\(n\times p\)</span> data matrix and run ordinary
+PCA/SVD; the eigenvectors, re-interpolated, approximate the
+eigenfunctions. Both are exact in the limit of fine basis/grid, and both
+inherit the consistency of Theorem 4.2. The practitioner’s fPCA is
+multivariate PCA on coefficient or grid vectors.</p>
+</blockquote>
+<hr />
+<h2 id="worked-examples">5. Worked examples</h2>
+<h3 id="example-5.1-karhunenloève-of-brownian-motion">Example 5.1
+(Karhunen–Loève of Brownian motion)</h3>
+<p>From Chapters 7 and 9, Brownian motion <span
+class="math inline">\(W\)</span> has <span class="math inline">\(\mu =
+0\)</span>, <span class="math inline">\(\lambda_k = ((k-\tfrac12)
+\pi)^{-2}\)</span>, and <span class="math inline">\(e_k(t) =
+\sqrt2\sin((k-\tfrac12)\pi t)\)</span>. Being Gaussian (§6), its scores
+are independent, so <span class="math display">\[
+W(t) = \sum_{k=1}^\infty \sqrt{\lambda_k}\,Z_k\,e_k(t)
+= \sum_{k=1}^\infty
+\frac{\sqrt2}{(k-\tfrac12)\pi}\,Z_k\,\sin\!\Big(\big(k-\tfrac12\big)\pi
+t\Big),
+\qquad Z_k \overset{\text{iid}}{\sim}\mathcal N(0,1),
+\]</span> converging in mean square (Theorem 1.3; classically the
+convergence is even uniform in <span class="math inline">\(t\)</span>,
+almost surely — a refinement we cite and do not use). The first
+component already explains <span class="math inline">\(8/\pi^2 \approx
+81\%\)</span> of the variance (Chapter 9, Exercise 6): Brownian motion
+is, to first order, a single random sine. <span
+class="math inline">\(\square\)</span></p>
+<h3 id="example-5.2-brownian-bridge">Example 5.2 (Brownian bridge)</h3>
+<p>The Brownian bridge <span class="math inline">\(B(t) = W(t) -
+tW(1)\)</span> has covariance kernel <span class="math inline">\(c(s,t)
+= \min(s,t)
+- st\)</span>, eigenfunctions <span class="math inline">\(e_k(t) =
+\sqrt2\sin(k\pi t)\)</span>, and eigenvalues <span
+class="math inline">\(\lambda_k =
+1/(k\pi)^2\)</span>, <span class="math inline">\(k\ge1\)</span>
+(Exercise 8). Its total variance is <span class="math inline">\(\sum_k
+1/(k\pi)^2 =
+\tfrac{1}{\pi^2}\cdot\tfrac{\pi^2}{6} = \tfrac16 = \int_0^1(t -
+t^2)\,dt\)</span>, consistent with the trace identity. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 7.</strong> Confirm the Brownian KL of Example 5.1
+and explain why, for Gaussian <span class="math inline">\(W\)</span>,
+the scores <span class="math inline">\(Z_k\)</span> are not merely
+uncorrelated but <strong>independent</strong>.</p>
+<p><strong>Exercise 8 (*necessary).</strong> Verify the Brownian-bridge
+eigen-decomposition: solve <span class="math inline">\(\int_0^1
+(\min(s,t)-st)e(t)\,dt = \lambda e(s)\)</span> to get <span
+class="math inline">\(e_k = \sqrt2\sin(k\pi t)\)</span>, <span
+class="math inline">\(\lambda_k = 1/(k\pi)^2\)</span>, and check <span
+class="math inline">\(\sum_k\lambda_k = \tfrac16\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="the-gaussian-case-independent-coordinates">6. The Gaussian case:
+independent coordinates</h2>
+<h3 id="proposition-6.1-gaussian-scores-are-independent">Proposition 6.1
+(Gaussian scores are independent)</h3>
+<p>If <span class="math inline">\(X\)</span> is a Gaussian random
+function, its scores <span class="math inline">\(\xi_k = \langle X-\mu,
+e_k\rangle\)</span> are <strong>independent</strong> Gaussian random
+variables, <span class="math inline">\(\xi_k \sim \mathcal N(0,
+\lambda_k)\)</span>; equivalently <span class="math inline">\(\zeta_k =
+\xi_k/\sqrt{\lambda_k}\)</span> are i.i.d. <span
+class="math inline">\(\mathcal
+N(0,1)\)</span>.</p>
+<p><em>Proof.</em> Each <span class="math inline">\(\xi_k\)</span> is
+Gaussian (a continuous linear functional of a Gaussian random function,
+Chapter 9, Definition 6.1), and jointly <span
+class="math inline">\((\xi_1,\dots,\xi_m)\)</span> is multivariate
+normal (Chapter 9, Proposition 6.2). They are uncorrelated (Proposition
+1.2), and <strong>for jointly Gaussian variables, uncorrelated <span
+class="math inline">\(\Rightarrow\)</span> independent</strong>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the ideal coordinates).</strong> For Gaussian data,
+the KL expansion does something remarkable: it turns the random function
+into a sequence of <strong>independent</strong> Gaussian numbers <span
+class="math inline">\(\zeta_k\)</span>. Independence — not just lack of
+correlation — is the strongest possible decoupling, and it makes
+inference effortless coordinate by coordinate: likelihoods factor, the
+law of <span class="math inline">\(X\)</span> is completely described by
+<span class="math inline">\((\mu, \{\lambda_k\}, \{e_k\})\)</span>, and
+simulating <span class="math inline">\(X\)</span> is just drawing i.i.d.
+normals. The Karhunen–Loève basis is, for Gaussian processes, the unique
+coordinate system in which the process becomes white noise modulated by
+<span class="math inline">\(\sqrt{\lambda_k}\)</span>. This is why KL is
+the foundation of Gaussian-process modeling.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> Prove that jointly Gaussian uncorrelated
+random variables are independent (the fact used above), e.g. by
+factoring the joint characteristic function or density.</p>
+</blockquote>
+<hr />
+<h2
+id="the-cloud-on-the-horizon-phase-variation-inflates-the-spectrum">7.
+The cloud on the horizon: phase variation inflates the spectrum</h2>
+<p>Functional PCA is optimal — <em>given the <span
+class="math inline">\(L^2\)</span> geometry</em>. But its optimality is
+only as meaningful as that geometry, and there is a common, important
+situation in which the <span class="math inline">\(L^2\)</span> geometry
+badly misrepresents the data: when curves differ by
+<strong>timing</strong>, not just amplitude. The next example is the
+hinge into Part III.</p>
+<h3
+id="example-7.1-a-one-parameter-shift-family-is-infinite-dimensional-to-fpca">Example
+7.1 (a one-parameter shift family is “infinite-dimensional” to
+fPCA)</h3>
+<p>Let <span class="math inline">\(g\)</span> be a fixed bump on the
+circle <span class="math inline">\([0,1)\)</span> with Fourier series
+<span class="math inline">\(g(t) = \sum_n
+c_n e^{2\pi i n t}\)</span>, and let <span class="math inline">\(X(t) =
+g(t - \tau)\)</span> with <span class="math inline">\(\tau\)</span>
+uniform on <span class="math inline">\([0,1)\)</span> — a <strong>purely
+phase-varying</strong> random function: every realization is the
+<em>same shape</em>, only shifted. Then <span class="math inline">\(X(t)
+= \sum_n c_n e^{-2\pi i n\tau} e^{2\pi i n t}\)</span>, the mean is the
+constant <span class="math inline">\(\mu = c_0\)</span>. (This example
+is most cleanly computed on the <em>complex</em> <span
+class="math inline">\(L^2[0,1]\)</span>; there the covariance takes the
+Hermitian form <span class="math inline">\(\langle\mathcal C h,
+g\rangle = \mathbb{E}\big[\langle X-\mu, h\rangle\,\overline{\langle
+X-\mu,
+g\rangle}\big]\)</span>, the conjugate-symmetric version of Chapter 9’s
+Definition 3.1 — equivalently, run the computation in the real Fourier
+basis.) By Exercise 10 the Fourier functions <span
+class="math inline">\(e^{2\pi i n t}\)</span> are the eigenfunctions of
+<span class="math inline">\(\mathcal C\)</span>, with eigenvalues <span
+class="math display">\[
+\lambda_n = |c_n|^2, \qquad n \ne 0 .
+\]</span> A generic bump has infinitely many nonzero Fourier
+coefficients, so <span class="math inline">\(\mathcal C\)</span> has
+<strong>infinitely many nonzero eigenvalues</strong>: functional PCA
+needs <em>many</em> components to represent a family that has,
+intuitively, <strong>a single degree of freedom</strong> (the shift
+<span class="math inline">\(\tau\)</span>). The KL expansion is optimal
+among <em>linear</em> representations, but the shift is a
+<em>nonlinear</em> feature it cannot capture compactly. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading (why Part III exists).</strong> Example 7.1 exposes
+the limitation of every method in Part II. The <span
+class="math inline">\(L^2\)</span> geometry — and hence the covariance
+operator, the KL expansion, fPCA — measures discrepancy between curves
+<em>at fixed times</em>. When the meaningful variation is <em>in time
+itself</em> (the growth spurt comes earlier or later; the peak of a
+spectrum drifts), comparing at fixed times is comparing the wrong
+points, and the consequences are concrete: the mean curve blurs two
+shifted features into two half-height bumps (Prologue), the variance is
+inflated, and PCA spends component after component encoding what is
+really one nonlinear parameter. The cure is not a better basis within
+the <span class="math inline">\(L^2\)</span> geometry — Theorem 2.2 says
+KL is already optimal there — but a <em>different geometry</em>, one
+that treats the time axis as data to be aligned. That is the
+<strong>registration problem</strong> (Chapter 12) and its resolution,
+<strong>elastic FDA</strong> (Part III): warp the curves into alignment,
+separate the <strong>amplitude</strong> (shape) from the
+<strong>phase</strong> (timing), and do statistics on each with a
+warping-invariant metric. Functional PCA will return, but applied to the
+aligned shapes and to the warpings separately, where it is once again
+meaningful.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 10 (*necessary).</strong> For the shift family <span
+class="math inline">\(X(t) = g(t-\tau)\)</span>, <span
+class="math inline">\(\tau \sim
+\mathrm{Unif}[0,1)\)</span>, show <span
+class="math inline">\(\mathbb{E}[e^{-2\pi i n\tau}\overline{e^{-2\pi i m
+\tau}}] = \delta_{nm}\)</span>, deduce that <span
+class="math inline">\(e^{2\pi i n t}\)</span> are eigenfunctions of
+<span class="math inline">\(\mathcal C\)</span> with eigenvalues <span
+class="math inline">\(|c_n|^2\)</span>, and conclude that the number of
+nonzero components equals the number of nonzero Fourier coefficients of
+<span class="math inline">\(g\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapters-1112">8. What we built,
+and the bridge to Chapters 11–12</h2>
+<p>We carried the diagonalization of Part I into the random
+function:</p>
+<ul>
+<li>the <strong>Karhunen–Loève expansion</strong> <span
+class="math inline">\(X = \mu + \sum_k \xi_k e_k\)</span> with
+uncorrelated scores of variance <span
+class="math inline">\(\lambda_k\)</span> and truncation error <span
+class="math inline">\(\sum_{k&gt;K}\lambda_k\)</span> (Theorem
+1.3);</li>
+<li>its <strong>optimality</strong> — the eigenfunctions are the best
+orthonormal basis for <span class="math inline">\(K\)</span>-dimensional
+approximation, equivalently the maximal-variance directions (Theorem
+2.2): this <em>is</em> functional PCA, both as compression and as
+variance decomposition;</li>
+<li>the <strong>practice</strong> — scores as the optimal finite
+summary, modes of variation, proportion of variance (§3) — and
+<strong>estimation</strong> with consistency (§4);</li>
+<li>the <strong>Gaussian</strong> case, where KL yields independent
+coordinates (§6);</li>
+<li>and the <strong>warning</strong> (§7): phase variation inflates the
+spectrum without bound, so fPCA, though optimal in <span
+class="math inline">\(L^2\)</span>, can badly misrepresent curves that
+differ in timing.</li>
+</ul>
+<p><strong>Two roads forward.</strong> Chapter 11
+(<strong>estimation</strong>) confronts the gap between the theory —
+which assumes we observe whole curves <span
+class="math inline">\(X_i\)</span> — and reality, where we observe
+<strong>noisy values on a finite grid</strong>: smoothing, basis
+expansions, splines (the RKHS of Chapter 8), and regularization turn
+discrete noisy data into the functions this theory needs, and we will
+see fPCA done jointly with smoothing. Chapter 12 (<strong>the
+registration problem</strong>) takes the §7 warning seriously and makes
+it precise, defining phase and amplitude variation and showing that the
+<span class="math inline">\(L^2\)</span> metric is the wrong ruler for
+timing — the hinge into Part III, where the Fisher–Rao metric and the
+square-root velocity transform rebuild the geometry so that statistics
+on the <em>shapes</em> of curves becomes possible.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> <span
+class="math inline">\(\mathbb{E}\xi_k = \langle\mathbb{E}(X-\mu),
+e_k\rangle = 0\)</span>, and <span
+class="math inline">\(\mathbb{E}[\xi_j\xi_k] = \langle\mathcal C e_k,
+e_j\rangle = \lambda_k\delta_{jk}\)</span> (Definition of <span
+class="math inline">\(\mathcal C\)</span> and <span
+class="math inline">\(\mathcal C e_k = \lambda_k e_k\)</span>). So <span
+class="math inline">\(\operatorname{Var}\xi_k = \lambda_k\)</span> and
+the <span class="math inline">\(\xi_k\)</span> are uncorrelated;
+dividing by <span class="math inline">\(\sqrt{\lambda_k}\)</span> gives
+<span class="math inline">\(\operatorname{Var}\zeta_k = 1\)</span> and
+<span class="math inline">\(\mathbb{E}[\zeta_j
+\zeta_k] = \delta_{jk}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> With <span
+class="math inline">\(P\)</span> the projection onto <span
+class="math inline">\(\ker\mathcal C\)</span> and <span
+class="math inline">\((f_j)\)</span> an orthonormal basis of <span
+class="math inline">\(\ker\mathcal C\)</span>: <span
+class="math inline">\(\mathbb{E}\|P(X-\mu)\|^2 = \sum_j\mathbb{E}
+\langle X-\mu, f_j\rangle^2 = \sum_j\langle\mathcal C f_j, f_j\rangle =
+\sum_j 0 =
+0\)</span>, so <span class="math inline">\(P(X-\mu) = 0\)</span> a.s.,
+i.e. <span class="math inline">\(X - \mu \in (\ker\mathcal
+C)^\perp\)</span>. Since <span class="math inline">\((\ker\mathcal
+C)^\perp\)</span> is spanned by the eigenfunctions with <span
+class="math inline">\(\lambda_k &gt; 0\)</span>, only those appear in
+the expansion; an <span class="math inline">\(e_k\)</span> with <span
+class="math inline">\(\lambda_k = 0\)</span> has score <span
+class="math inline">\(\xi_k\)</span> with <span
+class="math inline">\(\mathbb{E}\xi_k^2 = \lambda_k = 0\)</span>, so
+<span class="math inline">\(\xi_k = 0\)</span> a.s. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> From Theorem 1.3, <span
+class="math inline">\(X - \hat X_K = \sum_{k&gt;K}\xi_k e_k\)</span>
+(the tail of the KL series), so by orthonormality and Proposition 1.2,
+<span class="math inline">\(\mathbb{E}\|X - \hat
+X_K\|^2 = \sum_{k&gt;K}\mathbb{E}\xi_k^2 =
+\sum_{k&gt;K}\lambda_k\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> By Chapter 9, Theorem 3.3, <span
+class="math inline">\(\operatorname{Var}\langle X-\mu,\varphi
+\rangle = \langle\mathcal C\varphi,\varphi\rangle\)</span>, and by the
+Rayleigh characterization (Chapter 7, Theorem 5.1) the maximum over
+<span class="math inline">\(\|\varphi\|=1\)</span> is <span
+class="math inline">\(\lambda_1\)</span>, attained at <span
+class="math inline">\(\varphi = e_1\)</span>. So <span
+class="math inline">\(e_1\)</span> is the direction of maximal variance.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> Proportion explained by <span
+class="math inline">\(K\)</span> components: <span
+class="math inline">\(\sum_{k\le K}\lambda_k/
+\sum_j\lambda_j\)</span>; squared reconstruction error: <span
+class="math inline">\(\mathbb{E}\|X-\hat X_K\|^2 =
+\sum_{k&gt;K}\lambda_k\)</span>. For <span
+class="math inline">\(\lambda_k = 2^{-k}\)</span>, <span
+class="math inline">\(\sum_j\lambda_j = 1\)</span> and the tail is <span
+class="math inline">\(\sum_{k&gt;K}2^{-k} = 2^{-K}\)</span>; reaching
+<span class="math inline">\(99\%\)</span> means <span
+class="math inline">\(2^{-K} \le 0.01\)</span>, i.e. <span
+class="math inline">\(K \ge
+\log_2 100 \approx 6.6\)</span>, so <span class="math inline">\(K =
+7\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> Writing <span class="math inline">\(X_i
+- \mu = \sum_k\xi_{ik}e_k\)</span> (KL), Parseval gives <span
+class="math inline">\(\|X_i
+- X_j\|^2 = \|\sum_k(\xi_{ik}-\xi_{jk})e_k\|^2 =
+\sum_k(\xi_{ik}-\xi_{jk})^2\)</span>. Truncating to <span
+class="math inline">\(K\)</span> terms approximates this with error
+<span class="math inline">\(\sum_{k&gt;K}(\xi_{ik} -
+\xi_{jk})^2\)</span>, small when the tail eigenvalues are small. So
+Euclidean geometry on score vectors reproduces <span
+class="math inline">\(L^2\)</span> geometry on curves, and
+distance-based methods (clustering, <span
+class="math inline">\(k\)</span>-NN) on scores match those on curves.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> The KL of <span
+class="math inline">\(W\)</span> substitutes the eigenpairs into Theorem
+1.3 with <span class="math inline">\(\zeta_k = Z_k\)</span>. Because
+<span class="math inline">\(W\)</span> is Gaussian, the jointly Gaussian
+scores are uncorrelated (Proposition 1.2), and uncorrelated jointly
+Gaussian variables are independent (Exercise 9); hence <span
+class="math inline">\(Z_k\)</span> are i.i.d. <span
+class="math inline">\(\mathcal N(0,1)\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> Differentiating <span
+class="math inline">\(\int_0^1(\min(s,t)-st)e(t)\,dt = \lambda
+e(s)\)</span> twice (as in Chapter 7, Example 6.1) gives <span
+class="math inline">\(\lambda e&#39;&#39; = -e\)</span>, i.e. <span
+class="math inline">\(e&#39;&#39; + \omega^2
+e = 0\)</span> with <span class="math inline">\(\omega^2 =
+1/\lambda\)</span>; the boundary conditions from the integral equation
+are <span class="math inline">\(e(0) = 0\)</span> and <span
+class="math inline">\(e(1) = 0\)</span> (the <span
+class="math inline">\(-st\)</span> term forces vanishing at both ends).
+So <span class="math inline">\(e(s) = \sin(\omega s)\)</span> with <span
+class="math inline">\(\sin\omega = 0\)</span>, i.e. <span
+class="math inline">\(\omega = k\pi\)</span>, giving <span
+class="math inline">\(e_k = \sqrt2\sin(k\pi t)\)</span> and <span
+class="math inline">\(\lambda_k = 1/(k\pi)^2\)</span>. Then <span
+class="math inline">\(\sum_k
+\lambda_k = \pi^{-2}\sum_k k^{-2} = \pi^{-2}\cdot\pi^2/6 = 1/6 =
+\int_0^1(t-t^2)\,
+dt\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> If <span
+class="math inline">\((\xi_1,\dots,\xi_m)\)</span> is jointly Gaussian
+with diagonal covariance <span
+class="math inline">\(\operatorname{diag}(\lambda_1,\dots,\lambda_m)\)</span>
+and zero mean, its characteristic function factors: <span
+class="math inline">\(\mathbb{E}\exp(i\sum_k t_k\xi_k) = \exp(-\tfrac12
+\sum_k\lambda_k t_k^2) = \prod_k\exp(-\tfrac12\lambda_k t_k^2) = \prod_k
+\mathbb{E}\exp(it_k\xi_k)\)</span>. A joint characteristic function that
+factors into the marginals means the variables are independent. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> <span
+class="math inline">\(\mathbb{E}[e^{-2\pi i n\tau}\overline{e^{-2\pi i
+m\tau}}] =
+\int_0^1 e^{-2\pi i(n-m)\tau}\,d\tau = \delta_{nm}\)</span>. Hence, for
+<span class="math inline">\(n,m\ne0\)</span>, the covariance form is
+diagonal in the Fourier basis: <span
+class="math inline">\(\langle\mathcal C\,e^{2\pi i n\cdot}, e^{2\pi i
+m\cdot}\rangle =
+\mathbb{E}[c_n e^{-2\pi i n\tau}\overline{c_m e^{-2\pi i m\tau}}] =
+c_n\overline{c_m}
+\delta_{nm} = |c_n|^2\delta_{nm}\)</span>. So the Fourier functions are
+eigenfunctions with eigenvalues <span
+class="math inline">\(|c_n|^2\)</span>, and the count of nonzero
+eigenvalues equals the count of nonzero <span
+class="math inline">\(c_n\)</span> — infinite for a generic bump, though
+the family has one degree of freedom <span
+class="math inline">\(\tau\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="09_random_functions.md">Chapter 9: Random functions</a> ·
+<a href="README.md">README</a> · → <a
+href="11_estimation_smoothing.md">Chapter 11: Estimation — smoothing
+&amp; splines</a></p>
+</body>
+</html>

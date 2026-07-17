@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 19 — Curves and Shapes in $\mathbb{R}^n$</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-19-curves-and-shapes-in-mathbbrn"
+id="toc-chapter-19-curves-and-shapes-in-mathbbrn">Chapter 19 — Curves
+and Shapes in <span class="math inline">\(\mathbb{R}^n\)</span></a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#the-vector-valued-srvf" id="toc-the-vector-valued-srvf">1.
+The vector-valued SRVF</a>
+<ul>
+<li><a href="#definition-1.1-srvf-of-a-curve"
+id="toc-definition-1.1-srvf-of-a-curve">Definition 1.1 (SRVF of a
+curve)</a></li>
+<li><a
+href="#proposition-1.2-norm-is-length-bijection-isometric-warping"
+id="toc-proposition-1.2-norm-is-length-bijection-isometric-warping">Proposition
+1.2 (norm is length; bijection; isometric warping)</a></li>
+</ul></li>
+<li><a href="#translation-and-scaling-the-preshape-sphere"
+id="toc-translation-and-scaling-the-preshape-sphere">2. Translation and
+scaling: the preshape sphere</a>
+<ul>
+<li><a href="#proposition-2.1-translation-and-scaling"
+id="toc-proposition-2.1-translation-and-scaling">Proposition 2.1
+(translation and scaling)</a></li>
+<li><a href="#definition-2.2-preshape-sphere"
+id="toc-definition-2.2-preshape-sphere">Definition 2.2 (preshape
+sphere)</a></li>
+</ul></li>
+<li><a href="#rotation-the-procrustes-problem"
+id="toc-rotation-the-procrustes-problem">3. Rotation: the Procrustes
+problem</a>
+<ul>
+<li><a href="#proposition-3.1-rotation-acts-by-isometries"
+id="toc-proposition-3.1-rotation-acts-by-isometries">Proposition 3.1
+(rotation acts by isometries)</a></li>
+<li><a href="#theorem-3.2-optimal-rotation-by-svd-procrustes"
+id="toc-theorem-3.2-optimal-rotation-by-svd-procrustes">Theorem 3.2
+(optimal rotation by SVD — Procrustes)</a></li>
+</ul></li>
+<li><a href="#the-shape-space-and-the-elastic-shape-distance"
+id="toc-the-shape-space-and-the-elastic-shape-distance">4. The shape
+space and the elastic shape distance</a>
+<ul>
+<li><a href="#definition-4.1-shape-space-and-shape-distance"
+id="toc-definition-4.1-shape-space-and-shape-distance">Definition 4.1
+(shape space and shape distance)</a></li>
+<li><a href="#theorem-4.2-d_mathrmshape-is-a-metric"
+id="toc-theorem-4.2-d_mathrmshape-is-a-metric">Theorem 4.2 (<span
+class="math inline">\(d_{\mathrm{shape}}\)</span> is a metric)</a></li>
+</ul></li>
+<li><a href="#closed-curves-and-the-closure-constraint"
+id="toc-closed-curves-and-the-closure-constraint">5. Closed curves and
+the closure constraint</a>
+<ul>
+<li><a href="#proposition-5.1-the-closure-constraint"
+id="toc-proposition-5.1-the-closure-constraint">Proposition 5.1 (the
+closure constraint)</a></li>
+</ul></li>
+<li><a href="#statistics-on-shape-space"
+id="toc-statistics-on-shape-space">6. Statistics on shape space</a></li>
+<li><a href="#retrospective-the-arc-of-the-book-and-beyond"
+id="toc-retrospective-the-arc-of-the-book-and-beyond">7. Retrospective:
+the arc of the book, and beyond</a>
+<ul>
+<li><a href="#the-single-idea-unfolded"
+id="toc-the-single-idea-unfolded">The single idea, unfolded</a></li>
+<li><a href="#what-we-did-not-do-and-where-it-goes"
+id="toc-what-we-did-not-do-and-where-it-goes">What we did not do, and
+where it goes</a></li>
+<li><a href="#coda" id="toc-coda">Coda</a></li>
+</ul></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-19-curves-and-shapes-in-mathbbrn">Chapter 19 — Curves
+and Shapes in <span class="math inline">\(\mathbb{R}^n\)</span></h1>
+<blockquote>
+<p><strong>⏭️ SKIPPABLE CHAPTER (capstone).</strong> Nothing in the book
+depends on it; it is the final extension of the scalar elastic theory
+(Ch16–18) to curves/shapes in <span
+class="math inline">\(\mathbb{R}^n\)</span>. Read it only if you need
+<strong>multivariate trajectories</strong>. If you do, the load-bearing
+parts are the <strong>vector SRVF (§1)</strong> and the means/PCA (§6);
+you can skip the rotation-Procrustes (§3), preshape sphere (§2), and
+closure (§5) <em>unless</em> you genuinely intend to quotient out
+rotation, scaling, or closedness (often you do not — that information is
+usually signal, not nuisance).</p>
+</blockquote>
+<p><em>The final chapter lifts everything from scalar functions <span
+class="math inline">\(f:[0,1]\to\mathbb{R}\)</span> to
+<strong>curves</strong> <span
+class="math inline">\(\beta:[0,1]\to\mathbb{R}^n\)</span> — a moving
+point in space: a pen tip tracing a signature, a protein backbone, the
+outline of a bone. The square-root velocity transform generalizes
+seamlessly to a <strong>vector-valued</strong> SRVF <span
+class="math inline">\(q_\beta = \beta&#39;/\sqrt
+{|\beta&#39;|}\)</span>, and the entire Fisher–Rao machinery follows.
+What is new is that the <strong>shape</strong> of a curve is invariant
+under more than re-timing: also under <strong>translation, scaling, and
+rotation</strong>, and for closed curves a <strong>closure</strong>
+constraint. Quotienting by all of these yields the <strong>shape
+space</strong> of curves, on which elastic distances, geodesics
+(morphing one shape into another), means, and PCA all live — the modern
+geometry of shape. We arrive at the natural endpoint of the book: the
+square-root velocity idea, born as a trick to align scalar curves,
+revealed as the organizing principle of shape analysis itself. A
+retrospective and pointers forward close the text.</em></p>
+<p><strong>Prerequisites.</strong> All of Part III, especially <a
+href="16_srvf_transform.md">Chapter 16</a> (scalar SRVF, bijection,
+inverse), <a href="17_amplitude_phase.md">Chapter 17</a> (amplitude
+distance, alignment), <a href="18_elastic_statistics.md">Chapter 18</a>
+(elastic mean, PCA, exp/log maps). Linear algebra: orthogonal/rotation
+matrices, the SVD.</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The <strong>vector
+SRVF</strong> <span class="math inline">\(q_\beta =
+\beta&#39;/\sqrt{|\beta&#39;|}\)</span> (Definition 1.1) has norm <span
+class="math inline">\(=\)</span> curve length and the same isometric
+warping action. <strong>Translation/scaling</strong> removed gives the
+<strong>preshape sphere</strong> (§2); <strong>rotation <span
+class="math inline">\(SO(n)\)</span></strong> acts by isometries,
+optimized by <strong>Procrustes/SVD</strong> (Theorem 3.2); the
+<strong>shape distance</strong> <span
+class="math inline">\(\inf_{O,\gamma}\|q_1 - O(q_2*\gamma)\|\)</span> is
+a genuine metric on the <strong>shape space</strong> (§4);
+<strong>closure</strong> carves out closed curves (§5). Statistics lifts
+from Chapter 18 (§6).</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>A scalar function records <em>one</em> quantity over time. A curve in
+<span class="math inline">\(\mathbb{R}^n\)</span> records a
+<em>position</em> over time — and most “shape” data are of this kind:
+handwriting and signatures (<span class="math inline">\(n=2\)</span>),
+anatomical outlines and boundaries (<span
+class="math inline">\(n=2,3\)</span>), protein and DNA backbones (<span
+class="math inline">\(n=3\)</span>), motion-capture and gait
+trajectories. For these, the object of interest is the
+<strong>shape</strong> of the curve — its form, irrespective of where it
+sits, how big it is, how it is rotated, or how it is parameterized. The
+elastic framework, built for scalar curves through Chapters 13–18,
+generalizes to exactly this setting, and in doing so reveals its true
+scope: it is not a method for aligning growth curves but the geometry of
+shape.</p>
+<p>We proceed: the vector SRVF and its properties (§1); removing
+translation and scale to reach the preshape sphere (§2); rotation and
+its Procrustes optimization (§3); the shape space as the full quotient,
+with its metric (§4); the closure constraint for closed curves (§5);
+statistics — geodesics, means, PCA — on shape space (§6); and a
+retrospective on the whole book with directions beyond it (§7).</p>
+<hr />
+<h2 id="the-vector-valued-srvf">1. The vector-valued SRVF</h2>
+<h3 id="definition-1.1-srvf-of-a-curve">Definition 1.1 (SRVF of a
+curve)</h3>
+<p>For an absolutely continuous curve <span
+class="math inline">\(\beta:[0,1]\to\mathbb{R}^n\)</span> (so <span
+class="math inline">\(\beta&#39; \in
+L^1([0,1],\mathbb{R}^n)\)</span> and <span
+class="math inline">\(\beta(t) = \beta(0) + \int_0^t\beta&#39;\)</span>
+— the same regularity as in Chapter 16), the <strong>square-root
+velocity function</strong> is <span class="math display">\[
+q_\beta(t) = \frac{\beta&#39;(t)}{\sqrt{|\beta&#39;(t)|}} \in
+\mathbb{R}^n, \qquad q_\beta(t) = 0 \text{ where } \beta&#39;(t) = 0,
+\]</span> where <span class="math inline">\(|\cdot|\)</span> is the
+Euclidean norm on <span class="math inline">\(\mathbb{R}^n\)</span>. For
+<span class="math inline">\(n=1\)</span> this is <span
+class="math inline">\(q_f = f&#39;/
+\sqrt{|f&#39;|} = \operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span> —
+the scalar SRVF of Chapter 16. So the vector SRVF <em>is</em> the scalar
+transform, read componentwise through the velocity.</p>
+<h3
+id="proposition-1.2-norm-is-length-bijection-isometric-warping">Proposition
+1.2 (norm is length; bijection; isometric warping)</h3>
+<ol type="1">
+<li><span class="math inline">\(\|q_\beta\|^2_{L^2([0,1],\mathbb{R}^n)}
+= \int_0^1 |q_\beta|^2 = \int_0^1 |\beta&#39;| =\)</span> the
+<strong>length</strong> of <span
+class="math inline">\(\beta\)</span>.</li>
+<li>The map <span class="math inline">\(\beta\mapsto q_\beta\)</span> is
+a <strong>bijection</strong> from curves modulo translation onto <span
+class="math inline">\(L^2([0,1],\mathbb{R}^n)\)</span>, with inverse
+<span class="math inline">\(\beta(t) = \beta(0) + \int_0^t
+q\,|q|\)</span> (where <span class="math inline">\(q|q| = q\cdot|q|
+\in\mathbb{R}^n\)</span>).</li>
+<li>Warping acts isometrically: <span
+class="math inline">\(q_{\beta\circ\gamma} =
+(q_\beta\circ\gamma)\sqrt{\gamma&#39;}\)</span> and <span
+class="math inline">\(\|q_{\beta\circ\gamma}\| =
+\|q_\beta\|\)</span>.</li>
+</ol>
+<p><em>Proof.</em> (1) <span class="math inline">\(|q_\beta|^2 =
+|\beta&#39;|^2/|\beta&#39;| = |\beta&#39;|\)</span>; integrate. (2) As
+in Chapter 16: <span class="math inline">\(\int_0^t q|q|\)</span> has
+velocity <span class="math inline">\(q|q|\)</span>, and <span
+class="math inline">\(q|q| =
+(\beta&#39;/\sqrt{|\beta&#39;|})\sqrt{|\beta&#39;|}
+= \beta&#39;\)</span>, recovering <span
+class="math inline">\(\beta\)</span> up to <span
+class="math inline">\(\beta(0)\)</span>. (3) The chain rule <span
+class="math inline">\((\beta\circ\gamma)&#39; =
+(\beta&#39;\circ\gamma)\gamma&#39;\)</span> gives <span
+class="math inline">\(q_{\beta\circ\gamma} =
+(\beta&#39;\circ\gamma)\gamma&#39;/
+\sqrt{|\beta&#39;\circ\gamma|\gamma&#39;} =
+(\beta&#39;\circ\gamma)/\sqrt{|\beta&#39;\circ\gamma|}\cdot
+\sqrt{\gamma&#39;} = (q_\beta\circ\gamma)\sqrt{\gamma&#39;}\)</span>;
+norm preservation is the change of variables (Chapter 14). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (everything generalizes).</strong> Proposition 1.2
+says the three pillars of the scalar theory — <em>norm = a geometric
+quantity</em> (here length, before total variation),
+<em>invertibility</em> (no information lost but the trivial
+translation), and <em>isometric warping</em> — all hold verbatim for
+curves in <span class="math inline">\(\mathbb{R}^n\)</span>. So the
+Fisher–Rao metric <span class="math inline">\(d(\beta_1,\beta_2) =
+\|q_{\beta_1} - q_{\beta_2}\|\)</span>, the warping-invariance, the
+closed orbits, the dynamic-programming alignment, and the
+amplitude/phase split of Chapters 14–18 transfer with no change. The
+vector SRVF is the same idea, and the only genuinely new content of this
+chapter is the <strong>additional symmetries</strong> that “shape”
+demands — which we now add.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1.</strong> Verify <span
+class="math inline">\(\|q_\beta\|^2 = \int|\beta&#39;| =
+\operatorname{length}(\beta)\)</span>, and that the vector SRVF reduces
+to the scalar one when <span class="math inline">\(n=1\)</span>.</p>
+<p><strong>Exercise 2.</strong> Prove the inverse formula <span
+class="math inline">\(\beta(t) = \beta(0) + \int_0^t q|q|\)</span>
+recovers <span class="math inline">\(\beta\)</span>, so <span
+class="math inline">\(\beta\mapsto q_\beta\)</span> is a bijection
+modulo translation.</p>
+</blockquote>
+<hr />
+<h2 id="translation-and-scaling-the-preshape-sphere">2. Translation and
+scaling: the preshape sphere</h2>
+<p>Shape is invariant under where the curve sits and how big it is. The
+SRVF handles both cleanly.</p>
+<h3 id="proposition-2.1-translation-and-scaling">Proposition 2.1
+(translation and scaling)</h3>
+<ol type="1">
+<li><strong>Translation:</strong> <span class="math inline">\(q_{\beta +
+c} = q_\beta\)</span> for constant <span
+class="math inline">\(c\in\mathbb{R}^n\)</span> (the SRVF depends only
+on <span class="math inline">\(\beta&#39;\)</span>).</li>
+<li><strong>Scaling:</strong> <span class="math inline">\(q_{a\beta} =
+\sqrt a\,q_\beta\)</span> for <span class="math inline">\(a &gt;
+0\)</span>; normalizing <span class="math inline">\(\|q_\beta\| =
+1\)</span> fixes the scale (unit-length curves).</li>
+</ol>
+<p><em>Proof.</em> (1) <span class="math inline">\((\beta+c)&#39; =
+\beta&#39;\)</span>. (2) <span class="math inline">\((a\beta)&#39; =
+a\beta&#39;\)</span>, so <span class="math inline">\(q_{a\beta} =
+a\beta&#39;/
+\sqrt{|a\beta&#39;|} = \sqrt a\,\beta&#39;/\sqrt{|\beta&#39;|} = \sqrt
+a\,q_\beta\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="definition-2.2-preshape-sphere">Definition 2.2 (preshape
+sphere)</h3>
+<p>After removing translation (automatic) and scale (normalize), curves
+are represented by unit-norm SRVFs — the <strong>preshape
+space</strong>, the unit sphere <span class="math display">\[
+\mathcal S = \big\{ q \in L^2([0,1],\mathbb{R}^n) : \|q\| = 1\big\} .
+\]</span> Each unit-length curve modulo translation is a point of <span
+class="math inline">\(\mathcal S\)</span>.</p>
+<blockquote>
+<p><strong>Reading.</strong> Translation is removed for free (the SRVF
+never saw it). Scaling becomes a radius, removed by projecting to the
+unit sphere — exactly as in Chapter 16, §5, now mandatory because
+absolute size is not part of shape. The preshape sphere <span
+class="math inline">\(\mathcal S\)</span> is the round, fully-understood
+geometry of Chapter 3 (the unit sphere of a Hilbert space), and shape
+will be a <em>further</em> quotient of it by rotation and warping. Note
+the pattern: each symmetry we quotient is implemented by a group acting
+on the SRVFs <strong>by isometries</strong> (translation trivially,
+scaling radially, and — next — rotation linearly), so the quotient
+metric construction of Chapter 17 applies to each.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Verify <span
+class="math inline">\(q_{a\beta} = \sqrt a\,q_\beta\)</span> and explain
+why unit-norm normalization places shapes on the preshape sphere <span
+class="math inline">\(\mathcal S\)</span>; what does <span
+class="math inline">\(\|q\|\)</span> represent before normalization?</p>
+</blockquote>
+<hr />
+<h2 id="rotation-the-procrustes-problem">3. Rotation: the Procrustes
+problem</h2>
+<p>A curve and its rigid rotation are the same shape. Rotation acts on
+SRVFs linearly and isometrically, and the optimal rotation between two
+curves has a closed form.</p>
+<h3 id="proposition-3.1-rotation-acts-by-isometries">Proposition 3.1
+(rotation acts by isometries)</h3>
+<p>For <span class="math inline">\(O\in SO(n)\)</span>, <span
+class="math inline">\(q_{O\beta} = O\,q_\beta\)</span> (apply <span
+class="math inline">\(O\)</span> pointwise), and <span
+class="math inline">\(\|O q_\beta\| =
+\|q_\beta\|\)</span>, so <span class="math inline">\(SO(n)\)</span> acts
+on the preshape sphere <span class="math inline">\(\mathcal S\)</span>
+by isometries.</p>
+<p><em>Proof.</em> <span class="math inline">\((O\beta)&#39; =
+O\beta&#39;\)</span> and <span class="math inline">\(|O\beta&#39;| =
+|\beta&#39;|\)</span> (<span class="math inline">\(O\)</span>
+orthogonal), so <span class="math inline">\(q_{O\beta}
+= O\beta&#39;/\sqrt{|\beta&#39;|} = O q_\beta\)</span>; and <span
+class="math inline">\(\|Oq\|^2 = \int|Oq|^2 = \int|q|^2 =
+\|q\|^2\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-3.2-optimal-rotation-by-svd-procrustes">Theorem 3.2
+(optimal rotation by SVD — Procrustes)</h3>
+<p>For SRVFs <span class="math inline">\(q_1, q_2\)</span>, the rotation
+minimizing <span class="math inline">\(\|q_1 - O q_2\|\)</span> over
+<span class="math inline">\(O\in SO(n)\)</span> is <span
+class="math display">\[
+O^\star = V U^\top, \qquad \text{where } M = \int_0^1
+q_2(t)\,q_1(t)^\top\,dt = U\Sigma V^\top \ (\text{SVD}),
+\]</span> adjusted (replace the last column sign) so that <span
+class="math inline">\(\det O^\star = +1\)</span>.</p>
+<p><em>Proof.</em> <span class="math inline">\(\|q_1 - Oq_2\|^2 =
+\|q_1\|^2 + \|q_2\|^2 - 2\langle q_1, Oq_2\rangle\)</span>, so we
+maximize <span class="math inline">\(\langle q_1, Oq_2\rangle = \int
+q_1^\top O q_2 = \int\operatorname{tr}(O q_2
+q_1^\top) = \operatorname{tr}(OM)\)</span>. With <span
+class="math inline">\(M = U\Sigma V^\top\)</span>, <span
+class="math inline">\(\operatorname{tr}(OM) =
+\operatorname{tr}(V^\top O U\,\Sigma) =
+\operatorname{tr}(R\Sigma)\)</span> where <span class="math inline">\(R
+= V^\top OU\)</span> is orthogonal; since <span
+class="math inline">\(\Sigma\)</span> is diagonal with <span
+class="math inline">\(\sigma_i\ge0\)</span> and <span
+class="math inline">\(|R_{ii}| \le 1\)</span>, <span
+class="math inline">\(\operatorname{tr}(R\Sigma) = \sum_i R_{ii}\sigma_i
+\le \sum_i\sigma_i\)</span>, with equality at <span
+class="math inline">\(R = I\)</span>, i.e. <span class="math inline">\(O
+= VU^\top\)</span> — admissible when <span
+class="math inline">\(\det(VU^\top) = +1\)</span>; otherwise the
+constrained maximum over <span class="math inline">\(SO(n)\)</span>
+flips the sign of <span class="math inline">\(V\)</span>’s last column
+(costing the smallest <span class="math inline">\(\sigma_n\)</span>).
+<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (alignment over two groups).</strong> Rotation is to
+space what warping is to time: a symmetry of shape, handled by
+optimizing over the group. The two optimizations have complementary
+tools — <strong>Procrustes/SVD</strong> for rotation (closed form,
+Theorem 3.2), <strong>dynamic programming</strong> for warping (Chapter
+17) — and registering two curves means minimizing over <em>both</em>:
+alternate “rotate optimally (SVD), then warp optimally (DP)” until
+convergence. This joint alignment is the computational core of elastic
+shape analysis, and each sub-step is global, so the alternation is
+stable.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4.</strong> Prove <span
+class="math inline">\(q_{O\beta} = O q_\beta\)</span> and that <span
+class="math inline">\(SO(n)\)</span> acts isometrically on <span
+class="math inline">\(\mathcal S\)</span>.</p>
+<p><strong>Exercise 5.</strong> Derive the Procrustes solution <span
+class="math inline">\(O^\star = VU^\top\)</span> from the SVD of <span
+class="math inline">\(M =
+\int q_2 q_1^\top\)</span>, including why the maximum of <span
+class="math inline">\(\operatorname{tr}(R\Sigma)\)</span> over rotations
+<span class="math inline">\(R\)</span> is <span
+class="math inline">\(\sum_i\sigma_i\)</span>.</p>
+<p><strong>Exercise 6.</strong> Describe the joint alignment of two
+curves over <span class="math inline">\(SO(n)\times\Gamma\)</span> as an
+alternation of Procrustes (SVD) and dynamic programming; why is each
+step globally optimal in its variable?</p>
+</blockquote>
+<hr />
+<h2 id="the-shape-space-and-the-elastic-shape-distance">4. The shape
+space and the elastic shape distance</h2>
+<p>Putting the symmetries together gives the object of shape
+analysis.</p>
+<h3 id="definition-4.1-shape-space-and-shape-distance">Definition 4.1
+(shape space and shape distance)</h3>
+<p>The <strong>shape</strong> of a curve is its equivalence class under
+translation, scaling, rotation <span
+class="math inline">\(SO(n)\)</span>, and warping <span
+class="math inline">\(\Gamma\)</span>. On the preshape sphere <span
+class="math inline">\(\mathcal S\)</span> (translation and scale already
+removed), the <strong>shape space</strong> is the quotient <span
+class="math inline">\(\mathcal S / (SO(n)\times\Gamma)\)</span>, and the
+<strong>elastic shape distance</strong> between two shapes is <span
+class="math display">\[
+d_{\mathrm{shape}}([q_1], [q_2]) = \inf_{O\in SO(n),\ \gamma\in\Gamma}
+\big\|\,q_1 - O\,(q_2*\gamma)\,\big\| .
+\]</span></p>
+<h3 id="theorem-4.2-d_mathrmshape-is-a-metric">Theorem 4.2 (<span
+class="math inline">\(d_{\mathrm{shape}}\)</span> is a metric)</h3>
+<p><span class="math inline">\(d_{\mathrm{shape}}\)</span> is a genuine
+metric on the shape space, with no pinching: the joint <span
+class="math inline">\(SO(n)\times\Gamma\)</span> action is by isometries
+with closed orbits, so the quotient distance is symmetric, satisfies the
+triangle inequality, and separates distinct shapes.</p>
+<p><em>Proof.</em> Both <span class="math inline">\(SO(n)\)</span>
+(Proposition 3.1) and <span class="math inline">\(\Gamma\)</span>
+(Proposition 1.2) act by isometries, hence so does the product group,
+and every orbit lies on the sphere <span class="math inline">\(\mathcal
+S\)</span>. Orbits are closed: <span
+class="math inline">\(SO(n)\)</span> is compact (a closed bounded subset
+of <span class="math inline">\(\mathbb{R}^{n\times n}\)</span>,
+Heine–Borel), so each <span class="math inline">\(SO(n)\)</span>-orbit
+<span class="math inline">\(\{Oq : O \in
+SO(n)\}\)</span> is a continuous image of a compact set, hence compact
+and closed (Chapter 1, Theorem 7.7 and Exercise 11); closedness of the
+joint <span
+class="math inline">\(SO(n)\times\overline\Gamma\)</span>-orbit then
+follows as in Chapter 17, Theorem 2.1 (cited there from the elastic-FDA
+literature). The metric axioms follow exactly as in Chapter 17, Theorem
+1.3 (symmetry and triangle from isometry; definiteness from closed
+orbits; no pinching because the action preserves the norm <span
+class="math inline">\(\|q\| = 1\)</span> on <span
+class="math inline">\(\mathcal S\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the geometry of shape).</strong> Theorem 4.2 is
+Chapter 17 with a bigger group, and it works for the same reason:
+<strong>every symmetry acts by isometries on the SRVFs.</strong> The
+shape space <span class="math inline">\(\mathcal
+S/(SO(n)\times\Gamma)\)</span> is a genuine metric space — curved, but
+built from the round preshape sphere by quotienting nice group actions —
+on which “distance between shapes” is meaningful, computable (alternate
+SVD and DP), and invariant to all the nuisance transformations. This is
+the destination: a space whose points <em>are</em> shapes and whose
+metric measures shape difference, with no pinching, no non-invariance,
+no blurred means. Everything the <span
+class="math inline">\(L^2\)</span> approach could not do, the SRVF
+geometry does.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 7.</strong> Prove <span
+class="math inline">\(d_{\mathrm{shape}}\)</span> is a metric (lift
+Chapter 17, Theorem 1.3), identifying where each isometric action is
+used.</p>
+</blockquote>
+<hr />
+<h2 id="closed-curves-and-the-closure-constraint">5. Closed curves and
+the closure constraint</h2>
+<p>Many shapes are <strong>closed</strong>: <span
+class="math inline">\(\beta(0) = \beta(1)\)</span> (outlines, loops,
+rings). Closure imposes one extra constraint on the SRVF.</p>
+<h3 id="proposition-5.1-the-closure-constraint">Proposition 5.1 (the
+closure constraint)</h3>
+<p>A curve <span class="math inline">\(\beta\)</span> with SRVF <span
+class="math inline">\(q\)</span> is closed (<span
+class="math inline">\(\beta(1) = \beta(0)\)</span>) <strong>iff</strong>
+<span class="math display">\[
+\int_0^1 q(t)\,|q(t)|\,dt = 0 \in \mathbb{R}^n .
+\]</span> Hence the <strong>closed-curve preshape space</strong> is
+<span class="math inline">\(\mathcal S_c = \{q\in\mathcal S : \int q|q|
+= 0\}\)</span>, a nonlinear submanifold of the sphere (codimension <span
+class="math inline">\(n\)</span>, the closure equations), and the
+<strong>closed shape space</strong> is <span
+class="math inline">\(\mathcal S_c/(SO(n)\times\Gamma)\)</span>.</p>
+<p><em>Proof.</em> <span class="math inline">\(\beta(1) - \beta(0) =
+\int_0^1\beta&#39; = \int_0^1 q|q|\)</span> (inverse SRVF), which is
+<span class="math inline">\(0\)</span> iff <span
+class="math inline">\(\beta\)</span> is closed. The constraint <span
+class="math inline">\(\int q|q| = 0\)</span> is <span
+class="math inline">\(n\)</span> nonlinear equations; that they cut out
+a genuine submanifold <span class="math inline">\(\mathcal
+S_c\subset\mathcal S\)</span> — the constraint map is a submersion away
+from degenerate <span class="math inline">\(q\)</span> — is cited from
+the shape-analysis literature (see the Reading below). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (where the theory gets harder, and richer).</strong>
+The closure constraint is the one place the geometry stops being a plain
+sphere: <span class="math inline">\(\mathcal S_c\)</span> is a nonlinear
+submanifold, so geodesics between closed shapes are no longer great
+circles but must be computed by <strong>path-straightening</strong> or
+gradient methods that stay on <span class="math inline">\(\mathcal
+S_c\)</span> (projecting the closure constraint at each step). This is
+the technical heart of <em>statistical shape analysis of closed
+curves</em> — the framework behind shape models of bones, organs, and
+cells in medical imaging, and of molecular conformations. The principle
+is unchanged (SRVF + quotient by symmetry groups); only the manifold is
+more intricate. We state the setup and direct the reader to the
+computational-anatomy and shape-analysis literature (Srivastava–Klassen,
+<em>Functional and Shape Data Analysis</em>) for the algorithms.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8.</strong> Prove the closure constraint <span
+class="math inline">\(\int_0^1 q|q| = 0\)</span> characterizes closed
+curves, and explain why it makes the closed-curve preshape space a
+(nonlinear) submanifold of the sphere.</p>
+</blockquote>
+<hr />
+<h2 id="statistics-on-shape-space">6. Statistics on shape space</h2>
+<p>Every statistical construction of Chapter 18 lifts to shapes, with
+the larger group and (for closed curves) the constrained manifold.</p>
+<ul>
+<li><strong>Geodesics (morphing).</strong> The shortest path between two
+shapes — a continuous deformation of one curve’s form into another’s —
+is the projected geodesic in SRVF space: a straight line on the sphere
+(open curves) or a path-straightened geodesic on <span
+class="math inline">\(\mathcal S_c\)</span> (closed), after optimal
+rotation and warping. This is how one <em>animates</em> one shape into
+another, the visual signature of shape analysis.</li>
+<li><strong>Mean shape (Karcher).</strong> Align every curve to a
+template over <span class="math inline">\(SO(n)\times\Gamma\)</span>
+(Procrustes + DP), average the aligned SRVFs, project to <span
+class="math inline">\(\mathcal S\)</span> (or <span
+class="math inline">\(\mathcal
+S_c\)</span>), and iterate (Chapter 18, Algorithm 1.3, lifted). The
+result is the <strong>mean shape</strong> — for a sample of bone
+outlines, the average bone; for signatures, the prototype
+signature.</li>
+<li><strong>Tangent PCA on shapes.</strong> At the mean shape, the <span
+class="math inline">\(\log\)</span> map flattens the shape space to a
+tangent space; linear PCA there gives <strong>principal modes of shape
+variation</strong> (Chapter 18, §3, with the sphere’s exp/log maps, plus
+quotient projections). The leading modes describe the dominant ways
+shapes in the sample differ — bending, elongation, asymmetry.</li>
+</ul>
+<blockquote>
+<p><strong>In practice.</strong> This is the working toolkit of modern
+shape statistics. Applications: handwriting and <strong>signature
+verification</strong> (<span class="math inline">\(n=2\)</span> curves),
+<strong>medical imaging</strong> (mean and variation of anatomical
+boundaries; detecting disease-related shape change), <strong>structural
+biology</strong> (protein backbone shapes), <strong>biometrics and
+motion</strong> (gait, gesture). In each, the elastic shape distance
+gives a registration-invariant similarity, the Karcher mean a prototype,
+and tangent PCA an interpretable low-dimensional model — exactly the
+functional-data pipeline of Part II, now on the shapes of curves, where
+it is valid because the geometry is right.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> Outline the Karcher mean-shape
+algorithm: align over <span class="math inline">\(SO(n)\times
+\Gamma\)</span>, average aligned SRVFs, project to <span
+class="math inline">\(\mathcal S\)</span> (or <span
+class="math inline">\(\mathcal S_c\)</span>), iterate. How does it
+differ from the scalar elastic mean of Chapter 18?</p>
+<p><strong>Exercise 10.</strong> For two simple planar shapes — a circle
+and an ellipse of the same length — argue qualitatively that the elastic
+shape distance is small but nonzero, and that the optimal alignment uses
+rotation and warping but no scaling (lengths matched).</p>
+</blockquote>
+<hr />
+<h2 id="retrospective-the-arc-of-the-book-and-beyond">7. Retrospective:
+the arc of the book, and beyond</h2>
+<p>We have arrived. It is worth seeing the whole journey at once.</p>
+<h3 id="the-single-idea-unfolded">The single idea, unfolded</h3>
+<p>The book was the patient unfolding of one sentence: <em>to do
+statistics on functions, give the set of functions a geometry, then make
+sure the geometry respects what you care about.</em></p>
+<ul>
+<li><strong>Part I (Chapters 1–8)</strong> built the geometry: from a
+bare notion of distance (metric spaces) to length (normed/Banach), to
+angle and projection (Hilbert), to coordinates (orthonormal bases, <span
+class="math inline">\(L^2\cong\ell^2\)</span>), to the rigorous <span
+class="math inline">\(L^2\)</span> (Lebesgue), to the maps between
+spaces (operators, Riesz), to the diagonalization that powers everything
+(compact self-adjoint spectral theorem), to spaces of genuine functions
+(RKHS). The keystone was the <strong>projection theorem</strong> and its
+consequence the <strong>spectral theorem</strong> — <em>convexity and
+compactness, recovered where infinite dimensions had taken them
+away.</em></li>
+<li><strong>Part II (Chapters 9–12)</strong> did statistics in that
+geometry: random functions, the <strong>covariance operator</strong>
+(compact, positive, self-adjoint), the <strong>Karhunen–Loève expansion
+/ functional PCA</strong> as the spectral theorem doing statistics,
+estimation by smoothing, and the discovery — at the end — that the <span
+class="math inline">\(L^2\)</span> geometry <em>misrepresents
+timing</em>.</li>
+<li><strong>Part III (Chapters 13–19)</strong> repaired the geometry:
+the warping group, the proof that <span
+class="math inline">\(L^2\)</span> is the wrong ruler (no invariant
+inner product on values), the <strong>Fisher–Rao metric</strong>
+(forced, by Čencov, as the unique invariant geometry), the
+<strong>square-root velocity transform</strong> that flattens it to
+computable <span class="math inline">\(L^2\)</span>, the clean
+<strong>amplitude/phase separation</strong>, elastic
+<strong>statistics</strong>, and finally the <strong>shape
+space</strong> of curves.</li>
+</ul>
+<p>The recurring motif — the square root of a derivative, <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span> then <span
+class="math inline">\(\beta&#39;/
+\sqrt{|\beta&#39;|}\)</span> — was the half-density of information
+geometry all along, the one object that turns warping from a distortion
+into an isometry. That is why elastic FDA works, and why it is not one
+method among many but the <em>forced</em> consequence of demanding
+invariance.</p>
+<h3 id="what-we-did-not-do-and-where-it-goes">What we did not do, and
+where it goes</h3>
+<p>Honesty requires naming the horizons left open:</p>
+<ul>
+<li><strong>Higher-dimensional domains.</strong> We aligned functions of
+<em>one</em> variable. Functions on 2D/3D domains — <strong>images and
+surfaces</strong> — require elastic analysis over the diffeomorphism
+group of the domain, far harder; this is <strong>computational
+anatomy</strong> and the <strong>LDDMM</strong> framework, where the
+warping group is infinite-dimensional and curved in earnest.</li>
+<li><strong>Statistical theory on manifolds.</strong> We computed
+Fréchet means and tangent PCA but did not prove their consistency,
+asymptotic normality, or uniqueness conditions — an active area
+(Fréchet-mean asymptotics, smeariness, central limit theorems on
+manifolds).</li>
+<li><strong>Other invariant geometries.</strong> Fisher–Rao is the
+invariant <em>Riemannian</em> metric; <strong>optimal transport</strong>
+(the Wasserstein geometry) is a different, also-invariant geometry of
+distributions, with its own registration interpretation — the
+relationship between the two is deep and not fully settled.</li>
+<li><strong>Infinite-dimensional subtleties.</strong> The closure
+manifold, the boundary of <span class="math inline">\(\Gamma\)</span>
+(degenerate warpings), and existence/uniqueness of optimal alignments in
+full generality involve functional-analytic care we sketched but did not
+exhaust.</li>
+</ul>
+<p>These are not gaps in the story so much as the places the story
+continues. The reader who has followed from metric spaces to shape
+spaces now has the geometry, the analysis, and the statistical instincts
+to enter any of them.</p>
+<h3 id="coda">Coda</h3>
+<p>We began with a child’s growth curve and the worry that averaging
+such curves blurs the very feature — the pubertal spurt — we wished to
+study. We end with a metric space whose points are shapes, on which that
+average is sharp, that feature is preserved, and its timing and
+intensity are separate, measurable principal components. Between the two
+lies the whole of functional analysis and the whole of elastic
+functional data analysis, each step deduced from the last. The function
+became a point; the points acquired a geometry; the geometry was made to
+respect what we care about. That is the subject, and that is the
+book.</p>
+<p><span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> <span
+class="math inline">\(|q_\beta(t)|^2 = |\beta&#39;(t)|^2/|\beta&#39;(t)|
+= |\beta&#39;(t)|\)</span>, so <span class="math inline">\(\|q_\beta
+\|^2 = \int_0^1|\beta&#39;| = \operatorname{length}(\beta)\)</span>. For
+<span class="math inline">\(n=1\)</span>, <span
+class="math inline">\(\beta&#39; = f&#39;\)</span> is a scalar, <span
+class="math inline">\(|\beta&#39;| = |f&#39;|\)</span>, and <span
+class="math inline">\(q = f&#39;/\sqrt{|f&#39;|} =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span> — the scalar SRVF.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> For <span class="math inline">\(q\in
+L^2([0,1],\mathbb{R}^n)\)</span>, <span class="math inline">\(\beta(t) =
+\beta(0) + \int_0^t q|q|\)</span> has <span
+class="math inline">\(\beta&#39; = q|q|\)</span>; since <span
+class="math inline">\(q|q| =
+(\beta&#39;/\sqrt{|\beta&#39;|})\sqrt{|\beta&#39;|} =
+\beta&#39;\)</span> when <span class="math inline">\(q =
+q_\beta\)</span>, the inverse recovers <span
+class="math inline">\(\beta\)</span> up to <span
+class="math inline">\(\beta(0)\)</span>. The integrand is in <span
+class="math inline">\(L^1\)</span> (<span
+class="math inline">\(\int|q|q|| = \int|q|^2 &lt; \infty\)</span>), so
+<span class="math inline">\(\beta\in\mathrm{AC}\)</span>. Hence <span
+class="math inline">\(\beta\mapsto q_\beta\)</span> is a bijection
+modulo translation. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> <span
+class="math inline">\((a\beta)&#39; = a\beta&#39;\)</span> (<span
+class="math inline">\(a&gt;0\)</span>), so <span
+class="math inline">\(q_{a\beta} = a\beta&#39;/\sqrt{a|\beta&#39;|} =
+\sqrt a\,\beta&#39;/\sqrt{|\beta&#39;|} = \sqrt a\,q_\beta\)</span> —
+scaling the curve scales the SRVF radially. Normalizing <span
+class="math inline">\(\|q\| = 1\)</span> removes this radius, placing
+every (unit-length) curve on the preshape sphere <span
+class="math inline">\(\mathcal S\)</span>. Before normalization, <span
+class="math inline">\(\|q_\beta\| = \sqrt
+{\operatorname{length}(\beta)}\)</span>, so <span
+class="math inline">\(\|q\|^2\)</span> is the curve’s length. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> <span
+class="math inline">\((O\beta)&#39; = O\beta&#39;\)</span>, <span
+class="math inline">\(|O\beta&#39;| = |\beta&#39;|\)</span> (<span
+class="math inline">\(O\)</span> orthogonal), so <span
+class="math inline">\(q_{O\beta} = O\beta&#39;/\sqrt{|\beta&#39;|} =
+Oq_\beta\)</span>. <span class="math inline">\(\|Oq_\beta\|^2 =
+\int|Oq_\beta|^2 =
+\int|q_\beta|^2 = \|q_\beta\|^2\)</span>, so <span
+class="math inline">\(SO(n)\)</span> acts by isometries on <span
+class="math inline">\(\mathcal S\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> <span class="math inline">\(\|q_1 -
+Oq_2\|^2 = \|q_1\|^2 + \|q_2\|^2 - 2\langle q_1, Oq_2\rangle\)</span>;
+minimizing means maximizing <span class="math inline">\(\langle q_1,
+Oq_2\rangle = \operatorname{tr}(OM)\)</span>, <span
+class="math inline">\(M = \int
+q_2 q_1^\top\)</span>. With <span class="math inline">\(M = U\Sigma
+V^\top\)</span>, <span class="math inline">\(\operatorname{tr}(OM) =
+\operatorname{tr}(V^\top
+OU\Sigma) = \operatorname{tr}(R\Sigma)\)</span>, <span
+class="math inline">\(R = V^\top OU\in SO(n)\)</span>. Since <span
+class="math inline">\(\Sigma =
+\operatorname{diag}(\sigma_i)\)</span>, <span
+class="math inline">\(\sigma_i\ge0\)</span>, and <span
+class="math inline">\(R\)</span> orthogonal has <span
+class="math inline">\(|R_{ii}|\le1\)</span>, <span
+class="math inline">\(\operatorname{tr}(R\Sigma) = \sum_i R_{ii}\sigma_i
+\le \sum_i\sigma_i\)</span>, attained at <span class="math inline">\(R =
+I\)</span>, i.e. <span class="math inline">\(O = VU^\top\)</span>
+(sign-correct the last column if <span class="math inline">\(\det =
+-1\)</span>). <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> Joint alignment minimizes <span
+class="math inline">\(\|q_1 - O(q_2*\gamma)\|\)</span> over <span
+class="math inline">\((O,\gamma)\)</span>. Alternate: (i) fix <span
+class="math inline">\(\gamma\)</span>, solve for <span
+class="math inline">\(O\)</span> by Procrustes/SVD (Theorem 3.2 — global
+in <span class="math inline">\(O\)</span>); (ii) fix <span
+class="math inline">\(O\)</span>, solve for <span
+class="math inline">\(\gamma\)</span> by dynamic programming (Chapter 17
+— global in <span class="math inline">\(\gamma\)</span>). Each step
+decreases the objective and is globally optimal <em>in its
+variable</em>; the alternation converges to a (local) joint optimum.
+(Global jointness is not guaranteed, but each sub-step is exact, which
+makes the procedure stable and standard.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> The product group <span
+class="math inline">\(SO(n)\times\Gamma\)</span> acts on SRVFs by <span
+class="math inline">\((O,\gamma):q
+\mapsto O(q*\gamma)\)</span>, each factor an isometry (Propositions 1.2,
+3.1), so the action is by isometries with closed orbits on the
+(preshape) sphere. Then, exactly as in Chapter 17, Theorem 1.3: symmetry
+(move <span class="math inline">\((O,\gamma)\)</span> to the other
+argument using inverses), triangle (compose group elements without
+changing norm), definiteness (closed orbits ⇒ distance-0 implies same
+orbit), and no pinching (<span class="math inline">\(\|O(q*\gamma)\| =
+\|q\| = 1\)</span> fixed). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> <span class="math inline">\(\beta(1) -
+\beta(0) = \int_0^1\beta&#39; = \int_0^1 q|q|\)</span> (inverse SRVF),
+so <span class="math inline">\(\beta\)</span> is closed iff <span
+class="math inline">\(\int_0^1 q|q| = 0\)</span>. These are <span
+class="math inline">\(n\)</span> scalar equations (one per coordinate),
+nonlinear in <span class="math inline">\(q\)</span> (because of <span
+class="math inline">\(|q|\)</span>); they define <span
+class="math inline">\(\mathcal S_c = \{q\in
+\mathcal S : \int q|q| = 0\}\)</span>, a codimension-<span
+class="math inline">\(n\)</span> submanifold of the sphere. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> Karcher mean shape: (1) initialize
+template <span class="math inline">\(\mu\)</span>; (2) align each curve
+to <span class="math inline">\(\mu\)</span> over <span
+class="math inline">\(SO(n)\times\Gamma\)</span> (Procrustes + DP),
+giving aligned SRVFs <span class="math inline">\(\tilde q_i\)</span>;
+(3) average <span class="math inline">\(\bar q = \frac1n\sum\tilde
+q_i\)</span> and <strong>project to the (pre)shape sphere</strong> <span
+class="math inline">\(\mathcal
+S\)</span> (normalize) — or to <span class="math inline">\(\mathcal
+S_c\)</span> for closed curves; (4) update <span
+class="math inline">\(\mu = Q^{-1}(\bar q)\)</span>; iterate. It differs
+from the scalar elastic mean (Chapter 18) by (a) the larger alignment
+group (rotation added), and (b) the projection onto the
+sphere/closed-curve manifold after averaging (scale/closure
+constraints), absent in the flat scalar amplitude space. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> A circle and an equal-length ellipse
+have the <em>same length</em> (so no scaling is used — both already on
+<span class="math inline">\(\mathcal S\)</span> with matched norm) but
+<em>different curvature profiles</em> (the ellipse’s curvature varies;
+the circle’s is constant). Optimal alignment rotates the ellipse to
+match orientation and warps to best match the curvature pattern, but no
+warping can equate a varying curvature with a constant one, so a
+positive residual remains: <span
+class="math inline">\(d_{\mathrm{shape}} &gt; 0\)</span>, yet small for
+a nearly-circular ellipse (curvatures close) and growing with
+eccentricity. Scaling is unused because lengths already match. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="18_elastic_statistics.md">Chapter 18: Statistics in the
+elastic framework</a> · <a href="README.md">README</a></p>
+<p><em>— End of the book. —</em></p>
+</body>
+</html>

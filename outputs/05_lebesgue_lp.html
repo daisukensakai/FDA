@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 5 — The Lebesgue Spaces $L^p$</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-5-the-lebesgue-spaces-lp"
+id="toc-chapter-5-the-lebesgue-spaces-lp">Chapter 5 — The Lebesgue
+Spaces <span class="math inline">\(L^p\)</span></a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#where-the-riemann-integral-fails"
+id="toc-where-the-riemann-integral-fails">1. Where the Riemann integral
+fails</a>
+<ul>
+<li><a
+href="#example-1.1-a-pointwise-limit-that-riemann-cannot-integrate"
+id="toc-example-1.1-a-pointwise-limit-that-riemann-cannot-integrate">Example
+1.1 (a pointwise limit that Riemann cannot integrate)</a></li>
+</ul></li>
+<li><a href="#measure-and-null-sets" id="toc-measure-and-null-sets">2.
+Measure and null sets</a>
+<ul>
+<li><a href="#definition-2.1-lebesgue-outer-measure"
+id="toc-definition-2.1-lebesgue-outer-measure">Definition 2.1 (Lebesgue
+outer measure)</a></li>
+<li><a href="#facts-2.2-cited-properties-of-outer-measure"
+id="toc-facts-2.2-cited-properties-of-outer-measure">Facts 2.2 (cited:
+properties of outer measure)</a></li>
+<li><a href="#definition-2.3-sigma-algebra"
+id="toc-definition-2.3-sigma-algebra">Definition 2.3 (<span
+class="math inline">\(\sigma\)</span>-algebra)</a></li>
+<li><a href="#definition-2.4-symmetric-difference"
+id="toc-definition-2.4-symmetric-difference">Definition 2.4 (symmetric
+difference)</a></li>
+<li><a href="#definition-2.5-lebesgue-measurable-set-carathéodory"
+id="toc-definition-2.5-lebesgue-measurable-set-carathéodory">Definition
+2.5 (Lebesgue measurable set; Carathéodory)</a></li>
+<li><a href="#definition-2.6-regularity"
+id="toc-definition-2.6-regularity">Definition 2.6 (regularity)</a></li>
+<li><a href="#facts-2.7-cited-the-measurable-sets-and-lebesgue-measure"
+id="toc-facts-2.7-cited-the-measurable-sets-and-lebesgue-measure">Facts
+2.7 (cited: the measurable sets and Lebesgue measure)</a></li>
+<li><a href="#definition-2.8-null-set-almost-everywhere"
+id="toc-definition-2.8-null-set-almost-everywhere">Definition 2.8 (null
+set; almost everywhere)</a></li>
+<li><a href="#proposition-2.9-countable-sets-are-null"
+id="toc-proposition-2.9-countable-sets-are-null">Proposition 2.9
+(countable sets are null)</a></li>
+</ul></li>
+<li><a href="#measurable-functions-and-the-lebesgue-integral"
+id="toc-measurable-functions-and-the-lebesgue-integral">3. Measurable
+functions and the Lebesgue integral</a>
+<ul>
+<li><a href="#definition-3.1-measurable-function-simple-function"
+id="toc-definition-3.1-measurable-function-simple-function">Definition
+3.1 (measurable function, simple function)</a></li>
+<li><a href="#definition-3.2-the-lebesgue-integral"
+id="toc-definition-3.2-the-lebesgue-integral">Definition 3.2 (the
+Lebesgue integral)</a></li>
+<li><a href="#facts-3.3-cited-basic-properties"
+id="toc-facts-3.3-cited-basic-properties">Facts 3.3 (cited: basic
+properties)</a></li>
+</ul></li>
+<li><a href="#the-three-convergence-theorems"
+id="toc-the-three-convergence-theorems">4. The three convergence
+theorems</a>
+<ul>
+<li><a href="#theorem-4.1-monotone-convergence-theorem-mct-cited"
+id="toc-theorem-4.1-monotone-convergence-theorem-mct-cited">Theorem 4.1
+(Monotone Convergence Theorem, MCT — cited)</a></li>
+<li><a href="#theorem-4.2-fatous-lemma"
+id="toc-theorem-4.2-fatous-lemma">Theorem 4.2 (Fatou’s lemma)</a></li>
+<li><a href="#theorem-4.3-dominated-convergence-theorem-dct"
+id="toc-theorem-4.3-dominated-convergence-theorem-dct">Theorem 4.3
+(Dominated Convergence Theorem, DCT)</a></li>
+<li><a href="#example-4.4-dirichlet-resolved"
+id="toc-example-4.4-dirichlet-resolved">Example 4.4 (Dirichlet,
+resolved)</a></li>
+<li><a href="#facts-4.5-cited-fubinitonelli"
+id="toc-facts-4.5-cited-fubinitonelli">Facts 4.5 (cited:
+Fubini–Tonelli)</a></li>
+<li><a href="#definition-4.6-absolute-continuity"
+id="toc-definition-4.6-absolute-continuity">Definition 4.6 (absolute
+continuity)</a></li>
+<li><a
+href="#facts-4.7-cited-the-fundamental-theorem-for-the-lebesgue-integral"
+id="toc-facts-4.7-cited-the-fundamental-theorem-for-the-lebesgue-integral">Facts
+4.7 (cited: the fundamental theorem for the Lebesgue integral)</a></li>
+</ul></li>
+<li><a href="#the-spaces-lp-and-the-almost-everywhere-identification"
+id="toc-the-spaces-lp-and-the-almost-everywhere-identification">5. The
+spaces <span class="math inline">\(L^p\)</span> and the
+almost-everywhere identification</a>
+<ul>
+<li><a href="#definition-5.1-the-lp-seminorm"
+id="toc-definition-5.1-the-lp-seminorm">Definition 5.1 (the <span
+class="math inline">\(L^p\)</span> seminorm)</a></li>
+<li><a href="#definition-5.2-the-lebesgue-space-lp"
+id="toc-definition-5.2-the-lebesgue-space-lp">Definition 5.2 (the
+Lebesgue space <span class="math inline">\(L^p\)</span>)</a></li>
+<li><a href="#theorem-5.3-hölder-and-minkowski-final-form"
+id="toc-theorem-5.3-hölder-and-minkowski-final-form">Theorem 5.3 (Hölder
+and Minkowski, final form)</a></li>
+<li><a href="#example-5.4-a-class-with-no-continuous-representative"
+id="toc-example-5.4-a-class-with-no-continuous-representative">Example
+5.4 (a class with no continuous representative)</a></li>
+</ul></li>
+<li><a href="#completeness-the-rieszfischer-theorem"
+id="toc-completeness-the-rieszfischer-theorem">6. Completeness: the
+Riesz–Fischer theorem</a>
+<ul>
+<li><a href="#theorem-6.1-rieszfischer-lp-is-complete"
+id="toc-theorem-6.1-rieszfischer-lp-is-complete">Theorem 6.1
+(Riesz–Fischer: <span class="math inline">\(L^p\)</span> is
+complete)</a></li>
+</ul></li>
+<li><a href="#density-and-separability-paying-the-rest-of-the-debt"
+id="toc-density-and-separability-paying-the-rest-of-the-debt">7. Density
+and separability: paying the rest of the debt</a>
+<ul>
+<li><a href="#theorem-7.1-density-of-nice-functions"
+id="toc-theorem-7.1-density-of-nice-functions">Theorem 7.1 (density of
+nice functions)</a></li>
+<li><a href="#corollary-7.2-lpab-is-the-completion-of-cabcdot_p"
+id="toc-corollary-7.2-lpab-is-the-completion-of-cabcdot_p">Corollary 7.2
+(<span class="math inline">\(L^p[a,b]\)</span> is the completion of
+<span class="math inline">\((C[a,b],\|\cdot\|_p)\)</span>)</a></li>
+<li><a href="#theorem-7.3-separability-of-lpab-1le-pinfty"
+id="toc-theorem-7.3-separability-of-lpab-1le-pinfty">Theorem 7.3
+(separability of <span class="math inline">\(L^p[a,b]\)</span>, <span
+class="math inline">\(1\le p&lt;\infty\)</span>)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-6"
+id="toc-what-we-built-and-the-bridge-to-chapter-6">8. What we built, and
+the bridge to Chapter 6</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-5-the-lebesgue-spaces-lp">Chapter 5 — The Lebesgue
+Spaces <span class="math inline">\(L^p\)</span></h1>
+<p><em>Four times already we have leaned on facts about <span
+class="math inline">\(L^2\)</span> that we never proved: that it is
+<strong>complete</strong>, that it is the <strong>completion of <span
+class="math inline">\(C[a,b]\)</span></strong>, that continuous
+functions are <strong>dense</strong> in it, and that it is
+<strong>separable</strong>. Each of these failed for the continuous
+functions under an integral norm (Chapter 1), and each is indispensable
+— completeness for Riesz–Fischer, density and separability for the
+Fourier and Legendre bases (Chapter 4). This chapter pays the debt. The
+price is a better integral: the <strong>Lebesgue integral</strong>, the
+only one under which limits and integrals cooperate and the function
+spaces come out complete. We develop exactly as much measure theory as
+we need, with the deep classical results explicitly cited, and prove in
+full the theorems that belong to this book.</em></p>
+<p><strong>Prerequisites.</strong> <a href="01_metric_spaces.md">Chapter
+1</a> (completeness, completion), <a href="02_normed_banach.md">Chapter
+2</a> (norms, the absolute-convergence criterion Theorem 4.3,
+Young/Hölder/Minkowski for sums), <a href="03_hilbert_spaces.md">Chapter
+3</a> (inner product), <a href="04_orthonormal_fourier.md">Chapter 4</a>
+(what we are about to justify). From a real-analysis course we
+<em>cite</em>, with precise statements, the construction of Lebesgue
+measure, the Monotone Convergence Theorem, Fubini–Tonelli, the Lebesgue
+fundamental theorem of calculus, and (in §7) the Weierstrass
+approximation theorem.</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> Three convergence theorems
+— <strong>Monotone Convergence</strong>, <strong>Fatou</strong>,
+<strong>Dominated Convergence</strong> (§4) — are the entire reason the
+Lebesgue integral exists, and they power the one theorem this chapter is
+built to prove: the <strong>Riesz–Fischer theorem</strong> (Theorem
+6.1), that <span class="math inline">\(L^p\)</span> is complete. From
+completeness (<span class="math inline">\(p=2\)</span>) plus
+<strong>density of <span class="math inline">\(C[a,b]\)</span></strong>
+and <strong>separability</strong> (§7) we recover, rigorously, the <span
+class="math inline">\(L^2\)</span> that Chapters 3–4 used on credit.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>The Riemann integral partitions the <strong>domain</strong>: chop
+<span class="math inline">\([a,b]\)</span> into thin vertical strips and
+sum heights times widths. This is fragile under limits — wiggle a
+function on a complicated set and the strips no longer control it. The
+Lebesgue integral partitions the <strong>range</strong>: for each height
+level <span class="math inline">\(y\)</span>, measure <em>how much of
+the domain</em> has <span class="math inline">\(f\)</span> near <span
+class="math inline">\(y\)</span>, and sum <span
+class="math inline">\(y\)</span> times that amount. To make “how much of
+the domain” precise for complicated sets, we need a notion of the
+<strong>size</strong> (measure) of a set. That single idea — measure —
+buys robust limit theorems, and those buy completeness.</p>
+<p>We proceed: the failure of Riemann (§1) <span
+class="math inline">\(\to\)</span> measure and null sets (§2) <span
+class="math inline">\(\to\)</span> the Lebesgue integral (§3) <span
+class="math inline">\(\to\)</span> the convergence theorems (§4) <span
+class="math inline">\(\to\)</span> the spaces <span
+class="math inline">\(L^p\)</span> and the a.e. identification (§5)
+<span class="math inline">\(\to\)</span> completeness (§6) <span
+class="math inline">\(\to\)</span> density and separability (§7).
+Throughout, “<span class="math inline">\([a,b]\)</span>” may be replaced
+by any interval, bounded or not, and most statements hold on <span
+class="math inline">\(\mathbb{R}\)</span>.</p>
+<p><strong>The imports, once and for all.</strong> This chapter cites,
+without proof, exactly six blocks of classical material: the measure
+facts of <strong>Facts 2.2</strong> and <strong>Facts 2.7</strong>, the
+measurability closure properties recorded in <strong>Definition
+3.1</strong>, the integral basics of <strong>Facts 3.3</strong>, the
+<strong>Monotone Convergence Theorem</strong> (Theorem 4.1),
+<strong>Fubini–Tonelli</strong> (Facts 4.5) and the <strong>Lebesgue
+fundamental theorem of calculus</strong> (Facts 4.7), plus the
+<strong>Weierstrass approximation theorem</strong> in §7. These are the
+only facts used anywhere in this book that this book does not prove from
+its own earlier results. Everything else below — Fatou, Dominated
+Convergence, Hölder–Minkowski, Riesz–Fischer, density, separability — is
+proved in full from these imports.</p>
+<hr />
+<h2 id="where-the-riemann-integral-fails">1. Where the Riemann integral
+fails</h2>
+<h3
+id="example-1.1-a-pointwise-limit-that-riemann-cannot-integrate">Example
+1.1 (a pointwise limit that Riemann cannot integrate)</h3>
+<p>Enumerate the rationals in <span class="math inline">\([0,1]\)</span>
+as <span class="math inline">\(q_1, q_2, \dots\)</span> and let <span
+class="math display">\[
+f_n = \mathbf 1_{\{q_1,\dots,q_n\}}, \qquad
+f = \mathbf 1_{\mathbb{Q}\cap[0,1]} \ (\text{the Dirichlet function}).
+\]</span> Each <span class="math inline">\(f_n\)</span> is <span
+class="math inline">\(0\)</span> except at finitely many points, so it
+is Riemann-integrable with <span class="math inline">\(\int_0^1 f_n =
+0\)</span>. The <span class="math inline">\(f_n\)</span> increase
+pointwise to <span class="math inline">\(f\)</span>. But <span
+class="math inline">\(f\)</span> is <strong>not</strong>
+Riemann-integrable: on every subinterval its sup is <span
+class="math inline">\(1\)</span> and its inf is <span
+class="math inline">\(0\)</span>, so the upper Riemann sums are <span
+class="math inline">\(1\)</span> and the lower are <span
+class="math inline">\(0\)</span> for every partition. Thus a monotone
+pointwise limit of Riemann-integrable functions escapes the Riemann
+theory entirely, and “<span class="math inline">\(\lim_n \int f_n = \int
+\lim_n f_n\)</span>” cannot even be stated. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading (the diagnosis).</strong> The trouble is that <span
+class="math inline">\(\mathbb{Q}\cap[0,1]\)</span> is a genuinely
+complicated set on which <span class="math inline">\(f\)</span>
+concentrates — yet it is <em>small</em> (countable). A good integral
+should see that <span class="math inline">\(f = 0\)</span> “except on a
+negligible set,” and assign <span class="math inline">\(\int_0^1 f =
+0\)</span>. To say “negligible” we must measure sets; to get <span
+class="math inline">\(\lim\int = \int\lim\)</span> we need the
+convergence theorems of §4. Both are out of Riemann’s reach and both are
+central to function spaces, where every object is defined as a
+limit.</p>
+</blockquote>
+<hr />
+<h2 id="measure-and-null-sets">2. Measure and null sets</h2>
+<p>We summarize the construction; full proofs belong to a real-analysis
+course and we cite them. What matters for us is the <em>interface</em>:
+which sets have a size, how the size behaves under countable operations,
+and what “negligible” means.</p>
+<h3 id="definition-2.1-lebesgue-outer-measure">Definition 2.1 (Lebesgue
+outer measure)</h3>
+<p>For <span class="math inline">\(A \subseteq \mathbb{R}\)</span>, the
+<strong>outer measure</strong> is <span class="math display">\[
+m^*(A) = \inf\Big\{ \sum_{k=1}^\infty (b_k - a_k) :
+A \subseteq \bigcup_{k=1}^\infty (a_k, b_k)\Big\},
+\]</span> the infimum of total lengths of open-interval covers.</p>
+<h3 id="facts-2.2-cited-properties-of-outer-measure">Facts 2.2 (cited:
+properties of outer measure)</h3>
+<p><span class="math inline">\(m^*\)</span> is <strong>monotone</strong>
+(<span class="math inline">\(A\subseteq B \Rightarrow m^*(A)\le
+m^*(B)\)</span>) and <strong>countably subadditive</strong> (<span
+class="math inline">\(m^*(\bigcup_k A_k) \le \sum_k m^*(A_k)\)</span>),
+and <span class="math inline">\(m^*([a,b]) = b-a\)</span>. <em>(Cited;
+we use these as a black box.)</em></p>
+<h3 id="definition-2.3-sigma-algebra">Definition 2.3 (<span
+class="math inline">\(\sigma\)</span>-algebra)</h3>
+<p>Let <span class="math inline">\(X\)</span> be a set. A family <span
+class="math inline">\(\mathcal A\)</span> of subsets of <span
+class="math inline">\(X\)</span> is a <strong><span
+class="math inline">\(\sigma\)</span>-algebra</strong> on <span
+class="math inline">\(X\)</span> if 1. <span
+class="math inline">\(\emptyset \in \mathcal A\)</span> and <span
+class="math inline">\(X \in \mathcal A\)</span>; 2. <span
+class="math inline">\(A \in \mathcal A\)</span> implies <span
+class="math inline">\(A^c := X\setminus A \in \mathcal A\)</span>
+(closed under complements); 3. <span class="math inline">\(A_k \in
+\mathcal A\)</span> for all <span class="math inline">\(k\ge1\)</span>
+implies <span class="math inline">\(\bigcup_{k=1}^\infty A_k \in
+   \mathcal A\)</span> (closed under countable unions).</p>
+<p>(Closed under complements and countable unions implies closed under
+countable intersections as well, via De Morgan.) A set function <span
+class="math inline">\(\mu : \mathcal A \to
+[0,\infty]\)</span> is <strong>countably additive</strong> if, whenever
+<span class="math inline">\(E_k \in \mathcal A\)</span> are pairwise
+disjoint, <span class="math display">\[
+\mu\Big(\bigcup_{k=1}^\infty E_k\Big) = \sum_{k=1}^\infty \mu(E_k).
+\]</span></p>
+<h3 id="definition-2.4-symmetric-difference">Definition 2.4 (symmetric
+difference)</h3>
+<p>For sets <span class="math inline">\(E, V\)</span>, the
+<strong>symmetric difference</strong> is <span class="math display">\[
+E \triangle V \;:=\; (E\setminus V) \cup (V\setminus E)
+\;=\; (E\cup V)\setminus (E\cap V),
+\]</span> the set of points that lie in exactly one of <span
+class="math inline">\(E\)</span> or <span
+class="math inline">\(V\)</span> — i.e. where the two sets disagree.
+Equivalently, <span class="math inline">\(\mathbf 1_{E\triangle V} =
+|\mathbf 1_E -
+\mathbf 1_V|\)</span>.</p>
+<h3 id="definition-2.5-lebesgue-measurable-set-carathéodory">Definition
+2.5 (Lebesgue measurable set; Carathéodory)</h3>
+<p>A set <span class="math inline">\(E \subseteq \mathbb{R}\)</span> is
+<strong>(Lebesgue) measurable</strong> if it splits every test set
+additively under outer measure: for every <span class="math inline">\(A
+\subseteq \mathbb{R}\)</span>, <span class="math display">\[
+m^*(A) = m^*(A \cap E) + m^*(A \cap E^c).
+\]</span> (Countably subadditive outer measure always gives <span
+class="math inline">\(\le\)</span>; the content of the criterion is the
+reverse inequality — the two pieces cut by <span
+class="math inline">\(E\)</span> and its complement do not overlap in
+outer measure.)</p>
+<h3 id="definition-2.6-regularity">Definition 2.6 (regularity)</h3>
+<p>Let <span class="math inline">\(\mathcal A\)</span> be a <span
+class="math inline">\(\sigma\)</span>-algebra of subsets of an interval
+<span class="math inline">\([a,b]\)</span>, and let <span
+class="math inline">\(\mu : \mathcal A \to [0,\infty]\)</span> be
+countably additive. We say <span class="math inline">\(\mu\)</span> is
+<strong>regular</strong> if for every <span class="math inline">\(E \in
+\mathcal A\)</span> and every <span class="math inline">\(\varepsilon
+&gt; 0\)</span> there is a finite union of intervals <span
+class="math inline">\(V\)</span> with <span class="math display">\[
+\mu(E \,\triangle\, V) &lt; \varepsilon.
+\]</span> In words: every measurable set can be approximated, in measure
+of disagreement, by a finite union of intervals.</p>
+<h3 id="facts-2.7-cited-the-measurable-sets-and-lebesgue-measure">Facts
+2.7 (cited: the measurable sets and Lebesgue measure)</h3>
+<p>The Carathéodory-measurable sets form a <span
+class="math inline">\(\sigma\)</span>-algebra <span
+class="math inline">\(\mathcal M\)</span> on <span
+class="math inline">\(\mathbb{R}\)</span> containing all intervals —
+hence all open and closed sets. The restriction <span
+class="math inline">\(m := m^*|_{\mathcal M}\)</span> is countably
+additive; we write <span class="math inline">\(m(E)\)</span> for the
+<strong>(Lebesgue) measure</strong> (“length/area/size”) of <span
+class="math inline">\(E\)</span>. Moreover <span
+class="math inline">\(m\)</span>, restricted to the measurable subsets
+of any compact interval <span class="math inline">\([a,b]\)</span>, is
+regular in the sense of Definition 2.6. <em>(These are the foundational
+theorems of Lebesgue measure; we use them as a black box.)</em></p>
+<h3 id="definition-2.8-null-set-almost-everywhere">Definition 2.8 (null
+set; almost everywhere)</h3>
+<p>A set <span class="math inline">\(N\)</span> is a <strong>null
+set</strong> (or has <strong>measure zero</strong>) if <span
+class="math inline">\(m^*(N) = 0\)</span>. Let <span
+class="math inline">\(P(x)\)</span> be a statement about points <span
+class="math inline">\(x \in X \subseteq \mathbb{R}\)</span>. We say
+<span class="math inline">\(P\)</span> holds <strong>almost everywhere
+(a.e.)</strong> on <span class="math inline">\(X\)</span> if there is a
+null set <span class="math inline">\(N\)</span> such that <span
+class="math inline">\(P(x)\)</span> is true for every <span
+class="math inline">\(x \in X\setminus N\)</span>. Equivalently (by
+monotonicity of <span class="math inline">\(m^*\)</span>): the
+exceptional set <span class="math inline">\(\{x \in X : P(x)\text{ is
+false}\}\)</span> is itself null. In particular, “<span
+class="math inline">\(f = g\)</span> a.e.” and “<span
+class="math inline">\(f_n \to f\)</span> a.e.” mean those predicates
+hold off a null set.</p>
+<h3 id="proposition-2.9-countable-sets-are-null">Proposition 2.9
+(countable sets are null)</h3>
+<p>Every countable set <span class="math inline">\(N = \{x_1, x_2,
+\dots\}\)</span> is null; in particular <span
+class="math inline">\(\mathbb{Q}\cap[0,1]\)</span> is null.</p>
+<p><em>Proof.</em> Given <span
+class="math inline">\(\varepsilon&gt;0\)</span>, cover <span
+class="math inline">\(x_k\)</span> by an interval of length <span
+class="math inline">\(\varepsilon\,2^{-k}\)</span>; the total length is
+<span class="math inline">\(\varepsilon\sum_k 2^{-k} =
+\varepsilon\)</span>. So <span class="math inline">\(m^*(N) \le
+\varepsilon\)</span> for every <span
+class="math inline">\(\varepsilon\)</span>, i.e. <span
+class="math inline">\(m^*(N) =
+0\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Not every null set is countable: the
+<strong>Cantor set</strong> is uncountable yet null (it is covered by
+<span class="math inline">\(2^n\)</span> intervals of total length <span
+class="math inline">\((2/3)^n \to 0\)</span>). “Null” is the precise
+meaning of “negligible,” and the whole force of the Lebesgue theory is
+that <em>what happens on a null set does not affect an integral.</em>
+This will let us declare two functions “the same” when they agree a.e. —
+the key move of §5.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1 (*necessary).</strong> Show a countable union of
+null sets is null. (Hint: combine the <span
+class="math inline">\(\varepsilon 2^{-k}\)</span> trick across sets.)
+Deduce that “a.e.” is preserved under countably many simultaneous
+conditions.</p>
+</blockquote>
+<hr />
+<h2 id="measurable-functions-and-the-lebesgue-integral">3. Measurable
+functions and the Lebesgue integral</h2>
+<h3 id="definition-3.1-measurable-function-simple-function">Definition
+3.1 (measurable function, simple function)</h3>
+<p><span class="math inline">\(f : E \to \mathbb{R}\)</span> (or <span
+class="math inline">\(\mathbb{C}\)</span>, or <span
+class="math inline">\([-\infty,\infty]\)</span>) on a measurable set
+<span class="math inline">\(E\)</span> is <strong>measurable</strong> if
+<span class="math inline">\(f^{-1}(U)\)</span> is measurable for every
+open <span class="math inline">\(U\)</span>. Continuous functions are
+measurable; sums, products, and <strong>pointwise limits</strong> of
+measurable functions are measurable (cited — the last because <span
+class="math inline">\(\{ \sup_n f_n &gt; a\}
+= \bigcup_n \{f_n &gt; a\}\)</span> and similarly with <span
+class="math inline">\(\inf\)</span>, <span
+class="math inline">\(\limsup\)</span>). A <strong>simple
+function</strong> is a finite combination <span
+class="math inline">\(\varphi = \sum_{i=1}^N a_i \mathbf
+1_{E_i}\)</span> with <span class="math inline">\(E_i\)</span>
+measurable of finite measure.</p>
+<blockquote>
+<p><strong>Reading (what “measurable function” is really
+saying).</strong> The general pattern, for maps between measurable
+spaces <span class="math inline">\((X,\mathcal A)\)</span> and <span
+class="math inline">\((Y,\mathcal B)\)</span>, is: <span
+class="math inline">\(f\)</span> is measurable iff <span
+class="math inline">\(f^{-1}(B) \in \mathcal A\)</span> for every <span
+class="math inline">\(B \in \mathcal B\)</span>. Here the domain carries
+the Lebesgue <span class="math inline">\(\sigma\)</span>-algebra <span
+class="math inline">\(\mathcal M\)</span>, and the codomain <span
+class="math inline">\(\mathbb{R}\)</span> carries the
+<strong>Borel</strong> <span
+class="math inline">\(\sigma\)</span>-algebra <span
+class="math inline">\(\mathcal B(\mathbb{R})\)</span> — the <span
+class="math inline">\(\sigma\)</span>-algebra generated by the open
+sets. So checking open preimages (Definition 3.1) is enough: the
+collection of Borel sets whose preimages are Lebesgue measurable is
+itself a <span class="math inline">\(\sigma\)</span>-algebra, and if it
+contains every open set it contains all of <span
+class="math inline">\(\mathcal B(\mathbb{R})\)</span>. Equivalent
+working tests on <span class="math inline">\(\mathbb{R}\)</span> are the
+ray conditions “<span class="math inline">\(\{f &gt; a\}\)</span>
+measurable for every <span class="math inline">\(a\)</span>” (and
+likewise with <span class="math inline">\(\ge\)</span>, <span
+class="math inline">\(&lt;\)</span>, <span
+class="math inline">\(\le\)</span>) — these are what Exercise 2 and the
+limit theorems actually use. We do <em>not</em> ask that preimages of
+arbitrary Lebesgue sets in the range be measurable
+(“Lebesgue-to-Lebesgue”): that is strictly stronger, fails for standard
+examples, and breaks the clean composition rule. With Borel on the
+middle space, if <span class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> are measurable then so is <span
+class="math inline">\(g\circ f\)</span>, because <span
+class="math inline">\((g\circ f)^{-1}(C) =
+f^{-1}(g^{-1}(C))\)</span>.</p>
+<p>This is also why a <span
+class="math inline">\(\sigma\)</span>-algebra appears before the
+integral. To define <span class="math inline">\(\int f\)</span> à la
+Definition 3.2 one needs measurable sets to build simple functions, a
+measure <span class="math inline">\(m\)</span> on those sets, and a
+measurable <span class="math inline">\(f\)</span> so that level sets
+land in the <span class="math inline">\(\sigma\)</span>-algebra. The
+<span class="math inline">\(\sigma\)</span>-algebra alone is not enough
+(one still needs <span class="math inline">\(m\)</span>); a measure
+space without measurable <span class="math inline">\(f\)</span> is not
+enough either. Continuity is the special case where open preimages are
+open — hence measurable — which is why every continuous function is
+measurable “for free.”</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 2.</strong> Show <span class="math inline">\(\mathbf
+1_E\)</span> is measurable iff <span class="math inline">\(E\)</span>
+is, and that <span class="math inline">\(\sup_n
+f_n\)</span> is measurable whenever each <span
+class="math inline">\(f_n\)</span> is — the fact behind “pointwise
+limits of measurable functions are measurable.”</p>
+</blockquote>
+<h3 id="definition-3.2-the-lebesgue-integral">Definition 3.2 (the
+Lebesgue integral)</h3>
+<p>Build the integral in three stages. 1. <strong>Simple:</strong> <span
+class="math inline">\(\displaystyle \int \varphi = \sum_{i=1}^N a_i\,
+m(E_i)\)</span> for <span class="math inline">\(\varphi
+   = \sum_i a_i\mathbf 1_{E_i} \ge 0\)</span> (well defined, independent
+of representation). 2. <strong>Nonnegative:</strong> for measurable
+<span class="math inline">\(f \ge 0\)</span>, <span
+class="math inline">\(\displaystyle \int f = \sup\Big\{\int \varphi : 0
+\le \varphi \le f,\ \varphi
+   \text{ simple}\Big\} \in [0,\infty]\)</span>. 3.
+<strong>General:</strong> write <span class="math inline">\(f = f^+ -
+f^-\)</span> with <span class="math inline">\(f^\pm = \max(\pm f, 0) \ge
+0\)</span> (so <span class="math inline">\(|f| = f^+ + f^-\)</span>
+pointwise). Call <span class="math inline">\(f\)</span>
+<strong>integrable</strong> if <span class="math inline">\(\int f^+ +
+\int f^- &lt; \infty\)</span>, and then set <span
+class="math inline">\(\displaystyle \int f = \int f^+ - \int
+f^-\)</span>. (Equivalently <span class="math inline">\(\int|f| &lt;
+\infty\)</span>: the identity <span class="math inline">\(|f| = f^+ +
+f^-\)</span> and additivity of the stage-2 integral give <span
+class="math inline">\(\int|f| = \int f^+ + \int f^-\)</span>; see Facts
+3.3.) For complex <span class="math inline">\(f\)</span>, integrate real
+and imaginary parts.</p>
+<h3 id="facts-3.3-cited-basic-properties">Facts 3.3 (cited: basic
+properties)</h3>
+<p>For nonnegative measurable <span class="math inline">\(u,v\)</span>,
+the stage-2 integral is <strong>additive</strong>: <span
+class="math inline">\(\int(u+v) = \int u + \int v\)</span> (values in
+<span class="math inline">\([0,\infty]\)</span>). For integrable
+(signed/complex) functions the integral is <strong>linear</strong>
+(<span class="math inline">\(\int(\alpha f + g) = \alpha\int f + \int
+g\)</span>) and <strong>monotone</strong> (<span class="math inline">\(f
+\le g \Rightarrow \int f \le \int g\)</span>), and it <strong>agrees
+with the Riemann integral</strong> on every Riemann-integrable function
+(so all your computed integrals remain valid). Crucially, <span
+class="math inline">\(\int|f| = 0\)</span> <strong>iff</strong> <span
+class="math inline">\(f = 0\)</span> a.e. (a nonnegative function with
+zero integral vanishes off a null set).</p>
+<blockquote>
+<p><strong>Reading (why “range partitioning” wins).</strong> Stage 2
+sups over simple functions <em>under</em> <span
+class="math inline">\(f\)</span> — it groups the domain by the
+<em>value</em> of <span class="math inline">\(f\)</span>, not by
+location. That is why a function can be wild in location (like
+Dirichlet) yet integrable: what matters is the measure of each level
+set, and small sets contribute nothing. The last fact in 3.3 — “<span
+class="math inline">\(\int|f|=0 \iff f=0\)</span> a.e.” — is the seed of
+the norm axiom (N2) for <span class="math inline">\(L^p\)</span>, and
+the reason <span class="math inline">\(L^p\)</span> must be built from
+a.e.-equivalence classes (§5).</p>
+</blockquote>
+<hr />
+<h2 id="the-three-convergence-theorems">4. The three convergence
+theorems</h2>
+<p>These are the payoff: under Lebesgue’s integral, limits pass through
+the integral sign under mild hypotheses. We state Monotone Convergence
+(the foundation), then <em>prove</em> Fatou and Dominated Convergence
+from it — the chain we will use directly in §6.</p>
+<h3 id="theorem-4.1-monotone-convergence-theorem-mct-cited">Theorem 4.1
+(Monotone Convergence Theorem, MCT — cited)</h3>
+<p>If <span class="math inline">\(0 \le f_1 \le f_2 \le \cdots\)</span>
+are measurable and <span class="math inline">\(f_n \uparrow f\)</span>
+pointwise (a.e.), then <span class="math inline">\(\int f_n \uparrow
+\int f\)</span> (allowing <span
+class="math inline">\(+\infty\)</span>).</p>
+<p><em>Proof.</em> Cited — one of the six imports of this chapter (§0).
+It is the foundational limit theorem of the Lebesgue integral, proved in
+any measure-theory course directly from the supremum definition of <span
+class="math inline">\(\int\)</span> (Definition 3.2, stage 2); the two
+convergence theorems below are deduced from it here in full. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-4.2-fatous-lemma">Theorem 4.2 (Fatou’s lemma)</h3>
+<p>For measurable <span class="math inline">\(f_n \ge 0\)</span>, <span
+class="math inline">\(\displaystyle \int \liminf_n f_n \le \liminf_n
+\int
+f_n\)</span>, where <span class="math inline">\(\liminf_n f_n\)</span>
+is the <strong>pointwise</strong> liminf <span
+class="math inline">\(\bigl(x\mapsto\lim_n\inf_{k\ge
+n}f_k(x)\bigr)\)</span> and the right-hand side is the ordinary liminf
+of the sequence of integrals in <span
+class="math inline">\([0,\infty]\)</span>.</p>
+<p><em>Proof.</em> Let <span class="math inline">\(g_n = \inf_{k\ge n}
+f_k\)</span>, which is measurable (Definition 3.1) and <span
+class="math inline">\(\ge 0\)</span>. For every <span
+class="math inline">\(k\ge n\)</span> we have <span
+class="math inline">\(g_n \le f_k\)</span>, so monotonicity of the
+integral (Facts 3.3) gives <span class="math inline">\(\int g_n \le
+\inf_{k\ge n}\int f_k\)</span>. The sequence <span
+class="math inline">\((g_n)\)</span> is nondecreasing with <span
+class="math inline">\(g_n \uparrow \liminf_n f_n\)</span> pointwise (the
+definition of <span class="math inline">\(\liminf\)</span>). By MCT
+(Theorem 4.1), <span class="math inline">\(\int \liminf_n f_n = \lim_n
+\int g_n \le \lim_n \inf_{k\ge n}\int f_k = \liminf_n
+\int f_n\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-4.3-dominated-convergence-theorem-dct">Theorem 4.3
+(Dominated Convergence Theorem, DCT)</h3>
+<p>Let <span class="math inline">\(f_n\)</span> be measurable with <span
+class="math inline">\(f_n \to f\)</span> a.e., and suppose there is an
+integrable <span class="math inline">\(g\)</span> with <span
+class="math inline">\(|f_n| \le g\)</span> a.e. for all <span
+class="math inline">\(n\)</span>. Then <span
+class="math inline">\(f\)</span> is integrable and <span
+class="math display">\[
+\int |f_n - f| \to 0, \qquad\text{hence}\qquad \int f_n \to \int f.
+\]</span></p>
+<p><em>Proof.</em> The limit <span class="math inline">\(f\)</span> is
+measurable (Definition 3.1: a.e. pointwise limits), and <span
+class="math inline">\(|f| \le g\)</span> a.e., so <span
+class="math inline">\(f\)</span> is integrable by monotonicity (Facts
+3.3). The functions <span class="math inline">\(2g - |f_n - f|\)</span>
+are measurable and <span class="math inline">\(\ge 0\)</span> a.e.
+(since <span class="math inline">\(|f_n - f| \le
+|f_n| + |f| \le 2g\)</span>, combining the two a.e. hypotheses via
+Exercise 1), and <span class="math inline">\(2g - |f_n - f| \to
+2g\)</span> a.e. Apply Fatou (Theorem 4.2) and linearity (Facts 3.3):
+<span class="math display">\[
+\int 2g \le \liminf_n \int (2g - |f_n - f|) = \int 2g - \limsup_n \int
+|f_n - f|.
+\]</span> As <span class="math inline">\(\int 2g &lt; \infty\)</span>,
+subtract it to get <span class="math inline">\(\limsup_n \int|f_n - f|
+\le 0\)</span>, so <span class="math inline">\(\int|f_n - f| \to
+0\)</span>; then <span class="math inline">\(|\int f_n - \int f| \le
+\int|f_n - f| \to 0\)</span> by linearity and monotonicity (Facts 3.3).
+<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-4.4-dirichlet-resolved">Example 4.4 (Dirichlet,
+resolved)</h3>
+<p>For the Dirichlet function <span class="math inline">\(f = \mathbf
+1_{\mathbb{Q}\cap[0,1]}\)</span> of Example 1.1: it equals <span
+class="math inline">\(0\)</span> a.e. (Proposition 2.9), so <span
+class="math inline">\(\int_0^1 f = 0\)</span> by Fact 3.3. The
+increasing approximants <span class="math inline">\(f_n\)</span> satisfy
+<span class="math inline">\(\int f_n = 0 \uparrow 0 = \int f\)</span>,
+exactly as MCT predicts — the interchange Riemann could not even state.
+<span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>In practice.</strong> DCT is the theorem a data analyst uses
+without naming it: it licenses differentiating under the integral,
+swapping limits and expectations, and passing sample approximations to
+their limits. Every “<span class="math inline">\(\lim\)</span> and <span
+class="math inline">\(\int\)</span> commute” step in Part II is a DCT
+(or MCT) in disguise.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Use DCT to compute <span
+class="math inline">\(\int_0^1 f\)</span> for the Dirichlet function
+directly from the approximants <span class="math inline">\(f_n\)</span>
+of Example 1.1 (dominating function <span class="math inline">\(g
+\equiv 1\)</span>).</p>
+</blockquote>
+<p>Two more classical theorems of Lebesgue’s theory are used repeatedly
+in later chapters; as with Facts 2.2 and 2.7, we state them precisely
+and cite their proofs.</p>
+<h3 id="facts-4.5-cited-fubinitonelli">Facts 4.5 (cited:
+Fubini–Tonelli)</h3>
+<p>Let <span class="math inline">\(f\)</span> be measurable on a product
+of two intervals (or, in Chapter 9, of a probability space and an
+interval). If <span class="math inline">\(f \ge 0\)</span>
+(<strong>Tonelli</strong>) or <span class="math inline">\(\iint |f| &lt;
+\infty\)</span> (<strong>Fubini</strong>), then the sections <span
+class="math inline">\(s \mapsto f(s,t)\)</span>, <span
+class="math inline">\(t \mapsto f(s,t)\)</span> are measurable, the
+partial integrals (<span class="math inline">\(s \mapsto \int
+f(s,t)\,dt\)</span>, etc.) are measurable, and the double integral
+equals the two iterated integrals — in particular the order of
+integration may be exchanged. Applied with counting measure on one
+factor, the same statements govern the interchange of <span
+class="math inline">\(\sum\)</span> and <span
+class="math inline">\(\int\)</span> (or <span
+class="math inline">\(\sum\)</span> and <span
+class="math inline">\(\mathbb{E}\)</span>) for nonnegative or absolutely
+convergent series of functions.</p>
+<h3 id="definition-4.6-absolute-continuity">Definition 4.6 (absolute
+continuity)</h3>
+<p>A function <span class="math inline">\(f : [a,b] \to
+\mathbb{R}\)</span> (or <span class="math inline">\(\mathbb{C}\)</span>)
+is <strong>absolutely continuous</strong> if for every <span
+class="math inline">\(\varepsilon &gt; 0\)</span> there exists <span
+class="math inline">\(\delta &gt; 0\)</span> such that <span
+class="math display">\[
+\sum_i |f(b_i) - f(a_i)| &lt; \varepsilon
+\]</span> whenever <span class="math inline">\((a_i, b_i)\)</span> are
+finitely many pairwise disjoint subintervals of <span
+class="math inline">\([a,b]\)</span> with total length <span
+class="math inline">\(\sum_i (b_i - a_i) &lt; \delta\)</span>.</p>
+<blockquote>
+<p><strong>Reading.</strong> Absolute continuity is a quantitative
+strengthening of uniform continuity: small total length of the intervals
+forces small total oscillation of <span
+class="math inline">\(f\)</span>. Every Lipschitz function is absolutely
+continuous, and every absolutely continuous function is continuous
+(hence uniformly continuous on <span
+class="math inline">\([a,b]\)</span>). This is the regularity class of
+Part III’s warping functions and SRVF curves.</p>
+</blockquote>
+<h3
+id="facts-4.7-cited-the-fundamental-theorem-for-the-lebesgue-integral">Facts
+4.7 (cited: the fundamental theorem for the Lebesgue integral)</h3>
+<p>Let <span class="math inline">\(h\)</span> be
+<strong>integrable</strong> on <span
+class="math inline">\([a,b]\)</span> in the sense of Definition 3.2
+(<span class="math inline">\(\int_a^b |h| &lt; \infty\)</span>; written
+<span class="math inline">\(h \in L^1[a,b]\)</span> once that space is
+defined in §5). Then the indefinite integral <span
+class="math display">\[
+F(t) := \int_a^t h
+\]</span> is absolutely continuous, and <span
+class="math inline">\(F&#39; = h\)</span> almost everywhere. Conversely,
+if <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> is
+absolutely continuous, then <span class="math inline">\(f&#39;\)</span>
+exists a.e., <span class="math inline">\(f&#39;\)</span> is integrable
+on <span class="math inline">\([a,b]\)</span>, and <span
+class="math display">\[
+f(t) = f(a) + \int_a^t f&#39; \qquad\text{for all } t \in [a,b].
+\]</span> <em>(Cited; the Lebesgue FTC. We use it as a black
+box.)</em></p>
+<hr />
+<h2 id="the-spaces-lp-and-the-almost-everywhere-identification">5. The
+spaces <span class="math inline">\(L^p\)</span> and the
+almost-everywhere identification</h2>
+<h3 id="definition-5.1-the-lp-seminorm">Definition 5.1 (the <span
+class="math inline">\(L^p\)</span> seminorm)</h3>
+<p>For <span class="math inline">\(1 \le p &lt; \infty\)</span> and
+measurable <span class="math inline">\(f\)</span> on <span
+class="math inline">\(E\)</span>, set <span class="math display">\[
+\|f\|_p = \Big(\int_E |f|^p\Big)^{1/p}, \qquad
+\|f\|_\infty = \operatorname*{ess\,sup}_E |f| := \inf\{ M : |f| \le M
+\text{ a.e.}\}.
+\]</span> Let <span class="math inline">\(\mathcal L^p(E) = \{ f \text{
+measurable} : \|f\|_p &lt; \infty\}\)</span>.</p>
+<p>By Fact 3.3, <span class="math inline">\(\|f\|_p = 0\)</span> iff
+<span class="math inline">\(f = 0\)</span> <strong>a.e.</strong> — not
+iff <span class="math inline">\(f = 0\)</span>. So <span
+class="math inline">\(\|\cdot\|_p\)</span> is only a <em>seminorm</em>
+on <span class="math inline">\(\mathcal L^p\)</span>: it fails (N2). The
+remedy is forced.</p>
+<h3 id="definition-5.2-the-lebesgue-space-lp">Definition 5.2 (the
+Lebesgue space <span class="math inline">\(L^p\)</span>)</h3>
+<p>Declare <span class="math inline">\(f \sim g\)</span> iff <span
+class="math inline">\(f = g\)</span> a.e. This is an equivalence
+relation (Exercise 1), and <span
+class="math inline">\(\|\cdot\|_p\)</span> depends only on the class
+(Exercise 4). Define <span class="math display">\[
+L^p(E) = \mathcal L^p(E)\,/\!\sim ,
+\]</span> the set of a.e.-equivalence classes, with <span
+class="math inline">\(\|[f]\|_p := \|f\|_p\)</span>. Now <span
+class="math inline">\(\|[f]\|_p =
+0 \iff f = 0\)</span> a.e. <span class="math inline">\(\iff [f] =
+[0]\)</span>, so (N2) holds.</p>
+<blockquote>
+<p><strong>Reading (the subtlety that underlies everything).</strong>
+<strong>An element of <span class="math inline">\(L^p\)</span> is not a
+function but an equivalence class of functions agreeing a.e.</strong> We
+still write “<span class="math inline">\(f \in L^p\)</span>,” but we may
+freely change <span class="math inline">\(f\)</span> on any null set
+without changing the element. Two consequences run through the rest of
+the book. (i) The Dirichlet function <em>is the zero element</em> of
+<span class="math inline">\(L^2[0,1]\)</span> — pointwise it looks
+nothing like <span class="math inline">\(0\)</span>, but it equals <span
+class="math inline">\(0\)</span> a.e. (ii) <strong>The pointwise value
+<span class="math inline">\(f(t_0)\)</span> is not well defined</strong>
+on <span class="math inline">\(L^p\)</span>: a single point is null, so
+we may change <span class="math inline">\(f(t_0)\)</span> at will. This
+is the deep reason evaluation was discontinuous in Chapter 1 (Example
+4.4 there) and the precise gap that <strong>reproducing kernel Hilbert
+spaces</strong> (Chapter 8) are designed to close — they are exactly the
+Hilbert spaces of <em>genuine functions</em> where <span
+class="math inline">\(f \mapsto f(t_0)\)</span> makes sense and is
+continuous.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4 (*necessary).</strong> Show that if <span
+class="math inline">\(f = g\)</span> a.e. then <span
+class="math inline">\(\int|f|^p = \int|g|^p\)</span>, so <span
+class="math inline">\(\|\cdot\|_p\)</span> is well defined on <span
+class="math inline">\(\sim\)</span>-classes (the fact used in Definition
+5.2).</p>
+</blockquote>
+<h3 id="theorem-5.3-hölder-and-minkowski-final-form">Theorem 5.3 (Hölder
+and Minkowski, final form)</h3>
+<p>Let <span class="math inline">\(1 &lt; p &lt; \infty\)</span> and
+<span class="math inline">\(\tfrac1p + \tfrac1q = 1\)</span>. For
+measurable <span class="math inline">\(f,g\)</span> on <span
+class="math inline">\(E\)</span>: <span class="math display">\[
+\int_E |fg| \le \|f\|_p\,\|g\|_q \quad(\textbf{Hölder}), \qquad
+\|f+g\|_p \le \|f\|_p + \|g\|_p \quad(\textbf{Minkowski}).
+\]</span> Hence <span class="math inline">\(L^p(E)\)</span> is a normed
+space and <span class="math inline">\(L^2(E)\)</span> is an inner
+product space with <span class="math inline">\(\langle f,g\rangle =
+\int_E f\overline g\)</span>.</p>
+<p><em>Proof.</em> These are the integral forms of Theorems 2.2 and 2.3
+of Chapter 2, with <em>identical</em> proofs once the integral is in
+hand. <strong>Hölder:</strong> if <span class="math inline">\(\|f\|_p =
+0\)</span> then <span class="math inline">\(f = 0\)</span> a.e. (Facts
+3.3), so <span class="math inline">\(fg = 0\)</span> a.e. and both sides
+are <span class="math inline">\(0\)</span> (similarly if <span
+class="math inline">\(\|g\|_q = 0\)</span>); if either norm is <span
+class="math inline">\(\infty\)</span> and neither is <span
+class="math inline">\(0\)</span>, the right side is <span
+class="math inline">\(\infty\)</span> and the inequality holds.
+Otherwise normalize <span class="math inline">\(a =
+|f|/\|f\|_p\)</span>, <span class="math inline">\(b =
+|g|/\|g\|_q\)</span> and integrate Young’s pointwise inequality (Lemma
+2.1 of Ch. 2) <span class="math inline">\(ab \le \tfrac{a^p}{p} +
+\tfrac{b^q}{q}\)</span>, using monotonicity and linearity of the
+integral (Facts 3.3): <span class="math display">\[
+\int ab \le \tfrac1p\int a^p + \tfrac1q\int b^q = \tfrac1p + \tfrac1q =
+1,
+\]</span> giving <span class="math inline">\(\int|fg| \le
+\|f\|_p\|g\|_q\)</span>. <strong>Minkowski</strong> then follows exactly
+as in Chapter 2 — split <span class="math inline">\(\int|f+g|^p \le
+\int|f||f+g|^{p-1} + \int|g||f+g|^{p-1}\)</span> and apply Hölder with
+conjugate <span class="math inline">\(q = p/(p-1)\)</span>; the details,
+including the finiteness check that licenses the final division, are
+worked in Exercise 7. For <span class="math inline">\(p = 1\)</span>,
+Minkowski is the pointwise triangle inequality <span
+class="math inline">\(|f+g| \le |f|+|g|\)</span> integrated, and Hölder
+(with <span class="math inline">\(q = \infty\)</span>) is monotonicity
+applied to <span class="math inline">\(|fg| \le
+\|g\|_\infty|f|\)</span> a.e.; for <span class="math inline">\(p =
+\infty\)</span>, <span class="math inline">\(|f+g| \le \|f\|_\infty +
+\|g\|_\infty\)</span> a.e. gives Minkowski. (The pointwise scalar facts
+used — <span class="math inline">\(|fg| = |f||g|\)</span> and <span
+class="math inline">\(|f+g| \le |f| + |g|\)</span>, valid over <span
+class="math inline">\(\mathbb{C}\)</span> — are Prop. 8.1 of Chapter 1.)
+For <span class="math inline">\(L^2\)</span>, conjugate symmetry,
+linearity, and positive definiteness (the last using the a.e. quotient)
+make <span class="math inline">\(\langle f,g\rangle = \int f\overline
+g\)</span> an inner product whose norm is <span
+class="math inline">\(\|\cdot\|_2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-5.4-a-class-with-no-continuous-representative">Example
+5.4 (a class with no continuous representative)</h3>
+<p>Work in <span class="math inline">\(L^p[0,1]\)</span> and let <span
+class="math inline">\(f = \mathbf 1_{[0,1/2]}\)</span>. Its norm is
+computed on any representative (Exercise 4): <span
+class="math inline">\(\|f\|_p = \big(\int_0^{1/2} 1\big)^{1/p} =
+2^{-1/p}\)</span>. We claim the class of <span
+class="math inline">\(f\)</span> contains <strong>no continuous
+function</strong> — so the inclusion <span class="math inline">\(C[0,1]
+\subseteq L^p[0,1]\)</span> (as classes) is strict. Suppose <span
+class="math inline">\(g \in
+C[0,1]\)</span> with <span class="math inline">\(g = f\)</span> a.e.,
+and suppose <span class="math inline">\(t_0 \in [0, 1/2)\)</span>. Every
+interval <span class="math inline">\((t_0 - \delta, t_0 + \delta) \cap
+[0,1/2)\)</span> has positive measure, while <span
+class="math inline">\(\{g \ne
+f\}\)</span> is null, so each such interval contains points where <span
+class="math inline">\(g = f = 1\)</span>; letting <span
+class="math inline">\(\delta \to 0\)</span> and using continuity, <span
+class="math inline">\(g(t_0) = 1\)</span>. The same argument gives <span
+class="math inline">\(g
+\equiv 0\)</span> on <span class="math inline">\((1/2, 1]\)</span>. Then
+<span class="math inline">\(\lim_{t \uparrow 1/2}g(t) = 1 \ne 0 =
+\lim_{t\downarrow 1/2} g(t)\)</span>, contradicting continuity at <span
+class="math inline">\(1/2\)</span>. (The step at the heart of Chapter
+1’s incompleteness theorem — the limit the ramps wanted — is thus a
+genuinely <em>new</em> element of <span
+class="math inline">\(L^p\)</span>, not a continuous function in
+disguise.) <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 5.</strong> (Integrability of power singularities.)
+For which <span class="math inline">\(\alpha &gt; 0\)</span> is <span
+class="math inline">\(t^{-\alpha} \in L^p(0,1)\)</span>? Show the
+condition is <span class="math inline">\(\alpha p &lt; 1\)</span>.
+Conclude <span class="math inline">\(t^{-1/3} \in L^2(0,1)\)</span> — a
+genuine <span class="math inline">\(L^2\)</span> function that is
+unbounded and not continuous, hence <em>not</em> in <span
+class="math inline">\(C[0,1]\)</span>.</p>
+<p><strong>Exercise 6.</strong> On a set <span
+class="math inline">\(E\)</span> of <strong>finite</strong> measure, use
+Hölder to prove <span class="math inline">\(L^r(E)
+\subseteq L^p(E)\)</span> with <span class="math inline">\(\|f\|_p \le
+m(E)^{1/p - 1/r}\|f\|_r\)</span> for <span class="math inline">\(1\le p
+&lt; r\)</span>. (This is the <span class="math inline">\(L^p\)</span>
+form of Exercise 7 of Ch. 2, which proved <span
+class="math inline">\(\|f\|_p \le
+\|f\|_r\)</span> for <span class="math inline">\(f \in
+C[0,1]\)</span>.)</p>
+<p><strong>Exercise 7.</strong> Prove the integral Minkowski inequality
+(Theorem 5.3) in detail by mirroring the Chapter 2 argument (split <span
+class="math inline">\(\int|f+g|^p\)</span> and apply Hölder).</p>
+</blockquote>
+<hr />
+<h2 id="completeness-the-rieszfischer-theorem">6. Completeness: the
+Riesz–Fischer theorem</h2>
+<p>This is the theorem the whole chapter was built to prove, and it is
+the original form of “Riesz–Fischer” (Chapter 4 used a consequence). The
+proof is a clean collaboration of the absolute-convergence criterion
+(Chapter 2) with MCT and DCT.</p>
+<h3 id="theorem-6.1-rieszfischer-lp-is-complete">Theorem 6.1
+(Riesz–Fischer: <span class="math inline">\(L^p\)</span> is
+complete)</h3>
+<p>For <span class="math inline">\(1 \le p \le \infty\)</span>, <span
+class="math inline">\(L^p(E)\)</span> is a Banach space. In particular
+<span class="math inline">\(L^2(E)\)</span> is a <strong>Hilbert
+space</strong>.</p>
+<p><em>Proof</em> (for <span class="math inline">\(1 \le p &lt;
+\infty\)</span>; <span class="math inline">\(p=\infty\)</span> is
+Exercise 9). By the absolute-convergence criterion (Theorem 4.3 of Ch.
+2), it suffices to show every absolutely convergent series in <span
+class="math inline">\(L^p\)</span> converges in <span
+class="math inline">\(L^p\)</span>. So let <span
+class="math inline">\(f_k \in L^p\)</span> with <span
+class="math inline">\(M := \sum_{k=1}^\infty \|f_k\|_p &lt;
+\infty\)</span>.</p>
+<p><em>Step 1 (the absolute sum is in <span
+class="math inline">\(L^p\)</span>).</em> Put <span
+class="math inline">\(G_n = \sum_{k=1}^n |f_k|\)</span> and <span
+class="math inline">\(G =
+\sum_{k=1}^\infty |f_k| \in [0,\infty]\)</span>. By Minkowski, <span
+class="math inline">\(\|G_n\|_p \le \sum_{k=1}^n
+\|f_k\|_p \le M\)</span>, i.e. <span class="math inline">\(\int G_n^p
+\le M^p\)</span>. Since <span class="math inline">\(G_n^p \uparrow
+G^p\)</span> pointwise, MCT gives <span class="math inline">\(\int G^p =
+\lim_n \int G_n^p \le M^p &lt; \infty\)</span>. Hence <span
+class="math inline">\(G \in L^p\)</span>, and in particular <span
+class="math inline">\(G(x) &lt; \infty\)</span> for a.e. <span
+class="math inline">\(x\)</span>.</p>
+<p><em>Step 2 (define the limit).</em> Where <span
+class="math inline">\(G(x) &lt; \infty\)</span>, the series <span
+class="math inline">\(\sum_k f_k(x)\)</span> converges absolutely
+(absolute convergence in <span class="math inline">\(\mathbb{F}\)</span>
+implies convergence — Theorem 4.3 of Ch. 2 applied to <span
+class="math inline">\(\mathbb{F}\)</span>, complete by Prop. 8.2 of Ch.
+1); define <span class="math inline">\(f(x)\)</span> as its sum there
+and <span class="math inline">\(f(x) = 0\)</span> on the (null) set
+where <span class="math inline">\(G(x) =
+\infty\)</span>. Then <span class="math inline">\(f\)</span> is
+measurable (Definition 3.1: a.e. pointwise limits of the measurable
+partial sums) and <span class="math inline">\(|f| \le G\)</span>, so
+<span class="math inline">\(f \in L^p\)</span>.</p>
+<p><em>Step 3 (convergence in <span
+class="math inline">\(L^p\)</span>).</em> Let <span
+class="math inline">\(S_n = \sum_{k=1}^n f_k\)</span>. Then <span
+class="math inline">\(S_n \to f\)</span> a.e. (Step 2), and <span
+class="math inline">\(|f - S_n|^p \le (|f| + |S_n|)^p \le (2G)^p \in
+L^1\)</span>. By DCT, <span class="math inline">\(\int |f - S_n|^p \to
+0\)</span>, i.e. <span class="math inline">\(\|f - S_n\|_p \to
+0\)</span>. So the series converges in <span
+class="math inline">\(L^p\)</span>. Therefore <span
+class="math inline">\(L^p\)</span> is complete. For <span
+class="math inline">\(p=2\)</span>, completeness plus the inner product
+of Theorem 5.3 make <span class="math inline">\(L^2\)</span> a Hilbert
+space. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (debt paid, part 1).</strong> This is the rigorous
+foundation Chapters 3–4 assumed. Completeness of <span
+class="math inline">\(L^2\)</span> is what made the projection theorem
+applicable (Chapter 3) and what made the abstract Riesz–Fischer
+convergence of Fourier series valid (Chapter 4, Theorem 2.3). Note the
+proof also yields a free corollary used constantly: <strong><span
+class="math inline">\(L^p\)</span>-convergence implies a.e. convergence
+along a subsequence</strong> (Exercise 8) — the bridge between norm
+convergence and pointwise behavior.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8 (*necessary).</strong> Deduce from Step 1 of the
+proof that if <span class="math inline">\(f_n \to f\)</span> in <span
+class="math inline">\(L^p\)</span> (<span
+class="math inline">\(p&lt;\infty\)</span>) then some subsequence
+converges a.e. (Choose <span class="math inline">\(n_k\)</span> with
+<span class="math inline">\(\|f_{n_k} - f\|_p \le 2^{-k}\)</span>.)</p>
+<p><strong>Exercise 9 (*necessary).</strong> Prove <span
+class="math inline">\(L^\infty(E)\)</span> is complete, completing
+Theorem 6.1 for <span class="math inline">\(p=\infty\)</span>. (Off a
+null set, a Cauchy sequence in <span
+class="math inline">\(\|\cdot\|_\infty\)</span> is uniformly
+Cauchy.)</p>
+</blockquote>
+<hr />
+<h2 id="density-and-separability-paying-the-rest-of-the-debt">7. Density
+and separability: paying the rest of the debt</h2>
+<p>Two more facts complete the justification of Chapter 4: that
+continuous functions are dense in <span
+class="math inline">\(L^p[a,b]\)</span> (so <span
+class="math inline">\(L^p\)</span> <em>is</em> the completion of <span
+class="math inline">\(C[a,b]\)</span>), and that <span
+class="math inline">\(L^2[a,b]\)</span> is separable (so it has a
+countable orthonormal basis).</p>
+<h3 id="theorem-7.1-density-of-nice-functions">Theorem 7.1 (density of
+nice functions)</h3>
+<p>For <span class="math inline">\(1 \le p &lt; \infty\)</span> on a
+bounded interval <span class="math inline">\([a,b]\)</span>: 1. simple
+functions are dense in <span class="math inline">\(L^p[a,b]\)</span>; 2.
+step functions (finite combinations of interval indicators) are dense;
+3. <strong>continuous functions <span
+class="math inline">\(C[a,b]\)</span> are dense in <span
+class="math inline">\(L^p[a,b]\)</span>.</strong></p>
+<p><em>Proof.</em> Each part reduces to the one before it; density then
+follows by chaining the approximations with the triangle inequality
+(Minkowski, Theorem 5.3).</p>
+<p><em>(1) Simple functions are dense.</em> First suppose <span
+class="math inline">\(f \in L^p[a,b]\)</span> with <span
+class="math inline">\(f \ge 0\)</span>. For <span
+class="math inline">\(n \in \mathbb{N}\)</span> put <span
+class="math display">\[
+\varphi_n := \min\!\Big(\frac{\lfloor 2^n f\rfloor}{2^n},\, n\Big),
+\qquad\text{i.e.}\qquad
+\varphi_n = \sum_{j=0}^{n2^n - 1} \frac{j}{2^n}\,
+\mathbf 1_{\{j/2^n \le f &lt; (j+1)/2^n\}} + n\,\mathbf 1_{\{f \ge n\}}
+.
+\]</span> Each level set is measurable (Definition 3.1, since <span
+class="math inline">\(f\)</span> is measurable) and has finite measure
+(it sits inside <span class="math inline">\([a,b]\)</span>), so <span
+class="math inline">\(\varphi_n\)</span> is simple, and <span
+class="math inline">\(0 \le
+\varphi_n \le f\)</span>. The <span
+class="math inline">\(\varphi_n\)</span> increase pointwise to <span
+class="math inline">\(f\)</span>: once <span class="math inline">\(n
+&gt; f(x)\)</span>, the value <span class="math inline">\(\varphi_n(x) =
+\lfloor 2^n f(x)\rfloor/2^n\)</span> is within <span
+class="math inline">\(2^{-n}\)</span> of <span
+class="math inline">\(f(x)\)</span>. Hence <span
+class="math inline">\(|f - \varphi_n|^p \le f^p \in L^1\)</span> and
+<span class="math inline">\(|f - \varphi_n|^p \to 0\)</span> pointwise,
+so DCT (Theorem 4.3) gives <span class="math inline">\(\|f -
+\varphi_n\|_p \to 0\)</span>. For general <span
+class="math inline">\(f\)</span>, split <span class="math inline">\(f =
+(\mathrm{Re}f)^+ - (\mathrm{Re}f)^- + i(\mathrm{Im}f)^+ -
+i(\mathrm{Im}f)^-\)</span>: each part is nonnegative, measurable, and in
+<span class="math inline">\(L^p\)</span> (dominated by <span
+class="math inline">\(|f|\)</span>); approximate each within <span
+class="math inline">\(\varepsilon/4\)</span> and add, using
+Minkowski.</p>
+<p><em>(2) Step functions are dense.</em> By (1) and the triangle
+inequality it suffices to approximate one simple function, hence —
+splitting it into its finitely many terms <span
+class="math inline">\(a_i \mathbf 1_{E_i}\)</span> and approximating
+each within <span class="math inline">\(\varepsilon/(N\,|a_i|)\)</span>
+— to approximate a single indicator <span class="math inline">\(\mathbf
+1_E\)</span> with <span class="math inline">\(E \subseteq [a,b]\)</span>
+measurable. By regularity of <span class="math inline">\(m\)</span>
+(Definition 2.6, Facts 2.7), take a finite union of intervals <span
+class="math inline">\(V\)</span> with <span class="math inline">\(m(E
+\,\triangle\, V) &lt; \varepsilon^p\)</span>. Since <span
+class="math inline">\(|\mathbf 1_E - \mathbf 1_V| = \mathbf 1_{E
+\triangle V}\)</span>, <span class="math display">\[
+\|\mathbf 1_E - \mathbf 1_V\|_p^p = \int \mathbf 1_{E\triangle V}
+= m(E \,\triangle\, V) &lt; \varepsilon^p ,
+\]</span> and <span class="math inline">\(\mathbf 1_V\)</span> is a step
+function.</p>
+<p><em>(3) Continuous functions are dense.</em> By (2) and the triangle
+inequality it suffices to approximate a single indicator <span
+class="math inline">\(\mathbf 1_{[c,d]}\)</span> (<span
+class="math inline">\([c,d] \subseteq
+[a,b]\)</span>). Suppose <span class="math inline">\(\delta \in (0,
+(d-c)/2)\)</span>, and let <span class="math inline">\(g_\delta\)</span>
+be the “trapezoid” function: <span class="math inline">\(1\)</span> on
+<span class="math inline">\([c+\delta, d-\delta]\)</span>, <span
+class="math inline">\(0\)</span> outside <span
+class="math inline">\((c,d)\)</span>, linear on the two ramps. Then
+<span class="math inline">\(g_\delta\)</span> is continuous, <span
+class="math inline">\(|\mathbf 1_{[c,d]} - g_\delta| \le 1\)</span>, and
+the difference vanishes outside two intervals of total length <span
+class="math inline">\(2\delta\)</span>; hence <span
+class="math inline">\(\|\mathbf 1_{[c,d]} - g_\delta\|_p^p \le
+2\delta\)</span>, which is <span class="math inline">\(&lt;
+\varepsilon^p\)</span> for <span class="math inline">\(\delta\)</span>
+small. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-7.2-lpab-is-the-completion-of-cabcdot_p">Corollary 7.2
+(<span class="math inline">\(L^p[a,b]\)</span> is the completion of
+<span class="math inline">\((C[a,b],\|\cdot\|_p)\)</span>)</h3>
+<p><span class="math inline">\(C[a,b]\)</span> is a dense subspace of
+the complete space <span class="math inline">\(L^p[a,b]\)</span>; hence
+<span class="math inline">\(L^p[a,b]\)</span> is <strong>the</strong>
+completion of <span class="math inline">\((C[a,b],\|\cdot\|_p)\)</span>
+(unique by Theorem 6.1 of Ch. 1).</p>
+<p><em>Proof.</em> Density is Theorem 7.1(3); completeness is Theorem
+6.1; a complete space containing a given space as a dense subspace is
+its completion. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the loop closes).</strong> Chapter 1 (Theorem 5.8)
+found that <span class="math inline">\((C[0,1],
+\|\cdot\|_1)\)</span> is incomplete, with the ramps “wanting” to
+converge to a step function, and Chapter 1 (Theorem 6.1) promised the
+completion would supply the missing limits. Corollary 7.2 names that
+completion: it is <span class="math inline">\(L^p\)</span>, and the
+missing limits are exactly the Lebesgue-integrable functions (mod a.e.).
+The step function the ramps converged to <em>is</em> an element of <span
+class="math inline">\(L^1\)</span>. Everything fits.</p>
+</blockquote>
+<h3 id="theorem-7.3-separability-of-lpab-1le-pinfty">Theorem 7.3
+(separability of <span class="math inline">\(L^p[a,b]\)</span>, <span
+class="math inline">\(1\le p&lt;\infty\)</span>)</h3>
+<p><span class="math inline">\(L^p[a,b]\)</span> is separable. In
+particular <span class="math inline">\(L^2[a,b]\)</span> is a
+<strong>separable Hilbert space</strong>.</p>
+<p><em>Proof.</em> We need to exhibit a countable dense subset of <span
+class="math inline">\(L^p[a,b]\)</span>. Polynomials are dense in <span
+class="math inline">\(C[a,b]\)</span> under <span
+class="math inline">\(\|\cdot\|_\infty\)</span> by the
+<strong>Weierstrass approximation theorem</strong> — the last of this
+chapter’s imports (§0); for complex-valued <span
+class="math inline">\(f\)</span> apply it to the real and imaginary
+parts. Hence they are dense in <span
+class="math inline">\(L^p[a,b]\)</span> under <span
+class="math inline">\(\|\cdot\|_p\)</span>: chain <span
+class="math inline">\(\|g\|_p \le (b-a)^{1/p}\|g\|_\infty\)</span> with
+the <span class="math inline">\(L^p\)</span>-density of <span
+class="math inline">\(C[a,b]\)</span> (Theorem 7.1(3)) and the triangle
+inequality.</p>
+<p>Now take <span class="math inline">\(D\)</span> = polynomials with
+coefficients in <span class="math inline">\(\mathbb{Q}\)</span> (over
+<span class="math inline">\(\mathbb{R}\)</span>) or <span
+class="math inline">\(\mathbb{Q}+i\mathbb{Q}\)</span> (over <span
+class="math inline">\(\mathbb{C}\)</span>) — a countable union, over the
+degree, of countable sets, hence countable. <span
+class="math inline">\(D\)</span> approximates any polynomial uniformly:
+if <span class="math inline">\(P = \sum_{k=0}^n c_k t^k\)</span> and
+<span class="math inline">\(|c_k - q_k| &lt; \varepsilon /
+\big(\,(n{+}1) C^n\big)\)</span> with <span class="math inline">\(C :=
+\max(|a|,|b|,1)\)</span>, then <span class="math inline">\(\|P - \sum_k
+q_k
+t^k\|_\infty \le \sum_k |c_k - q_k|\,C^k &lt; \varepsilon\)</span>. With
+<span class="math inline">\(\|\cdot\|_p \le
+(b-a)^{1/p}\|\cdot\|_\infty\)</span> and the density of polynomials just
+proved, <span class="math inline">\(D\)</span> is a countable dense
+subset of <span class="math inline">\(L^p[a,b]\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (debt paid, part 2).</strong> Theorem 7.3 is the last
+missing hypothesis of Chapter 4. Because <span
+class="math inline">\(L^2[a,b]\)</span> is a separable Hilbert space, it
+has a <em>countable</em> orthonormal basis (Theorem 4.3 of Ch. 4), the
+structure theorem applies, and <span class="math inline">\(L^2[a,b]
+\cong \ell^2\)</span> genuinely holds. Moreover the density of
+polynomials and trigonometric polynomials — used on credit to prove the
+Legendre and Fourier systems complete (Theorems 5.2, 6.2 of Ch. 4) — is
+now established. Every promise of Chapter 4 is kept.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 10.</strong> Show <span
+class="math inline">\(L^\infty[0,1]\)</span> is <strong>not</strong>
+separable. (Hint: the uncountable family <span
+class="math inline">\(\mathbf 1_{[0,a]}\)</span>, <span
+class="math inline">\(a\in(0,1)\)</span>, satisfies <span
+class="math inline">\(\|\mathbf
+1_{[0,a]} - \mathbf 1_{[0,a&#39;]}\|_\infty = 1\)</span> for <span
+class="math inline">\(a\ne a&#39;\)</span> — uncountably many points
+pairwise at distance <span class="math inline">\(1\)</span> cannot have
+a countable dense set.)</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-6">8. What we built, and
+the bridge to Chapter 6</h2>
+<p>We replaced the Riemann integral, which breaks under limits (§1),
+with the <strong>Lebesgue integral</strong>, built on
+<strong>measure</strong> and <strong>null sets</strong> (§2–§3), whose
+<strong>convergence theorems</strong> — MCT, Fatou, DCT (§4) — make
+limits and integrals cooperate. From these we obtained:</p>
+<ul>
+<li>the spaces <span class="math inline">\(L^p\)</span> as
+<strong>a.e.-equivalence classes</strong> (the only way to get (N2)),
+with the lasting lesson that <em>pointwise values are undefined on <span
+class="math inline">\(L^p\)</span></em> (§5);</li>
+<li><strong>Hölder and Minkowski</strong> in final form, so <span
+class="math inline">\(L^p\)</span> is normed and <span
+class="math inline">\(L^2\)</span> is inner product (Theorem 5.3);</li>
+<li>the <strong>Riesz–Fischer theorem</strong>: <span
+class="math inline">\(L^p\)</span> is complete, so <span
+class="math inline">\(L^2\)</span> is a genuine Hilbert space (Theorem
+6.1);</li>
+<li><strong>density of <span
+class="math inline">\(C[a,b]\)</span></strong> — identifying <span
+class="math inline">\(L^p\)</span> as its completion (Corollary 7.2) —
+and <strong>separability</strong> (Theorem 7.3), retroactively
+validating every assumption of Chapters 3–4.</li>
+</ul>
+<p>The protagonist of functional data analysis, <span
+class="math inline">\(L^2[a,b]\)</span>, now stands on firm ground: a
+separable, complete inner product space, isometrically <span
+class="math inline">\(\ell^2\)</span>, in which projection, Fourier
+expansion, and Parseval all hold rigorously — and in which a “function”
+is an equivalence class, so we measure, project, and average, but do not
+read off point values.</p>
+<p><strong>What is still missing.</strong> Part I has built the
+<em>spaces</em>. Statistics, however, acts on functions through
+<strong>operators</strong>: the covariance of a random function is an
+operator on <span class="math inline">\(L^2\)</span>; smoothing is an
+operator; differentiation is an (unbounded) operator; and functional PCA
+is the diagonalization of an operator. Chapter 6 studies <strong>bounded
+linear operators and functionals</strong> between Hilbert (and Banach)
+spaces — continuity <span class="math inline">\(=\)</span> boundedness,
+the operator norm, the dual space, the <strong>Riesz representation
+theorem</strong> (every continuous functional on a Hilbert space is an
+inner product with a fixed vector), and <strong>adjoints</strong>. With
+operators in hand, Chapter 7 identifies the special class —
+<strong>compact self-adjoint operators</strong> — that can be
+diagonalized, and Chapter 10 turns that diagonalization into functional
+principal component analysis.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> Let <span class="math inline">\(N =
+\bigcup_{j} N_j\)</span> with each <span class="math inline">\(m^*(N_j)
+= 0\)</span>. Given <span class="math inline">\(\varepsilon\)</span>,
+cover <span class="math inline">\(N_j\)</span> by intervals of total
+length <span class="math inline">\(&lt; \varepsilon 2^{-j}\)</span>; the
+union covers <span class="math inline">\(N\)</span> with total length
+<span class="math inline">\(&lt; \varepsilon\sum_j 2^{-j} =
+\varepsilon\)</span>, so <span class="math inline">\(m^*(N) =
+0\)</span>. Equivalence of <span class="math inline">\(\sim\)</span>:
+reflexive/symmetric are clear; transitive because if <span
+class="math inline">\(f=g\)</span> off <span
+class="math inline">\(N_1\)</span> and <span
+class="math inline">\(g=h\)</span> off <span
+class="math inline">\(N_2\)</span> then <span
+class="math inline">\(f=h\)</span> off <span
+class="math inline">\(N_1\cup N_2\)</span>, null by the above. Countably
+many a.e. conditions hold off the (null) union of their exceptional
+sets. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2 (pointwise limits stay measurable).</strong> Show
+<span class="math inline">\(\mathbf 1_E\)</span> is measurable iff <span
+class="math inline">\(E\)</span> is, and that <span
+class="math inline">\(\sup_n f_n\)</span> is measurable for measurable
+<span class="math inline">\(f_n\)</span>. <em>Solution:</em> <span
+class="math inline">\(\mathbf 1_E^{-1}((a,\infty))\)</span> is <span
+class="math inline">\(\varnothing\)</span>, <span
+class="math inline">\(E\)</span>, or the whole space according to <span
+class="math inline">\(a\ge1\)</span>, <span class="math inline">\(0\le
+a&lt;1\)</span>, <span class="math inline">\(a&lt;0\)</span> — all
+measurable iff <span class="math inline">\(E\)</span> is. For the sup,
+<span class="math inline">\(\{\sup_n
+f_n &gt; a\} = \bigcup_n \{f_n &gt; a\}\)</span>, a countable union of
+measurable sets, hence measurable; this is the engine behind “pointwise
+limits of measurable functions are measurable.” <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3 (Dirichlet via DCT).</strong> With <span
+class="math inline">\(f_n = \mathbf 1_{\{q_1,\dots,q_n\}} \to
+\mathbf 1_{\mathbb Q\cap[0,1]} = f\)</span> pointwise and <span
+class="math inline">\(0 \le f_n \le 1 = g \in
+L^1[0,1]\)</span>, DCT gives <span class="math inline">\(\int f = \lim_n
+\int f_n = \lim_n 0 = 0\)</span>. (Equivalently <span
+class="math inline">\(f=0\)</span> a.e. by Proposition 2.9.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4 (a.e.-equal functions are integrally
+identical).</strong> <em>Statement:</em> if <span
+class="math inline">\(f = g\)</span> a.e. then <span
+class="math inline">\(\int|f|^p = \int|g|^p\)</span>. <em>Solution:</em>
+<span class="math inline">\(|f|^p\)</span> and <span
+class="math inline">\(|g|^p\)</span> are nonnegative measurable
+functions equal off a null set <span class="math inline">\(N\)</span>;
+their difference is supported on <span class="math inline">\(N\)</span>,
+and any function supported on a null set has integral <span
+class="math inline">\(0\)</span> (its positive and negative parts are
+dominated by <span class="math inline">\(\infty\cdot\mathbf
+1_N\)</span>, integral <span class="math inline">\(0\)</span>). Hence
+the integrals agree, so <span class="math inline">\(\|\cdot\|_p\)</span>
+is constant on each <span class="math inline">\(\sim\)</span>-class —
+the well-definedness needed in Definition 5.2. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> <span class="math inline">\(\int_0^1
+t^{-\alpha p}\,dt\)</span> converges iff <span
+class="math inline">\(\alpha p &lt; 1\)</span> (then it equals <span
+class="math inline">\(\tfrac{1}{1-\alpha p}\)</span>; for <span
+class="math inline">\(\alpha p \ge 1\)</span> it diverges). So <span
+class="math inline">\(t^{-\alpha}
+\in L^p(0,1) \iff \alpha p &lt; 1\)</span>. With <span
+class="math inline">\(\alpha = \tfrac13\)</span>, <span
+class="math inline">\(p=2\)</span>: <span class="math inline">\(\alpha p
+=
+\tfrac23 &lt; 1\)</span>, so <span class="math inline">\(t^{-1/3}\in
+L^2(0,1)\)</span>, though it is unbounded near <span
+class="math inline">\(0\)</span> and has no continuous extension — a
+bona fide <span class="math inline">\(L^2\)</span> element outside <span
+class="math inline">\(C[0,1]\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> Apply Hölder with exponents <span
+class="math inline">\(r/p &gt; 1\)</span> and its conjugate <span
+class="math inline">\((r/p)&#39; = r/(r-p)\)</span> to <span
+class="math inline">\(|f|^p \cdot 1\)</span>: <span
+class="math inline">\(\int_E |f|^p \le \big(\int_E
+|f|^{r}\big)^{p/r}\big(\int_E 1\big)^{1 - p/r} =
+\|f\|_r^p\, m(E)^{1-p/r}\)</span>. Take <span
+class="math inline">\(p\)</span>-th roots: <span
+class="math inline">\(\|f\|_p \le m(E)^{1/p - 1/r}
+\|f\|_r\)</span>, finite since <span
+class="math inline">\(m(E)&lt;\infty\)</span>. Hence <span
+class="math inline">\(L^r(E)\subseteq L^p(E)\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> <em>(Minkowski, integral form.)</em> We
+may assume <span class="math inline">\(\|f\|_p, \|g\|_p &lt;
+\infty\)</span> (else the bound is vacuous) and <span
+class="math inline">\(\|f+g\|_p &gt; 0\)</span> (else it is immediate).
+First, <span class="math inline">\(\|f+g\|_p &lt; \infty\)</span>:
+pointwise <span class="math inline">\(|f+g|^p \le (2\max(|f|,|g|))^p \le
+2^p(|f|^p + |g|^p)\)</span>, and integrate. Now for <span
+class="math inline">\(p&gt;1\)</span>, <span class="math inline">\(q =
+p/(p-1)\)</span>: <span class="math inline">\(\int|f+g|^p \le
+\int|f|\,|f+g|^{p-1} + \int|g|\,|f+g|^{p-1}\)</span>. Hölder bounds the
+first term by <span
+class="math inline">\(\|f\|_p(\int|f+g|^{(p-1)q})^{1/q} =
+\|f\|_p\|f+g\|_p^{p/q}\)</span>, likewise the second; so <span
+class="math inline">\(\|f+g\|_p^p \le
+(\|f\|_p+\|g\|_p)\|f+g\|_p^{p/q}\)</span>, and dividing by the finite,
+nonzero <span class="math inline">\(\|f+g\|_p^{p/q}\)</span> (using
+<span class="math inline">\(p - p/q = 1\)</span>) gives Minkowski. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8 (a subsequence converges a.e.).</strong>
+<em>Statement:</em> if <span class="math inline">\(f_n \to f\)</span> in
+<span class="math inline">\(L^p\)</span> (<span
+class="math inline">\(p&lt;\infty\)</span>) then some subsequence
+converges a.e. <em>Solution:</em> choose <span
+class="math inline">\(n_k\)</span> with <span
+class="math inline">\(\|f_{n_k} - f\|_p \le 2^{-k}\)</span>. Then <span
+class="math inline">\(\sum_k \|f_{n_k} - f\|_p &lt; \infty\)</span>, so
+by Step 1 of the Riesz–Fischer proof (applied to <span
+class="math inline">\(f_{n_k} - f\)</span>) the function <span
+class="math inline">\(G =
+\sum_k |f_{n_k} - f| \in L^p\)</span>, hence <span
+class="math inline">\(G &lt; \infty\)</span> a.e., forcing <span
+class="math inline">\(|f_{n_k} - f| \to
+0\)</span> a.e. Thus <span class="math inline">\(f_{n_k} \to f\)</span>
+a.e. (Norm convergence does <em>not</em> imply a.e. convergence of the
+whole sequence — the “typewriter” sequence of shrinking indicators is
+the standard counterexample.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9 (<span class="math inline">\(L^\infty\)</span>
+complete).</strong> Let <span class="math inline">\((f_n)\)</span> be
+Cauchy in <span class="math inline">\(L^\infty\)</span>. Off a null set
+<span class="math inline">\(N\)</span> (the union of the null sets where
+the defining inequalities fail for each pair), <span
+class="math inline">\(|f_n - f_m| \le \|f_n - f_m\|_\infty\)</span>
+uniformly, so <span class="math inline">\((f_n)\)</span> is uniformly
+Cauchy on <span class="math inline">\(E\setminus N\)</span> and
+converges uniformly to some bounded <span
+class="math inline">\(f\)</span>; then <span class="math inline">\(\|f_n
+- f\|_\infty \to 0\)</span>. Hence <span
+class="math inline">\(L^\infty\)</span> is complete. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> The family <span
+class="math inline">\(\{\mathbf 1_{[0,a]} : a\in(0,1)\}\)</span> is
+uncountable, and for <span class="math inline">\(a\ne a&#39;\)</span>,
+<span class="math inline">\(\mathbf 1_{[0,a]}\)</span> and <span
+class="math inline">\(\mathbf 1_{[0,a&#39;]}\)</span> differ by <span
+class="math inline">\(1\)</span> on an interval of positive measure, so
+<span class="math inline">\(\|\mathbf 1_{[0,a]} - \mathbf
+1_{[0,a&#39;]}\|_\infty
+= 1\)</span>. Open balls of radius <span
+class="math inline">\(\tfrac12\)</span> about these points are disjoint
+and uncountable in number; any dense set must place a point in each, so
+no countable dense set exists. Thus <span
+class="math inline">\(L^\infty[0,1]\)</span> is not separable. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="04_orthonormal_fourier.md">Chapter 4: Orthonormal bases
+&amp; Fourier series</a> · <a href="README.md">README</a> · → <a
+href="06_operators_riesz.md">Chapter 6: Operators, functionals &amp;
+Riesz representation</a></p>
+</body>
+</html>

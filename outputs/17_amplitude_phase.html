@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 17 — Amplitude and Phase Separation</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-17-amplitude-and-phase-separation"
+id="toc-chapter-17-amplitude-and-phase-separation">Chapter 17 —
+Amplitude and Phase Separation</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#the-amplitude-distance-is-a-genuine-metric"
+id="toc-the-amplitude-distance-is-a-genuine-metric">1. The amplitude
+distance is a genuine metric</a>
+<ul>
+<li><a href="#definition-1.1-amplitude-distance"
+id="toc-definition-1.1-amplitude-distance">Definition 1.1 (amplitude
+distance)</a></li>
+<li><a href="#theorem-1.2-no-pinching-orbits-lie-on-a-sphere"
+id="toc-theorem-1.2-no-pinching-orbits-lie-on-a-sphere">Theorem 1.2 (no
+pinching: orbits lie on a sphere)</a></li>
+<li><a href="#theorem-1.3-d_a-is-a-metric-on-shape-space"
+id="toc-theorem-1.3-d_a-is-a-metric-on-shape-space">Theorem 1.3 (<span
+class="math inline">\(d_a\)</span> is a metric on shape space)</a></li>
+<li><a href="#example-1.4-two-amplitude-distances-computed-exactly"
+id="toc-example-1.4-two-amplitude-distances-computed-exactly">Example
+1.4 (two amplitude distances, computed exactly)</a></li>
+</ul></li>
+<li><a href="#alignment-existence-of-the-optimal-warping"
+id="toc-alignment-existence-of-the-optimal-warping">2. Alignment:
+existence of the optimal warping</a>
+<ul>
+<li><a href="#theorem-2.1-existence-of-optimal-alignment-closed-orbits"
+id="toc-theorem-2.1-existence-of-optimal-alignment-closed-orbits">Theorem
+2.1 (existence of optimal alignment; closed orbits)</a></li>
+</ul></li>
+<li><a href="#the-amplitudephase-decomposition"
+id="toc-the-amplitudephase-decomposition">3. The amplitude–phase
+decomposition</a>
+<ul>
+<li><a href="#definition-3.1-amplitude-and-phase-of-a-curve"
+id="toc-definition-3.1-amplitude-and-phase-of-a-curve">Definition 3.1
+(amplitude and phase of a curve)</a></li>
+<li><a href="#proposition-3.2-the-amplitude-is-a-shape-invariant"
+id="toc-proposition-3.2-the-amplitude-is-a-shape-invariant">Proposition
+3.2 (the amplitude is a shape invariant)</a></li>
+</ul></li>
+<li><a href="#the-geometry-of-the-split-amplitude-flat-phase-spherical"
+id="toc-the-geometry-of-the-split-amplitude-flat-phase-spherical">4. The
+geometry of the split: amplitude flat, phase spherical</a>
+<ul>
+<li><a href="#the-amplitude-space" id="toc-the-amplitude-space">The
+amplitude space</a></li>
+<li><a href="#the-phase-space" id="toc-the-phase-space">The phase
+space</a></li>
+</ul></li>
+<li><a href="#computing-the-alignment-by-dynamic-programming"
+id="toc-computing-the-alignment-by-dynamic-programming">5. Computing the
+alignment by dynamic programming</a>
+<ul>
+<li><a href="#the-additive-structure"
+id="toc-the-additive-structure">The additive structure</a></li>
+<li><a href="#algorithm-5.1-dynamic-programming-for-elastic-alignment"
+id="toc-algorithm-5.1-dynamic-programming-for-elastic-alignment">Algorithm
+5.1 (dynamic programming for elastic alignment)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-18"
+id="toc-what-we-built-and-the-bridge-to-chapter-18">6. What we built,
+and the bridge to Chapter 18</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-17-amplitude-and-phase-separation">Chapter 17 —
+Amplitude and Phase Separation</h1>
+<p><em>The square-root velocity transform (Chapter 16) gave each curve a
+point <span class="math inline">\(q_f\)</span> in flat <span
+class="math inline">\(L^2\)</span>, with a warping-invariant distance
+<span class="math inline">\(\|q_f - q_g\|\)</span>. But two curves of
+the <strong>same shape, differently timed</strong> have
+<strong>different</strong> SRVFs, related by the isometric action <span
+class="math inline">\(q*\gamma =
+(q\circ\gamma)\sqrt{\gamma&#39;}\)</span>. To compare </em>shapes* we
+must quotient by this action — and this chapter shows the quotient works
+perfectly, because the action is by <strong>isometries</strong>. The
+<strong>amplitude distance</strong> <span
+class="math inline">\(\inf_\gamma\|q_f
+- q_g*\gamma\|\)</span> is a genuine metric with <strong>no
+pinching</strong> (the orbits live on spheres of fixed radius, bounded
+away from zero), the optimal warping is the <strong>phase</strong>, and
+the separation of each curve into amplitude (aligned shape) and phase
+(warping) is well defined. We then give the algorithm — <strong>dynamic
+programming</strong> — that computes the optimal alignment globally,
+with no local minima. Chapter 12’s wish list is, at last,
+fulfilled.*</p>
+<p><strong>Prerequisites.</strong> <a
+href="12_registration_problem.md">Chapter 12</a> (the wish list,
+pinching), <a href="13_warping_group_actions.md">Chapter 13</a> (orbits,
+quotient, <span class="math inline">\(d_{\mathrm{amp}}\)</span>), <a
+href="14_why_l2_fails.md">Chapter 14</a>/<a
+href="16_srvf_transform.md">Chapter 16</a> (the isometric SRVF action
+<span class="math inline">\(q*\gamma\)</span>, <span
+class="math inline">\(\|q*\gamma\| = \|q\|\)</span>). Undergraduate
+algorithms (shortest paths / dynamic programming) for §5.</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The <strong>amplitude
+distance</strong> <span class="math inline">\(d_a = \inf_\gamma\|q_f -
+q_g*\gamma\|\)</span> is a genuine metric (Theorem 1.3), and the reason
+is one line: the action is by <strong>isometries</strong>, so every
+orbit sits on a sphere of radius <span
+class="math inline">\(\|q_g\|\)</span> and <strong>cannot pinch to
+zero</strong> (Theorem 1.2). Alignment is <strong>projection onto the
+orbit</strong>, existing (Theorem 2.1) and computed <strong>globally by
+dynamic programming</strong> (§5). Each curve splits, well-definedly,
+into <strong>amplitude</strong> (aligned, in flat <span
+class="math inline">\(L^2\)</span>) and <strong>phase</strong> (a
+warping, on the sphere) — §3.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Chapter 16 left one subtlety: the SRVF <span
+class="math inline">\(q_f\)</span> identifies a <em>parameterized</em>
+curve, but shape is a curve <em>modulo re-timing</em>. The set of all
+re-timings of <span class="math inline">\(f\)</span> is the orbit <span
+class="math display">\[
+[q_f] = \{q_f * \gamma : \gamma\in\Gamma\}, \qquad q*\gamma :=
+(q\circ\gamma)\sqrt{\gamma&#39;},
+\]</span> and the shape of <span class="math inline">\(f\)</span> is
+this orbit. To measure distance between shapes we minimize the <span
+class="math inline">\(L^2\)</span> distance over the orbit — and the
+whole point of the SRVF, established now, is that this minimization is
+<em>well-posed</em> exactly where the analogous <span
+class="math inline">\(L^2\)</span> minimization on curves (Chapter 12)
+was catastrophic. The difference is a single property: the action <span
+class="math inline">\(q\mapsto q*\gamma\)</span> <strong>preserves the
+norm</strong> (Chapter 14, Theorem 4.2), whereas <span
+class="math inline">\(f\mapsto f\circ\gamma\)</span> did not (Chapter
+14, Proposition 1.2). From this one fact the entire amplitude/phase
+theory follows.</p>
+<hr />
+<h2 id="the-amplitude-distance-is-a-genuine-metric">1. The amplitude
+distance is a genuine metric</h2>
+<h3 id="definition-1.1-amplitude-distance">Definition 1.1 (amplitude
+distance)</h3>
+<p>For curves <span class="math inline">\(f, g\)</span> (in <span
+class="math inline">\(\mathcal F_0\)</span>, modulo constants), the
+<strong>amplitude distance</strong> between their shapes is <span
+class="math display">\[
+d_a(f, g) = \inf_{\gamma\in\Gamma}\big\|\,q_f - q_g*\gamma\,\big\|_{L^2}
+= \inf_{\gamma\in\Gamma}\Big\|\,q_f -
+(q_g\circ\gamma)\sqrt{\gamma&#39;}\,\Big\|_{L^2} .
+\]</span> It depends only on the orbits <span
+class="math inline">\([q_f], [q_g]\)</span> (Exercise 1), so it is a
+function on the shape space <span class="math inline">\(\mathcal
+F_0/\Gamma\)</span>.</p>
+<p>The decisive property — the one <span
+class="math inline">\(L^2\)</span> lacked — is that orbits cannot
+collapse.</p>
+<h3 id="theorem-1.2-no-pinching-orbits-lie-on-a-sphere">Theorem 1.2 (no
+pinching: orbits lie on a sphere)</h3>
+<p>For every <span class="math inline">\(g\)</span> and every <span
+class="math inline">\(\gamma\in\Gamma\)</span>, <span
+class="math inline">\(\|q_g*\gamma\| = \|q_g\|\)</span>. Hence the
+entire orbit <span class="math inline">\([q_g]\)</span> lies on the
+sphere of radius <span class="math inline">\(\|q_g\|\)</span> in <span
+class="math inline">\(L^2\)</span>, and <span class="math display">\[
+d_a(0, g) = \inf_{\gamma}\|q_g*\gamma\| = \|q_g\| &gt; 0 \quad\text{for
+} g \not\equiv \text{const}.
+\]</span> <strong>Pinching is impossible</strong>: no warping can shrink
+a nonzero shape toward zero.</p>
+<p><em>Proof.</em> The action is an isometry (Chapter 14, Theorem 4.2):
+<span class="math inline">\(\|q_g*\gamma\|^2 =
+\int (q_g\circ\gamma)^2\gamma&#39; = \int q_g^2 = \|q_g\|^2\)</span> by
+change of variables. So <span class="math inline">\([q_g] \subseteq \{q
+: \|q\| = \|q_g\|\}\)</span>, and <span class="math inline">\(d_a(0,g) =
+\inf_\gamma\|q_g*\gamma\| =
+\|q_g\|\)</span>, positive unless <span class="math inline">\(q_g =
+0\)</span> (i.e. <span class="math inline">\(g\)</span> constant). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the wish list fulfilled).</strong> Compare with
+Chapter 12, Theorem 4.3, where <span
+class="math inline">\(\inf_\gamma\|f\circ\gamma\|_{L^2} = 0\)</span> —
+any curve could be warped into nothing. Here <span
+class="math inline">\(\inf_\gamma\|q_g*\gamma\| = \|q_g\|\)</span> is
+<em>constant</em>: the orbit is trapped on a sphere and bounded away
+from the origin. This is exactly wish-list item 2 (Chapter 12, §6), and
+it holds for the single reason that the SRVF action is an
+<strong>isometry</strong>. The catastrophe of <span
+class="math inline">\(L^2\)</span> registration was that warping
+distorted length; the SRVF makes warping <em>rigid</em>, so length — and
+with it the shape’s identity — is preserved under every re-timing.
+Everything below rests on this.</p>
+</blockquote>
+<h3 id="theorem-1.3-d_a-is-a-metric-on-shape-space">Theorem 1.3 (<span
+class="math inline">\(d_a\)</span> is a metric on shape space)</h3>
+<p><span class="math inline">\(d_a\)</span> is a metric on <span
+class="math inline">\(\mathcal F_0/\Gamma\)</span>: it is symmetric,
+satisfies the triangle inequality, and <span
+class="math inline">\(d_a(f,g) = 0 \iff [q_f] = [q_g]\)</span> (same
+shape), provided orbits are closed (Theorem 2.1).</p>
+<p><em>Proof.</em> <em>Symmetry:</em> since <span
+class="math inline">\(*\gamma^{-1}\)</span> is an isometry and <span
+class="math inline">\((q_g*\gamma)*\gamma^{-1}
+= q_g\)</span>, <span class="math display">\[
+\|q_f - q_g*\gamma\| = \|(q_f - q_g*\gamma)*\gamma^{-1}\| =
+\|q_f*\gamma^{-1} - q_g\|,
+\]</span> so <span class="math inline">\(\inf_\gamma\|q_f - q_g*\gamma\|
+= \inf_\eta\|q_f*\eta - q_g\| = \inf_\eta\|q_g -
+q_f*\eta\| = d_a(g,f)\)</span>. <em>Triangle:</em> given near-optimal
+<span class="math inline">\(\gamma_1\)</span> for <span
+class="math inline">\((f,g)\)</span> and <span
+class="math inline">\(\gamma_2\)</span> for <span
+class="math inline">\((g,h)\)</span>, the isometry gives <span
+class="math inline">\(\|q_g*\gamma_1 - q_h*(\gamma_2\circ
+\gamma_1)\| = \|(q_g - q_h*\gamma_2)*\gamma_1\| = \|q_g -
+q_h*\gamma_2\|\)</span>, so <span class="math display">\[
+\|q_f - q_h*(\gamma_2\circ\gamma_1)\| \le \|q_f - q_g*\gamma_1\| + \|q_g
+- q_h*\gamma_2\|;
+\]</span> taking infima yields <span class="math inline">\(d_a(f,h) \le
+d_a(f,g) + d_a(g,h)\)</span>. <em>Definiteness:</em> <span
+class="math inline">\(d_a(f,g) = 0\)</span> means <span
+class="math inline">\(q_f \in \overline{[q_g]}\)</span>; if orbits are
+closed (Theorem 2.1), <span class="math inline">\(q_f \in
+[q_g]\)</span>, i.e. same shape. (Non-negativity and <span
+class="math inline">\(d_a(f,f) = 0\)</span> are immediate.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (why isometry gives <em>all three</em>
+axioms).</strong> Notice that <strong>every</strong> metric axiom used
+the isometry property: symmetry (move the warping to the other side),
+triangle (compose warpings without changing norm), definiteness (orbits
+on a sphere are closed, so the infimum-zero set is a single orbit). This
+is the precise sense in which “warping acts by isometries” (Chapter 13,
+Theorem 5.3) is the <em>one</em> hypothesis that makes elastic geometry
+work — and Chapter 14 proved it is unattainable on the values <span
+class="math inline">\(f\)</span> but automatic on the SRVFs <span
+class="math inline">\(q_f\)</span>. The amplitude distance is the
+genuine metric on shapes that Chapter 12 wished for and <span
+class="math inline">\(L^2\)</span> could not provide.</p>
+</blockquote>
+<h3 id="example-1.4-two-amplitude-distances-computed-exactly">Example
+1.4 (two amplitude distances, computed exactly)</h3>
+<p><em>Same shape, different clocks.</em> Let <span
+class="math inline">\(f(t) = t\)</span> (so <span
+class="math inline">\(q_f \equiv 1\)</span>) and let <span
+class="math inline">\(g\)</span> be <strong>any</strong> smooth strictly
+increasing curve with <span class="math inline">\(g(0) = 0\)</span>,
+<span class="math inline">\(g(1) = 1\)</span>. Taking <span
+class="math inline">\(\gamma = g^{-1} \in \Gamma\)</span> gives <span
+class="math inline">\(g\circ\gamma = \gamma_{\mathrm{id}}\)</span>, so
+<span class="math inline">\(q_g * \gamma = \sqrt{(g\circ\gamma)&#39;}
+\equiv 1 = q_f\)</span> and <span class="math inline">\(d_a(f, g) =
+0\)</span>: every such <span class="math inline">\(g\)</span> has the
+<em>same shape</em> as the ramp — the whole family is one orbit (the
+orbit of the identity, Example 2.2 of Chapter 13), and its members
+differ by phase alone. Aligning <span class="math inline">\(g\)</span>
+to the template <span class="math inline">\(f\)</span> extracts that
+phase exactly: <span class="math inline">\(\gamma_g^\star =
+g^{-1}\)</span>.</p>
+<p><em>Different shapes, no matter the clock.</em> Now let <span
+class="math inline">\(h(t) = 2t\)</span>, so <span
+class="math inline">\(q_h \equiv
+\sqrt2\)</span>. For any <span class="math inline">\(\gamma \in
+\Gamma\)</span>, <span class="math display">\[
+\|q_f - q_h*\gamma\|^2 = \int_0^1 \big(1 -
+\sqrt2\,\sqrt{\gamma&#39;}\big)^2
+= 1 + 2 - 2\sqrt2\int_0^1\sqrt{\gamma&#39;} \;\ge\; 3 - 2\sqrt2 ,
+\]</span> since <span class="math inline">\(\int_0^1\sqrt{\gamma&#39;}
+\le \big(\int 1\big)^{1/2}\big(\int\gamma&#39;
+\big)^{1/2} = 1\)</span> by Cauchy–Schwarz (Theorem 2.1 of Ch. 3), with
+equality iff <span class="math inline">\(\sqrt{\gamma&#39;}\)</span> is
+a.e. constant, i.e. <span class="math inline">\(\gamma =
+\gamma_{\mathrm{id}}\)</span>. So <span class="math inline">\(d_a(f, h)
+= \sqrt{3 - 2\sqrt2} = \sqrt2 - 1 &gt; 0\)</span>, attained with
+<strong>no</strong> warping at all: the difference between the ramps of
+slope <span class="math inline">\(1\)</span> and <span
+class="math inline">\(2\)</span> is pure amplitude, and no re-timing can
+reduce it. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 1 (*necessary).</strong> Show <span
+class="math inline">\(d_a(f,g)\)</span> depends only on the orbits <span
+class="math inline">\([q_f],[q_g]\)</span> (warping either curve
+internally leaves <span class="math inline">\(d_a\)</span> unchanged),
+so it is well defined on shape space.</p>
+<p><strong>Exercise 2.</strong> Prove the no-pinching identity <span
+class="math inline">\(d_a(0,g) = \|q_g\|\)</span> and contrast it
+explicitly with the <span class="math inline">\(L^2\)</span> pinching
+<span class="math inline">\(\inf_\gamma\|f\circ\gamma\|_{L^2} =
+0\)</span> of Chapter 12.</p>
+<p><strong>Exercise 3.</strong> Write out the triangle-inequality
+argument, identifying each use of the isometry property.</p>
+</blockquote>
+<hr />
+<h2 id="alignment-existence-of-the-optimal-warping">2. Alignment:
+existence of the optimal warping</h2>
+<p>The infimum defining <span class="math inline">\(d_a\)</span> is
+attained, and the optimizer is the registration. The attainment rests on
+one imported analytic fact, which we state precisely.</p>
+<p><strong>Fact (cited: compactness for the alignment problem).</strong>
+<em>Identify each <span class="math inline">\(\gamma
+\in \overline\Gamma\)</span> — the boundary-preserving, non-decreasing,
+absolutely continuous maps of <span
+class="math inline">\([0,1]\)</span>, the closure of <span
+class="math inline">\(\Gamma\)</span> in which optimal warpings live —
+with its half-density <span class="math inline">\(\psi =
+\sqrt{\gamma&#39;}\)</span>, a nonnegative element of the closed unit
+ball of <span class="math inline">\(L^2\)</span>. That set is weakly
+compact, and for SRVFs of piecewise continuously differentiable curves
+<span class="math inline">\(f, g\)</span>, the alignment functional
+<span class="math inline">\(\gamma \mapsto \|q_f - q_g *
+\gamma\|^2\)</span> passes to weak limits along minimizing sequences;
+consequently its infimum over <span
+class="math inline">\(\overline\Gamma\)</span> is attained, and the
+<span class="math inline">\(\overline\Gamma\)</span>-orbit of <span
+class="math inline">\(q_g\)</span> is closed in <span
+class="math inline">\(L^2\)</span>. (For arbitrary <span
+class="math inline">\(L^2\)</span> SRVFs attainment can genuinely fail —
+the reason <span class="math inline">\(\overline\Gamma\)</span>, and
+some regularity, is the right setting.) This analysis is standard in the
+elastic-FDA literature — Srivastava &amp; Klassen (2016), Ch. 4;
+Bruveris (2016) for sharp attainment conditions — and it is the one
+imported analytic fact of Chapters 17–19: Theorem 4.2 and Proposition
+5.1 of Chapter 19 lean on exactly this Fact.</em></p>
+<h3
+id="theorem-2.1-existence-of-optimal-alignment-closed-orbits">Theorem
+2.1 (existence of optimal alignment; closed orbits)</h3>
+<p>For curves <span class="math inline">\(f, g\)</span> with piecewise
+continuous derivatives (ample for every use in this book; the Fact above
+records the general conditions), the infimum <span
+class="math display">\[
+d_a(f,g) = \inf_{\gamma\in\overline\Gamma}\big\|q_f - q_g*\gamma\big\|
+\]</span> is <strong>attained</strong> at some <span
+class="math inline">\(\gamma^\star \in \overline\Gamma\)</span>, and the
+orbit <span class="math inline">\([q_g]\)</span> (under <span
+class="math inline">\(\overline\Gamma\)</span>) is
+<strong>closed</strong> in <span class="math inline">\(L^2\)</span>. The
+minimizer <span class="math inline">\(\gamma^\star\)</span> is the
+<strong>optimal warping</strong> aligning <span
+class="math inline">\(g\)</span> to <span
+class="math inline">\(f\)</span>.</p>
+<p><em>Proof.</em> We need to show attainment and closedness; two of the
+three ingredients are in-book.</p>
+<p><em>(i) The action extends isometrically to <span
+class="math inline">\(\overline\Gamma\)</span>.</em> For non-decreasing
+absolutely continuous <span class="math inline">\(\gamma\)</span>
+preserving the endpoints, the substitution rule (the regularity note of
+Ch. 13, Theorem 5.1) still gives <span
+class="math inline">\(\|q*\gamma\|^2 = \int_0^1
+(q\circ\gamma)^2\,\gamma&#39; = \int_0^1 q^2 = \|q\|^2\)</span>.</p>
+<p><em>(ii) The orbit sits on a sphere.</em> By (i), <span
+class="math inline">\([q_g] \subseteq \{q : \|q\| =
+\|q_g\|\}\)</span>, exactly as in Theorem 1.2 — bounded and bounded away
+from <span class="math inline">\(0\)</span> for nonconstant <span
+class="math inline">\(g\)</span>.</p>
+<p><em>(iii) Attainment and closedness</em> are the cited Fact — the one
+imported step. Its mechanism is worth naming: it is the extreme-value
+theorem of Chapter 1 (Theorem 7.7) transplanted to the
+<strong>weak</strong> topology, where the unit ball regains the
+compactness it lost in norm (Riesz’s theorem, Ch. 2) — the same trade
+that powers existence proofs throughout modern analysis. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (alignment is projection onto the orbit).</strong>
+Theorem 2.1 realizes the “alignment as projection” idea of Chapter 13,
+§4: <span class="math inline">\(\gamma^\star\)</span> is the warping
+whose image <span class="math inline">\(q_g*\gamma^\star\)</span> is the
+point of the orbit <span class="math inline">\([q_g]\)</span>
+<strong>closest to</strong> <span class="math inline">\(q_f\)</span> —
+the orthogonal-projection picture of Chapter 3, now onto a (closed,
+non-convex) orbit rather than a subspace. Closedness, which <span
+class="math inline">\(L^2\)</span> orbits lacked (Chapter 13,
+Proposition 3.3), is restored because the orbit lives on a sphere under
+the isometric action. The minimizer exists; §5 computes it. Generically
+(no flat stretches, Chapter 13, Proposition 2.4) it is unique, so the
+registration is well defined.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4.</strong> Show alignment is projection onto the
+orbit: <span class="math inline">\(d_a(f,g) =
+\operatorname{dist}(q_f, [q_g])\)</span> and the aligned SRVF <span
+class="math inline">\(q_g*\gamma^\star\)</span> is the point of the
+closed orbit <span class="math inline">\([q_g]\)</span> nearest to <span
+class="math inline">\(q_f\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="the-amplitudephase-decomposition">3. The amplitude–phase
+decomposition</h2>
+<p>With a template <span class="math inline">\(\mu\)</span> (in practice
+the elastic mean, Chapter 18), every curve splits cleanly.</p>
+<h3 id="definition-3.1-amplitude-and-phase-of-a-curve">Definition 3.1
+(amplitude and phase of a curve)</h3>
+<p>Given a template <span class="math inline">\(\mu\)</span>, align
+<span class="math inline">\(f\)</span> to <span
+class="math inline">\(\mu\)</span>: <span class="math display">\[
+\gamma_f^\star = \arg\min_{\gamma\in\overline\Gamma}\big\|q_\mu -
+q_f*\gamma\big\| .
+\]</span> The <strong>phase</strong> of <span
+class="math inline">\(f\)</span> is the warping <span
+class="math inline">\(\gamma_f^\star\)</span>; the
+<strong>amplitude</strong> of <span class="math inline">\(f\)</span> is
+the <strong>aligned curve</strong> <span class="math inline">\(\tilde f
+= f\circ\gamma_f^\star\)</span> (with aligned SRVF <span
+class="math inline">\(q_f*\gamma_f
+^\star\)</span>). A minimizer exists by Theorem 2.1; we assume
+throughout the generic case in which it is unique (no flat stretches;
+see the Reading after Theorem 2.1 above and Proposition 2.4 of Chapter
+13), so that “the” phase is well defined.</p>
+<h3 id="proposition-3.2-the-amplitude-is-a-shape-invariant">Proposition
+3.2 (the amplitude is a shape invariant)</h3>
+<p>The amplitude <span class="math inline">\(\tilde f\)</span> depends
+only on the <strong>shape</strong> of <span
+class="math inline">\(f\)</span> (its orbit), not on the particular
+parameterization: if <span class="math inline">\(f\)</span> is re-timed
+to <span class="math inline">\(f\circ\beta\)</span> (<span
+class="math inline">\(\beta\in\Gamma\)</span>), its aligned amplitude is
+unchanged, <span class="math inline">\(\widetilde{f\circ\beta} = \tilde
+f\)</span>, while its phase composes, <span
+class="math inline">\(\gamma_{f\circ\beta}^\star =
+\beta^{-1}\circ\gamma_f^\star\)</span>.</p>
+<p><em>Proof.</em> Aligning <span
+class="math inline">\(f\circ\beta\)</span> minimizes <span
+class="math inline">\(\|q_\mu - q_{f\circ\beta}*\gamma\| = \|q_\mu
+- q_f*(\beta\circ\gamma)\|\)</span> (the action composes), so the
+optimal <span class="math inline">\(\gamma\)</span> for <span
+class="math inline">\(f\circ\beta\)</span> is <span
+class="math inline">\(\beta^{-1}\circ\gamma_f^\star\)</span>, giving
+aligned curve <span class="math inline">\((f\circ\beta)
+\circ(\beta^{-1}\circ\gamma_f^\star) = f\circ\gamma_f^\star = \tilde
+f\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the separation achieved).</strong> Proposition 3.2
+is the theorem the whole book has been driving toward. The data <span
+class="math inline">\(\{f_i\}\)</span> split into: - <strong>amplitude
+data</strong> <span class="math inline">\(\{\tilde f_i\}\)</span> — the
+aligned curves, all on the same time frame as <span
+class="math inline">\(\mu\)</span>, carrying <em>shape</em> variation
+(how tall, how sharp the spurt) — and these are <strong>shape
+invariants</strong>, independent of the original timing; - <strong>phase
+data</strong> <span class="math inline">\(\{\gamma_i^\star\}\)</span> —
+the warpings, carrying <em>timing</em> variation (spurt earlier or
+later).</p>
+<p>The amplitude lives in <strong>flat <span
+class="math inline">\(L^2\)</span></strong> (SRVF space, Chapter 16),
+the phase on the <strong>sphere</strong> <span
+class="math inline">\(\mathcal S_+\)</span> (half-densities, Chapters
+13, 15). Two clean geometries for two distinct kinds of variation. For
+the growth curves of the Prologue: after alignment, the mean shows
+<strong>one crisp spurt</strong> (not two blurred bumps), amplitude PCA
+quantifies <em>how big</em> spurts are, and phase PCA quantifies
+<em>when</em> they occur — the scientific questions, now answerable
+separately. This is what “doing statistics on the shapes of curves”
+means, and it is now rigorous and computable.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 5.</strong> Prove Proposition 3.2: re-timing <span
+class="math inline">\(f\mapsto f\circ\beta\)</span> leaves the aligned
+amplitude <span class="math inline">\(\tilde f\)</span> unchanged and
+composes the phase by <span
+class="math inline">\(\beta^{-1}\)</span>.</p>
+<p><strong>Exercise 6.</strong> Show the decomposition is invertible:
+from amplitude <span class="math inline">\(\tilde f\)</span> and phase
+<span class="math inline">\(\gamma_f^\star\)</span> recover <span
+class="math inline">\(f = \tilde
+f\circ(\gamma_f^\star)^{-1}\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="the-geometry-of-the-split-amplitude-flat-phase-spherical">4. The
+geometry of the split: amplitude flat, phase spherical</h2>
+<p>The two pieces inhabit the two geometries the SRVF produced (Chapter
+16).</p>
+<h3 id="the-amplitude-space">The amplitude space</h3>
+<p>The aligned SRVFs <span class="math inline">\(q_{\tilde f_i} =
+q_{f_i}*\gamma_i^\star\)</span> are unconstrained points of <strong>flat
+<span class="math inline">\(L^2\)</span></strong> (their norms <span
+class="math inline">\(\|q_{\tilde f_i}\| = \|q_{f_i}\|\)</span> vary).
+The amplitude distance between two shapes is the post-alignment residual
+<span class="math inline">\(\|q_{\tilde f} - q_{\tilde
+g}\|\)</span>. Statistics here is ordinary Hilbert-space statistics
+(Chapter 16, §3): means, fPCA, regression — all in <span
+class="math inline">\(L^2\)</span>, now on aligned shapes.</p>
+<h3 id="the-phase-space">The phase space</h3>
+<p>The warpings <span class="math inline">\(\gamma_i^\star\)</span> map
+to half-densities <span class="math inline">\(\psi_i =
+\sqrt{(\gamma_i^\star)&#39;}\)</span> on the <strong>unit
+sphere</strong> <span class="math inline">\(\mathcal S_+\)</span>
+(Chapter 13), with the Fisher–Rao phase distance <span
+class="math inline">\(\arccos\langle\psi_i,\psi_j\rangle\)</span>
+(Chapter 15). Statistics here is statistics on a sphere — done in the
+<strong>tangent space at the identity</strong> <span
+class="math inline">\(\psi\equiv1\)</span> (the “north pole”), via the
+inverse exponential map, so that linear methods apply to the
+tangent-space images (Chapter 18). The phase distance from the identity,
+<span class="math inline">\(d_{\mathrm
+{FR}}(\gamma_{\mathrm{id}}, \gamma_i^\star) =
+\arccos\int\sqrt{(\gamma_i^\star)&#39;}\)</span>, measures how much
+re-timing each curve needed.</p>
+<blockquote>
+<p><strong>Reading (one transform, two statistics).</strong> The
+elegance of the elastic framework is that a single object — the SRVF —
+produces both geometries and links them: the amplitude is the SRVF after
+alignment (flat), the phase is the aligning warping’s half-density
+(spherical). Amplitude variation and phase variation, conflated and
+corrupted by the <span class="math inline">\(L^2\)</span> analysis of
+Part II (blurred mean, inflated PCA), are now <strong>disentangled into
+two separate, well-posed analyses</strong>, each in its natural
+geometry. Chapter 18 carries out both.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 7.</strong> Express the “amount of warping” each
+curve needs as the phase cost <span
+class="math inline">\(d_{\mathrm{FR}}(\gamma_{\mathrm{id}},
+\gamma_i^\star) = \arccos\int\sqrt{(\gamma_i
+^\star)&#39;}\)</span>, and explain why it is <span
+class="math inline">\(0\)</span> iff <span
+class="math inline">\(\gamma_i^\star = \gamma_{\mathrm{id}}\)</span> (no
+re-timing needed).</p>
+</blockquote>
+<hr />
+<h2 id="computing-the-alignment-by-dynamic-programming">5. Computing the
+alignment by dynamic programming</h2>
+<p>The optimization <span class="math inline">\(\min_\gamma\|q_f -
+q_g*\gamma\|^2\)</span> is over the infinite-dimensional <span
+class="math inline">\(\overline\Gamma\)</span>, but it has a structure —
+<strong>additivity over the domain</strong> — that makes it a
+shortest-path problem, solvable exactly.</p>
+<h3 id="the-additive-structure">The additive structure</h3>
+<p>Expanding, <span class="math display">\[
+\|q_f - q_g*\gamma\|^2 = \int_0^1 \Big(q_f(t) -
+q_g(\gamma(t))\sqrt{\gamma&#39;(t)}\Big)^2 dt ,
+\]</span> an integral over <span class="math inline">\(t\)</span>. For
+any partition <span class="math inline">\(0 = t_0 &lt; t_1 &lt; \cdots
+&lt; t_N = 1\)</span>, the integral <strong>splits as a sum</strong>
+over subintervals, and on each subinterval the cost depends only on the
+values of <span class="math inline">\(\gamma\)</span> at the endpoints
+(the local segment of the warping). This additivity is exactly the
+structure dynamic programming exploits.</p>
+<h3
+id="algorithm-5.1-dynamic-programming-for-elastic-alignment">Algorithm
+5.1 (dynamic programming for elastic alignment)</h3>
+<p>Discretize the domain of <span class="math inline">\(f\)</span> as
+<span class="math inline">\(\{s_i\}_{i=0}^N\)</span> and of <span
+class="math inline">\(g\)</span> as <span
+class="math inline">\(\{t_j\}_{j=0}^N\)</span>. A warping is a
+<strong>monotone path</strong> on the grid from <span
+class="math inline">\((0,0)\)</span> to <span
+class="math inline">\((N,N)\)</span>; the node <span
+class="math inline">\((i,j)\)</span> means “<span
+class="math inline">\(\gamma\)</span> maps <span
+class="math inline">\(s_i\)</span> to <span
+class="math inline">\(t_j\)</span>.” Define the cumulative cost $E(i,j)
+= $ minimal alignment cost of <span
+class="math inline">\(f|_{[0,s_i]}\)</span> to <span
+class="math inline">\(g|_{[0,t_j]}\)</span>. Then <span
+class="math display">\[
+E(i,j) = \min_{(i&#39;,j&#39;)\,\to\,(i,j)} \Big[\, E(i&#39;,j&#39;) +
+c\big((i&#39;,j&#39;)\to(i,j)\big)\Big],
+\]</span> where the minimum is over allowed predecessor edges (monotone,
+bounded slope) and the <strong>local cost</strong> <span
+class="math inline">\(c\)</span> is the integral of <span
+class="math inline">\((q_f - q_g\circ\gamma_{\mathrm{lin}}\sqrt{\gamma
+&#39;_{\mathrm{lin}}})^2\)</span> over the segment, with <span
+class="math inline">\(\gamma\)</span> linear (constant slope) between
+the nodes. The answer is <span class="math inline">\(d_a(f,g)^2 =
+E(N,N)\)</span>, and back-tracking the optimal predecessors recovers
+<span class="math inline">\(\gamma^\star\)</span>.</p>
+<p><em>Correctness.</em> By additivity, the total cost of any warping
+path is the sum of its edge costs, so the minimal-cost path is found by
+the Bellman recursion; this is the exact global optimum over
+piecewise-linear warpings on the grid. That these grid optima converge
+to the true optimum as the grid refines is a consistency fact we cite
+from the same literature as §2’s Fact. Complexity is <span
+class="math inline">\(O(N^2)\)</span> nodes times a bounded number of
+predecessor edges. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (global optimum, no local minima).</strong> Dynamic
+programming finds the <strong>global</strong> optimal alignment — a
+decisive advantage. Gradient descent directly on the warping <span
+class="math inline">\(\gamma\)</span> (e.g. parameterizing <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span> and moving on the
+sphere) is prone to <strong>local minima</strong>, because the alignment
+objective is non-convex in <span class="math inline">\(\gamma\)</span>.
+The DP formulation sidesteps this entirely: by exploiting additivity
+over the domain, it solves the non-convex problem <em>exactly</em> (to
+grid resolution) in polynomial time. This is why the SRVF + DP
+combination is the standard computational method in elastic FDA — the
+geometry (SRVF) makes the distance invariant, and the algorithm (DP)
+makes the alignment tractable and globally optimal. The same recursion
+underlies dynamic time warping, but here it minimizes a <em>proper
+metric</em> (the amplitude distance), so the result is a registration
+with mathematical meaning, not just a heuristic match.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8.</strong> Show the alignment objective <span
+class="math inline">\(\|q_f - q_g*\gamma\|^2\)</span> is
+<strong>additive</strong> over any partition of <span
+class="math inline">\([0,1]\)</span> — the property that makes dynamic
+programming applicable.</p>
+<p><strong>Exercise 9.</strong> Hand-align a simple pair: <span
+class="math inline">\(f\)</span> a bump centered at <span
+class="math inline">\(\tfrac12\)</span> and <span
+class="math inline">\(g\)</span> the same bump centered at <span
+class="math inline">\(\tfrac12 + \delta\)</span>; describe the optimal
+warping <span class="math inline">\(\gamma^\star\)</span> (it shifts the
+bump back into alignment) and argue <span
+class="math inline">\(d_a(f,g)\)</span> is small (pure phase
+difference).</p>
+<p><strong>Exercise 10.</strong> Explain why DP finds the global optimum
+while gradient descent on <span class="math inline">\(\gamma\)</span>
+may not — relate to the non-convexity of the objective in <span
+class="math inline">\(\gamma\)</span> versus the additivity exploited by
+DP.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-18">6. What we built,
+and the bridge to Chapter 18</h2>
+<p>We made the warping quotient a working theory:</p>
+<ul>
+<li>the <strong>amplitude distance</strong> <span
+class="math inline">\(d_a(f,g) = \inf_\gamma\|q_f -
+q_g*\gamma\|\)</span>, a <strong>genuine metric</strong> on shapes
+(Theorem 1.3), with <strong>no pinching</strong> because the isometric
+action traps orbits on spheres (Theorem 1.2) — Chapter 12’s wish list
+fulfilled;</li>
+<li><strong>existence of the optimal warping</strong> (Theorem 2.1):
+alignment is projection onto a closed orbit, the minimizer is the
+phase;</li>
+<li>the <strong>amplitude/phase decomposition</strong> (Definition 3.1),
+with the amplitude a <strong>shape invariant</strong> (Proposition 3.2)
+— disentangling the two kinds of variation that Part II conflated;</li>
+<li>the <strong>two geometries</strong>: amplitude in flat <span
+class="math inline">\(L^2\)</span>, phase on the sphere <span
+class="math inline">\(\mathcal S_+\)</span> (§4);</li>
+<li>the <strong>dynamic-programming algorithm</strong> computing the
+<strong>global</strong> optimal alignment (§5), tractable and free of
+local minima.</li>
+</ul>
+<p><strong>Now we do statistics.</strong> Chapter 18 carries out
+inference in each geometry. The <strong>elastic (Karcher/Fréchet)
+mean</strong> minimizes <span class="math inline">\(\sum_i d_a(\mu,
+f_i)^2\)</span> — computed by the iterative scheme: align all curves to
+a current template, average the aligned SRVFs in flat <span
+class="math inline">\(L^2\)</span>, invert, repeat — and, unlike the
+cross-sectional mean (Chapter 12), it preserves shape (one crisp spurt).
+<strong>Elastic functional PCA</strong> runs the Karhunen–Loève
+machinery (Chapter 10) on the aligned SRVFs for <strong>amplitude
+components</strong>, and on the tangent-space images of the warpings for
+<strong>phase components</strong> — two separate PCAs, each in its
+proper geometry, together explaining the variability that a single <span
+class="math inline">\(L^2\)</span> PCA could only blur. Chapter 19 then
+lifts everything from scalar functions to <strong>curves and shapes in
+<span class="math inline">\(\mathbb{R}^n\)</span></strong>, where the
+SRVF becomes vector-valued and additional groups (rotation, scaling)
+join the quotient. With the amplitude distance as the ruler and the
+SRVF-plus-DP as the engine, statistics on the shapes of curves is now
+ordinary statistics in disguise — the promise of the Prologue,
+delivered.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> Replacing <span
+class="math inline">\(g\)</span> by <span
+class="math inline">\(g\circ\beta\)</span> replaces <span
+class="math inline">\(q_g\)</span> by <span
+class="math inline">\(q_g*\beta\)</span>, and <span
+class="math inline">\(\inf_\gamma\|q_f - (q_g*\beta)*\gamma\| =
+\inf_\gamma\|q_f - q_g*(\beta\circ\gamma)\|
+= \inf_\eta\|q_f - q_g*\eta\|\)</span> (as <span
+class="math inline">\(\beta\circ\gamma\)</span> ranges over <span
+class="math inline">\(\Gamma\)</span>). Similarly re-timing <span
+class="math inline">\(f\)</span> uses the isometry to move the warping
+(as in symmetry). So <span class="math inline">\(d_a\)</span> depends
+only on the orbits. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span
+class="math inline">\(\|q_g*\gamma\|^2 =
+\int(q_g\circ\gamma)^2\gamma&#39; = \int q_g^2 =
+\|q_g\|^2\)</span> (change of variables), so <span
+class="math inline">\(d_a(0,g) = \inf_\gamma\|q_g*\gamma\| =
+\|q_g\|\)</span>, which is <span class="math inline">\(&gt; 0\)</span>
+for non-constant <span class="math inline">\(g\)</span>. Contrast: in
+<span class="math inline">\(L^2\)</span> on the <em>curves</em>, <span
+class="math inline">\(\inf_\gamma
+\|f\circ\gamma\| = 0\)</span> (Chapter 12, Theorem 4.3) because <span
+class="math inline">\(f\mapsto f\circ\gamma\)</span> is
+<strong>not</strong> an isometry — the norm could be driven to <span
+class="math inline">\(0\)</span>. The SRVF’s isometry is exactly what
+forbids this. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> For near-optimal <span
+class="math inline">\(\gamma_1\)</span> (for <span
+class="math inline">\(f,g\)</span>) and <span
+class="math inline">\(\gamma_2\)</span> (for <span
+class="math inline">\(g,h\)</span>): <span class="math inline">\(\|q_f -
+q_h*(\gamma_2\circ\gamma_1)\| \le \|q_f - q_g*\gamma_1\| +
+\|q_g*\gamma_1 -
+q_h*(\gamma_2\circ\gamma_1)\|\)</span>. The second term <span
+class="math inline">\(= \|(q_g - q_h*\gamma_2)*\gamma_1\| =
+\|q_g - q_h*\gamma_2\|\)</span> <strong>by the isometry</strong> of
+<span class="math inline">\(*\gamma_1\)</span>. So the right side <span
+class="math inline">\(\to
+d_a(f,g) + d_a(g,h)\)</span>, and <span
+class="math inline">\(\inf\)</span> over the composite warping gives
+<span class="math inline">\(d_a(f,h) \le d_a(f,g)
++ d_a(g,h)\)</span>. The isometry was used to collapse the middle term.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> By definition <span
+class="math inline">\(d_a(f,g) = \inf_{\gamma}\|q_f - q_g*\gamma\| =
+\inf_{p\in[q_g]}\|q_f - p\| = \operatorname{dist}(q_f, [q_g])\)</span>,
+the distance from <span class="math inline">\(q_f\)</span> to the orbit.
+By Theorem 2.1 the infimum is attained at <span
+class="math inline">\(\gamma^\star\)</span>, so <span
+class="math inline">\(q_g*
+\gamma^\star\)</span> is the point of the closed orbit <span
+class="math inline">\([q_g]\)</span> nearest <span
+class="math inline">\(q_f\)</span> — the orthogonal- projection picture
+of Chapter 3 onto a closed (non-convex) orbit. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> Aligning <span
+class="math inline">\(f\circ\beta\)</span>: <span
+class="math inline">\(\arg\min_\gamma\|q_\mu - q_{f\circ\beta}*\gamma
+\| = \arg\min_\gamma\|q_\mu - q_f*(\beta\circ\gamma)\|\)</span>.
+Substituting <span class="math inline">\(\eta = \beta
+\circ\gamma\)</span>, the optimal <span
+class="math inline">\(\eta\)</span> is <span
+class="math inline">\(\gamma_f^\star\)</span> (the optimum for <span
+class="math inline">\(f\)</span>), so the optimal <span
+class="math inline">\(\gamma\)</span> for <span
+class="math inline">\(f\circ\beta\)</span> is <span
+class="math inline">\(\beta^{-1}\circ\gamma_f^\star\)</span>. The
+aligned curve is <span
+class="math inline">\((f\circ\beta)\circ(\beta^{-1}\circ\gamma_f^\star)
+= f\circ\gamma_f^\star =
+\tilde f\)</span>, unchanged; the phase composes by <span
+class="math inline">\(\beta^{-1}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> From the definition <span
+class="math inline">\(\tilde f = f\circ\gamma_f^\star\)</span> with
+<span class="math inline">\(\gamma_f
+^\star\in\overline\Gamma\)</span> invertible (generically), compose with
+the inverse: <span class="math inline">\(\tilde f
+\circ(\gamma_f^\star)^{-1} =
+f\circ\gamma_f^\star\circ(\gamma_f^\star)^{-1} = f\)</span>. So the
+amplitude <span class="math inline">\(\tilde f\)</span> and phase <span
+class="math inline">\(\gamma_f^\star\)</span> together reconstruct the
+original <span class="math inline">\(f\)</span> — the decomposition is
+lossless (up to the degenerate case of non-invertible optimal warpings,
+handled by the closure <span
+class="math inline">\(\overline\Gamma\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> The phase cost is the Fisher–Rao
+distance of <span class="math inline">\(\gamma_i^\star\)</span> from the
+identity: <span
+class="math inline">\(d_{\mathrm{FR}}(\gamma_{\mathrm{id}},
+\gamma_i^\star) = \arccos\langle 1,
+\psi_i\rangle = \arccos\int_0^1\sqrt{(\gamma_i^\star)&#39;}\,dt\)</span>
+(Chapter 15, with <span class="math inline">\(\psi_i
+= \sqrt{(\gamma_i^\star)&#39;}\)</span>, <span
+class="math inline">\(\psi_{\mathrm{id}}\equiv1\)</span>). It is <span
+class="math inline">\(0\)</span> iff <span
+class="math inline">\(\langle1,
+\psi_i\rangle = 1 = \|1\|\|\psi_i\|\)</span>, i.e. (Cauchy–Schwarz
+equality) <span class="math inline">\(\psi_i\equiv1\)</span>, i.e. <span
+class="math inline">\(\gamma_i^\star = \gamma_{\mathrm{id}}\)</span> —
+no re-timing needed. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> <span class="math inline">\(\|q_f -
+q_g*\gamma\|^2 = \int_0^1 (q_f - (q_g\circ\gamma)\sqrt{\gamma
+&#39;})^2\,dt = \sum_{k=1}^N \int_{t_{k-1}}^{t_k}(\cdots)^2\,dt\)</span>
+by additivity of the integral over a partition. Each summand depends
+only on <span class="math inline">\(\gamma\)</span> restricted to <span
+class="math inline">\([t_{k-1},t_k]\)</span> (through <span
+class="math inline">\(\gamma\)</span> and <span
+class="math inline">\(\gamma&#39;\)</span> there), so the total cost is
+a sum of local costs — the additive structure DP requires. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> With <span
+class="math inline">\(g\)</span> a copy of <span
+class="math inline">\(f\)</span>’s bump shifted by <span
+class="math inline">\(\delta\)</span>, the optimal warping <span
+class="math inline">\(\gamma^\star\)</span> re-times <span
+class="math inline">\(g\)</span> to slide the bump back to <span
+class="math inline">\(\tfrac12\)</span>, i.e. <span
+class="math inline">\(\gamma^\star
+\approx\)</span> the shift undoing <span
+class="math inline">\(\delta\)</span> (a warping near the identity for
+small <span class="math inline">\(\delta\)</span>). After alignment
+<span class="math inline">\(q_g*\gamma^\star \approx q_f\)</span>, so
+<span class="math inline">\(d_a(f,g) = \|q_f - q_g*\gamma^\star
+\| \approx 0\)</span>: the curves are the <em>same shape</em>, differing
+only in phase, and the amplitude distance correctly reports <span
+class="math inline">\(\approx 0\)</span> (whereas the unregistered <span
+class="math inline">\(L^2\)</span> distance <span
+class="math inline">\(\|f - g\|\)</span> would be large). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> The objective <span
+class="math inline">\(\gamma\mapsto\|q_f - q_g*\gamma\|^2\)</span> is
+<strong>non-convex</strong> in <span
+class="math inline">\(\gamma\)</span> (the orbit is a curved, non-convex
+subset of <span class="math inline">\(L^2\)</span>), so gradient descent
+can stall at a local minimum or saddle. Dynamic programming instead
+exploits <strong>additivity over the domain</strong>: the global optimum
+decomposes into optimal sub-alignments, found by the Bellman recursion,
+which provably returns the global minimum over the (discretized) warping
+paths — no local-minimum trap. Convexity is not needed;
+additive/optimal- substructure is. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="16_srvf_transform.md">Chapter 16: The square-root velocity
+transform</a> · <a href="README.md">README</a> · → <a
+href="18_elastic_statistics.md">Chapter 18: Statistics in the elastic
+framework</a></p>
+</body>
+</html>

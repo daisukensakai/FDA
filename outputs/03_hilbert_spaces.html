@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 3 — Inner Product and Hilbert Spaces</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-3-inner-product-and-hilbert-spaces"
+id="toc-chapter-3-inner-product-and-hilbert-spaces">Chapter 3 — Inner
+Product and Hilbert Spaces</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#inner-products" id="toc-inner-products">1. Inner
+products</a>
+<ul>
+<li><a href="#definition-1.1-inner-product-inner-product-space"
+id="toc-definition-1.1-inner-product-inner-product-space">Definition 1.1
+(inner product, inner product space)</a></li>
+<li><a href="#definition-1.2-the-induced-norm"
+id="toc-definition-1.2-the-induced-norm">Definition 1.2 (the induced
+norm)</a></li>
+<li><a href="#example-1.3-the-running-cast-of-inner-product-spaces"
+id="toc-example-1.3-the-running-cast-of-inner-product-spaces">Example
+1.3 (the running cast of inner product spaces)</a></li>
+</ul></li>
+<li><a href="#cauchyschwarz-and-the-geometry-it-unlocks"
+id="toc-cauchyschwarz-and-the-geometry-it-unlocks">2. Cauchy–Schwarz and
+the geometry it unlocks</a>
+<ul>
+<li><a href="#theorem-2.1-cauchyschwarz-inequality"
+id="toc-theorem-2.1-cauchyschwarz-inequality">Theorem 2.1
+(Cauchy–Schwarz inequality)</a></li>
+<li><a href="#corollary-2.2-the-induced-norm-is-a-norm"
+id="toc-corollary-2.2-the-induced-norm-is-a-norm">Corollary 2.2 (the
+induced norm is a norm)</a></li>
+<li><a href="#definition-2.3-angle-orthogonality-orthonormal-sets"
+id="toc-definition-2.3-angle-orthogonality-orthonormal-sets">Definition
+2.3 (angle, orthogonality, orthonormal sets)</a></li>
+<li><a href="#proposition-2.4-pythagoras"
+id="toc-proposition-2.4-pythagoras">Proposition 2.4
+(Pythagoras)</a></li>
+<li><a href="#theorem-2.5-parallelogram-law-and-polarization"
+id="toc-theorem-2.5-parallelogram-law-and-polarization">Theorem 2.5
+(parallelogram law and polarization)</a></li>
+<li><a href="#proposition-2.6-joint-continuity-of-the-inner-product"
+id="toc-proposition-2.6-joint-continuity-of-the-inner-product">Proposition
+2.6 (joint continuity of the inner product)</a></li>
+</ul></li>
+<li><a href="#hilbert-spaces" id="toc-hilbert-spaces">3. Hilbert
+spaces</a>
+<ul>
+<li><a href="#definition-3.1-hilbert-space"
+id="toc-definition-3.1-hilbert-space">Definition 3.1 (Hilbert
+space)</a></li>
+<li><a href="#example-3.2-the-protagonists"
+id="toc-example-3.2-the-protagonists">Example 3.2 (the
+protagonists)</a></li>
+<li><a
+href="#assumption-3.3-a-working-interface-for-l2ab-discharged-in-chapter-5"
+id="toc-assumption-3.3-a-working-interface-for-l2ab-discharged-in-chapter-5">Assumption
+3.3 (a working interface for <span
+class="math inline">\(L^2[a,b]\)</span>, discharged in Chapter
+5)</a></li>
+</ul></li>
+<li><a href="#the-projection-theorem" id="toc-the-projection-theorem">4.
+The projection theorem</a>
+<ul>
+<li><a href="#theorem-4.1-nearest-point-in-a-closed-convex-set"
+id="toc-theorem-4.1-nearest-point-in-a-closed-convex-set">Theorem 4.1
+(nearest point in a closed convex set)</a></li>
+<li><a href="#corollary-4.2-variational-characterization"
+id="toc-corollary-4.2-variational-characterization">Corollary 4.2
+(variational characterization)</a></li>
+<li><a href="#theorem-4.3-orthogonal-projection-onto-a-closed-subspace"
+id="toc-theorem-4.3-orthogonal-projection-onto-a-closed-subspace">Theorem
+4.3 (orthogonal projection onto a closed subspace)</a></li>
+<li><a href="#theorem-4.4-properties-of-the-projection"
+id="toc-theorem-4.4-properties-of-the-projection">Theorem 4.4
+(properties of the projection)</a></li>
+</ul></li>
+<li><a
+href="#orthogonal-complements-and-the-decomposition-h-m-oplus-mperp"
+id="toc-orthogonal-complements-and-the-decomposition-h-m-oplus-mperp">5.
+Orthogonal complements and the decomposition <span
+class="math inline">\(H = M \oplus M^\perp\)</span></a>
+<ul>
+<li><a href="#definition-5.1-orthogonal-complement"
+id="toc-definition-5.1-orthogonal-complement">Definition 5.1 (orthogonal
+complement)</a></li>
+<li><a href="#proposition-5.2-sperp-is-always-a-closed-subspace"
+id="toc-proposition-5.2-sperp-is-always-a-closed-subspace">Proposition
+5.2 (<span class="math inline">\(S^\perp\)</span> is always a closed
+subspace)</a></li>
+<li><a href="#theorem-5.3-orthogonal-decomposition"
+id="toc-theorem-5.3-orthogonal-decomposition">Theorem 5.3 (orthogonal
+decomposition)</a></li>
+<li><a href="#corollary-5.4-a-density-test-we-will-need"
+id="toc-corollary-5.4-a-density-test-we-will-need">Corollary 5.4 (a
+density test we will need)</a></li>
+<li><a href="#example-5.5-the-mean-is-a-projection"
+id="toc-example-5.5-the-mean-is-a-projection">Example 5.5 (the mean is a
+projection)</a></li>
+<li><a
+href="#example-5.6-best-polynomial-approximation-exists-and-is-unique"
+id="toc-example-5.6-best-polynomial-approximation-exists-and-is-unique">Example
+5.6 (best polynomial approximation exists and is unique)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-4"
+id="toc-what-we-built-and-the-bridge-to-chapter-4">6. What we built, and
+the bridge to Chapter 4</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-3-inner-product-and-hilbert-spaces">Chapter 3 — Inner
+Product and Hilbert Spaces</h1>
+<p><em>A norm measures length; it cannot measure angle. Yet every
+central operation of statistics — projecting data onto a model, removing
+the mean, decorrelating coordinates, extracting principal components —
+is the geometry of <strong>perpendicularity</strong>. This chapter takes
+the inner product as the primitive object, recovers angle and
+orthogonality, and proves the one theorem that gives functional data
+analysis its spine: in a complete inner product space, every closed
+convex set has a unique nearest point. Completeness and convexity
+together buy back exactly what Riesz’s theorem took away in Chapter 2 —
+and projection returns.</em></p>
+<p><strong>Prerequisites.</strong> <a href="01_metric_spaces.md">Chapter
+1</a> (completeness, closed sets, continuity, and the complex-scalar
+facts of §8 there — conjugate and modulus arithmetic), <a
+href="02_normed_banach.md">Chapter 2</a> (norms, the parallelogram law,
+Banach spaces, the loss of compactness in infinite dimensions).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong>
+<strong>Cauchy–Schwarz</strong> (Theorem 2.1) turns the inner product
+into a norm and gives us angles. The <strong>parallelogram law</strong>
+(Theorem 2.5) is the algebraic fingerprint of an inner product — and it
+is the engine of the <strong>projection theorem</strong> (Theorem 4.1),
+which is the whole point: it makes a distance-minimizing sequence
+<em>Cauchy</em>, so completeness can deliver the minimizer that
+compactness no longer can. From projection flows the orthogonal
+decomposition <span class="math inline">\(H = M \oplus M^\perp\)</span>
+(Theorem 5.3) and, in the next chapters, Fourier expansion, the Riesz
+representation theorem, and functional PCA.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>In <span class="math inline">\(\mathbb{R}^n\)</span> the dot product
+<span class="math inline">\(x \cdot y = \sum_i x_i y_i\)</span> does
+three jobs at once: it gives length (<span class="math inline">\(\|x\|^2
+= x\cdot x\)</span>), it gives angle (<span class="math inline">\(x\cdot
+y = \|x\|
+\|y\|\cos\theta\)</span>), and through “<span class="math inline">\(x
+\cdot y = 0\)</span> means perpendicular” it gives the projections
+behind least squares and PCA. We abstract exactly this structure to
+function spaces. The single new theorem we must earn — because infinite
+dimensions withhold it — is the existence of a <em>closest point</em>.
+In <span class="math inline">\(\mathbb{R}^n\)</span> it came free from
+compactness (a minimizing sequence has a convergent subsequence).
+Chapter 2 showed that route is closed in infinite dimensions. The inner
+product reopens it by a different door: the parallelogram law forces
+minimizing sequences to be Cauchy, and completeness finishes the job.
+That is the chapter in one breath.</p>
+<p>Throughout, <span class="math inline">\(\mathbb{F}\)</span> is <span
+class="math inline">\(\mathbb{R}\)</span> or <span
+class="math inline">\(\mathbb{C}\)</span>, and <span
+class="math inline">\(\overline{\lambda}\)</span> is the complex
+conjugate, whose arithmetic is Prop. 8.1 of Ch. 1 (in the real case,
+<span class="math inline">\(\overline{\lambda}=\lambda\)</span> and
+every conjugate below may be ignored).</p>
+<hr />
+<h2 id="inner-products">1. Inner products</h2>
+<h3 id="definition-1.1-inner-product-inner-product-space">Definition 1.1
+(inner product, inner product space)</h3>
+<p>An <strong>inner product</strong> on a vector space <span
+class="math inline">\(X\)</span> over <span
+class="math inline">\(\mathbb{F}\)</span> is a map <span
+class="math inline">\(\langle\cdot,\cdot\rangle : X \times X \to
+\mathbb{F}\)</span> such that for all <span class="math inline">\(x,y,z
+\in X\)</span> and <span class="math inline">\(\lambda \in
+\mathbb{F}\)</span>:</p>
+<ul>
+<li><strong>(I1) Conjugate symmetry:</strong> <span
+class="math inline">\(\langle x, y\rangle = \overline{\langle y,
+x\rangle}\)</span>;</li>
+<li><strong>(I2) Linearity in the first slot:</strong> <span
+class="math inline">\(\langle \lambda x + z,\, y\rangle =
+\lambda\langle x,y\rangle + \langle z,y\rangle\)</span>;</li>
+<li><strong>(I3) Positive definiteness:</strong> <span
+class="math inline">\(\langle x,x\rangle \ge 0\)</span>, with equality
+iff <span class="math inline">\(x = 0\)</span>.</li>
+</ul>
+<p>The pair <span class="math inline">\((X,
+\langle\cdot,\cdot\rangle)\)</span> is an <strong>inner product
+space</strong> (or <em>pre-Hilbert space</em>). By (I1) the quantity
+<span class="math inline">\(\langle x,x\rangle\)</span> is real, so (I3)
+makes sense. From (I1)–(I2) the second slot is
+<strong>conjugate-linear</strong>: <span class="math inline">\(\langle
+x,\, \lambda y + z\rangle = \overline{\lambda}\langle x,y\rangle +
+\langle x,z\rangle\)</span> (Exercise 1).</p>
+<h3 id="definition-1.2-the-induced-norm">Definition 1.2 (the induced
+norm)</h3>
+<p>On an inner product space set <span class="math inline">\(\|x\| :=
+\sqrt{\langle x,x\rangle}\)</span>, well defined by (I3). We prove in §2
+that this is a norm; until then it is just a notation.</p>
+<blockquote>
+<p><strong>Reading.</strong> <span class="math inline">\(\langle
+x,y\rangle\)</span> measures <em>how much <span
+class="math inline">\(x\)</span> and <span
+class="math inline">\(y\)</span> point the same way</em>. The real part
+is a signed overlap; its sign distinguishes “aligned” from “opposed,”
+and its vanishing will mean “unrelated” — the geometric content of
+<em>uncorrelated</em> in statistics. Everything in this chapter is the
+working-out of that one intuition.</p>
+</blockquote>
+<h3 id="example-1.3-the-running-cast-of-inner-product-spaces">Example
+1.3 (the running cast of inner product spaces)</h3>
+<ol type="1">
+<li><strong><span class="math inline">\(\mathbb{F}^n\)</span>:</strong>
+<span class="math inline">\(\langle x,y\rangle = \sum_{i=1}^n x_i
+\overline{y_i}\)</span>, the (Hermitian) dot product; <span
+class="math inline">\(\|x\| = \|x\|_2\)</span> of Chapter 2. Our
+finite-dimensional anchor.</li>
+<li><strong><span class="math inline">\(\ell^2\)</span>:</strong> <span
+class="math inline">\(\langle x,y\rangle = \sum_{k=1}^\infty x_k
+\overline{y_k}\)</span>. The series converges absolutely by
+Cauchy–Schwarz/Hölder (<span
+class="math inline">\(\sum|x_k\overline{y_k}|
+\le \|x\|_2\|y\|_2\)</span>), so the inner product is well defined
+(Exercise 2), and it satisfies the inner-product axioms (Exercise 3).
+Its norm is the <span class="math inline">\(\ell^2\)</span> norm; <span
+class="math inline">\(\ell^2\)</span> is complete (Theorem 5.2 of Ch.
+2).</li>
+<li><strong><span class="math inline">\(C[a,b]\)</span> with the <span
+class="math inline">\(L^2\)</span> inner product:</strong> <span
+class="math display">\[
+\langle f,g\rangle = \int_a^b f(t)\,\overline{g(t)}\,dt , \qquad
+\|f\| = \Big(\int_a^b |f|^2\Big)^{1/2} = \|f\|_2 .
+\]</span> Positive definiteness uses continuity exactly as in Example
+1.9 of Chapter 1. This space is an inner product space but, by Theorem
+5.3 of Chapter 2, <strong>not complete</strong> — a pre-Hilbert space
+with holes.</li>
+<li><strong><span class="math inline">\(L^2[a,b]\)</span>:</strong> the
+completion of (3) — our central protagonist — formally constructed in
+Chapter 5 (Definition 5.2 of Ch. 5), where it is proved complete
+(Riesz–Fischer, Theorem 6.1 of Ch. 5) and identified as the completion
+of <span class="math inline">\(C[a,b]\)</span> (Corollary 7.2 of Ch. 5).
+A <em>complete</em> inner product space; the exact properties we assume
+of it before Chapter 5 are itemized in Assumption 3.3.</li>
+<li><strong>Weighted versions:</strong> <span
+class="math inline">\(\langle f,g\rangle_w = \int_a^b
+f\overline{g}\,w\)</span>, for a fixed continuous weight <span
+class="math inline">\(w &gt; 0\)</span>, is another inner product
+(Exercise 4), encoding “some regions of the domain matter more.” <span
+class="math inline">\(\square\)</span></li>
+</ol>
+<blockquote>
+<p><strong>Exercise 1 (*necessary).</strong> Prove the second slot is
+conjugate-linear, as claimed in Definition 1.1: <span
+class="math display">\[
+\langle x,\, \lambda y + z\rangle = \overline{\lambda}\langle x,y\rangle
++ \langle x,z\rangle .
+\]</span></p>
+<p><strong>Exercise 2 (*necessary).</strong> Show the <span
+class="math inline">\(\ell^2\)</span> inner product <span
+class="math inline">\(\sum_k x_k\overline{y_k}\)</span> converges
+absolutely for <span class="math inline">\(x,y \in \ell^2\)</span>, so
+that it is well defined.</p>
+<p><strong>Exercise 3 (*necessary).</strong> Show the <span
+class="math inline">\(\ell^2\)</span> inner product of Example 1.3(2)
+obeys conjugate symmetry (I1) and linearity in the first slot (I2).</p>
+<p><strong>Exercise 4 (*necessary).</strong> Verify that <span
+class="math inline">\(\langle f,g\rangle_w = \int_a^b f\overline
+g\,w\)</span> is an inner product on <span
+class="math inline">\(C[a,b]\)</span> when <span
+class="math inline">\(w\)</span> is continuous and strictly
+positive.</p>
+</blockquote>
+<hr />
+<h2 id="cauchyschwarz-and-the-geometry-it-unlocks">2. Cauchy–Schwarz and
+the geometry it unlocks</h2>
+<h3 id="theorem-2.1-cauchyschwarz-inequality">Theorem 2.1
+(Cauchy–Schwarz inequality)</h3>
+<p>For all <span class="math inline">\(x, y\)</span> in an inner product
+space, <span class="math display">\[
+|\langle x, y\rangle| \le \|x\|\,\|y\|,
+\]</span> with equality <strong>iff</strong> <span
+class="math inline">\(x, y\)</span> are linearly dependent.</p>
+<p><em>Proof.</em> If <span class="math inline">\(y = 0\)</span>, both
+sides are <span class="math inline">\(0\)</span>. Otherwise put <span
+class="math inline">\(\lambda =
+\langle x,y\rangle / \|y\|^2\)</span>. By (I3), <span
+class="math display">\[
+0 \le \langle x - \lambda y,\, x - \lambda y\rangle
+= \|x\|^2 - \overline{\lambda}\langle x,y\rangle -
+\lambda\overline{\langle x,y\rangle}
++ |\lambda|^2 \|y\|^2 .
+\]</span> Each of the middle terms equals <span
+class="math inline">\(|\langle x,y\rangle|^2/\|y\|^2\)</span>, and the
+last equals the same; collecting, <span class="math display">\[
+0 \le \|x\|^2 - \frac{|\langle x,y\rangle|^2}{\|y\|^2}.
+\]</span> Rearranging gives <span class="math inline">\(|\langle
+x,y\rangle|^2 \le \|x\|^2\|y\|^2\)</span>. Equality forces <span
+class="math inline">\(\langle x-\lambda y, x-\lambda y\rangle =
+0\)</span>, hence <span class="math inline">\(x = \lambda y\)</span> by
+(I3): <span class="math inline">\(x\)</span> and <span
+class="math inline">\(y\)</span> are dependent (and conversely
+dependence gives equality directly). <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-2.2-the-induced-norm-is-a-norm">Corollary 2.2 (the
+induced norm is a norm)</h3>
+<p><span class="math inline">\(\|x\| = \sqrt{\langle
+x,x\rangle}\)</span> is a norm; hence every inner product space is a
+normed space, and (Chapter 2) a metric space.</p>
+<p><em>Proof.</em> (N1)–(N3) are immediate from (I2)–(I3). For (N4),
+<span class="math display">\[
+\|x+y\|^2 = \|x\|^2 + 2\,\mathrm{Re}\langle x,y\rangle + \|y\|^2
+\le \|x\|^2 + 2|\langle x,y\rangle| + \|y\|^2
+\le \|x\|^2 + 2\|x\|\|y\| + \|y\|^2 = (\|x\|+\|y\|)^2,
+\]</span> using <span class="math inline">\(\mathrm{Re}\,\lambda \le
+|\lambda|\)</span> (Prop. 8.1 of Ch. 1) in the first step and
+Cauchy–Schwarz in the last; take square roots. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>The inner product now delivers the full vocabulary of Euclidean
+geometry.</p>
+<h3 id="definition-2.3-angle-orthogonality-orthonormal-sets">Definition
+2.3 (angle, orthogonality, orthonormal sets)</h3>
+<p>For nonzero <span class="math inline">\(x,y\)</span> in a
+<em>real</em> inner product space, Cauchy–Schwarz (Theorem 2.1) gives
+<span class="math inline">\(|\langle x,y\rangle| \le
+\|x\|\,\|y\|\)</span>, so <span class="math inline">\(\langle
+x,y\rangle/(\|x\|\|y\|)
+\in [-1,1]\)</span>. The <strong>angle</strong> between them is <span
+class="math display">\[
+\theta := \arccos\!\left(\frac{\langle x,y\rangle}{\|x\|\,\|y\|}\right)
+\in [0,\pi],
+\]</span> where <span class="math inline">\(\arccos : [-1,1] \to
+[0,\pi]\)</span> is the inverse of <span
+class="math inline">\(\cos|_{[0,\pi]}\)</span> — a standard fact from a
+real-analysis course, in which the trigonometric functions and their
+inverses are constructed analytically. In any inner product space, <span
+class="math inline">\(x\)</span> and <span
+class="math inline">\(y\)</span> are <strong>orthogonal</strong>,
+written <span class="math inline">\(x \perp y\)</span>, if <span
+class="math inline">\(\langle x,y\rangle = 0\)</span> (for real spaces,
+exactly <span class="math inline">\(\theta = \pi/2\)</span>). More
+generally, <span class="math inline">\(x\)</span> is <strong>orthogonal
+to a subset</strong> <span class="math inline">\(S \subseteq H\)</span>,
+written <span class="math inline">\(x \perp S\)</span>, if <span
+class="math inline">\(x \perp s\)</span> for every <span
+class="math inline">\(s \in S\)</span>. A family <span
+class="math inline">\(\{e_i\}\)</span> is <strong>orthogonal</strong> if
+its members are pairwise orthogonal, and <strong>orthonormal</strong> if
+additionally <span class="math inline">\(\|e_i\| = 1\)</span> for all
+<span class="math inline">\(i\)</span> (so <span
+class="math inline">\(\langle e_i, e_j\rangle =
+\delta_{ij}\)</span>).</p>
+<h3 id="proposition-2.4-pythagoras">Proposition 2.4 (Pythagoras)</h3>
+<p>If <span class="math inline">\(x \perp y\)</span> then <span
+class="math inline">\(\|x + y\|^2 = \|x\|^2 + \|y\|^2\)</span>. More
+generally, if <span class="math inline">\(x_1,\dots,x_n\)</span> are
+pairwise orthogonal, <span class="math inline">\(\big\|\sum_{i}
+x_i\big\|^2 = \sum_i
+\|x_i\|^2\)</span>.</p>
+<p><em>Proof.</em> Expand <span class="math inline">\(\|x+y\|^2 =
+\|x\|^2 + 2\,\mathrm{Re}\langle x,y\rangle + \|y\|^2\)</span>;
+orthogonality kills the middle term. The general case expands <span
+class="math inline">\(\langle \sum_i x_i,
+\sum_j x_j\rangle = \sum_{i,j}\langle x_i,x_j\rangle\)</span> and drops
+the off-diagonal terms. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-2.5-parallelogram-law-and-polarization">Theorem 2.5
+(parallelogram law and polarization)</h3>
+<p>In any inner product space, for all <span
+class="math inline">\(x,y\)</span>: <span class="math display">\[
+\|x+y\|^2 + \|x-y\|^2 = 2\|x\|^2 + 2\|y\|^2 \tag{parallelogram}
+\]</span> and the inner product is recovered from the norm by
+<strong>polarization</strong>: <span class="math display">\[
+\langle x,y\rangle = \tfrac14\big(\|x+y\|^2 - \|x-y\|^2\big)
+\quad(\mathbb{F}=\mathbb{R}),
+\qquad
+\langle x,y\rangle = \tfrac14\sum_{k=0}^{3} i^{k}\,\|x + i^{k} y\|^2
+\quad(\mathbb{F}=\mathbb{C}).
+\]</span></p>
+<p><em>Proof.</em> Add the expansions of <span
+class="math inline">\(\|x\pm y\|^2 = \|x\|^2 \pm 2\,\mathrm{Re}\langle
+x,y\rangle + \|y\|^2\)</span> to get the parallelogram law; subtract
+them to get <span class="math inline">\(\mathrm{Re}\langle x,y\rangle =
+\tfrac14(\|x+y\|^2 - \|x-y\|^2)\)</span>, which is the real polarization
+identity. The complex formula follows by applying the real one to real
+and imaginary parts (Exercise 5). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the converse, completing Chapter 2 §8).</strong>
+Chapter 2 showed the parallelogram law is <em>necessary</em> for a norm
+to come from an inner product. Polarization shows how to
+<em>recover</em> the inner product when it holds, and the
+<strong>Jordan–von Neumann theorem</strong> states the converse in full:
+a norm satisfies the parallelogram law <strong>iff</strong> it comes
+from an inner product (the polarization formula then <em>is</em> that
+inner product; the only real work is checking additivity <span
+class="math inline">\(\langle x+x&#39;, y\rangle = \langle x,y\rangle +
+\langle x&#39;,y\rangle\)</span>, a continuity argument). Thus
+“inner-product norm” <span class="math inline">\(=\)</span>
+“parallelogram norm” exactly. Combined with Proposition 8.2 of Chapter
+2, the upshot is decisive: among all <span
+class="math inline">\(L^p\)</span> and <span
+class="math inline">\(\ell^p\)</span> spaces, <strong>only <span
+class="math inline">\(p=2\)</span> is a Hilbert space.</strong> This is
+why <span class="math inline">\(L^2\)</span> and <span
+class="math inline">\(\ell^2\)</span> are the protagonists of functional
+data analysis.</p>
+</blockquote>
+<h3
+id="proposition-2.6-joint-continuity-of-the-inner-product">Proposition
+2.6 (joint continuity of the inner product)</h3>
+<p>If <span class="math inline">\(x_n \to x\)</span> and <span
+class="math inline">\(y_n \to y\)</span> (in norm), then <span
+class="math inline">\(\langle x_n, y_n\rangle \to
+\langle x,y\rangle\)</span>.</p>
+<p><em>Proof.</em> Add and subtract, then use Cauchy–Schwarz and
+boundedness of convergent sequences (<span class="math inline">\(\|y_n\|
+\le \|y\| + \|y_n - y\|\)</span>, the reverse triangle inequality of Ch.
+2, Proposition 1.2): <span class="math display">\[
+|\langle x_n,y_n\rangle - \langle x,y\rangle|
+\le |\langle x_n - x, y_n\rangle| + |\langle x, y_n - y\rangle|
+\le \|x_n - x\|\,\|y_n\| + \|x\|\,\|y_n - y\| \to 0. \qquad\blacksquare
+\]</span></p>
+<blockquote>
+<p><strong>Reading (why continuity matters).</strong> Proposition 2.6
+lets us pass limits through inner products — for instance, <span
+class="math inline">\(\langle \sum_k x_k, y\rangle = \sum_k \langle
+x_k, y\rangle\)</span> for convergent series. Every interchange of “sum”
+and “inner product” in the Fourier theory of Chapter 4 is licensed by
+this one fact.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 5 (*necessary).</strong> Derive the complex
+polarization identity from the real one by replacing <span
+class="math inline">\(y\)</span> with <span
+class="math inline">\(iy\)</span> and tracking real and imaginary
+parts.</p>
+<p><strong>Exercise 6.</strong> Show that pairwise orthogonal
+<em>nonzero</em> vectors are linearly independent. (Hint: pair a
+vanishing combination with each <span
+class="math inline">\(e_j\)</span>.)</p>
+</blockquote>
+<hr />
+<h2 id="hilbert-spaces">3. Hilbert spaces</h2>
+<h3 id="definition-3.1-hilbert-space">Definition 3.1 (Hilbert
+space)</h3>
+<p>A <strong>Hilbert space</strong> is a complete inner product space —
+an inner product space that is a Banach space under its induced
+norm.</p>
+<h3 id="example-3.2-the-protagonists">Example 3.2 (the
+protagonists)</h3>
+<ul>
+<li><span class="math inline">\(\mathbb{F}^n\)</span> (dot product),
+<span class="math inline">\(\ell^2\)</span> (Theorem 5.2 of Ch. 2):
+Hilbert.</li>
+<li><span class="math inline">\(L^2[a,b]\)</span>: Hilbert — the
+completion of <span class="math inline">\(C[a,b]\)</span> under <span
+class="math inline">\(\|\cdot\|_2\)</span>, our canonical
+infinite-dimensional Hilbert space. We take it on credit here; the
+construction is Chapter 5’s, and the exact properties we assume until
+then are collected as the working interface of Assumption 3.3.</li>
+<li><span class="math inline">\(C[a,b]\)</span> with <span
+class="math inline">\(\langle f,g\rangle = \int f\overline g\)</span>:
+an inner product space that is <strong>not</strong> complete (Theorem
+5.3 of Ch. 2) — <em>pre-Hilbert</em>. The distinction is not pedantic:
+the projection theorem below <strong>requires</strong> completeness, and
+indeed can fail on <span class="math inline">\(C[a,b]\)</span> (Exercise
+7). <span class="math inline">\(\square\)</span></li>
+</ul>
+<h3
+id="assumption-3.3-a-working-interface-for-l2ab-discharged-in-chapter-5">Assumption
+3.3 (a working interface for <span
+class="math inline">\(L^2[a,b]\)</span>, discharged in Chapter 5)</h3>
+<p>Fix real numbers <span class="math inline">\(a &lt; b\)</span> and a
+scalar field <span class="math inline">\(\mathbb{F} \in \{\mathbb{R},
+\mathbb{C}\}\)</span>. Chapter 5 constructs <span
+class="math inline">\(L^2[a,b]\)</span> and proves properties (L1)–(L4);
+until then we assume <span class="math inline">\(L^2[a,b]\)</span>
+exists and satisfies them, and we use the integral symbol <span
+class="math inline">\(\int_a^b(\cdot)\,dt\)</span> — a map to <span
+class="math inline">\(\mathbb{F}\)</span> — only as fixed by
+(L3)–(L4).</p>
+<ul>
+<li><strong>(L1) It is a Hilbert space.</strong> <span
+class="math inline">\(L^2[a,b]\)</span> is a Hilbert space (Definition
+3.1) over <span class="math inline">\(\mathbb{F}\)</span>: a complete
+inner product space, with inner product written <span
+class="math inline">\(\langle f,
+g\rangle\)</span> and induced norm <span class="math inline">\(\|f\|_2 =
+\langle f,f\rangle^{1/2}\)</span>. <em>(Chapter 5: completeness is
+Riesz–Fischer, Theorem 6.1.)</em></li>
+<li><strong>(L2) Continuous functions embed densely.</strong> There is a
+linear, norm-preserving (hence injective) map <span
+class="math inline">\(C[a,b] \hookrightarrow L^2[a,b]\)</span> with
+dense image, through which we regard <span
+class="math inline">\(C[a,b]\)</span> as a subspace of <span
+class="math inline">\(L^2[a,b]\)</span>; the inverse on this image sends
+an element back to the continuous function it represents — its
+<strong>pullback</strong>. In particular every constant function and
+every polynomial lies in <span class="math inline">\(L^2[a,b]\)</span>.
+<em>(Chapter 5: Corollary 7.2.)</em></li>
+<li><strong>(L3) The inner product is the integral.</strong> For <span
+class="math inline">\(f, g \in C[a,b]\)</span>, <span
+class="math display">\[
+\langle f, g\rangle = \int_a^b f(t)\,\overline{g(t)}\,dt ,
+\]</span> the ordinary integral of the continuous function <span
+class="math inline">\(f\overline g\)</span>. For general <span
+class="math inline">\(f, g
+\in L^2[a,b]\)</span> we <strong>define</strong> <span
+class="math inline">\(\int_a^b f\,\overline{g}\,dt := \langle f,
+g\rangle\)</span>; by (L2) and continuity of the inner product
+(Proposition 2.6) this is the unique continuous extension of the
+previous line from <span class="math inline">\(C[a,b]\)</span> to all of
+<span class="math inline">\(L^2[a,b]\)</span>.</li>
+<li><strong>(L4) Integral calculus.</strong> The map <span
+class="math inline">\(\int_a^b(\cdot)\,dt\)</span> is <span
+class="math inline">\(\mathbb{F}\)</span>-linear and normalized (<span
+class="math inline">\(\int_a^b 1\,dt = b - a\)</span>). Moreover,
+<strong>whenever an integrand is Riemann integrable, the map returns the
+ordinary Riemann integral</strong>. Precisely: if <span
+class="math inline">\(h \in
+L^2[a,b]\)</span> is the image under the embedding (L2) of a
+Riemann-integrable function <span class="math inline">\([a,b] \to
+\mathbb{F}\)</span> — every continuous function qualifies, and
+injectivity of the embedding makes the representative unique — then
+<span class="math inline">\(\int_a^b h\,dt\)</span> equals the usual
+Riemann integral <span class="math inline">\(\int_a^b h(t)\,dt\)</span>.
+With Cauchy–Schwarz (Theorem 2.1), <span
+class="math inline">\(\big|\int_a^b f\,\overline g\,dt\big| = |\langle
+f, g\rangle| \le \|f\|_2\,\|g\|_2
+&lt; \infty\)</span>, so every pairing is finite.</li>
+</ul>
+<p>These are the <strong>only</strong> properties of <span
+class="math inline">\(L^2[a,b]\)</span> and of the integral used
+anywhere before Chapter 5, and Chapter 5 (Definition 5.2 onward)
+establishes every one of them — so nothing is assumed here that is not
+later earned. Chapters 1–2 use even less: there the integral acts only
+on continuous functions, where by (L3)–(L4) it is the ordinary Riemann
+integral. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>In practice.</strong> When a statistician says “the data live
+in <span class="math inline">\(L^2\)</span>,” the word doing the work is
+the <em>completeness</em>: it guarantees that limits of approximations —
+Fourier truncations, smoothing-spline fits, sample means of random
+functions — actually exist as functions in the space. Pre-Hilbert spaces
+like <span class="math inline">\(C[a,b]\)</span> are too small to
+contain their own limits, which is why the theory is built on <span
+class="math inline">\(L^2\)</span>, not on continuous functions
+alone.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 7 (*necessary).</strong> Explain why the projection
+theorem (Theorem 4.1, below) can fail on the pre-Hilbert space <span
+class="math inline">\((C[0,1], \|\cdot\|_2)\)</span> — i.e. which step
+of its proof needs completeness.</p>
+</blockquote>
+<hr />
+<h2 id="the-projection-theorem">4. The projection theorem</h2>
+<p>Here is the theorem that makes everything else possible. Let <span
+class="math inline">\(X\)</span> be a vector space over <span
+class="math inline">\(\mathbb{F}\)</span> (so <span
+class="math inline">\(\mathbb{R}\)</span> or <span
+class="math inline">\(\mathbb{C}\)</span>). A set <span
+class="math inline">\(C \subseteq X\)</span> is <strong>convex</strong>
+if it contains the segment between any two of its points: <span
+class="math inline">\(c, c&#39; \in C\)</span> and <span
+class="math inline">\(t \in [0,1]\)</span> (real) imply <span
+class="math inline">\((1-t)c + t c&#39; \in C\)</span>. Even when the
+ambient space is complex, the convex combinations use real
+coefficients.</p>
+<h3 id="theorem-4.1-nearest-point-in-a-closed-convex-set">Theorem 4.1
+(nearest point in a closed convex set)</h3>
+<p>Let <span class="math inline">\(H\)</span> be a Hilbert space and
+<span class="math inline">\(C \subseteq H\)</span> a nonempty
+<strong>closed convex</strong> set. For every <span
+class="math inline">\(x \in H\)</span> there is a
+<strong>unique</strong> point <span class="math inline">\(p \in
+C\)</span> minimizing the distance to <span
+class="math inline">\(x\)</span>: <span class="math display">\[
+\|x - p\| = \min_{c \in C} \|x - c\| =: d .
+\]</span></p>
+<p><em>Proof.</em> Let <span class="math inline">\(d = \inf_{c\in C}\|x
+- c\| \ge 0\)</span> and pick a <strong>minimizing sequence</strong>
+<span class="math inline">\(c_n \in C\)</span> with <span
+class="math inline">\(\|x - c_n\| \to d\)</span>. The whole proof is to
+show <span class="math inline">\((c_n)\)</span> is Cauchy. Apply the
+parallelogram law (Theorem 2.5) to the vectors <span
+class="math inline">\(x - c_n\)</span> and <span class="math inline">\(x
+- c_m\)</span>: <span class="math display">\[
+\|c_m - c_n\|^2 + \|2x - (c_n + c_m)\|^2 = 2\|x - c_n\|^2 + 2\|x -
+c_m\|^2 .
+\]</span> The middle term is <span class="math inline">\(\big\|2x -
+(c_n+c_m)\big\|^2 = 4\big\|x - \tfrac{c_n+c_m}{2}
+\big\|^2\)</span>, and <strong>by convexity</strong> <span
+class="math inline">\(\tfrac{c_n+c_m}{2} \in C\)</span>, so <span
+class="math inline">\(\big\|x -
+\tfrac{c_n+c_m}{2}\big\| \ge d\)</span>. Therefore <span
+class="math display">\[
+\|c_m - c_n\|^2 = 2\|x - c_n\|^2 + 2\|x - c_m\|^2 - 4\Big\|x -
+\tfrac{c_n+c_m}{2}\Big\|^2
+\le 2\|x-c_n\|^2 + 2\|x-c_m\|^2 - 4d^2 .
+\]</span> As <span class="math inline">\(m,n \to \infty\)</span> the
+right side tends to <span class="math inline">\(2d^2 + 2d^2 - 4d^2 =
+0\)</span>, so <span class="math inline">\((c_n)\)</span> is Cauchy. By
+<strong>completeness</strong> of <span class="math inline">\(H\)</span>,
+<span class="math inline">\(c_n \to p\)</span> for some <span
+class="math inline">\(p \in H\)</span>; by <strong>closedness</strong>
+of <span class="math inline">\(C\)</span>, <span class="math inline">\(p
+\in C\)</span>; by continuity of the norm (Proposition 4.1 of Ch. 2),
+<span class="math inline">\(\|x - p\| = \lim_n
+\|x - c_n\| = d\)</span>. For <strong>uniqueness</strong>, if <span
+class="math inline">\(p&#39;\)</span> also attains <span
+class="math inline">\(d\)</span>, the same identity applied to <span
+class="math inline">\(x-p\)</span> and <span
+class="math inline">\(x-p&#39;\)</span> gives <span
+class="math inline">\(\|p - p&#39;\|^2 \le 2d^2 + 2d^2 - 4\|x -
+\tfrac{p+p&#39;}{2}\|^2\)</span>; <strong>by convexity</strong> <span
+class="math inline">\(\tfrac{p+p&#39;}{2} \in C\)</span>, so <span
+class="math inline">\(\big\|x -
+\tfrac{p+p&#39;}{2}\big\| \ge d\)</span> and the right side is <span
+class="math inline">\(\le 0\)</span>, hence <span
+class="math inline">\(p = p&#39;\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (this is the chapter).</strong> Read the proof again
+with Chapter 2 in mind. In <span
+class="math inline">\(\mathbb{R}^n\)</span> we would have extracted a
+convergent subsequence of <span class="math inline">\((c_n)\)</span> by
+compactness — but Riesz’s theorem (Theorem 7.3 of Ch. 2) forbids that in
+infinite dimensions. The inner product rescues us: the
+<strong>parallelogram law</strong> converts “the values <span
+class="math inline">\(\|x-c_n\|\)</span> bottom out at <span
+class="math inline">\(d\)</span>” into “the points <span
+class="math inline">\(c_n\)</span> bunch together,” and
+<strong>completeness</strong> then produces the limit. <em>Convexity +
+completeness replace compactness.</em> This is the precise mechanism by
+which Hilbert spaces remain tractable where general Banach spaces do
+not, and it is why every existence theorem in Part II ultimately routes
+through <span class="math inline">\(L^2\)</span>.</p>
+<p><strong>Exercise 8.</strong> Show the hypothesis “closed” is
+essential: in <span class="math inline">\(\ell^2\)</span>, the subspace
+of finitely supported sequences is not closed, and some points have no
+nearest point in it.</p>
+</blockquote>
+<h3 id="corollary-4.2-variational-characterization">Corollary 4.2
+(variational characterization)</h3>
+<p>With <span class="math inline">\(H, C, x\)</span> as above, <span
+class="math inline">\(p \in C\)</span> is <em>the</em> nearest point
+<strong>iff</strong> <span class="math display">\[
+\mathrm{Re}\,\langle x - p,\; c - p\rangle \le 0 \qquad \text{for all }
+c \in C .
+\]</span></p>
+<p><em>Proof.</em> For <span class="math inline">\(c\in C\)</span> and
+<span class="math inline">\(t\in[0,1]\)</span>, convexity gives <span
+class="math inline">\(p + t(c-p)\in C\)</span>, and <span
+class="math display">\[
+\varphi(t) := \|x - p - t(c-p)\|^2 = \|x-p\|^2 - 2t\,\mathrm{Re}\langle
+x-p, c-p\rangle + t^2\|c-p\|^2 .
+\]</span> If <span class="math inline">\(p\)</span> is nearest, <span
+class="math inline">\(\varphi\)</span> is minimized at <span
+class="math inline">\(t=0\)</span> on <span
+class="math inline">\([0,1]\)</span>, so <span
+class="math inline">\(\varphi&#39;(0) =
+-2\,\mathrm{Re}\langle x-p,c-p\rangle \ge 0\)</span>, giving the
+inequality. Conversely, if the inequality holds then for any <span
+class="math inline">\(c\)</span>, <span class="math inline">\(\|x-c\|^2
+= \|x-p\|^2 - 2\,\mathrm{Re}
+\langle x-p,c-p\rangle + \|c-p\|^2 \ge \|x-p\|^2\)</span>, so <span
+class="math inline">\(p\)</span> is nearest. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Geometrically: from the optimal <span
+class="math inline">\(p\)</span>, every direction into <span
+class="math inline">\(C\)</span> makes a non-acute angle with the
+“error” <span class="math inline">\(x-p\)</span> — you cannot decrease
+the distance by moving into <span class="math inline">\(C\)</span>. When
+<span class="math inline">\(C\)</span> is a <em>subspace</em>, “every
+direction into <span class="math inline">\(C\)</span>” means
+<em>all</em> of <span class="math inline">\(C\)</span>, and the
+inequality sharpens to an equality: the error is exactly perpendicular
+to the model. That is the next theorem, and it is the geometry of least
+squares.</p>
+</blockquote>
+<h3
+id="theorem-4.3-orthogonal-projection-onto-a-closed-subspace">Theorem
+4.3 (orthogonal projection onto a closed subspace)</h3>
+<p>Let <span class="math inline">\(M\)</span> be a <strong>closed
+subspace</strong> of a Hilbert space <span
+class="math inline">\(H\)</span>, and let <span class="math inline">\(x
+\in H\)</span>. The following are equivalent for a vector <span
+class="math inline">\(m \in H\)</span>:</p>
+<ol type="1">
+<li><strong>Nearest point:</strong> <span class="math inline">\(m \in
+M\)</span> and <span class="math inline">\(\|x - m\| = \min_{c \in M}\|x
+- c\|\)</span>;</li>
+<li><strong>Orthogonal decomposition:</strong> <span
+class="math inline">\(x = m + n\)</span> with <span
+class="math inline">\(m \in M\)</span> and <span class="math inline">\(n
+\perp M\)</span>;</li>
+<li><strong>Normal equations:</strong> <span class="math inline">\(m \in
+M\)</span> and <span class="math inline">\(x - m \perp M\)</span>.</li>
+</ol>
+<p>Moreover, such an <span class="math inline">\(m\)</span> exists and
+is unique. We write <span class="math inline">\(P_M x := m\)</span> for
+this unique vector and call <span class="math inline">\(P_M\)</span> the
+<strong>orthogonal projection</strong> onto <span
+class="math inline">\(M\)</span>. Equivalently: every <span
+class="math inline">\(x \in H\)</span> has a unique decomposition <span
+class="math inline">\(x = m + n\)</span> with <span
+class="math inline">\(m \in M\)</span> and <span class="math inline">\(n
+\perp M\)</span>, and that <span class="math inline">\(m\)</span> is
+necessarily the nearest point of <span class="math inline">\(M\)</span>
+to <span class="math inline">\(x\)</span>.</p>
+<p><em>Proof.</em> Suppose <span class="math inline">\(M\)</span> is a
+closed subspace of a Hilbert space <span
+class="math inline">\(H\)</span> and <span class="math inline">\(x \in
+H\)</span>. Conditions (2) and (3) say the same thing: with <span
+class="math inline">\(n := x - m\)</span>, “<span
+class="math inline">\(x = m + n\)</span> where <span
+class="math inline">\(m \in M\)</span> and <span class="math inline">\(n
+\perp M\)</span>” reads verbatim as “<span class="math inline">\(m \in
+M\)</span> and <span class="math inline">\(x - m \perp M\)</span>.”
+Moreover <span class="math inline">\(M\)</span> is a <strong>nonempty
+closed convex</strong> subset of <span class="math inline">\(H\)</span>
+— it contains <span class="math inline">\(0\)</span> (a subspace), it is
+closed by hypothesis, and for <span class="math inline">\(c, c&#39; \in
+M\)</span> and <span class="math inline">\(t \in [0,1]\)</span> the
+combination <span class="math inline">\((1-t)c + tc&#39;\)</span> again
+lies in <span class="math inline">\(M\)</span> — so Theorem 4.1 and
+Corollary 4.2 apply with <span class="math inline">\(C = M\)</span>. It
+remains to prove <strong>(1) <span
+class="math inline">\(\Leftrightarrow\)</span> (3)</strong> and then to
+exhibit the unique such <span class="math inline">\(m\)</span>.</p>
+<p><em>(1) <span class="math inline">\(\Rightarrow\)</span> (3).</em>
+Suppose <span class="math inline">\(m\)</span> satisfies (1) and set
+<span class="math inline">\(n := x - m\)</span>. By Corollary 4.2, <span
+class="math inline">\(\mathrm{Re}\langle n,\, c - m\rangle \le
+0\)</span> for all <span class="math inline">\(c \in M\)</span>. Suppose
+<span class="math inline">\(u \in M\)</span>. Since <span
+class="math inline">\(M\)</span> is a subspace, <span
+class="math inline">\(m + u\)</span> and <span class="math inline">\(m -
+u\)</span> lie in <span class="math inline">\(M\)</span>; the choice
+<span class="math inline">\(c = m + u\)</span> gives <span
+class="math inline">\(\mathrm{Re}\langle n, u\rangle \le 0\)</span>, and
+<span class="math inline">\(c = m - u\)</span> gives <span
+class="math inline">\(\mathrm{Re}\langle n, u\rangle \ge 0\)</span>, so
+<span class="math inline">\(\mathrm{Re}\langle n, u\rangle = 0\)</span>.
+If <span class="math inline">\(\mathbb{F} = \mathbb{R}\)</span> then
+<span class="math inline">\(\langle n, u\rangle\)</span> is real, so
+this is already <span class="math inline">\(\langle n, u\rangle =
+0\)</span>. If <span class="math inline">\(\mathbb{F} =
+\mathbb{C}\)</span>, apply the same to <span class="math inline">\(iu
+\in M\)</span>: by conjugate-linearity of the second slot (Exercise 1),
+<span class="math inline">\(\langle n, iu\rangle =
+-i\langle n, u\rangle\)</span>, and since <span
+class="math inline">\(\mathrm{Re}(-iz) = \mathrm{Im}(z)\)</span> for
+every <span class="math inline">\(z \in \mathbb{C}\)</span>, <span
+class="math display">\[
+\mathrm{Im}\langle n, u\rangle = \mathrm{Re}\big(-i\langle n,
+u\rangle\big)
+= \mathrm{Re}\langle n, iu\rangle = 0 .
+\]</span> Both parts vanish, so <span class="math inline">\(\langle n,
+u\rangle = 0\)</span> for every <span class="math inline">\(u \in
+M\)</span>; that is, <span class="math inline">\(x - m = n \perp
+M\)</span>, which is (3).</p>
+<p><em>(3) <span class="math inline">\(\Rightarrow\)</span> (1).</em>
+Suppose <span class="math inline">\(m\)</span> satisfies (3), so <span
+class="math inline">\(m \in M\)</span> and <span class="math inline">\(x
+- m \perp M\)</span>. For any <span class="math inline">\(c \in
+M\)</span> the vector <span class="math inline">\(m - c\)</span> lies in
+<span class="math inline">\(M\)</span>, hence <span
+class="math inline">\(x - m \perp m - c\)</span>, and Pythagoras
+(Proposition 2.4) gives <span class="math display">\[
+\|x - c\|^2 = \big\|(x - m) + (m - c)\big\|^2 = \|x - m\|^2 + \|m -
+c\|^2 \ge \|x - m\|^2 .
+\]</span> Thus <span class="math inline">\(\|x - m\| = \min_{c \in M}\|x
+- c\|\)</span>, which is (1).</p>
+<p><em>Existence and uniqueness.</em> By Theorem 4.1 there is a unique
+<span class="math inline">\(m \in M\)</span> satisfying (1); by the
+equivalence (1) <span class="math inline">\(\Leftrightarrow\)</span> (3)
+just proved, this same <span class="math inline">\(m\)</span> is the
+unique vector satisfying (2) and (3) as well. Hence <span
+class="math inline">\(P_M x := m\)</span> is well defined. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-4.4-properties-of-the-projection">Theorem 4.4
+(properties of the projection)</h3>
+<p>Let <span class="math inline">\(M\)</span> be a closed subspace and
+<span class="math inline">\(P = P_M\)</span>. Then:</p>
+<ol type="1">
+<li><span class="math inline">\(P\)</span> is
+<strong>linear</strong>;</li>
+<li><strong>Pythagoras / norm reduction:</strong> <span
+class="math inline">\(\|x\|^2 = \|Px\|^2 + \|x - Px\|^2\)</span>, so
+<span class="math inline">\(\|Px\| \le \|x\|\)</span>;</li>
+<li><strong>idempotent:</strong> <span class="math inline">\(P^2 =
+P\)</span>, with <span class="math inline">\(Px = x \iff x \in
+M\)</span>;</li>
+<li><strong>self-adjoint:</strong> <span class="math inline">\(\langle
+Px, y\rangle = \langle x, Py\rangle\)</span> for all <span
+class="math inline">\(x,y\)</span>.</li>
+</ol>
+<p><em>Proof.</em> (1) If <span class="math inline">\(x = m + n\)</span>
+and <span class="math inline">\(x&#39; = m&#39; + n&#39;\)</span> are
+the orthogonal decompositions from Theorem 4.3, then <span
+class="math inline">\(\lambda x + x&#39; = (\lambda m + m&#39;) +
+(\lambda n + n&#39;)\)</span> with <span class="math inline">\(\lambda m
++ m&#39; \in M\)</span> and <span class="math inline">\(\lambda n +
+n&#39;\)</span> again <span class="math inline">\(\perp M\)</span>
+(vectors orthogonal to <span class="math inline">\(M\)</span> are closed
+under linear combinations). By uniqueness of the orthogonal
+decomposition in Theorem 4.3 — equivalently, by the normal-equations
+characterization (3) there — we get <span
+class="math inline">\(P(\lambda x + x&#39;) = \lambda m + m&#39; =
+\lambda Px + Px&#39;\)</span>. (No separate nearest-point check is
+needed: Theorem 4.3 already equates nearest point with <span
+class="math inline">\(m \in M\)</span> and <span
+class="math inline">\(x-m \perp M\)</span>.) (2) <span
+class="math inline">\(x = Px + (x-Px)\)</span> with <span
+class="math inline">\(Px \perp (x-Px)\)</span>, so Pythagoras (Prop.
+2.4) gives the identity, whence <span
+class="math inline">\(\|Px\|\le\|x\|\)</span>. (3) If <span
+class="math inline">\(x\in M\)</span> its nearest point in <span
+class="math inline">\(M\)</span> is itself, so <span
+class="math inline">\(Px=x\)</span>; for general <span
+class="math inline">\(x\)</span>, <span class="math inline">\(Px\in
+M\)</span> so <span class="math inline">\(P(Px)=Px\)</span>. (4) Using
+<span class="math inline">\(x = Px + (x-Px)\)</span> and <span
+class="math inline">\(y = Py + (y-Py)\)</span> with cross terms <span
+class="math inline">\(\langle Px, y-Py\rangle = 0 = \langle x-Px,
+Py\rangle\)</span>, <span class="math display">\[
+\langle Px, y\rangle = \langle Px, Py\rangle = \langle x, Py\rangle.
+\qquad\blacksquare
+\]</span></p>
+<blockquote>
+<p><strong>Reading (least squares is projection).</strong> Properties
+(1)–(4) are the abstract form of the normal equations. In <span
+class="math inline">\(\mathbb{R}^n\)</span>, projecting the data vector
+onto the column space of a design matrix is exactly <span
+class="math inline">\(P_M\)</span>, and “residual <span
+class="math inline">\(\perp\)</span> model” (<span
+class="math inline">\(x - Px \perp M\)</span>) <em>is</em> the
+least-squares optimality condition. The same statement, verbatim,
+governs functional regression and the Karhunen–Loève expansion in Part
+II — only now <span class="math inline">\(M\)</span> is a subspace of
+functions. Linear regression and functional PCA are one theorem (Theorem
+4.3) wearing different clothes.</p>
+<p><strong>Exercise 9.</strong> Conversely, show that any bounded linear
+<span class="math inline">\(P\)</span> with <span
+class="math inline">\(P^2 = P\)</span> and <span
+class="math inline">\(\langle Px,y\rangle = \langle x,Py\rangle\)</span>
+is the orthogonal projection onto the closed subspace <span
+class="math inline">\(\operatorname{ran}P\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="orthogonal-complements-and-the-decomposition-h-m-oplus-mperp">5.
+Orthogonal complements and the decomposition <span
+class="math inline">\(H = M \oplus M^\perp\)</span></h2>
+<h3 id="definition-5.1-orthogonal-complement">Definition 5.1 (orthogonal
+complement)</h3>
+<p>For any subset <span class="math inline">\(S \subseteq H\)</span>,
+the <strong>orthogonal complement</strong> is <span
+class="math inline">\(S^\perp = \{ x \in H : \langle x, s\rangle = 0
+\text{ for all } s \in S\}\)</span>.</p>
+<h3 id="proposition-5.2-sperp-is-always-a-closed-subspace">Proposition
+5.2 (<span class="math inline">\(S^\perp\)</span> is always a closed
+subspace)</h3>
+<p>For any <span class="math inline">\(S \subseteq H\)</span>, <span
+class="math inline">\(S^\perp\)</span> is a closed linear subspace of
+<span class="math inline">\(H\)</span>.</p>
+<p><em>Proof.</em> Linearity: if <span class="math inline">\(x, x&#39;
+\in S^\perp\)</span> then <span class="math inline">\(\langle \lambda x
++ x&#39;, s\rangle
+= \lambda\langle x,s\rangle + \langle x&#39;,s\rangle = 0\)</span> for
+every <span class="math inline">\(s\in S\)</span>. Closed: <span
+class="math inline">\(S^\perp = \bigcap_{s\in S} \{x : \langle
+x,s\rangle = 0\}\)</span>, an intersection of preimages of the closed
+set <span class="math inline">\(\{0\}\)</span> under the continuous maps
+<span class="math inline">\(x\mapsto \langle
+x,s\rangle\)</span> (continuous by Proposition 2.6); each is closed, and
+intersections of closed sets are closed. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-5.3-orthogonal-decomposition">Theorem 5.3 (orthogonal
+decomposition)</h3>
+<p>If <span class="math inline">\(M\)</span> is a
+<strong>closed</strong> subspace of a Hilbert space <span
+class="math inline">\(H\)</span>, then <span class="math display">\[
+H = M \oplus M^\perp ,
+\]</span> meaning every <span class="math inline">\(x\)</span> writes
+uniquely as <span class="math inline">\(x = m + n\)</span> with <span
+class="math inline">\(m \in M\)</span>, <span class="math inline">\(n
+\in M^\perp\)</span>; moreover <span class="math inline">\(M =
+(M^\perp)^\perp\)</span>.</p>
+<p><em>Proof.</em> Existence and uniqueness of the decomposition are
+Theorem 4.3 (with <span class="math inline">\(m = P_M x\)</span>, <span
+class="math inline">\(n = x - P_M x\)</span>). For <span
+class="math inline">\(M = (M^\perp)^\perp\)</span>: clearly <span
+class="math inline">\(M \subseteq
+(M^\perp)^\perp\)</span> (each <span class="math inline">\(m\in
+M\)</span> is orthogonal to all of <span
+class="math inline">\(M^\perp\)</span>). Conversely take <span
+class="math inline">\(x \in (M^\perp)^\perp\)</span> and decompose <span
+class="math inline">\(x = m + n\)</span> (<span
+class="math inline">\(m\in M\)</span>, <span class="math inline">\(n\in
+M^\perp\)</span>). Then <span class="math inline">\(n = x - m \in
+(M^\perp)^\perp\)</span> as well (both <span
+class="math inline">\(x\)</span> and <span
+class="math inline">\(m\)</span> are), so <span class="math inline">\(n
+\in M^\perp
+\cap (M^\perp)^\perp\)</span>, forcing <span
+class="math inline">\(\langle n,n\rangle = 0\)</span>, i.e. <span
+class="math inline">\(n = 0\)</span> and <span class="math inline">\(x =
+m
+\in M\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-5.4-a-density-test-we-will-need">Corollary 5.4 (a
+density test we will need)</h3>
+<p>For a subspace <span class="math inline">\(M\)</span> (not
+necessarily closed), <span class="math inline">\(\overline{M} =
+(M^\perp)^\perp\)</span>; consequently <span
+class="math inline">\(M\)</span> is <strong>dense</strong> in <span
+class="math inline">\(H\)</span> if and only if <span
+class="math inline">\(M^\perp = \{0\}\)</span>.</p>
+<p><em>Proof.</em> We must show (i) <span
+class="math inline">\(\overline M = (M^\perp)^\perp\)</span> and (ii)
+that <span class="math inline">\(M\)</span> is dense in <span
+class="math inline">\(H\)</span> — meaning <span
+class="math inline">\(\overline M = H\)</span> — iff <span
+class="math inline">\(M^\perp = \{0\}\)</span>.</p>
+<p><em>Step 1: <span class="math inline">\(M^\perp = (\overline
+M)^\perp\)</span>.</em> Since <span class="math inline">\(M \subseteq
+\overline M\)</span>, any vector orthogonal to all of <span
+class="math inline">\(\overline M\)</span> is in particular orthogonal
+to all of <span class="math inline">\(M\)</span>, so <span
+class="math inline">\((\overline M)^\perp \subseteq M^\perp\)</span>.
+Conversely, suppose <span class="math inline">\(x \in
+M^\perp\)</span> and let <span class="math inline">\(y \in \overline
+M\)</span>. Choose <span class="math inline">\(m_n \in M\)</span> with
+<span class="math inline">\(m_n \to y\)</span>. Then <span
+class="math display">\[
+\langle x, y\rangle = \lim_n \langle x, m_n\rangle = 0,
+\]</span> using continuity of the inner product (Proposition 2.6) for
+the first equality and <span class="math inline">\(x \perp m_n\)</span>
+for the second. Hence <span class="math inline">\(x \in (\overline
+M)^\perp\)</span>, giving <span class="math inline">\(M^\perp \subseteq
+(\overline M)^\perp\)</span>. The two inclusions yield <span
+class="math inline">\(M^\perp =
+(\overline M)^\perp\)</span>.</p>
+<p><em>Step 2: <span class="math inline">\(\overline M =
+(M^\perp)^\perp\)</span>.</em> The set <span
+class="math inline">\(\overline M\)</span> is a closed subspace of <span
+class="math inline">\(H\)</span>: it is closed by definition of closure,
+and it is a subspace because if <span class="math inline">\(x_n \to
+x\)</span> and <span class="math inline">\(y_n \to y\)</span> with <span
+class="math inline">\(x_n, y_n \in M\)</span>, then <span
+class="math inline">\(\lambda x_n +
+y_n \in M\)</span> and <span class="math inline">\(\lambda x_n + y_n \to
+\lambda x + y\)</span> (Ch. 2 (N3)–(N4)), so <span
+class="math inline">\(\lambda x + y \in \overline M\)</span>. Applying
+Theorem 5.3 to the closed subspace <span class="math inline">\(\overline
+M\)</span> gives <span class="math inline">\(((\overline M)^\perp)^\perp
+= \overline M\)</span>; substituting Step 1, <span
+class="math display">\[
+(M^\perp)^\perp = ((\overline M)^\perp)^\perp = \overline M,
+\]</span> which is (i).</p>
+<p><em>Step 3: the density test.</em> Suppose <span
+class="math inline">\(M\)</span> is dense, i.e. <span
+class="math inline">\(\overline M = H\)</span>. By Step 1, <span
+class="math inline">\(M^\perp = (\overline M)^\perp = H^\perp\)</span>,
+and <span class="math inline">\(H^\perp = \{0\}\)</span> because any
+<span class="math inline">\(x \in H^\perp\)</span> satisfies <span
+class="math inline">\(\langle x,x\rangle = 0\)</span>, forcing <span
+class="math inline">\(x = 0\)</span>; thus <span
+class="math inline">\(M^\perp = \{0\}\)</span>. Conversely suppose <span
+class="math inline">\(M^\perp = \{0\}\)</span>. By (i), <span
+class="math inline">\(\overline M =
+(M^\perp)^\perp = \{0\}^\perp = H\)</span>, so <span
+class="math inline">\(M\)</span> is dense. Therefore <span
+class="math inline">\(M\)</span> is dense iff <span
+class="math inline">\(M^\perp = \{0\}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Corollary 5.4 is the workhorse of Chapter
+4: to prove an orthonormal system is “complete” (rich enough to expand
+every function) we will show the only vector orthogonal to all of it is
+<span class="math inline">\(0\)</span>. The whole theory of Fourier
+series reduces to that single check, thanks to this corollary.</p>
+</blockquote>
+<h3 id="example-5.5-the-mean-is-a-projection">Example 5.5 (the mean is a
+projection)</h3>
+<p>In <span class="math inline">\(H = L^2[0,1]\)</span> (the on-credit
+Hilbert space of Assumption 3.3), let <span class="math inline">\(M =
+\{\text{constant functions}\} =
+\operatorname{span}\{\mathbf{1}\}\)</span>, where <span
+class="math inline">\(\mathbf{1}(t) \equiv 1\)</span>. The constant
+<span class="math inline">\(\mathbf 1\)</span> is continuous, hence lies
+in <span class="math inline">\(L^2[0,1]\)</span> by (L2). Then <span
+class="math inline">\(M\)</span> is one-dimensional, hence closed
+(Corollary 6.4 of Ch. 2), with <span
+class="math inline">\(\|\mathbf{1}\|^2 = \int_0^1 1\,dt = 1\)</span> by
+normalization (L4). The projection of <span
+class="math inline">\(f\)</span> onto <span
+class="math inline">\(M\)</span> is the multiple <span
+class="math inline">\(c\,\mathbf{1}\)</span> with <span
+class="math inline">\(f - c\mathbf{1}
+\perp \mathbf{1}\)</span>, i.e. <span class="math inline">\(\langle f -
+c\mathbf{1}, \mathbf{1}\rangle = 0\)</span>: <span
+class="math display">\[
+c = \frac{\langle f, \mathbf{1}\rangle}{\|\mathbf{1}\|^2} = \int_0^1
+f(t)\,dt =: \bar f ,
+\]</span> where <span class="math inline">\(\int_0^1 f = \langle f,
+\mathbf{1}\rangle\)</span> is the pairing of (L3) (finite by (L4) with
+Cauchy–Schwarz). So <span class="math inline">\(P_M f = \bar
+f\,\mathbf{1}\)</span>: <strong>orthogonal projection onto the constants
+is the mean.</strong> The residual <span class="math inline">\(f - \bar
+f\)</span> is the <em>centered</em> function, and it is orthogonal to
+the constants by construction. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading (the foundation of FDA centering).</strong> Example
+5.5 is small but it is the seed of Part II. Centering functional data
+(<span class="math inline">\(f_i \mapsto f_i - \bar f\)</span>) is
+orthogonal projection; the sample mean function is the projection of the
+data onto constants; and “variance about the mean” is the squared norm
+of the residual, <span class="math inline">\(\|f - \bar f\|^2\)</span>,
+by Pythagoras (Theorem 4.4(2)). When we build the covariance operator
+and functional PCA in Chapter 10, every object will be a projection or a
+residual in <span class="math inline">\(L^2\)</span> — exactly the
+constructions of this chapter, scaled up from one dimension to
+infinitely many.</p>
+</blockquote>
+<h3
+id="example-5.6-best-polynomial-approximation-exists-and-is-unique">Example
+5.6 (best polynomial approximation exists and is unique)</h3>
+<p>Work in <span class="math inline">\(L^2[a,b]\)</span> as given by
+Assumption 3.3. The monomials <span class="math inline">\(1, t, \dots,
+t^n\)</span> are continuous, so by (L2) they lie in <span
+class="math inline">\(L^2[a,b]\)</span> and <span
+class="math inline">\(M = \mathcal{P}_n =
+\{\text{polynomials of degree }\le n\} = \operatorname{span}\{1, t,
+\dots, t^n\}\)</span> is a finite-dimensional (hence closed, Corollary
+6.4 of Ch. 2) subspace of <span class="math inline">\(L^2[a,b]\)</span>.
+By Theorem 4.3, every <span class="math inline">\(f \in
+L^2[a,b]\)</span> has a <strong>unique best <span
+class="math inline">\(L^2\)</span>-approximation</strong> by a
+polynomial of degree <span class="math inline">\(\le n\)</span>, namely
+<span class="math inline">\(P_{\mathcal{P}_n} f\)</span>, characterized
+by <span class="math inline">\(f - P_{\mathcal{P}_n} f \perp
+\mathcal{P}_n\)</span>, i.e. orthogonal to <span
+class="math inline">\(1, t, \dots, t^n\)</span>. Computing it amounts to
+solving the normal equations against a basis — best done with an
+<em>orthonormal</em> basis (Legendre polynomials), which is precisely
+the subject of Chapter 4.</p>
+<p>Nothing here reaches past Assumption 3.3: the subspace <span
+class="math inline">\(\mathcal{P}_n\)</span> and all the pairings <span
+class="math inline">\(\langle f, t^k\rangle = \int_a^b
+f(t)\,t^k\,dt\)</span> live in the continuous world of (L2)–(L4), and
+the single credited fact is completeness (L1), which is what makes the
+projection theorem (Theorem 4.3) apply. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 10.</strong> (Projection onto a line.) For <span
+class="math inline">\(u \ne 0\)</span>, show the projection onto <span
+class="math inline">\(M = \operatorname{span}\{u\}\)</span> is <span
+class="math inline">\(P_M x = \dfrac{\langle
+x,u\rangle}{\|u\|^2}\,u\)</span>, and verify <span
+class="math inline">\(x - P_M x \perp u\)</span>. (Example 5.5 is the
+case <span class="math inline">\(u = \mathbf 1\)</span>.)</p>
+<p><strong>Exercise 11.</strong> Show <span class="math inline">\(\|x -
+P_M x\| = \operatorname{dist}(x, M)\)</span> and, using Pythagoras, that
+<span class="math inline">\(\|P_M x\|^2 = \|x\|^2 -
+\operatorname{dist}(x,M)^2\)</span>.</p>
+<p><strong>Exercise 12.</strong> (The ANOVA identity in one function.)
+For <span class="math inline">\(f \in L^2[0,1]\)</span> with mean <span
+class="math inline">\(\bar f = \int_0^1 f\)</span> and centered part
+<span class="math inline">\(g = f - \bar f\)</span>, show <span
+class="math inline">\(g \perp
+\mathbf 1\)</span> and <span class="math inline">\(\|f\|^2 = \bar f^2 +
+\|g\|^2\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-4">6. What we built, and
+the bridge to Chapter 4</h2>
+<p>The inner product gave the metric of Chapter 1 and the norm of
+Chapter 2 an extra dimension of structure — <strong>angle</strong> — and
+with it:</p>
+<ul>
+<li><strong>Cauchy–Schwarz</strong> (Theorem 2.1), making the induced
+norm a genuine norm and defining angle and orthogonality;</li>
+<li><strong>Pythagoras, the parallelogram law, and polarization</strong>
+(§2), the last identifying inner-product norms exactly (Jordan–von
+Neumann), and pinning <span class="math inline">\(L^2,\ell^2\)</span> as
+the <em>only</em> Hilbert spaces among the <span
+class="math inline">\(L^p,\ell^p\)</span>;</li>
+<li><strong>Hilbert spaces</strong> (§3): complete inner product spaces,
+where limits of approximations exist;</li>
+<li>the <strong>projection theorem</strong> (Theorem 4.1) —
+<em>convexity + completeness replace the compactness lost in Chapter
+2</em> — and from it <strong>orthogonal projection</strong> onto closed
+subspaces (Theorems 4.3–4.4), the geometry of least squares;</li>
+<li>the decomposition <span class="math inline">\(H = M \oplus
+M^\perp\)</span> (Theorem 5.3) and the <strong>density test</strong>
+<span class="math inline">\(M^\perp = \{0\} \iff \overline M =
+H\)</span> (Corollary 5.4).</li>
+</ul>
+<p>We even saw, in miniature, that <strong>the sample mean is a
+projection</strong> (Example 5.5) — the first statistical theorem of the
+book.</p>
+<p><strong>What is still missing.</strong> Projection lets us find the
+best approximation <em>within</em> a given subspace, but to
+<em>compute</em> it we want coordinates: an orthonormal basis in which
+projection becomes “keep the relevant coordinates, drop the rest,” and
+every function becomes a list of numbers <span
+class="math inline">\(\langle f, e_k\rangle\)</span>. Chapter 4 builds
+<strong>orthonormal bases</strong> and the <strong>Fourier
+expansion</strong> <span class="math inline">\(f = \sum_k \langle f,
+e_k\rangle e_k\)</span>, proves Bessel’s inequality and Parseval’s
+identity, settles when a system is <em>complete</em> (using Corollary
+5.4), and establishes the structural punchline that every separable
+infinite-dimensional Hilbert space is a perfect copy of <span
+class="math inline">\(\ell^2\)</span> — so that <span
+class="math inline">\(L^2[0,1]\)</span>, the home of functional data, is
+literally <span class="math inline">\(\ell^2\)</span> in disguise. With
+coordinates in hand, the operators of Chapters 6–7 and the statistics of
+Part II become concrete.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> <em>Conjugate-linearity in the second
+slot:</em> by (I1) then (I2), <span class="math display">\[
+\langle x, \lambda y + z\rangle
+= \overline{\langle \lambda y + z, x\rangle}
+= \overline{\lambda\langle y,x\rangle + \langle z,x\rangle}
+= \overline{\lambda}\,\overline{\langle y,x\rangle} + \overline{\langle
+z,x\rangle}
+= \overline{\lambda}\langle x,y\rangle + \langle x,z\rangle .
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <em>Absolute convergence of the <span
+class="math inline">\(\ell^2\)</span> inner product:</em> by
+Hölder/Cauchy–Schwarz on partial sums, <span
+class="math inline">\(\sum_{k=1}^N |x_k\overline{y_k}| \le
+(\sum_{k=1}^N|x_k|^2)^{1/2}(\sum_{k=1}^N|y_k|^2)^{1/2} \le
+\|x\|_2\|y\|_2\)</span>; the partial sums of <span
+class="math inline">\(\sum|x_k\overline{y_k}|\)</span> are bounded and
+increasing, so the series converges absolutely, hence converges to a
+finite scalar. Thus <span class="math inline">\(\langle
+x,y\rangle\)</span> is well defined for every <span
+class="math inline">\(x,y \in \ell^2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> <em>The <span
+class="math inline">\(\ell^2\)</span> inner product satisfies (I1) and
+(I2).</em> Throughout, the series involved converge (Exercise 2), so
+their partial sums have limits. <em>(I1) Conjugate symmetry.</em>
+Suppose <span class="math inline">\(x,y \in \ell^2\)</span>, and let
+<span class="math inline">\(S_N := \sum_{k=1}^N
+x_k\overline{y_k}\)</span> and <span class="math inline">\(T_N :=
+\sum_{k=1}^N y_k\overline{x_k}\)</span> be the <span
+class="math inline">\(N\)</span>-th partial sums of <span
+class="math inline">\(\langle x,y\rangle\)</span> and <span
+class="math inline">\(\langle y,x\rangle\)</span> (both converge by
+Exercise 2). Term by term, <span class="math inline">\(y_k\overline{x_k}
+= \overline{x_k\overline{y_k}}\)</span>, so <span
+class="math inline">\(T_N =
+\overline{S_N}\)</span>: the partial sums of <span
+class="math inline">\(\langle y,x\rangle\)</span> are exactly the
+conjugates of those of <span class="math inline">\(\langle
+x,y\rangle\)</span>. Write <span class="math inline">\(S_N = a_N + i
+b_N\)</span> with <span class="math inline">\(a_N, b_N\)</span> real.
+Convergence in <span class="math inline">\(\mathbb{C} =
+\mathbb{R}^2\)</span> is componentwise (Example 2.3 of Ch. 1), so <span
+class="math inline">\(S_N \to a + i b =: \langle x,y\rangle\)</span>
+gives <span class="math inline">\(a_N \to a\)</span> and <span
+class="math inline">\(b_N \to b\)</span> separately. Conjugation negates
+the imaginary coordinate, hence <span class="math inline">\(T_N =
+\overline{S_N}
+= (a_N, -b_N) \to (a, -b) = \overline{\langle x,y\rangle}\)</span>; but
+<span class="math inline">\(T_N\)</span> is the partial-sum sequence of
+<span class="math inline">\(\langle y,x\rangle\)</span>, so its limit is
+<span class="math inline">\(\langle y,x\rangle\)</span>. Therefore <span
+class="math inline">\(\langle y,x\rangle = \overline{\langle
+x,y\rangle}\)</span>, that is <span class="math inline">\(\langle x,y
+\rangle = \overline{\langle y,x\rangle}\)</span> — which is (I1). This
+uses no continuity of conjugation, only that a complex sequence
+converges iff its two real coordinates do.</p>
+<p><em>(I2) Linearity in the first slot.</em> Suppose <span
+class="math inline">\(x,z \in \ell^2\)</span> and <span
+class="math inline">\(\lambda \in
+\mathbb{F}\)</span>. Then <span class="math inline">\(\lambda x + z \in
+\ell^2\)</span>. For each <span class="math inline">\(N\)</span>,
+splitting the partial sum gives <span class="math display">\[
+\sum_{k=1}^N (\lambda x_k + z_k)\overline{y_k}
+= \lambda\sum_{k=1}^N x_k\overline{y_k} + \sum_{k=1}^N
+z_k\overline{y_k}.
+\]</span> Each series on the right converges (Exercise 2), so the limit
+passes linearly: <span class="math display">\[
+\langle \lambda x + z,\, y\rangle
+= \lambda\langle x,y\rangle + \langle z,y\rangle .
+\]</span> <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> For continuous <span
+class="math inline">\(w&gt;0\)</span> on <span
+class="math inline">\([a,b]\)</span>: <span
+class="math inline">\(\langle f,g\rangle_w = \int_a^b
+f\overline g\,w\)</span> inherits (I1) (conjugate symmetry, since <span
+class="math inline">\(w\)</span> real) and (I2) (linearity of the
+integral). For (I3), <span class="math inline">\(\langle f,f\rangle_w =
+\int_a^b |f|^2 w \ge
+0\)</span>, and if it is <span class="math inline">\(0\)</span> then, as
+<span class="math inline">\(|f|^2 w\)</span> is continuous and <span
+class="math inline">\(\ge 0\)</span> with <span
+class="math inline">\(w&gt;0\)</span>, we get <span
+class="math inline">\(|f|^2 \equiv 0\)</span> (the Example 1.9 argument
+of Ch. 1), so <span class="math inline">\(f=0\)</span>. Hence <span
+class="math inline">\(\langle\cdot,\cdot\rangle_w\)</span> is an inner
+product. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> <em>Real polarization:</em> subtract
+<span class="math inline">\(\|x-y\|^2 = \|x\|^2 -
+2\langle x,y\rangle + \|y\|^2\)</span> from <span
+class="math inline">\(\|x+y\|^2 = \|x\|^2 + 2\langle x,y\rangle +
+\|y\|^2\)</span> to get <span class="math inline">\(\|x+y\|^2 -
+\|x-y\|^2 = 4\langle x,y\rangle\)</span>. <em>Complex:</em> the real
+part of <span class="math inline">\(\langle x,y\rangle\)</span> is <span
+class="math inline">\(\tfrac14(\|x+y\|^2-\|x-y\|^2)\)</span> as before;
+replacing <span class="math inline">\(y\)</span> by <span
+class="math inline">\(iy\)</span> and using <span
+class="math inline">\(\langle x, iy\rangle = \overline i\langle x,y
+\rangle = -i\langle x,y\rangle\)</span> shows <span
+class="math inline">\(\tfrac14(\|x+iy\|^2 - \|x-iy\|^2) =
+\mathrm{Re}\langle x, iy\rangle = \mathrm{Re}(-i\langle x,y\rangle) =
+\mathrm{Im}
+\langle x,y\rangle\)</span>. Combining real and imaginary parts gives
+the four-term formula. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> Suppose <span
+class="math inline">\(\sum_{i=1}^n \alpha_i e_i = 0\)</span> with the
+<span class="math inline">\(e_i\)</span> pairwise orthogonal and
+nonzero. Pairing with <span class="math inline">\(e_j\)</span>: <span
+class="math inline">\(0 = \langle \sum_i \alpha_i e_i, e_j
+\rangle = \alpha_j \|e_j\|^2\)</span>, and <span
+class="math inline">\(\|e_j\|^2 &gt; 0\)</span> forces <span
+class="math inline">\(\alpha_j = 0\)</span>. As <span
+class="math inline">\(j\)</span> was arbitrary, all coefficients vanish:
+the family is independent. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7 (projection can fail in a pre-Hilbert
+space).</strong> Explain why Theorem 4.1 may fail on the incomplete
+space <span class="math inline">\(C[0,1]\)</span> with <span
+class="math inline">\(\|\cdot\|_2\)</span>. <em>Solution:</em> the proof
+produces a Cauchy minimizing sequence and then invokes completeness to
+get the limit; on <span class="math inline">\(C[0,1]\)</span> that limit
+may lie in the completion <span class="math inline">\(L^2[0,1] \setminus
+C[0,1]\)</span> (a discontinuous function), so no minimizer exists
+<em>in <span class="math inline">\(C[0,1]\)</span></em>. Completeness is
+exactly what the theorem cannot do without. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8 (a non-closed subspace has no
+projection).</strong> In <span class="math inline">\(\ell^2\)</span> let
+<span class="math inline">\(M\)</span> be the subspace of <em>finitely
+supported</em> sequences (eventually <span
+class="math inline">\(0\)</span>). Show <span
+class="math inline">\(M\)</span> is not closed and that <span
+class="math inline">\(x = (1, \tfrac12, \tfrac13,
+\dots)\cdot\)</span>(normalize) has no nearest point in <span
+class="math inline">\(M\)</span>. <em>Solution (sketch):</em> <span
+class="math inline">\(M\)</span> is dense in <span
+class="math inline">\(\ell^2\)</span> (truncations converge), so <span
+class="math inline">\(\overline M = \ell^2 \ne M\)</span>; for any <span
+class="math inline">\(x \notin M\)</span>, <span
+class="math inline">\(\inf_{m\in M}\|x-m\| = 0\)</span> (by density) but
+<span class="math inline">\(0\)</span> is not attained since <span
+class="math inline">\(x \notin M\)</span>. The hypothesis “closed” in
+Theorem 4.1 is essential. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9 (idempotent + self-adjoint <span
+class="math inline">\(\Rightarrow\)</span> orthogonal
+projection).</strong> If a bounded linear <span
+class="math inline">\(P\)</span> on <span
+class="math inline">\(H\)</span> satisfies <span
+class="math inline">\(P^2 = P\)</span> and <span
+class="math inline">\(\langle Px,y\rangle = \langle
+x, Py\rangle\)</span>, show <span class="math inline">\(M =
+\operatorname{ran} P\)</span> is closed and <span
+class="math inline">\(P = P_M\)</span>. <em>Solution (sketch):</em>
+<span class="math inline">\(\operatorname{ran}P = \ker(I-P)\)</span> is
+closed (kernel of a continuous map); for <span
+class="math inline">\(x\)</span>, <span class="math inline">\(x - Px \in
+\ker P\)</span> and for <span class="math inline">\(m = Pu \in
+M\)</span>, <span class="math inline">\(\langle x - Px, m
+\rangle = \langle x-Px, Pu\rangle = \langle P(x-Px), u\rangle = \langle
+Px - P^2x,
+u\rangle = 0\)</span>, so <span class="math inline">\(x - Px \perp
+M\)</span>, identifying <span class="math inline">\(Px\)</span> as the
+orthogonal projection. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> <span class="math inline">\(M =
+\operatorname{span}\{u\}\)</span> is one-dimensional, hence closed. Seek
+<span class="math inline">\(P_M x = cu\)</span> with <span
+class="math inline">\(x - cu \perp u\)</span>: <span
+class="math inline">\(0 = \langle x - cu, u\rangle = \langle
+x,u\rangle - c\|u\|^2\)</span>, so <span class="math inline">\(c =
+\langle x,u\rangle/\|u\|^2\)</span> and <span class="math inline">\(P_M
+x = \frac
+{\langle x,u\rangle}{\|u\|^2}u\)</span>. By construction <span
+class="math inline">\(x - P_M x \perp u\)</span>, and by Theorem 4.3
+this is <em>the</em> projection. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 11.</strong> By Theorem 4.3, <span
+class="math inline">\(P_M x\)</span> is the nearest point of <span
+class="math inline">\(M\)</span>, so <span class="math inline">\(\|x -
+P_M x\| = \min_{m\in M}\|x-m\| = \operatorname{dist}(x,M)\)</span>.
+Pythagoras (Theorem 4.4(2)) gives <span class="math inline">\(\|x\|^2 =
+\|P_M x\|^2 + \|x - P_M x\|^2\)</span>, i.e. <span
+class="math inline">\(\|P_M x\|^2
+= \|x\|^2 - \operatorname{dist}(x,M)^2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 12 (orthogonality of centered data to
+constants).</strong> In <span class="math inline">\(L^2[0,1]\)</span>,
+show the centered function <span class="math inline">\(g = f - \bar
+f\)</span> (with <span class="math inline">\(\bar f = \int_0^1
+f\)</span>) satisfies <span class="math inline">\(\langle g, \mathbf
+1\rangle = 0\)</span> and <span class="math inline">\(\|f\|^2 = \bar f^2
++ \|g\|^2\)</span>. <em>Solution:</em> <span
+class="math inline">\(\langle g,\mathbf 1\rangle = \int_0^1 (f - \bar f)
+= \bar f - \bar f = 0\)</span>; Pythagoras on <span
+class="math inline">\(f = \bar f\,\mathbf 1 + g\)</span> (orthogonal
+summands) gives <span class="math inline">\(\|f\|^2 =
+\|\bar f\,\mathbf 1\|^2 + \|g\|^2 = \bar f^2 + \|g\|^2\)</span>. (This
+is the decomposition “total <span class="math inline">\(=\)</span> mean
+part <span class="math inline">\(+\)</span> variation,” the ANOVA
+identity in one function.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="02_normed_banach.md">Chapter 2: Normed &amp; Banach
+spaces</a> · <a href="README.md">README</a> · → <a
+href="04_orthonormal_fourier.md">Chapter 4: Orthonormal bases &amp;
+Fourier series</a></p>
+</body>
+</html>

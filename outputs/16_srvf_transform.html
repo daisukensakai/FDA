@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 16 — The Square-Root Velocity Transform</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-16-the-square-root-velocity-transform"
+id="toc-chapter-16-the-square-root-velocity-transform">Chapter 16 — The
+Square-Root Velocity Transform</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#the-srvf-is-a-bijection-with-explicit-inverse"
+id="toc-the-srvf-is-a-bijection-with-explicit-inverse">1. The SRVF is a
+bijection, with explicit inverse</a>
+<ul>
+<li><a href="#definition-1.1-the-srvf-map"
+id="toc-definition-1.1-the-srvf-map">Definition 1.1 (the SRVF
+map)</a></li>
+<li><a href="#theorem-1.2-bijection-and-inverse"
+id="toc-theorem-1.2-bijection-and-inverse">Theorem 1.2 (bijection and
+inverse)</a></li>
+</ul></li>
+<li><a href="#the-function-spaces-and-the-isometry-to-flat-l2"
+id="toc-the-function-spaces-and-the-isometry-to-flat-l2">2. The function
+spaces, and the isometry to flat <span
+class="math inline">\(L^2\)</span></a>
+<ul>
+<li><a href="#theorem-2.1-the-srvf-norm-is-total-variation"
+id="toc-theorem-2.1-the-srvf-norm-is-total-variation">Theorem 2.1 (the
+SRVF norm is total variation)</a></li>
+<li><a
+href="#theorem-2.2-mathcal-f_0-d_mathrmfr-is-isometric-to-flat-l2"
+id="toc-theorem-2.2-mathcal-f_0-d_mathrmfr-is-isometric-to-flat-l2">Theorem
+2.2 (<span class="math inline">\((\mathcal F_0,
+d_{\mathrm{FR}})\)</span> is isometric to flat <span
+class="math inline">\(L^2\)</span>)</a></li>
+</ul></li>
+<li><a href="#the-dividend-all-of-part-i-transfers-to-shapes"
+id="toc-the-dividend-all-of-part-i-transfers-to-shapes">3. The dividend:
+all of Part I transfers to shapes</a>
+<ul>
+<li><a
+href="#proposition-3.1-elastic-statistics-as-l2-statistics-on-srvfs-preview"
+id="toc-proposition-3.1-elastic-statistics-as-l2-statistics-on-srvfs-preview">Proposition
+3.1 (elastic statistics as <span class="math inline">\(L^2\)</span>
+statistics on SRVFs — preview)</a></li>
+</ul></li>
+<li><a href="#worked-computations" id="toc-worked-computations">4.
+Worked computations</a>
+<ul>
+<li><a href="#example-4.1-srvfs-of-basic-curves"
+id="toc-example-4.1-srvfs-of-basic-curves">Example 4.1 (SRVFs of basic
+curves)</a></li>
+<li><a href="#example-4.2-srvf-of-a-warping-recovers-the-half-density"
+id="toc-example-4.2-srvf-of-a-warping-recovers-the-half-density">Example
+4.2 (SRVF of a warping recovers the half-density)</a></li>
+</ul></li>
+<li><a href="#what-the-srvf-sees-translation-scaling-and-motion"
+id="toc-what-the-srvf-sees-translation-scaling-and-motion">5. What the
+SRVF sees: translation, scaling, and motion</a>
+<ul>
+<li><a href="#proposition-5.1-invariances-and-equivariances-of-the-srvf"
+id="toc-proposition-5.1-invariances-and-equivariances-of-the-srvf">Proposition
+5.1 (invariances and equivariances of the SRVF)</a></li>
+</ul></li>
+<li><a href="#why-the-exponent-is-exactly-one-half"
+id="toc-why-the-exponent-is-exactly-one-half">6. Why the exponent is
+exactly one half</a>
+<ul>
+<li><a href="#theorem-6.1-tfrac12-is-forced-by-isometry"
+id="toc-theorem-6.1-tfrac12-is-forced-by-isometry">Theorem 6.1 (<span
+class="math inline">\(\tfrac12\)</span> is forced by isometry)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-17"
+id="toc-what-we-built-and-the-bridge-to-chapter-17">7. What we built,
+and the bridge to Chapter 17</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-16-the-square-root-velocity-transform">Chapter 16 — The
+Square-Root Velocity Transform</h1>
+<p><em>Chapters 14–15 introduced the SRVF <span
+class="math inline">\(q_f =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span> and showed that the
+Fisher–Rao distance is simply <span class="math inline">\(\|q_f -
+q_g\|_{L^2}\)</span>. This chapter makes the transform a complete,
+working tool. We prove it is a <strong>bijection</strong> between curves
+(modulo additive constants) and the entire Hilbert space <span
+class="math inline">\(L^2\)</span>, with an explicit inverse <span
+class="math inline">\(f(t) = f(0) + \int_0^t q\,|q|\)</span>; we pin
+down the exact function spaces; and we draw the decisive consequence:
+under the SRVF, the curved, warping-invariant Fisher–Rao geometry
+becomes the <strong>flat geometry of <span
+class="math inline">\(L^2\)</span></strong>, so that <strong>every tool
+of Part I — projection, orthonormal bases, operators, functional PCA —
+applies verbatim to <span class="math inline">\(q\)</span>, now
+measuring shape.</strong> The SRVF is the linearizing chart of elastic
+FDA, and this chapter is where the abstract becomes computational. We
+also prove the exponent <span class="math inline">\(\tfrac12\)</span> is
+not a choice but is forced by the demand for isometry — a second face of
+Čencov uniqueness.</em></p>
+<p><strong>Prerequisites.</strong> <a href="14_why_l2_fails.md">Chapter
+14</a> (SRVF definition, the isometric action <span
+class="math inline">\(q_{f\circ\gamma} =
+(q_f\circ\gamma)\sqrt{\gamma&#39;}\)</span>), <a
+href="15_fisher_rao_metric.md">Chapter 15</a> (Fisher–Rao <span
+class="math inline">\(= \|q_f - q_g\|\)</span>, geodesics), <a
+href="05_lebesgue_lp.md">Chapter 5</a> (absolutely continuous functions,
+<span class="math inline">\(L^1\)</span>/<span
+class="math inline">\(L^2\)</span>), and all of Part I (the machinery
+that transfers).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The SRVF is a
+<strong>bijection</strong> <span class="math inline">\(\mathcal F_0
+\leftrightarrow L^2\)</span> with explicit inverse (Theorem 1.2), so it
+is an <strong>isometry</strong> of <span class="math inline">\((\mathcal
+F_0, d_{\mathrm{FR}})\)</span> onto flat <span
+class="math inline">\(L^2\)</span> (Theorem 2.2) — whence <strong>all of
+Part I transfers to shapes</strong> (§3). The exponent <span
+class="math inline">\(\tfrac12\)</span> is <strong>forced</strong> by
+isometry (Theorem 6.1). Everything elastic is now ordinary Hilbert-space
+analysis on <span class="math inline">\(q\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>We have an invariant distance, <span
+class="math inline">\(d_{\mathrm{FR}}(f,g) = \|q_f - q_g\|\)</span>, but
+a distance alone is not a working theory. To do statistics we need to
+know that the representation <span class="math inline">\(f \mapsto
+q_f\)</span> <strong>loses nothing</strong> (so we can move back and
+forth between curves and their SRVFs), that the space of SRVFs is a
+familiar one (so we can compute), and that the operations of Part I —
+averaging, projecting, decomposing — make sense on <span
+class="math inline">\(q\)</span>. This chapter establishes all three:
+the SRVF is a bijection onto <span class="math inline">\(L^2\)</span>,
+hence an isometry from the (nonlinear) shape geometry to (flat) <span
+class="math inline">\(L^2\)</span>, and through it the entire apparatus
+of Part I becomes available. The result is that elastic FDA, despite its
+curved-geometry origins, reduces to <em>linear</em> Hilbert-space
+analysis performed on square-root velocities — the computational heart
+of the subject.</p>
+<p>Throughout, <span class="math inline">\(\mathcal F =
+\mathrm{AC}[0,1]\)</span> is the space of <strong>absolutely
+continuous</strong> functions <span
+class="math inline">\(f:[0,1]\to\mathbb{R}\)</span> (those with <span
+class="math inline">\(f&#39; \in L^1\)</span> and <span
+class="math inline">\(f(t) = f(0) + \int_0^t
+f&#39;\)</span>), and <span class="math inline">\(\mathcal F_0 =
+\{f\in\mathcal F : f(0) = 0\}\)</span>.</p>
+<hr />
+<h2 id="the-srvf-is-a-bijection-with-explicit-inverse">1. The SRVF is a
+bijection, with explicit inverse</h2>
+<h3 id="definition-1.1-the-srvf-map">Definition 1.1 (the SRVF map)</h3>
+<p>The <strong>square-root velocity transform</strong> is <span
+class="math display">\[
+Q : \mathcal F \to L^2[0,1], \qquad Q(f) = q_f =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|},
+\]</span> with <span class="math inline">\(q_f(t) = 0\)</span> where
+<span class="math inline">\(f&#39;(t) = 0\)</span>. It is well defined
+into <span class="math inline">\(L^2\)</span> because <span
+class="math inline">\(\|q_f\|^2
+= \int_0^1 |q_f|^2 = \int_0^1 |f&#39;| = \|f&#39;\|_{L^1} &lt;
+\infty\)</span> for <span class="math inline">\(f \in
+\mathrm{AC}\)</span>.</p>
+<h3 id="theorem-1.2-bijection-and-inverse">Theorem 1.2 (bijection and
+inverse)</h3>
+<p><span class="math inline">\(Q\)</span> restricted to <span
+class="math inline">\(\mathcal F_0\)</span> is a
+<strong>bijection</strong> <span class="math inline">\(\mathcal F_0 \to
+L^2[0,1]\)</span>, with inverse <span class="math display">\[
+Q^{-1}(q)(t) = \int_0^t q(s)\,|q(s)|\,ds .
+\]</span> On all of <span class="math inline">\(\mathcal F\)</span>,
+<span class="math inline">\(Q(f) = Q(g) \iff f - g\)</span> is a
+constant; and <span class="math inline">\(Q\)</span> is
+<strong>onto</strong> <span class="math inline">\(L^2\)</span> — every
+<span class="math inline">\(q\in L^2\)</span> is the SRVF of some
+curve.</p>
+<p><em>Proof.</em> <em>Inverse recovers <span
+class="math inline">\(f&#39;\)</span>:</em> for <span
+class="math inline">\(q\in L^2\)</span>, set <span
+class="math inline">\(f(t) = \int_0^t q|q|\)</span>. Since <span
+class="math inline">\(\int_0^1 |q\,|q||= \int_0^1 |q|^2 = \|q\|^2 &lt;
+\infty\)</span>, the integrand <span class="math inline">\(q|q|\in
+L^1\)</span>, so <span class="math inline">\(f\in\mathrm{AC}\)</span>
+with <span class="math inline">\(f(0)=0\)</span> and <span
+class="math inline">\(f&#39; = q|q|\)</span> a.e. (the Lebesgue
+fundamental theorem, Ch. 5 Facts 4.6). Now <span
+class="math inline">\(q|q| = \operatorname{sgn}
+(q)|q|^2\)</span>, and <span class="math inline">\(|q|^2 =
+|f&#39;|\)</span>, <span class="math inline">\(\operatorname{sgn}(q) =
+\operatorname{sgn}(f&#39;)\)</span>, so <span class="math inline">\(q_f
+= \operatorname{sgn}(f&#39;)\sqrt{|f&#39;|} =
+\operatorname{sgn}(q)\sqrt{|q|^2} = q\)</span>. Thus <span
+class="math inline">\(Q(Q^{-1}(q)) = q\)</span> — <strong>onto</strong>,
+and <span class="math inline">\(Q^{-1}\)</span> is a right inverse.
+<em>Injective on <span class="math inline">\(\mathcal F_0\)</span>:</em>
+if <span class="math inline">\(Q(f) = Q(g)\)</span> then <span
+class="math inline">\(f&#39; = q_f|q_f| = q_g|q_g| = g&#39;\)</span>
+a.e., so <span class="math inline">\(f -
+g\)</span> is constant; with <span class="math inline">\(f(0) = g(0) =
+0\)</span>, <span class="math inline">\(f = g\)</span>. On <span
+class="math inline">\(\mathcal F\)</span> the same shows <span
+class="math inline">\(Q(f) = Q(g) \iff f&#39; = g&#39; \iff f - g \equiv
+\text{const}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (nothing is lost).</strong> The SRVF is
+<strong>invertible</strong>: a curve and its square-root velocity carry
+exactly the same information, <em>except</em> the absolute vertical
+level <span class="math inline">\(f(0)\)</span>, which <span
+class="math inline">\(q\)</span> discards (it depends only on <span
+class="math inline">\(f&#39;\)</span>). This is appropriate — level is a
+separate, scalar piece of amplitude, trivially handled — and once we fix
+<span class="math inline">\(f(0)\)</span> (say <span
+class="math inline">\(f(0)=0\)</span>, or carry it alongside), the
+correspondence <span class="math inline">\(f \leftrightarrow q\)</span>
+is perfect. So we may compute entirely in <span
+class="math inline">\(q\)</span>-space and translate back at will. The
+inverse <span class="math inline">\(f(t) = \int_0^t q|q|\)</span> is the
+formula that turns an “average SRVF” or a “principal-component SRVF”
+back into an honest curve — used constantly in Chapter 18.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1.</strong> Verify <span
+class="math inline">\(Q^{-1}(q)&#39; = q|q|\)</span> and hence <span
+class="math inline">\(Q(Q^{-1}(q)) = q\)</span>, and that <span
+class="math inline">\(Q\)</span> is injective on <span
+class="math inline">\(\mathcal F_0\)</span>.</p>
+<p><strong>Exercise 2.</strong> Reconstruct <span
+class="math inline">\(f = Q^{-1}(q)\)</span> for <span
+class="math inline">\(q \equiv c\)</span> (constant): show <span
+class="math inline">\(f(t)
+= c|c|\,t\)</span>, a line of slope <span
+class="math inline">\(c|c|\)</span>. What is the SRVF of a line <span
+class="math inline">\(f(t) = bt\)</span>?</p>
+</blockquote>
+<hr />
+<h2 id="the-function-spaces-and-the-isometry-to-flat-l2">2. The function
+spaces, and the isometry to flat <span
+class="math inline">\(L^2\)</span></h2>
+<h3 id="theorem-2.1-the-srvf-norm-is-total-variation">Theorem 2.1 (the
+SRVF norm is total variation)</h3>
+<p>For <span class="math inline">\(f\in\mathcal F\)</span>,
+$|q_f|_{L<sup>2}</sup>2 = _0^1 |f’| = $ the <strong>total
+variation</strong> of <span class="math inline">\(f\)</span>. Hence
+<span class="math inline">\(q_f \in L^2 \iff f \in \mathrm{AC}\)</span>,
+and <span class="math inline">\(Q\)</span> maps <span
+class="math inline">\(\mathcal F_0\)</span> onto <em>all</em> of <span
+class="math inline">\(L^2\)</span> (Theorem 1.2). The condition for
+membership is exactly absolute continuity (no smoothness beyond <span
+class="math inline">\(f&#39;\in L^1\)</span> is needed).</p>
+<p><em>Proof.</em> <span class="math inline">\(\|q_f\|^2 = \int |q_f|^2
+= \int |f&#39;| = \mathrm{Var}(f)\)</span>; finiteness is <span
+class="math inline">\(f&#39;\in L^1\)</span>, i.e. <span
+class="math inline">\(f\in\mathrm{AC}\)</span>. Surjectivity is Theorem
+1.2. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="theorem-2.2-mathcal-f_0-d_mathrmfr-is-isometric-to-flat-l2">Theorem
+2.2 (<span class="math inline">\((\mathcal F_0,
+d_{\mathrm{FR}})\)</span> is isometric to flat <span
+class="math inline">\(L^2\)</span>)</h3>
+<p>Equip <span class="math inline">\(\mathcal F_0\)</span> with the
+Fisher–Rao distance <span class="math inline">\(d_{\mathrm{FR}}(f,g) =
+\|q_f -
+q_g\|_{L^2}\)</span> (Chapter 15). Then <span class="math inline">\(Q :
+(\mathcal F_0, d_{\mathrm{FR}}) \to (L^2,
+\|\cdot\|)\)</span> is a <strong>bijective isometry</strong>.
+Consequently <span class="math inline">\((\mathcal F_0,
+d_{\mathrm{FR}})\)</span> is a <strong>complete, separable</strong>
+metric space, and Fisher–Rao geodesics are the <span
+class="math inline">\(Q\)</span>-preimages of straight lines in <span
+class="math inline">\(L^2\)</span>.</p>
+<p><em>Proof.</em> <span class="math inline">\(Q\)</span> is a bijection
+(Theorem 1.2) and <span class="math inline">\(d_{\mathrm{FR}}(f,g) =
+\|Q(f) -
+Q(g)\|\)</span> by definition, so <span class="math inline">\(Q\)</span>
+is a distance-preserving bijection — an isometry. Completeness and
+separability transfer across isometries from <span
+class="math inline">\(L^2\)</span> (Chapters 4–5). Geodesics: <span
+class="math inline">\(Q\)</span> carries the metric geometry of <span
+class="math inline">\(\mathcal F_0\)</span> to that of <span
+class="math inline">\(L^2\)</span>, whose geodesics are line segments
+(Chapter 15, Proposition 6.1). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the curved made flat).</strong> This is the
+structural punchline. The shape geometry on curves is <em>curved</em> in
+the natural <span class="math inline">\(f\)</span>-coordinates
+(Fisher–Rao is a nontrivial Riemannian metric, Chapter 15). But the SRVF
+is a <strong>global isometry onto flat <span
+class="math inline">\(L^2\)</span></strong> — it straightens the entire
+geometry at once. There is no residual curvature in <span
+class="math inline">\(q\)</span>-space: <span
+class="math inline">\(L^2\)</span> is as flat as a space gets. (Contrast
+the warping subgroup, whose SRVFs are constrained to the unit
+<em>sphere</em> <span class="math inline">\(\|q\|=1\)</span> — there the
+geometry stays spherical. General curves have no norm constraint, <span
+class="math inline">\(\|q_f\|^2 =
+\mathrm{Var}(f)\)</span> free, so their <span
+class="math inline">\(q\)</span>-space is the full flat <span
+class="math inline">\(L^2\)</span>.) The price paid for flatness was the
+nonlinearity of <span class="math inline">\(Q\)</span> — exactly what
+circumvented Chapter 14’s impossibility theorem. We now collect the
+dividend.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Compute <span
+class="math inline">\(\|q_f\|^2 = \int|f&#39;|\)</span> for a monotone
+<span class="math inline">\(f\)</span> (e.g. <span
+class="math inline">\(f(t)=t^2\)</span>) and for a peaked <span
+class="math inline">\(f\)</span> (e.g. <span class="math inline">\(f(t)
+= \sin\pi t\)</span>), interpreting the SRVF norm as “total amount of
+motion.”</p>
+<p><strong>Exercise 4.</strong> Show <span
+class="math inline">\(Q\)</span> maps Fisher–Rao geodesics to
+straight-line segments <span class="math inline">\((1-\tau)q_f + \tau
+q_g\)</span> in <span class="math inline">\(L^2\)</span>, so morphing
+curves <span class="math inline">\(=\)</span> linear SRVF interpolation
+followed by <span class="math inline">\(Q^{-1}\)</span>.</p>
+<p><strong>Exercise 5.</strong> Deduce from the isometry (Theorem 2.2)
+that <span class="math inline">\((\mathcal F_0,
+d_{\mathrm{FR}})\)</span> is complete and separable, licensing
+projection, KL, and fPCA on SRVFs.</p>
+</blockquote>
+<hr />
+<h2 id="the-dividend-all-of-part-i-transfers-to-shapes">3. The dividend:
+all of Part I transfers to shapes</h2>
+<p>Because <span class="math inline">\(Q\)</span> is an isometric
+bijection onto <span class="math inline">\(L^2\)</span>, <strong>every
+theorem of Part I holds in <span class="math inline">\(q\)</span>-space
+and pulls back to a statement about shapes.</strong> This is the engine
+of everything that follows.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Part I tool</th>
+<th>In <span class="math inline">\(q\)</span>-space (via <span
+class="math inline">\(Q\)</span>)</th>
+<th>Elastic meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance, geodesics (Ch. 3, 15)</td>
+<td><span class="math inline">\(\|q_f - q_g\|\)</span>; segments <span
+class="math inline">\((1-\tau)q_f + \tau q_g\)</span></td>
+<td>warping-invariant shape distance; morphing</td>
+</tr>
+<tr>
+<td>Projection theorem (Ch. 3)</td>
+<td>nearest point in a closed set of SRVFs</td>
+<td>best shape approximation; alignment (Ch. 17)</td>
+</tr>
+<tr>
+<td>Orthonormal bases, Parseval (Ch. 4)</td>
+<td>expand <span class="math inline">\(q\)</span> in a basis</td>
+<td>finite coordinates for shapes</td>
+</tr>
+<tr>
+<td>Covariance operator, spectral thm (Ch. 7, 9)</td>
+<td>covariance of <span class="math inline">\(q\)</span>,
+eigen-SRVFs</td>
+<td><strong>elastic fPCA</strong> (Ch. 18)</td>
+</tr>
+<tr>
+<td>Karhunen–Loève (Ch. 10)</td>
+<td>KL of the random SRVF <span class="math inline">\(q_X\)</span></td>
+<td>optimal shape coordinates</td>
+</tr>
+<tr>
+<td>Mean (Ch. 9)</td>
+<td><span class="math inline">\(\bar q = \frac1n\sum q_{f_i}\)</span>,
+then <span class="math inline">\(Q^{-1}\)</span></td>
+<td>elastic/Karcher mean (Ch. 18)</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="proposition-3.1-elastic-statistics-as-l2-statistics-on-srvfs-preview">Proposition
+3.1 (elastic statistics as <span class="math inline">\(L^2\)</span>
+statistics on SRVFs — preview)</h3>
+<p>Let <span class="math inline">\(f_1,\dots,f_n \in \mathcal
+F_0\)</span> with SRVFs <span class="math inline">\(q_i =
+q_{f_i}\)</span>. The curve whose SRVF is the <span
+class="math inline">\(L^2\)</span> mean <span class="math inline">\(\bar
+q = \frac1n\sum_i q_i\)</span>, <span class="math display">\[
+\bar f = Q^{-1}(\bar q), \qquad \bar f(t) = \int_0^t \bar q\,|\bar q| ,
+\]</span> minimizes <span class="math inline">\(\sum_i
+d_{\mathrm{FR}}(f, f_i)^2\)</span> over <span
+class="math inline">\(f\in\mathcal F_0\)</span> — it is the Fisher–Rao
+(Fréchet) mean <em>before</em> warping alignment. Likewise the
+eigen-decomposition of the sample covariance of the <span
+class="math inline">\(q_i\)</span> gives the elastic principal
+components.</p>
+<p><em>Proof.</em> By the isometry (Theorem 2.2), <span
+class="math inline">\(\sum_i d_{\mathrm{FR}}(f,f_i)^2 = \sum_i\|q_f
+- q_i\|^2\)</span>, and the expansion <span class="math display">\[
+\sum_i \|q - q_i\|^2 = n\,\|q - \bar q\|^2 + \sum_i \|q_i - \bar q\|^2
+\]</span> (multiply out both sides; the cross terms cancel because <span
+class="math inline">\(\sum_i (q_i - \bar q) =
+0\)</span>) shows the unique minimizer over <span
+class="math inline">\(q \in L^2\)</span> is <span
+class="math inline">\(\bar q\)</span>. Pulling back by <span
+class="math inline">\(Q^{-1}\)</span> gives <span
+class="math inline">\(\bar f\)</span>. The covariance statement is the
+spectral theorem (Chapter 7) applied to the <span
+class="math inline">\(q_i\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (elastic FDA = FDA on SRVFs).</strong> Proposition
+3.1 is Chapters 9–10 transported through <span
+class="math inline">\(Q\)</span>. The recipe for elastic statistics is
+now visible: <strong>transform curves to SRVFs, do ordinary
+Hilbert-space statistics, transform back.</strong> Mean curves,
+principal components, regression, classification — each is its Part II
+self, run on <span class="math inline">\(q\)</span> instead of <span
+class="math inline">\(f\)</span>, and the results are automatically
+warping-invariant because the <span
+class="math inline">\(q\)</span>-distance is. The <em>only</em>
+remaining subtlety is the warping <strong>quotient</strong>: Proposition
+3.1 computes the mean over SRVFs <em>as given</em>, but two curves of
+the same shape have <em>different</em> SRVFs (related by the isometric
+action <span class="math inline">\(q*\gamma\)</span>), so to compare
+shapes we must also optimize over warpings — the alignment of Chapter
+17. With that one addition, elastic FDA is complete.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 6.</strong> Outline <strong>elastic fPCA</strong>:
+from curves <span class="math inline">\(f_i\)</span>, form SRVFs <span
+class="math inline">\(q_i\)</span>, their mean <span
+class="math inline">\(\bar q\)</span> and sample covariance, and
+identify the eigen-SRVFs as principal components; describe the modes of
+variation <span class="math inline">\(Q^{-1}(\bar q \pm
+c\sqrt{\hat\lambda_k}
+\hat e_k)\)</span>. (This is fPCA of Chapter 10 run on SRVFs, before the
+warping quotient.)</p>
+</blockquote>
+<hr />
+<h2 id="worked-computations">4. Worked computations</h2>
+<h3 id="example-4.1-srvfs-of-basic-curves">Example 4.1 (SRVFs of basic
+curves)</h3>
+<ul>
+<li><strong>Monotone</strong> <span class="math inline">\(f(t) =
+t^2\)</span>: <span class="math inline">\(f&#39; = 2t \ge 0\)</span>, so
+<span class="math inline">\(q_f(t) = \sqrt{2t}\)</span> (nonnegative, as
+for any increasing <span class="math inline">\(f\)</span>).</li>
+<li><strong>Peaked</strong> <span class="math inline">\(f(t) = \sin\pi
+t\)</span> (up then down): <span class="math inline">\(f&#39; =
+\pi\cos\pi t\)</span>, so <span class="math inline">\(q_f(t) =
+\operatorname{sgn}(\cos\pi t)\sqrt{\pi|\cos\pi t|}\)</span> — positive
+on <span class="math inline">\([0,\tfrac12)\)</span>, negative on <span
+class="math inline">\((\tfrac12,1]\)</span>, zero at the peak <span
+class="math inline">\(t=\tfrac12\)</span>. The sign of <span
+class="math inline">\(q\)</span> encodes <em>direction of motion</em>;
+its magnitude encodes <em>speed</em>.</li>
+<li><strong>Affine</strong> <span class="math inline">\(f(t) = a +
+bt\)</span>: <span class="math inline">\(f&#39; = b\)</span>, so <span
+class="math inline">\(q_f \equiv
+\operatorname{sgn}(b)\sqrt{|b|}\)</span>, a constant; the additive level
+<span class="math inline">\(a\)</span> is invisible to <span
+class="math inline">\(q\)</span>. <span
+class="math inline">\(\square\)</span></li>
+</ul>
+<h3 id="example-4.2-srvf-of-a-warping-recovers-the-half-density">Example
+4.2 (SRVF of a warping recovers the half-density)</h3>
+<p>For <span class="math inline">\(\gamma\in\Gamma\)</span> (<span
+class="math inline">\(\gamma&#39; &gt; 0\)</span>), <span
+class="math inline">\(q_\gamma = \operatorname{sgn}(\gamma&#39;)\sqrt
+{|\gamma&#39;|} = \sqrt{\gamma&#39;} = \psi_\gamma\)</span>, the
+half-density of Chapter 13, with <span
+class="math inline">\(\|q_\gamma\|^2 = \int\gamma&#39; = 1\)</span>. So
+<strong>warpings are exactly the nonnegative, unit-norm SRVFs</strong> —
+the positive part of the unit sphere <span
+class="math inline">\(\mathcal S_+\)</span>. This is why warpings get a
+<em>spherical</em> geometry while general curves get the flat <span
+class="math inline">\(L^2\)</span>: the warping constraint <span
+class="math inline">\(\gamma&#39; &gt; 0\)</span>, <span
+class="math inline">\(\int\gamma&#39; = 1\)</span> is precisely <span
+class="math inline">\(q \ge 0\)</span>, <span
+class="math inline">\(\|q\| =
+1\)</span>. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading (one transform, two geometries).</strong> The SRVF
+unifies amplitude and phase under a single map. <em>General curves</em>
+<span class="math inline">\(\to\)</span> unconstrained <span
+class="math inline">\(q \in L^2\)</span> (flat). <em>Warpings</em> <span
+class="math inline">\(\to\)</span> nonnegative unit-norm <span
+class="math inline">\(q \in \mathcal S_+\)</span> (sphere). The
+amplitude analysis (Chapter 17, 18) lives in flat <span
+class="math inline">\(L^2\)</span>; the phase analysis lives on the
+sphere; both are SRVF pictures, and they fit together because warping
+acts isometrically on both (Chapters 13–14). This is the structural
+elegance that makes the elastic framework a single theory rather than
+two glued-together methods.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 7.</strong> Compute <span
+class="math inline">\(q_f\)</span> for <span class="math inline">\(f(t)
+= t^2\)</span>, <span class="math inline">\(f(t) = \sin\pi t\)</span>,
+and <span class="math inline">\(f(t) = a +
+bt\)</span>; identify where <span class="math inline">\(q_f\)</span>
+changes sign and where it vanishes.</p>
+<p><strong>Exercise 8.</strong> Show warpings are exactly the SRVFs with
+<span class="math inline">\(q \ge 0\)</span> and <span
+class="math inline">\(\|q\| = 1\)</span>, and that <span
+class="math inline">\(Q\)</span> restricted to <span
+class="math inline">\(\Gamma\)</span> is the half-density map of Chapter
+13.</p>
+</blockquote>
+<hr />
+<h2 id="what-the-srvf-sees-translation-scaling-and-motion">5. What the
+SRVF sees: translation, scaling, and motion</h2>
+<h3
+id="proposition-5.1-invariances-and-equivariances-of-the-srvf">Proposition
+5.1 (invariances and equivariances of the SRVF)</h3>
+<p>For <span class="math inline">\(f\in\mathcal F\)</span>, constant
+<span class="math inline">\(c\)</span>, and scale <span
+class="math inline">\(a &gt; 0\)</span>: 1.
+<strong>Translation-invariant:</strong> <span
+class="math inline">\(q_{f+c} = q_f\)</span>; 2.
+<strong>Scale-equivariant:</strong> <span class="math inline">\(q_{af} =
+\sqrt a\,q_f\)</span> (vertical scaling becomes radial scaling in <span
+class="math inline">\(q\)</span>-space); 3. <strong>Norm <span
+class="math inline">\(=\)</span> motion:</strong> <span
+class="math inline">\(\|q_f\|^2 = \int_0^1|f&#39;|\)</span> is the total
+variation (cumulative absolute motion of the curve).</p>
+<p><em>Proof.</em> (1) <span class="math inline">\((f+c)&#39; =
+f&#39;\)</span>. (2) <span class="math inline">\((af)&#39; =
+af&#39;\)</span>, so <span class="math inline">\(q_{af} =
+\operatorname{sgn}(af&#39;)
+\sqrt{|af&#39;|} = \sqrt a\,\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|} =
+\sqrt a\,q_f\)</span> (as <span class="math inline">\(a&gt;0\)</span>).
+(3) Theorem 2.1. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (toward shape spaces).</strong> The SRVF is
+automatically blind to vertical <em>translation</em> (level), reports
+vertical <em>scaling</em> as a radius, and measures total
+<em>motion</em> by its norm. To compare curves modulo scaling as well as
+warping (pure <em>shape</em>), one normalizes <span
+class="math inline">\(\|q_f\| = 1\)</span> — projecting onto the unit
+sphere — so that shape lives on the sphere modulo the warping action.
+This is the gateway to the shape spaces of curves in <span
+class="math inline">\(\mathbb{R}^n\)</span> (Chapter 19), where
+translation, scaling, rotation, and warping are all quotiented out and
+the SRVF (now vector-valued) maps shape to a sphere modulo a group. For
+scalar functions we usually keep scale (it is meaningful amplitude) and
+quotient only warping (Chapter 17). <span
+class="math inline">\(\square\)</span></p>
+</blockquote>
+<hr />
+<h2 id="why-the-exponent-is-exactly-one-half">6. Why the exponent is
+exactly one half</h2>
+<p>The square root is not one option among many. It is the
+<em>unique</em> power that makes warping an isometry — a second,
+hands-on derivation of the Fisher–Rao uniqueness of Chapter 15.</p>
+<h3 id="theorem-6.1-tfrac12-is-forced-by-isometry">Theorem 6.1 (<span
+class="math inline">\(\tfrac12\)</span> is forced by isometry)</h3>
+<p>Consider the generalized transform <span
+class="math inline">\(q^{(a)}_f =
+\operatorname{sgn}(f&#39;)\,|f&#39;|^a\)</span> for a power <span
+class="math inline">\(a &gt; 0\)</span>. The <span
+class="math inline">\(L^2\)</span> distance <span
+class="math inline">\(\|q^{(a)}_f - q^{(a)}_g\|\)</span> is
+warping-invariant for all <span class="math inline">\(f, g,
+\gamma\)</span> <strong>iff</strong> <span class="math inline">\(a =
+\tfrac12\)</span>.</p>
+<p><em>Proof.</em> Under warping, <span
+class="math inline">\(q^{(a)}_{f\circ\gamma} =
+\operatorname{sgn}(f&#39;\circ\gamma)
+|f&#39;\circ\gamma|^a (\gamma&#39;)^a =
+(q^{(a)}_f\circ\gamma)(\gamma&#39;)^a\)</span>. Then <span
+class="math display">\[
+\|q^{(a)}_{f\circ\gamma}\|^2 = \int_0^1 |q^{(a)}_f(\gamma(t))|^2
+(\gamma&#39;(t))^{2a}\,dt
+= \int_0^1
+|q^{(a)}_f(s)|^2\,\big(\gamma&#39;(\gamma^{-1}(s))\big)^{2a-1}\,ds
+\]</span> by the substitution <span class="math inline">\(s =
+\gamma(t)\)</span>. This equals <span
+class="math inline">\(\|q^{(a)}_f\|^2\)</span> for all <span
+class="math inline">\(f\)</span> and all <span
+class="math inline">\(\gamma\)</span> <strong>iff</strong> the weight
+<span class="math inline">\((\gamma&#39;\circ\gamma^{-1})^{2a-1} \equiv
+1\)</span> for all <span class="math inline">\(\gamma\)</span>, i.e. iff
+<span class="math inline">\(2a - 1 = 0\)</span>, i.e. <span
+class="math inline">\(a = \tfrac12\)</span>. (The same computation on
+differences <span class="math inline">\(q^{(a)}_f - q^{(a)}_g\)</span>
+gives invariance of the distance under the same condition.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (uniqueness, twice).</strong> The exponent <span
+class="math inline">\(\tfrac12\)</span> is exactly the value that makes
+the warping Jacobian <span class="math inline">\(\gamma&#39;\)</span>
+cancel under change of variables — neither over- nor under-counting the
+time-stretch. Any other power leaves a residual factor <span
+class="math inline">\((\gamma&#39;)^{2a-1}\)</span>, breaking
+invariance. This is the concrete, computational shadow of Čencov’s
+theorem (Chapter 15): there the Fisher–Rao metric was the unique
+invariant Riemannian metric; here its flattening transform has the
+unique invariant exponent. Two routes, one conclusion — <strong>the
+square-root velocity transform is not a clever guess but the forced
+choice.</strong> <span class="math inline">\(\square\)</span></p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> Verify Proposition 5.1: <span
+class="math inline">\(q_{f+c} = q_f\)</span>, <span
+class="math inline">\(q_{af} = \sqrt a\,q_f\)</span>.</p>
+<p><strong>Exercise 10.</strong> Prove Theorem 6.1: carry out the change
+of variables and show the invariance condition is <span
+class="math inline">\(2a - 1 = 0\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-17">7. What we built,
+and the bridge to Chapter 17</h2>
+<p>We turned the Fisher–Rao geometry into a computational engine:</p>
+<ul>
+<li>the SRVF is a <strong>bijection</strong> <span
+class="math inline">\(\mathcal F_0 \leftrightarrow L^2\)</span> with
+explicit inverse <span class="math inline">\(f(t) = \int_0^t
+q|q|\)</span> (Theorem 1.2) — nothing is lost but the trivial vertical
+level;</li>
+<li>the <strong>function spaces</strong>: <span
+class="math inline">\(f\in\mathrm{AC}\)</span> iff <span
+class="math inline">\(q_f\in L^2\)</span>, and <span
+class="math inline">\(Q\)</span> is onto all of <span
+class="math inline">\(L^2\)</span> (Theorem 2.1), so SRVFs fill the
+whole Hilbert space;</li>
+<li><span class="math inline">\((\mathcal F_0, d_{\mathrm{FR}})\)</span>
+is <strong>isometric to flat <span
+class="math inline">\(L^2\)</span></strong> (Theorem 2.2) — the curved
+invariant geometry straightened globally;</li>
+<li>the <strong>dividend</strong>: every Part I tool — projection,
+bases, operators, fPCA, means — transfers to shapes via <span
+class="math inline">\(Q\)</span>, so elastic statistics is <span
+class="math inline">\(L^2\)</span> statistics on SRVFs (§3);</li>
+<li><strong>worked SRVFs</strong>, including warpings as nonnegative
+unit-norm SRVFs (one transform, flat amplitude + spherical phase,
+§4–§5);</li>
+<li>and the proof that the exponent <span
+class="math inline">\(\tfrac12\)</span> is <strong>forced</strong> by
+isometry (Theorem 6.1) — Čencov uniqueness in computational form.</li>
+</ul>
+<p><strong>One subtlety remains: the warping quotient.</strong> The SRVF
+gives each curve <em>one</em> point <span class="math inline">\(q_f\in
+L^2\)</span>, and <span class="math inline">\(\|q_f - q_g\|\)</span> is
+invariant under warping <em>both</em> curves the same way. But two
+curves of the <em>same shape, differently timed</em> have
+<em>different</em> SRVFs, related by the isometric action <span
+class="math inline">\(q*\gamma =
+(q\circ\gamma)\sqrt{\gamma&#39;}\)</span>. To measure the distance
+between <em>shapes</em> — orbits under this action — we must minimize
+over the warping of one relative to the other: <span
+class="math display">\[
+d_{\mathrm{amp}}(f,g) = \inf_{\gamma\in\Gamma} \big\|q_f -
+(q_g\circ\gamma)\sqrt{\gamma&#39;}\big\| .
+\]</span> Chapter 17 studies this quotient: because the action is by
+<strong>isometries</strong> (Chapter 14) and its orbits are
+<strong>closed</strong> (unlike the <span
+class="math inline">\(L^2\)</span> orbits of Chapter 13), this infimum
+is a <strong>genuine metric with no pinching</strong> — the
+<strong>amplitude distance</strong> — and the optimizing <span
+class="math inline">\(\gamma\)</span> is the <strong>phase</strong>. We
+will compute the optimization by <strong>dynamic programming</strong>
+over warpings, prove the amplitude/phase separation is well defined, and
+establish the elastic distance as the proper metric on shapes. Then
+Chapter 18 does statistics — Karcher means, elastic fPCA — using exactly
+the <span class="math inline">\(Q\)</span>-transported machinery of §3,
+now on aligned SRVFs. The square-root velocity transform has made the
+shapes of curves into points of a Hilbert space; the rest is
+statistics.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> For <span class="math inline">\(q\in
+L^2\)</span>, <span class="math inline">\(f(t) = \int_0^t q|q|\)</span>
+has <span class="math inline">\(f&#39; = q|q|\)</span> a.e. (the
+Lebesgue FTC, Ch. 5 Facts 4.6, for the <span
+class="math inline">\(L^1\)</span> integrand <span
+class="math inline">\(q|q|\)</span>, since <span
+class="math inline">\(\int|q|q|| = \int|q|^2 &lt; \infty\)</span>). Then
+<span class="math inline">\(|f&#39;| =
+|q|^2\)</span> and <span
+class="math inline">\(\operatorname{sgn}(f&#39;) =
+\operatorname{sgn}(q)\)</span>, so <span class="math inline">\(q_f =
+\operatorname
+{sgn}(q)\sqrt{|q|^2} = q\)</span>. Thus <span
+class="math inline">\(Q\circ Q^{-1} = \mathrm{id}\)</span>. Injectivity
+on <span class="math inline">\(\mathcal F_0\)</span>: <span
+class="math inline">\(Q(f)=Q(g)\Rightarrow f&#39;=g&#39;\Rightarrow
+f-g\)</span> const <span class="math inline">\(\Rightarrow f=g\)</span>
+(both vanish at <span class="math inline">\(0\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span class="math inline">\(q\equiv
+c\)</span>: <span class="math inline">\(f(t)=\int_0^t c|c|\,ds =
+c|c|\,t\)</span>, a line of slope <span
+class="math inline">\(c|c|\)</span> (e.g. <span
+class="math inline">\(c=2 \Rightarrow\)</span> slope <span
+class="math inline">\(4\)</span>). Conversely a line <span
+class="math inline">\(f(t)=bt\)</span> has <span
+class="math inline">\(q_f=
+\operatorname{sgn}(b)\sqrt{|b|}\)</span>; applying <span
+class="math inline">\(Q^{-1}\)</span> recovers slope <span
+class="math inline">\(\operatorname{sgn}
+(b)\sqrt{|b|}\cdot|\operatorname{sgn}(b)\sqrt{|b|}| = b\)</span>.
+Consistent. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> <span
+class="math inline">\(\|q_f\|^2=\int_0^1|f&#39;|\)</span>. For <span
+class="math inline">\(f=t^2\)</span>: <span
+class="math inline">\(\int_0^1 2t\,dt = 1\)</span>. For <span
+class="math inline">\(f=\sin\pi t\)</span>: <span
+class="math inline">\(\int_0^1\pi|\cos\pi t|\,dt =
+\pi\cdot\tfrac{2}{\pi} = 2\)</span> (the curve goes up by <span
+class="math inline">\(1\)</span> then down by <span
+class="math inline">\(1\)</span>, total motion <span
+class="math inline">\(2\)</span>). The SRVF norm counts total absolute
+motion, not net displacement (which is <span
+class="math inline">\(0\)</span> for <span class="math inline">\(\sin\pi
+t\)</span>). <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> <em>(Isometry maps geodesics to
+lines.)</em> <span class="math inline">\(Q\)</span> is a bijective
+isometry <span class="math inline">\((\mathcal
+F_0,d_{\mathrm{FR}})\to(L^2,\|\cdot\|)\)</span> (Theorem 2.2). A
+geodesic in <span class="math inline">\(L^2\)</span> between <span
+class="math inline">\(q_f,q_g\)</span> is the segment <span
+class="math inline">\(q_\tau=(1-\tau)q_f+\tau q_g\)</span> (flat space);
+its <span class="math inline">\(Q\)</span>-preimage <span
+class="math inline">\(f_\tau=Q^{-1}(q_\tau)\)</span> is a Fisher–Rao
+geodesic of length <span class="math inline">\(\|q_f-q_g\|
+=d_{\mathrm{FR}}(f,g)\)</span>. So morphing curves <span
+class="math inline">\(=\)</span> linear SRVF interpolation, then invert.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> <span class="math inline">\((\mathcal
+F_0,d_{\mathrm{FR}})\)</span> is isometric to <span
+class="math inline">\(L^2\)</span> (Theorem 2.2), and isometries
+preserve completeness and separability. <span
+class="math inline">\(L^2[0,1]\)</span> is a complete (Riesz–Fischer,
+Ch. 5) separable (Ch. 5) space, so <span class="math inline">\((\mathcal
+F_0,d_{\mathrm{FR}})\)</span> is too. (This is what licenses applying
+the projection theorem, KL expansion, etc. to SRVFs.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> <em>(Elastic fPCA outline.)</em> Given
+curves <span class="math inline">\(f_1,\dots,f_n\)</span>, form SRVFs
+<span class="math inline">\(q_i=q_{f_i}\)</span>, the SRVF mean <span
+class="math inline">\(\bar q=\tfrac1n\sum q_i\)</span>, and the sample
+covariance operator <span class="math inline">\(\widehat{\mathcal
+C}_n^q\)</span> of the <span class="math inline">\(q_i\)</span>; its
+eigenfunctions <span class="math inline">\(\hat e_k\in L^2\)</span>
+(eigen-SRVFs) and eigenvalues <span
+class="math inline">\(\hat\lambda_k\)</span> are the <strong>elastic
+principal components</strong>. Each curve’s elastic PC scores are <span
+class="math inline">\(\langle q_i-\bar q,\hat e_k\rangle\)</span>, and
+modes of variation are <span class="math inline">\(Q^{-1}(\bar q\pm
+c\sqrt{\hat\lambda_k}\,\hat e_k)\)</span>. This is ordinary fPCA (Ch.
+10) run on SRVFs — <em>before</em> the warping quotient; Chapter 17–18
+add alignment so the analysis is on aligned shapes. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> <span
+class="math inline">\(f=t^2\)</span>: <span
+class="math inline">\(f&#39;=2t\ge0\)</span>, <span
+class="math inline">\(q_f=\sqrt{2t}\)</span> (no sign change; vanishes
+at <span class="math inline">\(t=0\)</span>). <span
+class="math inline">\(f=\sin\pi t\)</span>: <span
+class="math inline">\(f&#39;=\pi\cos\pi t\)</span>, <span
+class="math inline">\(q_f=\operatorname{sgn}(\cos\pi t)\sqrt{\pi
+|\cos\pi t|}\)</span>, <span class="math inline">\(&gt;0\)</span> on
+<span class="math inline">\([0,\tfrac12)\)</span>, <span
+class="math inline">\(=0\)</span> at <span
+class="math inline">\(\tfrac12\)</span>, <span
+class="math inline">\(&lt;0\)</span> on <span
+class="math inline">\((\tfrac12,1]\)</span>. <span
+class="math inline">\(f=a+bt\)</span>: <span
+class="math inline">\(f&#39;=b\)</span>, <span
+class="math inline">\(q_f=\operatorname{sgn}(b)\sqrt{|b|}\)</span>
+constant, independent of <span class="math inline">\(a\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> For <span
+class="math inline">\(\gamma\in\Gamma\)</span>: <span
+class="math inline">\(\gamma&#39;&gt;0\)</span>, so <span
+class="math inline">\(q_\gamma=\sqrt{\gamma&#39;}\ge0\)</span> and <span
+class="math inline">\(\|q_\gamma\|^2=\int\gamma&#39;=1\)</span>.
+Conversely <span class="math inline">\(q\ge0\)</span>, <span
+class="math inline">\(\|q\|=1\)</span> gives <span
+class="math inline">\(f=\int_0^t
+q^2\)</span> with <span class="math inline">\(f&#39;=q^2&gt;0\)</span>
+a.e., <span class="math inline">\(f(0)=0\)</span>, <span
+class="math inline">\(f(1)=\int q^2=1\)</span> — a warping; and <span
+class="math inline">\(q_f=\sqrt
+{q^2}=q\)</span>. So <span
+class="math inline">\(\{\)</span>warpings<span
+class="math inline">\(\}=\{q\ge0:\|q\|=1\}=\mathcal S_+\)</span>, and
+<span class="math inline">\(Q|_\Gamma=\)</span> the half-density map.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> <span
+class="math inline">\(q_{f+c}=\operatorname{sgn}((f+c)&#39;)\sqrt{|(f+c)&#39;|}=\operatorname{sgn}
+(f&#39;)\sqrt{|f&#39;|}=q_f\)</span>. <span
+class="math inline">\(q_{af}=\operatorname{sgn}(af&#39;)\sqrt{|af&#39;|}\)</span>;
+for <span class="math inline">\(a&gt;0\)</span>, <span
+class="math inline">\(\operatorname{sgn}(af&#39;)=\operatorname{sgn}(f&#39;)\)</span>
+and <span class="math inline">\(\sqrt{|af&#39;|}=\sqrt
+a\sqrt{|f&#39;|}\)</span>, so <span class="math inline">\(q_{af}=\sqrt
+a\,q_f\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> <span
+class="math inline">\(q^{(a)}_{f\circ\gamma}=(q^{(a)}_f\circ\gamma)(\gamma&#39;)^a\)</span>,
+so <span
+class="math inline">\(\|q^{(a)}_{f\circ\gamma}\|^2=\int|q^{(a)}_f(\gamma(t))|^2(\gamma&#39;(t))^{2a}\,dt\)</span>;
+substitute <span class="math inline">\(s=\gamma(t)\)</span>, <span
+class="math inline">\(dt=ds/\gamma&#39;(\gamma^{-1}(s))\)</span>: <span
+class="math inline">\(=\int|q^{(a)}_f(s)|^2
+(\gamma&#39;(\gamma^{-1}(s)))^{2a-1}\,ds\)</span>. Equality with <span
+class="math inline">\(\|q^{(a)}_f\|^2\)</span> for all <span
+class="math inline">\(f\)</span>, <span
+class="math inline">\(\gamma\)</span> forces <span
+class="math inline">\((\gamma&#39;\circ\gamma^{-1})^{2a-1}\equiv1\)</span>,
+i.e. <span class="math inline">\(2a-1=0\)</span>, <span
+class="math inline">\(a=\tfrac12\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="15_fisher_rao_metric.md">Chapter 15: The Fisher–Rao
+metric</a> · <a href="README.md">README</a> · → <a
+href="17_amplitude_phase.md">Chapter 17: Amplitude &amp; phase
+separation</a></p>
+</body>
+</html>

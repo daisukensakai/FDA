@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Prologue — Why a function can be a datum, and what that costs
+us</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#prologue-why-a-function-can-be-a-datum-and-what-that-costs-us"
+id="toc-prologue-why-a-function-can-be-a-datum-and-what-that-costs-us">Prologue
+— Why a function can be a datum, and what that costs us</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#a-datum-that-is-a-curve"
+id="toc-a-datum-that-is-a-curve">1. A datum that is a curve</a></li>
+<li><a href="#what-doing-statistics-demands-of-a-space"
+id="toc-what-doing-statistics-demands-of-a-space">2. What “doing
+statistics” demands of a space</a></li>
+<li><a href="#the-infinite-dimension-bites-back"
+id="toc-the-infinite-dimension-bites-back">3. The infinite dimension
+bites back</a></li>
+<li><a href="#the-twist-that-makes-the-data-elastic"
+id="toc-the-twist-that-makes-the-data-elastic">4. The twist that makes
+the data “elastic”</a></li>
+<li><a href="#the-map-of-the-journey" id="toc-the-map-of-the-journey">5.
+The map of the journey</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="prologue-why-a-function-can-be-a-datum-and-what-that-costs-us">Prologue
+— Why a function can be a datum, and what that costs us</h1>
+<p><em>The motivating overture to the book: no theorems, only the
+problem seen whole. Its job is to make every later chapter feel
+inevitable — to show why statistics on functions forces us through
+functional analysis, and why the timing of a curve turns out to be data
+in its own right.</em></p>
+<blockquote>
+<p><strong>The spine of the prologue.</strong> One sentence governs the
+whole book: <em>to do statistics on functions, give the set of functions
+a geometry, then make sure the geometry respects what you care
+about.</em> Functional analysis (Part I) builds the geometry; classical
+FDA (Part II) does statistics in it; elastic FDA (Part III) repairs the
+geometry when the naive choice betrays us.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Before any definitions, let us see the problem whole. This prologue
+has no theorems and assumes nothing beyond the idea of a function and a
+little calculus. Read it once now for the story, and perhaps again after
+Part I, when the words “Hilbert space” and “operator” have become
+concrete.</p>
+<hr />
+<h2 id="a-datum-that-is-a-curve">1. A datum that is a curve</h2>
+<p>Here are four situations. In each, a single observation is naturally
+a <em>whole function</em>, not a number or a short list of numbers.</p>
+<ul>
+<li><strong>Growth.</strong> Measure a child’s height every month from
+birth to age 18. The child’s datum is a growth <em>curve</em> <span
+class="math inline">\(h(t)\)</span>, <span class="math inline">\(t \in
+[0, 18]\)</span>. We have <span class="math inline">\(n\)</span>
+children; we have <span class="math inline">\(n\)</span> curves.</li>
+<li><strong>Handwriting.</strong> A signature is a moving pen tip: a
+curve <span class="math inline">\(t \mapsto (x(t), y(t))\)</span> in the
+plane. Each signing is one such curve.</li>
+<li><strong>Spectroscopy.</strong> Shine light through a sample; the
+absorbance as a function of wavelength, <span
+class="math inline">\(a(\lambda)\)</span>, identifies the chemical. Each
+sample is one spectrum.</li>
+<li><strong>Weather.</strong> The temperature at a station over a year
+is a function <span class="math inline">\(T(t)\)</span>, <span
+class="math inline">\(t \in [0, 365]\)</span>. Each station-year is one
+curve.</li>
+</ul>
+<p>In each case the underlying object is a function on an interval. We
+sample it at finitely many points because instruments are finite — but
+the <em>thing itself</em> is a function, and the sampling points are an
+accident of measurement, often different from one datum to the next.
+<strong>Functional data analysis (FDA)</strong> is statistics done when
+each observation is a function.</p>
+<p>The first instinct of someone trained on vectors is: <em>a function
+sampled at 100 points is just a vector in <span
+class="math inline">\(\mathbb{R}^{100}\)</span> — use ordinary
+multivariate statistics.</em> This instinct is not wrong so much as it
+is fragile, and seeing exactly how it breaks is the cleanest motivation
+for everything that follows.</p>
+<ul>
+<li>The sampling grid may differ across data (one child measured
+monthly, another weekly). The “coordinates” of the two vectors don’t
+correspond.</li>
+<li>Two curves sampled at 100 vs. 1000 points live in <span
+class="math inline">\(\mathbb{R}^{100}\)</span> vs. <span
+class="math inline">\(\mathbb{R}^{1000}\)</span> — different spaces. But
+they are the <em>same kind of object</em>. The natural home cannot
+depend on the grid.</li>
+<li>The coordinates are not exchangeable the way they are in a generic
+vector: height at month 7 is almost equal to height at month 8. There is
+a smoothness, an <em>order</em>, a continuity that multivariate methods
+ignore and waste.</li>
+</ul>
+<p>So the honest move is to take seriously that the datum lives in a
+space of functions, and to ask what structure that space has. That
+question is functional analysis.</p>
+<blockquote>
+<p><strong>Reading.</strong> The shift is the same one that turns
+arithmetic into geometry. As long as a datum is a list of numbers, we
+manipulate the numbers. The moment we say “the datum is a <em>point</em>
+in a space,” we may instead reason about distance, direction,
+projection, and curvature — and let geometry do the work. The whole
+payoff of Part I is that the geometry of <span
+class="math inline">\(\mathbb{R}^n\)</span> you already trust has a
+faithful, if subtler, analogue for functions.</p>
+</blockquote>
+<hr />
+<h2 id="what-doing-statistics-demands-of-a-space">2. What “doing
+statistics” demands of a space</h2>
+<p>Strip statistics down to its most basic operations and ask what each
+one needs. This is the argument that <em>generates</em> the definitions
+of Part I; watch each demand call the next structure into being.</p>
+<p><strong>To average, we must add and scale.</strong> The sample mean
+is <span class="math inline">\(\bar{f} = \frac{1}{n}\sum_{i=1}^n
+f_i\)</span>. For this to make sense, <span class="math inline">\(f_i +
+f_j\)</span> and <span class="math inline">\(c\,f_i\)</span> must again
+be objects of the same kind. So the space of data must be a
+<strong>vector space</strong>. (Functions on <span
+class="math inline">\([0,1]\)</span> form one: add them pointwise, scale
+them pointwise.) → <em>Chapter 2.</em></p>
+<p><strong>To speak of error, spread, and convergence, we must measure
+size and distance.</strong> “The estimate is close to the truth,” “the
+residual is small,” “the sequence of approximations converges” — all
+require a notion of <em>how big</em> a function is and <em>how far
+apart</em> two functions are. A vector space equipped with a sensible
+notion of length is a <strong>normed space</strong>; if, in addition,
+every sequence that <em>ought</em> to converge actually does (Cauchy
+sequences have limits), it is a <strong>Banach space</strong>.
+Completeness is not pedantry: it is the guarantee that limits of our
+approximations stay inside the space, so that estimators and series
+expansions are well defined. → <em>Chapters 1–2.</em></p>
+<p><strong>To project, decorrelate, and define principal components, we
+must measure angle.</strong> The deepest tools of multivariate
+statistics — least squares, uncorrelated coordinates, principal
+component analysis — are all <em>orthogonal projection</em> in disguise.
+Projection needs more than length; it needs a notion of
+perpendicularity, i.e. an <strong>inner product</strong>. A complete
+inner product space is a <strong>Hilbert space</strong>, and it is the
+natural and generous home for functional data. → <em>Chapters 3–5.</em>
+The single most important example is</p>
+<p><span class="math display">\[
+L^2[0,1] \;=\; \Big\{\, f : [0,1] \to \mathbb{R} \;\Big|\; \int_0^1
+f(t)^2\,dt &lt; \infty \,\Big\},
+\qquad
+\langle f, g\rangle = \int_0^1 f(t)\,g(t)\,dt .
+\]</span></p>
+<p>This is the continuous analogue of <span
+class="math inline">\(\mathbb{R}^n\)</span> with the dot product: sums
+become integrals, and the “number of coordinates” becomes infinite.
+Almost everything you know about <span
+class="math inline">\(\mathbb{R}^n\)</span> — Pythagoras,
+Cauchy–Schwarz, projection onto a subspace, orthonormal bases,
+diagonalizing a symmetric operator — has a Hilbert-space counterpart,
+and those counterparts <em>are</em> the methods of FDA.
+<strong>Functional PCA</strong>, for instance, is exactly the spectral
+theorem (diagonalization of a symmetric operator) applied to a
+covariance operator on <span class="math inline">\(L^2\)</span>. →
+<em>Chapters 7, 10.</em></p>
+<p>So Part I is not a detour. It is the construction of the playing
+field on which every statistical method in Parts II and III is
+defined.</p>
+<blockquote>
+<p><strong>The dictionary you are about to learn.</strong> Keep this
+table nearby; Part I fills in every row, and Part II uses them.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Finite-dimensional (<span
+class="math inline">\(\mathbb{R}^n\)</span>)</th>
+<th>Functional (<span class="math inline">\(L^2[0,1]\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vector <span class="math inline">\(x=(x_1,\dots,x_n)\)</span></td>
+<td>function <span class="math inline">\(f(t)\)</span>, <span
+class="math inline">\(t\in[0,1]\)</span></td>
+</tr>
+<tr>
+<td>dot product <span class="math inline">\(\sum_i x_i y_i\)</span></td>
+<td>inner product <span class="math inline">\(\int_0^1 f
+g\,dt\)</span></td>
+</tr>
+<tr>
+<td>length <span class="math inline">\(\sqrt{\sum_i x_i^2}\)</span></td>
+<td>norm <span class="math inline">\(\sqrt{\int_0^1
+f^2\,dt}\)</span></td>
+</tr>
+<tr>
+<td>orthonormal basis <span
+class="math inline">\(e_1,\dots,e_n\)</span></td>
+<td>orthonormal system (e.g. Fourier)</td>
+</tr>
+<tr>
+<td>covariance matrix <span class="math inline">\(\Sigma\)</span></td>
+<td>covariance operator <span
+class="math inline">\(\mathcal{C}\)</span></td>
+</tr>
+<tr>
+<td>eigenvectors of <span class="math inline">\(\Sigma\)</span>
+(PCA)</td>
+<td>eigenfunctions of <span class="math inline">\(\mathcal{C}\)</span>
+(fPCA)</td>
+</tr>
+<tr>
+<td>symmetric matrix, spectral theorem</td>
+<td>compact self-adjoint operator, spectral theorem</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<hr />
+<h2 id="the-infinite-dimension-bites-back">3. The infinite dimension
+bites back</h2>
+<p>The analogy above is seductive: replace sums by integrals, let <span
+class="math inline">\(n\to\infty\)</span>, and read off the theorems. If
+that were the whole story — if a Hilbert space of functions were
+<em>nothing more</em> than “<span
+class="math inline">\(\mathbb{R}^n\)</span> with <span
+class="math inline">\(n=\infty\)</span>” — there would be little left to
+prove. It is not the whole story. Infinity changes the rules, and those
+changes are exactly the content of functional analysis. Three previews,
+each a theorem we will actually prove:</p>
+<ul>
+<li><strong>Closed and bounded is no longer compact.</strong> In <span
+class="math inline">\(\mathbb{R}^n\)</span>, a bounded sequence has a
+convergent subsequence (Bolzano–Weierstrass), and this is why optima
+exist, estimators converge, and extreme-value arguments work. In
+infinite dimensions this fails: the unit ball is bounded and closed but
+<em>not</em> compact (Chapters 1 and 2). Existence of minimizers — of a
+best fit, of a mean shape — can no longer be taken for granted and must
+be re-earned. The tool that re-earns it for the operators we care about
+is <strong>compactness of the covariance operator</strong> (Chapter
+7).</li>
+<li><strong>Not every linear map is continuous.</strong> On <span
+class="math inline">\(\mathbb{R}^n\)</span> every linear map is
+automatically continuous. On function spaces, evaluation,
+differentiation, and other natural operations can be
+<em>discontinuous</em> — a small-in-norm change to <span
+class="math inline">\(f\)</span> causing a large change in the output.
+Continuity becomes a hypothesis to be checked, captured by
+<strong>boundedness</strong> of operators (Chapter 6). This is why
+spaces where evaluation <em>is</em> continuous — <strong>reproducing
+kernel Hilbert spaces</strong> (Chapter 8) — are so prized in
+practice.</li>
+<li><strong>Different notions of “close” genuinely disagree.</strong> On
+<span class="math inline">\(\mathbb{R}^n\)</span> all reasonable norms
+are equivalent: they induce the same convergent sequences. On function
+spaces they do not. A sequence of functions can converge “on average”
+(in <span class="math inline">\(L^2\)</span>) while having a tall thin
+spike that never goes away in the supremum sense. Choosing the metric is
+therefore a <em>modeling</em> decision with real consequences, not a
+formality (Chapters 1–2). Keep this in your pocket: it is the seed of
+Part III.</li>
+</ul>
+<p>None of these is a pathology to be feared. Each is a precise
+phenomenon with a precise resolution, and learning the resolutions
+<em>is</em> learning the subject.</p>
+<hr />
+<h2 id="the-twist-that-makes-the-data-elastic">4. The twist that makes
+the data “elastic”</h2>
+<p>Now the deepest point, the one that gives Part III its name and this
+book its destination.</p>
+<p>Return to the growth curves — our <strong>running example for the
+whole book.</strong> Children grow in two distinct ways. One child may
+simply be <em>taller</em> than another at every age — that is variation
+in <strong>amplitude</strong> (the <span
+class="math inline">\(y\)</span>-axis, the values). But children also
+differ in the <em>timing</em> of their growth: the adolescent growth
+spurt comes at age 12 for one, age 14 for another. That is variation in
+<strong>phase</strong> (the <span class="math inline">\(x\)</span>-axis,
+the schedule). The very same spurt, the same shape of curve, is merely
+shifted and stretched in time.</p>
+<p>Suppose we naively average the curves. The early spurt and the late
+spurt land at different ages, so the average has <em>two</em> small
+blurry bumps instead of <em>one</em> crisp spurt. The mean curve is a
+feature that <em>no individual child exhibits</em>. The standard <span
+class="math inline">\(L^2\)</span> machinery, applied without care,
+manufactures an artifact. It measures the vertical gap between curves at
+each fixed time, but the curves were never meant to be compared at fixed
+times — they should be compared <em>spurt to spurt</em>.</p>
+<pre><code>  height&#39;        early spurt      late spurt              naive mean of the two
+   (rate)            ╱╲              ╱╲                       ╱╲    ╱╲
+                    ╱  ╲            ╱  ╲          ⟶          ╱  ╲  ╱  ╲
+        ___________╱    ╲__________╱    ╲___            ___╱    ╲╱    ╲___
+                 age 12           age 14                  two bumps, not one</code></pre>
+<p>The cure is to recognize that the <span
+class="math inline">\(x\)</span>-axis itself is partly data. Allow the
+time of each curve to be re-parameterized by a <strong>warping
+function</strong> — a smooth, increasing change of clock <span
+class="math inline">\(\gamma : [0,1] \to [0,1]\)</span> — and ask for
+the warping that best aligns the curves before comparing them. The
+collection of all warpings of a fixed curve is its
+<strong>orbit</strong>; the genuine object of interest is the orbit (the
+shape), not any single parameterization of it. → <em>Chapter
+13.</em></p>
+<p>But this raises a subtle and beautiful problem. If we are allowed to
+slide the <span class="math inline">\(x\)</span>-axis freely, the <span
+class="math inline">\(L^2\)</span> distance can be driven almost to zero
+by <em>pinching</em> — warping nearly all of one curve into a tiny
+sliver — comparing two utterly different curves and declaring them
+close. The <span class="math inline">\(L^2\)</span> metric is
+<strong>not invariant</strong> under warping, and so it is the wrong
+ruler for shapes (Chapter 14). We need a notion of distance that the
+warping group cannot cheat: a distance <span
+class="math inline">\(d\)</span> with</p>
+<p><span class="math display">\[
+d(f, g) \;=\; d(f \circ \gamma,\; g \circ \gamma)
+\qquad\text{for every warping } \gamma .
+\]</span></p>
+<p>There is an essentially unique Riemannian metric with this invariance
+— the <strong>Fisher–Rao metric</strong>, which arrives unexpectedly
+from information geometry (the geometry of probability distributions).
+It is the right ruler (Chapter 15). By itself it is hard to compute
+with, because it is curved. The decisive simplification is a change of
+variables, the <strong>square-root velocity transform (SRVF)</strong>,
+under which the complicated Fisher–Rao geometry becomes the
+<em>ordinary, flat <span class="math inline">\(L^2\)</span>
+geometry</em> (Chapter 16). After the transform, all the Hilbert-space
+machinery of Part I applies again — but now to objects whose distances
+are warping-invariant. We can finally separate
+<strong>amplitude</strong> (the shape, after optimal alignment) from
+<strong>phase</strong> (the warping needed to align), put a proper
+metric on each, average curves so that the mean shows one crisp spurt,
+and run PCA on shapes (Chapters 17–18). That is <strong>elastic
+FDA</strong>, and it is where this book is headed.</p>
+<blockquote>
+<p><strong>In practice.</strong> This is not an academic nicety. In
+growth studies, brain-imaging time series, mass spectrometry, speech,
+and gesture, ignoring phase variation blurs every estimate, inflates
+every variance, and hides the very effects one is hunting for.
+Practitioners who align first and analyze second routinely find
+structure that vanishes under naive averaging. The mathematics of Part
+III is what makes “align first” precise, principled, and
+reproducible.</p>
+</blockquote>
+<hr />
+<h2 id="the-map-of-the-journey">5. The map of the journey</h2>
+<p>Putting it together, here is the logic of the three parts, each stage
+forced by the last:</p>
+<ol type="1">
+<li><strong>Data are functions</strong> <span
+class="math inline">\(\Rightarrow\)</span> we need a vector space of
+functions <em>(Part I, Ch. 2)</em>.</li>
+<li><strong>Statistics needs distance and limits</strong> <span
+class="math inline">\(\Rightarrow\)</span> norms and completeness:
+Banach spaces <em>(Ch. 1–2)</em>.</li>
+<li><strong>Statistics needs angle and projection</strong> <span
+class="math inline">\(\Rightarrow\)</span> inner products: Hilbert
+spaces, with <span class="math inline">\(L^2\)</span> the central
+example <em>(Ch. 3–5)</em>.</li>
+<li><strong>Infinite dimension breaks finite intuition</strong> <span
+class="math inline">\(\Rightarrow\)</span> operators, boundedness,
+compactness, spectra <em>(Ch. 6–8)</em>.</li>
+<li><strong>Now do statistics:</strong> mean, covariance, and functional
+PCA as the spectral theorem <em>(Part II, Ch. 9–11)</em>.</li>
+<li><strong>The timing is data too</strong> <span
+class="math inline">\(\Rightarrow\)</span> warping, and the discovery
+that the <span class="math inline">\(L^2\)</span> ruler is not
+warping-invariant <em>(Ch. 12–14)</em>.</li>
+<li><strong>Demand invariance</strong> <span
+class="math inline">\(\Rightarrow\)</span> the Fisher–Rao metric, made
+computable by the SRVF, yielding amplitude/phase separation and
+statistics on shapes <em>(Part III, Ch. 15–19)</em>.</li>
+</ol>
+<p>Every arrow is a theorem or a construction we will actually carry
+out. Nothing is asserted on authority. We begin where all geometry
+begins: with the notion of distance.</p>
+<hr />
+<p>← <a href="README.md">README</a> · → <a
+href="01_metric_spaces.md">Chapter 1: Metric Spaces</a></p>
+</body>
+</html>

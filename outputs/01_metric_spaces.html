@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 1 — Metric Spaces</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-1-metric-spaces"
+id="toc-chapter-1-metric-spaces">Chapter 1 — Metric Spaces</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#metrics-and-metric-spaces"
+id="toc-metrics-and-metric-spaces">1. Metrics and metric spaces</a>
+<ul>
+<li><a href="#definition-1.1-metric-metric-space"
+id="toc-definition-1.1-metric-metric-space">Definition 1.1 (metric,
+metric space)</a></li>
+<li><a href="#proposition-1.2-non-negativity-is-automatic"
+id="toc-proposition-1.2-non-negativity-is-automatic">Proposition 1.2
+(non-negativity is automatic)</a></li>
+<li><a href="#example-1.3-the-real-line"
+id="toc-example-1.3-the-real-line">Example 1.3 (the real line)</a></li>
+<li><a href="#example-1.4-the-discrete-metric"
+id="toc-example-1.4-the-discrete-metric">Example 1.4 (the discrete
+metric)</a></li>
+<li><a href="#example-1.5-euclidean-space-mathbbrn"
+id="toc-example-1.5-euclidean-space-mathbbrn">Example 1.5 (Euclidean
+space <span class="math inline">\(\mathbb{R}^n\)</span>)</a></li>
+<li><a href="#lemma-1.6-cauchyschwarz-in-mathbbrn"
+id="toc-lemma-1.6-cauchyschwarz-in-mathbbrn">Lemma 1.6 (Cauchy–Schwarz
+in <span class="math inline">\(\mathbb{R}^n\)</span>)</a></li>
+<li><a href="#proposition-1.7-triangle-inequality-in-mathbbrn-minkowski"
+id="toc-proposition-1.7-triangle-inequality-in-mathbbrn-minkowski">Proposition
+1.7 (triangle inequality in <span
+class="math inline">\(\mathbb{R}^n\)</span>; Minkowski)</a></li>
+<li><a href="#example-1.8-continuous-functions-the-supremum-metric"
+id="toc-example-1.8-continuous-functions-the-supremum-metric">Example
+1.8 (continuous functions, the supremum metric)</a></li>
+<li><a href="#example-1.9-continuous-functions-the-l1-metric"
+id="toc-example-1.9-continuous-functions-the-l1-metric">Example 1.9
+(continuous functions, the <span class="math inline">\(L^1\)</span>
+metric)</a></li>
+<li><a
+href="#proposition-1.10-subspaces-the-reverse-triangle-inequality"
+id="toc-proposition-1.10-subspaces-the-reverse-triangle-inequality">Proposition
+1.10 (subspaces; the reverse triangle inequality)</a></li>
+</ul></li>
+<li><a href="#convergence-and-limits" id="toc-convergence-and-limits">2.
+Convergence and limits</a>
+<ul>
+<li><a href="#definition-2.1-convergence"
+id="toc-definition-2.1-convergence">Definition 2.1
+(convergence)</a></li>
+<li><a href="#proposition-2.2-uniqueness-of-limits"
+id="toc-proposition-2.2-uniqueness-of-limits">Proposition 2.2
+(uniqueness of limits)</a></li>
+<li><a href="#example-2.3-convergence-in-mathbbrn-is-coordinatewise"
+id="toc-example-2.3-convergence-in-mathbbrn-is-coordinatewise">Example
+2.3 (convergence in <span class="math inline">\(\mathbb{R}^n\)</span> is
+coordinatewise)</a></li>
+<li><a href="#example-2.4-convergence-in-d_infty-is-uniform-convergence"
+id="toc-example-2.4-convergence-in-d_infty-is-uniform-convergence">Example
+2.4 (convergence in <span class="math inline">\(d_\infty\)</span> is
+uniform convergence)</a></li>
+<li><a href="#example-2.5-convergence-in-d_1-is-convergence-in-mean"
+id="toc-example-2.5-convergence-in-d_1-is-convergence-in-mean">Example
+2.5 (convergence in <span class="math inline">\(d_1\)</span> is
+convergence in mean)</a></li>
+<li><a href="#theorem-2.6-different-metrics-genuinely-disagree"
+id="toc-theorem-2.6-different-metrics-genuinely-disagree">Theorem 2.6
+(different metrics genuinely disagree)</a></li>
+</ul></li>
+<li><a href="#topology-and-the-metric-topology"
+id="toc-topology-and-the-metric-topology">3. Topology and the metric
+topology</a>
+<ul>
+<li><a href="#definition-3.1-topology-topological-space"
+id="toc-definition-3.1-topology-topological-space">Definition 3.1
+(topology, topological space)</a></li>
+<li><a href="#definition-3.2-open-ball"
+id="toc-definition-3.2-open-ball">Definition 3.2 (open ball)</a></li>
+<li><a href="#definition-3.3-open-set-closed-set-in-a-metric-space"
+id="toc-definition-3.3-open-set-closed-set-in-a-metric-space">Definition
+3.3 (open set, closed set in a metric space)</a></li>
+<li><a href="#proposition-3.4-open-balls-are-open"
+id="toc-proposition-3.4-open-balls-are-open">Proposition 3.4 (open balls
+are open)</a></li>
+<li><a
+href="#theorem-3.5-a-metric-induces-a-topology-the-metric-topology"
+id="toc-theorem-3.5-a-metric-induces-a-topology-the-metric-topology">Theorem
+3.5 (a metric induces a topology — the metric topology)</a></li>
+<li><a href="#why-finite-in-3" id="toc-why-finite-in-3">Why “finite” in
+(3)?</a></li>
+<li><a href="#definition-3.6-interior-closure-limit-point"
+id="toc-definition-3.6-interior-closure-limit-point">Definition 3.6
+(interior, closure, limit point)</a></li>
+<li><a href="#corollary-3.7-interior-is-the-largest-open-subset"
+id="toc-corollary-3.7-interior-is-the-largest-open-subset">Corollary 3.7
+(interior is the largest open subset)</a></li>
+<li><a href="#corollary-3.8-closure-is-the-smallest-closed-superset"
+id="toc-corollary-3.8-closure-is-the-smallest-closed-superset">Corollary
+3.8 (closure is the smallest closed superset)</a></li>
+<li><a href="#corollary-3.9-interior-via-balls"
+id="toc-corollary-3.9-interior-via-balls">Corollary 3.9 (interior via
+balls)</a></li>
+<li><a
+href="#proposition-3.10-sequential-description-of-closure-and-closedness"
+id="toc-proposition-3.10-sequential-description-of-closure-and-closedness">Proposition
+3.10 (sequential description of closure and closedness)</a></li>
+<li><a href="#corollary-3.11-closure-via-balls"
+id="toc-corollary-3.11-closure-via-balls">Corollary 3.11 (closure via
+balls)</a></li>
+<li><a href="#definition-3.12-dense-subset"
+id="toc-definition-3.12-dense-subset">Definition 3.12 (dense
+subset)</a></li>
+<li><a href="#definition-3.13-subspace-topology"
+id="toc-definition-3.13-subspace-topology">Definition 3.13 (subspace
+topology)</a></li>
+<li><a href="#lemma-3.14-equality-of-topologies"
+id="toc-lemma-3.14-equality-of-topologies">Lemma 3.14 (equality of
+topologies)</a></li>
+<li><a href="#proposition-3.15-subspace-topology-in-a-metric-space"
+id="toc-proposition-3.15-subspace-topology-in-a-metric-space">Proposition
+3.15 (subspace topology in a metric space)</a></li>
+<li><a href="#definition-3.16-topological-basis"
+id="toc-definition-3.16-topological-basis">Definition 3.16 (topological
+basis)</a></li>
+<li><a href="#lemma-3.17-basis-criterion"
+id="toc-lemma-3.17-basis-criterion">Lemma 3.17 (basis
+criterion)</a></li>
+<li><a href="#definition-3.18-separable-second-countable"
+id="toc-definition-3.18-separable-second-countable">Definition 3.18
+(separable, second countable)</a></li>
+<li><a
+href="#proposition-3.19-a-dense-set-gives-a-countable-basis-in-a-metric-space"
+id="toc-proposition-3.19-a-dense-set-gives-a-countable-basis-in-a-metric-space">Proposition
+3.19 (a dense set gives a countable basis in a metric space)</a></li>
+<li><a
+href="#corollary-3.20-separable-metric-spaces-are-second-countable"
+id="toc-corollary-3.20-separable-metric-spaces-are-second-countable">Corollary
+3.20 (separable metric spaces are second countable)</a></li>
+<li><a href="#proposition-3.21-lindelöf-second-countable-spaces"
+id="toc-proposition-3.21-lindelöf-second-countable-spaces">Proposition
+3.21 (Lindelöf: second countable spaces)</a></li>
+<li><a href="#example-3.22-closed-balls-are-closed"
+id="toc-example-3.22-closed-balls-are-closed">Example 3.22 (closed balls
+are closed)</a></li>
+</ul></li>
+<li><a href="#continuity" id="toc-continuity">4. Continuity</a>
+<ul>
+<li><a href="#definition-4.1-continuity"
+id="toc-definition-4.1-continuity">Definition 4.1 (continuity)</a></li>
+<li><a
+href="#proposition-4.2-varepsilondelta-and-sequential-characterisations"
+id="toc-proposition-4.2-varepsilondelta-and-sequential-characterisations">Proposition
+4.2 (<span class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span> and sequential
+characterisations)</a></li>
+<li><a href="#example-4.3-distance-is-continuous"
+id="toc-example-4.3-distance-is-continuous">Example 4.3 (distance is
+continuous)</a></li>
+<li><a
+href="#example-4.4-evaluation-continuous-in-d_infty-discontinuous-in-d_1"
+id="toc-example-4.4-evaluation-continuous-in-d_infty-discontinuous-in-d_1">Example
+4.4 (evaluation: continuous in <span
+class="math inline">\(d_\infty\)</span>, discontinuous in <span
+class="math inline">\(d_1\)</span>)</a></li>
+<li><a href="#definition-4.5-isometry-homeomorphism-equivalent-metrics"
+id="toc-definition-4.5-isometry-homeomorphism-equivalent-metrics">Definition
+4.5 (isometry, homeomorphism, equivalent metrics)</a></li>
+<li><a href="#example-4.6-equivalent-metrics-need-not-be-equal"
+id="toc-example-4.6-equivalent-metrics-need-not-be-equal">Example 4.6
+(equivalent metrics need not be equal)</a></li>
+<li><a
+href="#proposition-4.7-homeomorphisms-preserve-open-and-closed-sets"
+id="toc-proposition-4.7-homeomorphisms-preserve-open-and-closed-sets">Proposition
+4.7 (homeomorphisms preserve open and closed sets)</a></li>
+<li><a href="#corollary-4.8-lipschitz-maps-are-continuous"
+id="toc-corollary-4.8-lipschitz-maps-are-continuous">Corollary 4.8
+(Lipschitz maps are continuous)</a></li>
+</ul></li>
+<li><a href="#completeness" id="toc-completeness">5. Completeness</a>
+<ul>
+<li><a href="#definition-5.1-cauchy-sequence"
+id="toc-definition-5.1-cauchy-sequence">Definition 5.1 (Cauchy
+sequence)</a></li>
+<li><a href="#proposition-5.2-convergent-rightarrow-cauchy"
+id="toc-proposition-5.2-convergent-rightarrow-cauchy">Proposition 5.2
+(convergent <span class="math inline">\(\Rightarrow\)</span>
+Cauchy)</a></li>
+<li><a href="#lemma-5.3-cauchy-convergent-subsequence"
+id="toc-lemma-5.3-cauchy-convergent-subsequence">Lemma 5.3 (Cauchy +
+convergent subsequence)</a></li>
+<li><a href="#definition-5.4-complete-metric-space"
+id="toc-definition-5.4-complete-metric-space">Definition 5.4 (complete
+metric space)</a></li>
+<li><a href="#example-5.5-mathbbq-is-incomplete-mathbbr-is-complete"
+id="toc-example-5.5-mathbbq-is-incomplete-mathbbr-is-complete">Example
+5.5 (<span class="math inline">\(\mathbb{Q}\)</span> is incomplete;
+<span class="math inline">\(\mathbb{R}\)</span> is complete)</a></li>
+<li><a href="#theorem-5.6-mathbbrn-is-complete"
+id="toc-theorem-5.6-mathbbrn-is-complete">Theorem 5.6 (<span
+class="math inline">\(\mathbb{R}^n\)</span> is complete)</a></li>
+<li><a href="#theorem-5.7-cab-d_infty-is-complete"
+id="toc-theorem-5.7-cab-d_infty-is-complete">Theorem 5.7 (<span
+class="math inline">\((C[a,b], d_\infty)\)</span> is complete)</a></li>
+<li><a href="#the-decisive-negative-result"
+id="toc-the-decisive-negative-result">The decisive negative
+result</a></li>
+<li><a href="#theorem-5.8-c01-d_1-is-not-complete"
+id="toc-theorem-5.8-c01-d_1-is-not-complete">Theorem 5.8 (<span
+class="math inline">\((C[0,1], d_1)\)</span> is <strong>not</strong>
+complete)</a></li>
+<li><a href="#proposition-5.9-completeness-passes-to-closed-subspaces"
+id="toc-proposition-5.9-completeness-passes-to-closed-subspaces">Proposition
+5.9 (completeness passes to closed subspaces)</a></li>
+</ul></li>
+<li><a href="#completion-filling-the-holes"
+id="toc-completion-filling-the-holes">6. Completion: filling the
+holes</a>
+<ul>
+<li><a href="#theorem-6.1-existence-and-uniqueness-of-the-completion"
+id="toc-theorem-6.1-existence-and-uniqueness-of-the-completion">Theorem
+6.1 (existence and uniqueness of the completion)</a></li>
+</ul></li>
+<li><a href="#compactness" id="toc-compactness">7. Compactness</a>
+<ul>
+<li><a href="#definition-7.1-open-cover-compactness"
+id="toc-definition-7.1-open-cover-compactness">Definition 7.1 (open
+cover, compactness)</a></li>
+<li><a href="#definition-7.2-sequential-compactness"
+id="toc-definition-7.2-sequential-compactness">Definition 7.2
+(sequential compactness)</a></li>
+<li><a href="#lemma-7.3-subsequence-vs.-balls"
+id="toc-lemma-7.3-subsequence-vs.-balls">Lemma 7.3 (subsequence
+vs. balls)</a></li>
+<li><a href="#definition-7.4-bounded-set-diameter"
+id="toc-definition-7.4-bounded-set-diameter">Definition 7.4 (bounded
+set, diameter)</a></li>
+<li><a href="#definition-7.5-totally-bounded"
+id="toc-definition-7.5-totally-bounded">Definition 7.5 (totally
+bounded)</a></li>
+<li><a
+href="#theorem-7.6-compact-iff-sequentially-compact-in-metric-spaces"
+id="toc-theorem-7.6-compact-iff-sequentially-compact-in-metric-spaces">Theorem
+7.6 (compact <span class="math inline">\(\iff\)</span> sequentially
+compact, in metric spaces)</a></li>
+<li><a href="#theorem-7.7-bolzanoweierstrass-heineborel-in-mathbbrn"
+id="toc-theorem-7.7-bolzanoweierstrass-heineborel-in-mathbbrn">Theorem
+7.7 (Bolzano–Weierstrass / Heine–Borel in <span
+class="math inline">\(\mathbb{R}^n\)</span>)</a></li>
+<li><a href="#theorem-7.8-the-closed-unit-ball-of-c01-is-not-compact"
+id="toc-theorem-7.8-the-closed-unit-ball-of-c01-is-not-compact">Theorem
+7.8 (the closed unit ball of <span class="math inline">\(C[0,1]\)</span>
+is not compact)</a></li>
+<li><a href="#theorem-7.9-arzelàascoli"
+id="toc-theorem-7.9-arzelàascoli">Theorem 7.9 (Arzelà–Ascoli)</a></li>
+<li><a
+href="#theorem-7.10-continuous-image-of-a-compact-set-extreme-value-theorem"
+id="toc-theorem-7.10-continuous-image-of-a-compact-set-extreme-value-theorem">Theorem
+7.10 (continuous image of a compact set; extreme value theorem)</a></li>
+<li><a href="#proposition-7.11-isometries-preserve-boundedness"
+id="toc-proposition-7.11-isometries-preserve-boundedness">Proposition
+7.11 (isometries preserve boundedness)</a></li>
+</ul></li>
+<li><a href="#the-complex-scalars" id="toc-the-complex-scalars">8. The
+complex scalars</a>
+<ul>
+<li><a href="#proposition-8.1-arithmetic-of-conjugate-and-modulus"
+id="toc-proposition-8.1-arithmetic-of-conjugate-and-modulus">Proposition
+8.1 (arithmetic of conjugate and modulus)</a></li>
+<li><a
+href="#proposition-8.2-mathbbc-is-mathbbr2-as-a-metric-space-completeness-and-heineborel"
+id="toc-proposition-8.2-mathbbc-is-mathbbr2-as-a-metric-space-completeness-and-heineborel">Proposition
+8.2 (<span class="math inline">\(\mathbb{C}\)</span> is <span
+class="math inline">\(\mathbb{R}^2\)</span> as a metric space;
+completeness and Heine–Borel)</a></li>
+<li><a
+href="#proposition-8.3-spaces-of-mathbbf-valued-continuous-functions"
+id="toc-proposition-8.3-spaces-of-mathbbf-valued-continuous-functions">Proposition
+8.3 (spaces of <span class="math inline">\(\mathbb{F}\)</span>-valued
+continuous functions)</a></li>
+<li><a href="#proposition-8.4-the-complex-exponential"
+id="toc-proposition-8.4-the-complex-exponential">Proposition 8.4 (the
+complex exponential)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-2"
+id="toc-what-we-built-and-the-bridge-to-chapter-2">9. What we built, and
+the bridge to Chapter 2</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-1-metric-spaces">Chapter 1 — Metric Spaces</h1>
+<p><em>The first and most primitive structure: a notion of distance.
+From it alone we get “close,” “limit,” “continuous,” “complete,” and
+“compact” — the four words on which all of analysis, and all of
+functional data analysis, ultimately rests. We develop each one, prove
+the facts we will reuse for the rest of the book, and meet the two
+phenomena that make infinite dimensions different from <span
+class="math inline">\(\mathbb{R}^n\)</span>: metrics that genuinely
+disagree, and spaces with holes in them.</em></p>
+<p><strong>Prerequisites.</strong> The <a
+href="00_prologue.md">Prologue</a>; undergraduate real analysis
+(sequences, <span class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span> limits, the completeness of <span
+class="math inline">\(\mathbb{R}\)</span>, uniform convergence, the
+Riemann integral). §8 additionally uses the arithmetic of complex
+numbers and the basic trigonometric facts (the Pythagorean identity,
+angle addition, the derivatives of <span
+class="math inline">\(\sin\)</span> and <span
+class="math inline">\(\cos\)</span>, and that <span
+class="math inline">\(\cos t = 1\)</span> exactly when <span
+class="math inline">\(t \in 2\pi\mathbb{Z}\)</span>). Nothing else.</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> Three results carry the
+weight. <strong>Completeness</strong> (§5) is the property that limits
+of our approximations stay inside the space — without it, estimators and
+series may converge to nothing. The <strong>incompleteness of <span
+class="math inline">\((C[a,b],d_1)\)</span></strong> (Theorem 5.8) is
+the single fact that forces the Lebesgue spaces of Chapter 5 upon us.
+And the <strong>failure of compactness in infinite dimensions</strong>
+(Theorem 7.8) is why existence of best fits and mean shapes must be
+re-earned later, by compact operators (Chapter 7). Watch for these
+three.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Every statistical statement about functions is, at bottom, a
+statement about <em>nearness</em>: an estimate is <em>near</em> the
+truth, a residual is <em>small</em>, a sequence of approximations
+<em>converges</em>. Before we can add functions, measure their angle, or
+diagonalize an operator, we must be able to say how far apart two of
+them are.</p>
+<p>The astonishing economy of analysis is that a single function — a
+<em>distance</em> — suffices to define all four of the foundational
+notions we need:</p>
+<p><span class="math display">\[
+\text{distance} \;\Longrightarrow\;
+\underbrace{\text{convergence}}_{\S2}
+\;\Longrightarrow\;
+\underbrace{\text{open/closed, topology}}_{\S3}
+\;\Longrightarrow\;
+\underbrace{\text{continuity}}_{\S4},
+\qquad
+\underbrace{\text{completeness}}_{\S5,6},
+\quad
+\underbrace{\text{compactness}}_{\S7}.
+\]</span></p>
+<p>We will need no vector-space structure in this chapter — only a set
+and a way to measure distance on it. (We add the vector structure in
+Chapter 2.) This is deliberate: it shows exactly how much of analysis is
+“free,” requiring only distance, and isolates what genuinely needs
+linearity for later. The chapter closes (§8) by recording, once and for
+all, the short list of facts about complex scalars that Chapters 2
+onward will cite.</p>
+<hr />
+<h2 id="metrics-and-metric-spaces">1. Metrics and metric spaces</h2>
+<h3 id="definition-1.1-metric-metric-space">Definition 1.1 (metric,
+metric space)</h3>
+<p>Let <span class="math inline">\(M\)</span> be a non-empty set. A
+<strong>metric</strong> on <span class="math inline">\(M\)</span> is a
+function <span class="math inline">\(d : M \times M \to
+\mathbb{R}\)</span> such that for all <span class="math inline">\(x,y,z
+\in M\)</span>:</p>
+<ul>
+<li><strong>(M1) Non-negativity:</strong> <span
+class="math inline">\(d(x,y) \ge 0\)</span>.</li>
+<li><strong>(M2) Identity of indiscernibles:</strong> <span
+class="math inline">\(d(x,y) = 0 \iff x = y\)</span>.</li>
+<li><strong>(M3) Symmetry:</strong> <span class="math inline">\(d(x,y) =
+d(y,x)\)</span>.</li>
+<li><strong>(M4) Triangle inequality:</strong> <span
+class="math inline">\(d(x,z) \le d(x,y) + d(y,z)\)</span>.</li>
+</ul>
+<p>The pair <span class="math inline">\((M,d)\)</span> is a
+<strong>metric space</strong>. We call the elements of <span
+class="math inline">\(M\)</span> <strong>points</strong>, even when — as
+for us — they are functions.</p>
+<blockquote>
+<p><strong>Reading (what each axiom is for).</strong> (M2) says distance
+separates points: distinct objects are genuinely apart, and only an
+object is at distance <span class="math inline">\(0\)</span> from
+itself. (M3) says distance has no direction. (M4) is the workhorse — it
+is the abstract content of “a detour is never shorter than going
+straight,” and almost every estimate in this book is, in the end, an
+application of it. (M1) is actually <em>implied</em> by the others
+(Proposition 1.2), but we keep it for emphasis.</p>
+</blockquote>
+<h3 id="proposition-1.2-non-negativity-is-automatic">Proposition 1.2
+(non-negativity is automatic)</h3>
+<p>(M2), (M3), (M4) together imply (M1).</p>
+<p><em>Proof.</em> Fix <span class="math inline">\(x,y\)</span>. By (M4)
+with <span class="math inline">\(z = x\)</span>: <span
+class="math inline">\(d(x,x) \le d(x,y) + d(y,x)\)</span>. By (M2),
+<span class="math inline">\(d(x,x) = 0\)</span>; by (M3), <span
+class="math inline">\(d(y,x) = d(x,y)\)</span>. Hence <span
+class="math inline">\(0 \le 2\,d(x,y)\)</span>, i.e. <span
+class="math inline">\(d(x,y) \ge 0\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>We now meet the metrics that will recur throughout the book — our
+<strong>running cast</strong> of spaces.</p>
+<h3 id="example-1.3-the-real-line">Example 1.3 (the real line)</h3>
+<p><span class="math inline">\(M = \mathbb{R}\)</span>, <span
+class="math inline">\(d(x,y) = |x-y|\)</span>. Axioms (M1)–(M3) are
+immediate; (M4) is the ordinary triangle inequality for absolute value,
+<span class="math inline">\(|a+b|\le|a|+|b|\)</span>, applied to <span
+class="math inline">\(a = x-y\)</span>, <span class="math inline">\(b =
+y-z\)</span>. <span class="math inline">\(\square\)</span></p>
+<h3 id="example-1.4-the-discrete-metric">Example 1.4 (the discrete
+metric)</h3>
+<p>On <em>any</em> non-empty set <span class="math inline">\(M\)</span>,
+define <span class="math display">\[
+d(x,y) = \begin{cases} 0 &amp; x = y,\\ 1 &amp; x \ne y.\end{cases}
+\]</span> (M1)–(M3) are clear. For (M4): if <span
+class="math inline">\(x = z\)</span> the left side is <span
+class="math inline">\(0\)</span>; if <span class="math inline">\(x \ne
+z\)</span> the left side is <span class="math inline">\(1\)</span>, and
+then <span class="math inline">\(x,y,z\)</span> cannot all be equal, so
+at least one of <span class="math inline">\(d(x,y), d(y,z)\)</span> is
+<span class="math inline">\(1\)</span>, making the right side <span
+class="math inline">\(\ge 1\)</span>. This shows <em>every</em> set
+carries a metric — distance is a very weak requirement. <span
+class="math inline">\(\square\)</span></p>
+<h3 id="example-1.5-euclidean-space-mathbbrn">Example 1.5 (Euclidean
+space <span class="math inline">\(\mathbb{R}^n\)</span>)</h3>
+<p><span class="math inline">\(M = \mathbb{R}^n\)</span>, with <span
+class="math inline">\(x = (x_1,\dots,x_n)\)</span>, and <span
+class="math display">\[
+d_2(x,y) = \Big(\textstyle\sum_{i=1}^n (x_i - y_i)^2\Big)^{1/2}.
+\]</span> This is our <strong>finite-dimensional anchor</strong> — the
+space whose geometry we will imitate for functions. Axioms (M1)–(M3) are
+clear; (M4) requires work, which we do now because the same computation
+seeds the inner-product geometry of Chapter 3.</p>
+<h3 id="lemma-1.6-cauchyschwarz-in-mathbbrn">Lemma 1.6 (Cauchy–Schwarz
+in <span class="math inline">\(\mathbb{R}^n\)</span>)</h3>
+<p>For all <span class="math inline">\(a, b \in \mathbb{R}^n\)</span>,
+<span class="math display">\[
+\Big(\sum_{i=1}^n a_i b_i\Big)^2 \;\le\; \Big(\sum_{i=1}^n
+a_i^2\Big)\Big(\sum_{i=1}^n b_i^2\Big).
+\]</span></p>
+<p><em>Proof.</em> The quadratic <span class="math inline">\(q(\lambda)
+= \sum_{i}(a_i + \lambda b_i)^2 \ge 0\)</span> for all <span
+class="math inline">\(\lambda \in \mathbb{R}\)</span>. Expanding, <span
+class="math inline">\(q(\lambda) = \big(\sum b_i^2\big)\lambda^2 +
+2\big(\sum a_i b_i\big)\lambda + \big(\sum a_i^2\big)\)</span>. A real
+quadratic <span class="math inline">\(A\lambda^2 + B\lambda + C\)</span>
+with <span class="math inline">\(A \ge 0\)</span> that is non-negative
+for all <span class="math inline">\(\lambda\)</span> has discriminant
+<span class="math inline">\(B^2 - 4AC \le 0\)</span> (if <span
+class="math inline">\(A&gt;0\)</span>; if <span
+class="math inline">\(A=0\)</span> then all <span
+class="math inline">\(b_i=0\)</span> and the claim is <span
+class="math inline">\(0\le 0\)</span>). Thus <span
+class="math inline">\(4\big(\sum a_i b_i\big)^2 - 4\big(\sum
+b_i^2\big)\big(\sum a_i^2\big) \le 0\)</span>, which is the claim. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="proposition-1.7-triangle-inequality-in-mathbbrn-minkowski">Proposition
+1.7 (triangle inequality in <span
+class="math inline">\(\mathbb{R}^n\)</span>; Minkowski)</h3>
+<p>Writing <span class="math inline">\(\|x\|_2 = (\sum_i
+x_i^2)^{1/2}\)</span>, we have <span class="math inline">\(\|a + b\|_2
+\le \|a\|_2 + \|b\|_2\)</span>, and consequently <span
+class="math inline">\(d_2\)</span> satisfies (M4).</p>
+<p><em>Proof.</em> Expand and apply Lemma 1.6: <span
+class="math display">\[
+\|a+b\|_2^2 = \sum (a_i + b_i)^2 = \|a\|_2^2 + 2\sum a_i b_i + \|b\|_2^2
+\le \|a\|_2^2 + 2\|a\|_2\|b\|_2 + \|b\|_2^2 = (\|a\|_2 + \|b\|_2)^2.
+\]</span> Take square roots. For (M4), put <span class="math inline">\(a
+= x - y\)</span>, <span class="math inline">\(b = y - z\)</span>, so
+<span class="math inline">\(a + b = x - z\)</span>: <span
+class="math inline">\(d_2(x,z) = \|x-z\|_2 \le \|x-y\|_2 + \|y-z\|_2 =
+d_2(x,y) + d_2(y,z)\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Two other natural distances on <span
+class="math inline">\(\mathbb{R}^n\)</span> are <span
+class="math inline">\(d_1(x,y) = \sum_i |x_i - y_i|\)</span> (the
+“taxicab” distance) and <span class="math inline">\(d_\infty(x,y) =
+\max_i |x_i - y_i|\)</span>. Their triangle inequalities follow at once
+from the scalar inequality <span
+class="math inline">\(|a+b|\le|a|+|b|\)</span> (Exercise 2). All three
+will reappear as the <span class="math inline">\(p\)</span>-norms in
+Chapter 2.</p>
+</blockquote>
+<p>Now the spaces that this book is really about: spaces whose points
+are functions.</p>
+<h3 id="example-1.8-continuous-functions-the-supremum-metric">Example
+1.8 (continuous functions, the supremum metric)</h3>
+<p>Let <span class="math inline">\(C[a,b]\)</span> be the set of
+continuous functions <span class="math inline">\(f : [a,b] \to
+\mathbb{R}\)</span>. Because a continuous function on a closed bounded
+interval is bounded and attains its bounds (a fact from real analysis we
+will re-derive as Theorem 7.10), the quantity <span
+class="math display">\[
+d_\infty(f,g) \;=\; \sup_{t \in [a,b]} |f(t) - g(t)| \;=\;
+\max_{t\in[a,b]}|f(t)-g(t)|
+\]</span> is a finite real number. (M1)–(M3) are clear. For (M4), fix
+<span class="math inline">\(t\)</span>; then <span
+class="math inline">\(|f(t)-h(t)| \le |f(t)-g(t)| + |g(t)-h(t)| \le
+d_\infty(f,g) + d_\infty(g,h)\)</span>. The right side is an upper bound
+for <span class="math inline">\(|f(t)-h(t)|\)</span> valid for every
+<span class="math inline">\(t\)</span>, hence it bounds the supremum:
+<span class="math inline">\(d_\infty(f,h) \le d_\infty(f,g) +
+d_\infty(g,h)\)</span>. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> <span
+class="math inline">\(d_\infty(f,g)\)</span> small means the graphs of
+<span class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> are <em>uniformly</em> close — nowhere
+do they differ by much. This is the strictest everyday notion of “two
+functions are alike.”</p>
+</blockquote>
+<h3 id="example-1.9-continuous-functions-the-l1-metric">Example 1.9
+(continuous functions, the <span class="math inline">\(L^1\)</span>
+metric)</h3>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in the proof of
+<strong>Theorem 5.8</strong> (<span class="math inline">\((C[0,1],
+d_1)\)</span> is not complete).</p>
+</blockquote>
+<p>On the <em>same</em> set <span class="math inline">\(C[a,b]\)</span>,
+define instead <span class="math display">\[
+d_1(f,g) \;=\; \int_a^b |f(t) - g(t)|\,dt .
+\]</span> The integrand is continuous, hence Riemann-integrable, so
+<span class="math inline">\(d_1\)</span> is well defined. (M1) and (M3)
+are clear. (M4) follows by integrating the pointwise inequality <span
+class="math inline">\(|f(t)-h(t)| \le |f(t)-g(t)| + |g(t)-h(t)|\)</span>
+and using monotonicity and additivity of the integral. For (M2) we need:
+if <span class="math inline">\(\int_a^b |f - g| = 0\)</span> with <span
+class="math inline">\(f-g\)</span> continuous, then <span
+class="math inline">\(f = g\)</span>. Indeed if <span
+class="math inline">\(f(t_0) \ne g(t_0)\)</span> then <span
+class="math inline">\(|f-g|\)</span> is continuous and positive near
+<span class="math inline">\(t_0\)</span>, contributing positive area —
+so the integral is positive, a contradiction. (This last step <em>uses
+continuity essentially</em>; drop it and (M2) fails — a fact that
+returns to haunt us in Chapter 5.) <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> <span
+class="math inline">\(d_1(f,g)\)</span> small means <span
+class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> are close <em>on average</em>: the
+total area between their graphs is small. Crucially, this tolerates
+large disagreements on tiny sets. <strong>Examples 1.8 and 1.9 put two
+different metrics on the very same set of functions.</strong> Whether
+they define the same notion of “convergent sequence” is the question of
+§2 — and the answer, <em>no</em>, is the first deep fact of the
+subject.</p>
+</blockquote>
+<h3
+id="proposition-1.10-subspaces-the-reverse-triangle-inequality">Proposition
+1.10 (subspaces; the reverse triangle inequality)</h3>
+<p>Let <span class="math inline">\((M,d)\)</span> be a metric space.</p>
+<ol type="1">
+<li><strong>(Subspace metric.)</strong> If <span class="math inline">\(S
+\subseteq M\)</span> is non-empty, then <span
+class="math inline">\(d\)</span> restricted to <span
+class="math inline">\(S \times S\)</span> is a metric on <span
+class="math inline">\(S\)</span>. Thus <em>every subset of a metric
+space is again a metric space.</em></li>
+<li><strong>(Reverse triangle inequality.)</strong> For all <span
+class="math inline">\(x,y,z\)</span>, <span
+class="math inline">\(|\,d(x,z) - d(y,z)\,| \le d(x,y)\)</span>.</li>
+</ol>
+<p><em>Proof.</em> (1) Axioms (M1)–(M4) hold for all points of <span
+class="math inline">\(M\)</span>, in particular for all points of <span
+class="math inline">\(S\)</span>. (2) By (M4), <span
+class="math inline">\(d(x,z) \le d(x,y) + d(y,z)\)</span>, so <span
+class="math inline">\(d(x,z) - d(y,z) \le d(x,y)\)</span>. Swapping
+<span class="math inline">\(x,y\)</span> (using (M3)) gives <span
+class="math inline">\(d(y,z) - d(x,z) \le d(x,y)\)</span>. Together
+these bound the absolute value. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Exercise 1.</strong> Verify directly that the discrete metric
+(Example 1.4) satisfies (M1)–(M3), completing the check begun there.</p>
+<p><strong>Exercise 2 (*necessary).</strong> Show <span
+class="math inline">\(d_1(x,y) = \sum_i|x_i-y_i|\)</span> and <span
+class="math inline">\(d_\infty(x,y) = \max_i|x_i-y_i|\)</span> are
+metrics on <span class="math inline">\(\mathbb{R}^n\)</span>.</p>
+<p><strong>Exercise 3.</strong> On <span
+class="math inline">\(C[a,b]\)</span>, is <span
+class="math inline">\(\rho(f,g) = \big|\int_a^b (f-g)\,dt\big|\)</span>
+a metric? Which axiom fails?</p>
+</blockquote>
+<hr />
+<h2 id="convergence-and-limits">2. Convergence and limits</h2>
+<p>With distance in hand, “tends to” needs no new idea: a sequence
+converges if its distance to the limit shrinks to <span
+class="math inline">\(0\)</span>.</p>
+<h3 id="definition-2.1-convergence">Definition 2.1 (convergence)</h3>
+<p>A sequence <span class="math inline">\((x_n)_{n\ge1}\)</span> in a
+metric space <span class="math inline">\((M,d)\)</span>
+<strong>converges</strong> to <span class="math inline">\(x \in
+M\)</span>, written <span class="math inline">\(x_n \to x\)</span> or
+<span class="math inline">\(\lim_n x_n = x\)</span>, if <span
+class="math inline">\(d(x_n, x) \to 0\)</span> as <span
+class="math inline">\(n \to \infty\)</span> in <span
+class="math inline">\(\mathbb{R}\)</span>; that is, for every <span
+class="math inline">\(\varepsilon &gt; 0\)</span> there is <span
+class="math inline">\(N\)</span> with <span class="math inline">\(d(x_n,
+x) &lt; \varepsilon\)</span> for all <span class="math inline">\(n \ge
+N\)</span>. A sequence is <strong>convergent</strong> if it converges to
+some point of <span class="math inline">\(M\)</span>.</p>
+<blockquote>
+<p><strong>Note.</strong> The limit must lie in <span
+class="math inline">\(M\)</span>. Completeness — every Cauchy sequence
+converging in <span class="math inline">\(M\)</span> — is not automatic;
+see §5.</p>
+</blockquote>
+<blockquote>
+<p><strong>Reading.</strong> Convergence in <span
+class="math inline">\((M,d)\)</span> is <em>defined by reduction</em> to
+convergence of the real sequence <span class="math inline">\(d(x_n,x)
+\to 0\)</span>, which you already understand. Every theorem about limits
+in <span class="math inline">\(M\)</span> is thus, secretly, a theorem
+about real sequences. This is the recurring trick of metric-space
+analysis.</p>
+</blockquote>
+<h3 id="proposition-2.2-uniqueness-of-limits">Proposition 2.2
+(uniqueness of limits)</h3>
+<p>A sequence in a metric space has at most one limit.</p>
+<p><em>Proof.</em> Suppose <span class="math inline">\(x_n \to
+x\)</span> and <span class="math inline">\(x_n \to x&#39;\)</span>. By
+(M4) and (M3), <span class="math inline">\(0 \le d(x,x&#39;) \le
+d(x,x_n) + d(x_n,x&#39;) \to 0 + 0 = 0\)</span>. So <span
+class="math inline">\(d(x,x&#39;) = 0\)</span>, and by (M2), <span
+class="math inline">\(x = x&#39;\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (for the theorist).</strong> Proposition 2.2 is
+exactly the place axiom (M2) earns its keep: without “<span
+class="math inline">\(d(x,x&#39;)=0 \Rightarrow x=x&#39;\)</span>,”
+limits could fail to be unique. This is the metric-space shadow of the
+<em>Hausdorff</em> separation property in general topology.</p>
+</blockquote>
+<h3 id="example-2.3-convergence-in-mathbbrn-is-coordinatewise">Example
+2.3 (convergence in <span class="math inline">\(\mathbb{R}^n\)</span> is
+coordinatewise)</h3>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in the proof of
+<strong>Theorem 5.6</strong> (<span
+class="math inline">\(\mathbb{R}^n\)</span> is complete).</p>
+</blockquote>
+<p>In <span class="math inline">\((\mathbb{R}^n, d_2)\)</span>, <span
+class="math inline">\(x^{(k)} \to x\)</span> iff <span
+class="math inline">\(x^{(k)}_j \to x_j\)</span> for every coordinate
+<span class="math inline">\(j \in \{1,\dots,n\}\)</span>.</p>
+<p><em>Proof.</em> Write <span class="math inline">\(\delta_j^{(k)} =
+|x_j^{(k)} - x_j|\)</span> and <span class="math inline">\(M^{(k)} =
+\max_{1\le j\le n} \delta_j^{(k)}\)</span>.</p>
+<p><em>(<span class="math inline">\(\Rightarrow\)</span>)</em> Fix any
+coordinate index <span class="math inline">\(i\)</span>. Then <span
+class="math inline">\(\delta_i^{(k)}\)</span> is one nonnegative term in
+<span class="math inline">\(d_2(x^{(k)}, x)^2 = \sum_{j=1}^n
+(\delta_j^{(k)})^2\)</span>, so <span
+class="math inline">\(\delta_i^{(k)} \le d_2(x^{(k)}, x)\)</span>. If
+<span class="math inline">\(d_2(x^{(k)}, x) \to 0\)</span>, then <span
+class="math inline">\(\delta_i^{(k)} \to 0\)</span>; since <span
+class="math inline">\(i\)</span> was arbitrary, <span
+class="math inline">\(x_j^{(k)} \to x_j\)</span> for every <span
+class="math inline">\(j\)</span>.</p>
+<p><em>(<span class="math inline">\(\Leftarrow\)</span>)</em> Each
+squared gap is at most <span class="math inline">\((M^{(k)})^2\)</span>,
+so <span class="math inline">\(d_2(x^{(k)}, x)^2 = \sum_{j=1}^n
+(\delta_j^{(k)})^2 \le n(M^{(k)})^2\)</span>, hence <span
+class="math inline">\(d_2(x^{(k)}, x) \le \sqrt{n}\,M^{(k)}\)</span>. If
+<span class="math inline">\(x_j^{(k)} \to x_j\)</span> for each <span
+class="math inline">\(j\)</span>, then <span
+class="math inline">\(M^{(k)} \to 0\)</span>, so <span
+class="math inline">\(d_2(x^{(k)}, x) \to 0\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<h3
+id="example-2.4-convergence-in-d_infty-is-uniform-convergence">Example
+2.4 (convergence in <span class="math inline">\(d_\infty\)</span> is
+uniform convergence)</h3>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in the proof of
+<strong>Theorem 5.7</strong> (<span class="math inline">\((C[a,b],
+d_\infty)\)</span> is complete).</p>
+</blockquote>
+<p>In <span class="math inline">\((C[a,b], d_\infty)\)</span>, <span
+class="math inline">\(f_n \to f\)</span> means <span
+class="math inline">\(\sup_t |f_n(t) - f(t)| \to 0\)</span> — which is
+precisely the definition of <strong>uniform convergence</strong> <span
+class="math inline">\(f_n \rightrightarrows f\)</span> from real
+analysis. So the sup-metric <em>is</em> uniform convergence, repackaged
+as distance. <span class="math inline">\(\square\)</span></p>
+<h3 id="example-2.5-convergence-in-d_1-is-convergence-in-mean">Example
+2.5 (convergence in <span class="math inline">\(d_1\)</span> is
+convergence in mean)</h3>
+<p>In <span class="math inline">\((C[a,b], d_1)\)</span>, <span
+class="math inline">\(f_n \to f\)</span> means <span
+class="math inline">\(\int_a^b |f_n - f|\,dt \to 0\)</span>: the area
+between the graphs vanishes. This is <strong>convergence in
+mean</strong> (the <span class="math inline">\(L^1\)</span> sense).
+<span class="math inline">\(\square\)</span></p>
+<p>We now reach the crucial demonstration promised in the Prologue: the
+choice of metric is not cosmetic. The same sequence of functions can
+converge under one metric and <em>fail to converge</em> under
+another.</p>
+<h3 id="theorem-2.6-different-metrics-genuinely-disagree">Theorem 2.6
+(different metrics genuinely disagree)</h3>
+<p>On <span class="math inline">\(C[0,1]\)</span> there is a sequence
+that converges to <span class="math inline">\(0\)</span> in <span
+class="math inline">\(d_1\)</span> but does not converge to <span
+class="math inline">\(0\)</span> in <span
+class="math inline">\(d_\infty\)</span>. Hence convergence in <span
+class="math inline">\(d_1\)</span> does not imply convergence in <span
+class="math inline">\(d_\infty\)</span>.</p>
+<p><em>Proof.</em> Define the <strong>moving spike</strong> <span
+class="math inline">\(f_n\)</span> (a tent of height <span
+class="math inline">\(1\)</span> and base width <span
+class="math inline">\(2/n\)</span> pushed against the origin): <span
+class="math display">\[
+f_n(t) = \begin{cases}
+1 - n t, &amp; 0 \le t \le 1/n,\\
+0, &amp; 1/n \le t \le 1.
+\end{cases}
+\]</span> Each <span class="math inline">\(f_n\)</span> is continuous,
+with a peak of height <span class="math inline">\(1\)</span> at <span
+class="math inline">\(t=0\)</span> falling linearly to <span
+class="math inline">\(0\)</span> at <span class="math inline">\(t =
+1/n\)</span>. Then <span class="math display">\[
+d_1(f_n, 0) = \int_0^1 |f_n| \,dt = \int_0^{1/n}(1 - nt)\,dt =
+\frac{1}{2n} \xrightarrow[n\to\infty]{} 0,
+\]</span> so <span class="math inline">\(f_n \to 0\)</span> in <span
+class="math inline">\(d_1\)</span>. But <span
+class="math inline">\(d_\infty(f_n, 0) = \sup_t |f_n(t)| = f_n(0) =
+1\)</span> for <strong>every</strong> <span
+class="math inline">\(n\)</span>, so <span class="math inline">\(f_n
+\not\to 0\)</span> in <span class="math inline">\(d_\infty\)</span> —
+indeed it stays at distance <span class="math inline">\(1\)</span>.
+<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the seed of Part III).</strong> The spike has small
+<em>area</em> but full <em>height</em>. “Close on average” and “close
+everywhere” are different demands, and a sequence can satisfy one while
+flouting the other. The data-analytic moral: <strong>the metric is a
+modeling choice.</strong> If your science cares about peaks (a
+contaminant spike in a spectrum, a momentary surge in a signal), <span
+class="math inline">\(d_1\)</span> will declare two curves close that
+<span class="math inline">\(d_\infty\)</span> — and your science — call
+far apart. Choosing the geometry to match what you care about is the
+whole program of this book, and reaches its climax when we discover that
+<em>even <span class="math inline">\(d_\infty\)</span> and <span
+class="math inline">\(d_1\)</span> are the wrong rulers for curves that
+differ in timing</em> (Chapter 14).</p>
+<p><strong>Exercise 4.</strong> Theorem 2.6 shows <span
+class="math inline">\(d_1\)</span>-convergence does not imply <span
+class="math inline">\(d_\infty\)</span>-convergence. Check the reverse:
+does <span class="math inline">\(f_n \to f\)</span> in <span
+class="math inline">\(d_\infty\)</span> imply <span
+class="math inline">\(f_n \to f\)</span> in <span
+class="math inline">\(d_1\)</span> on <span
+class="math inline">\(C[0,1]\)</span>? (Hint: bound <span
+class="math inline">\(\int_0^1 |f_n - f|\,dt\)</span> by <span
+class="math inline">\(d_\infty(f_n,f)\)</span>.) One direction is
+automatic — which? Conclude that on <span
+class="math inline">\(C[0,1]\)</span>, <span
+class="math inline">\(d_\infty\)</span>-convergence is <em>strictly
+stronger</em> than <span
+class="math inline">\(d_1\)</span>-convergence.</p>
+</blockquote>
+<hr />
+<h2 id="topology-and-the-metric-topology">3. Topology and the metric
+topology</h2>
+<p>Convergence already lets us do analysis, but a cleaner language —
+<em>topology</em> — organizes “nearness” into sets. We first give the
+<strong>general</strong> definition: a topology is an axiomatic notion
+of “open set,” with no metric in sight. We then show that every metric
+<em>induces</em> one (Theorem 3.5). The payoff is immediate in §4, where
+continuity acquires its most flexible characterization.</p>
+<h3 id="definition-3.1-topology-topological-space">Definition 3.1
+(topology, topological space)</h3>
+<p>A <strong>topology</strong> on a set <span
+class="math inline">\(X\)</span> is a collection <span
+class="math inline">\(\tau\)</span> of subsets of <span
+class="math inline">\(X\)</span> — called the <strong>open sets</strong>
+— satisfying:</p>
+<ul>
+<li><strong>(T1)</strong> <span class="math inline">\(\varnothing \in
+\tau\)</span> and <span class="math inline">\(X \in \tau\)</span>;</li>
+<li><strong>(T2) arbitrary unions:</strong> if <span
+class="math inline">\(U_i \in \tau\)</span> for all <span
+class="math inline">\(i\)</span> in any index set <span
+class="math inline">\(I\)</span>, then <span
+class="math inline">\(\bigcup_{i\in I} U_i \in \tau\)</span>;</li>
+<li><strong>(T3) finite intersections:</strong> if <span
+class="math inline">\(U_1,\dots,U_k \in \tau\)</span>, then <span
+class="math inline">\(U_1 \cap \dots \cap U_k \in \tau\)</span>.</li>
+</ul>
+<p>The pair <span class="math inline">\((X,\tau)\)</span> is a
+<strong>topological space</strong>, and a set <span
+class="math inline">\(F \subseteq X\)</span> is <strong>closed</strong>
+if its complement <span class="math inline">\(X \setminus F\)</span> is
+open. Nothing here mentions distance: open sets are merely a
+distinguished family closed under the operations (T2)–(T3). The power of
+the abstraction is that the notions to come — continuity (§4),
+compactness (§7), and others such as connectedness — can be phrased
+through <span class="math inline">\(\tau\)</span> alone, never
+mentioning a metric.</p>
+<blockquote>
+<p><strong>Reading (why these three axioms).</strong> The asymmetry
+between (T2) and (T3) — <em>arbitrary</em> unions but only
+<em>finite</em> intersections — is essential, not a blemish; we see
+concretely why just after Theorem 3.5 (“Why ‘finite’ in (3)?”). Dually,
+by De Morgan, the closed sets are closed under <em>arbitrary</em>
+intersections and <em>finite</em> unions.</p>
+</blockquote>
+<p>We now exhibit the source of open sets we actually use — a metric —
+and show it induces a topology in the sense of Definition 3.1.</p>
+<h3 id="definition-3.2-open-ball">Definition 3.2 (open ball)</h3>
+<p>For <span class="math inline">\(x \in M\)</span> and <span
+class="math inline">\(r &gt; 0\)</span>, the <strong>open ball</strong>
+of radius <span class="math inline">\(r\)</span> about <span
+class="math inline">\(x\)</span> is <span class="math display">\[
+B(x, r) = \{\, y \in M : d(x,y) &lt; r \,\}.
+\]</span> The <strong>closed ball</strong> is <span
+class="math inline">\(\bar B(x,r) = \{ y : d(x,y) \le r\}\)</span>.</p>
+<h3 id="definition-3.3-open-set-closed-set-in-a-metric-space">Definition
+3.3 (open set, closed set in a metric space)</h3>
+<p>A set <span class="math inline">\(U \subseteq M\)</span> is
+<strong>open</strong> if every point of <span
+class="math inline">\(U\)</span> is the center of some open ball
+contained in <span class="math inline">\(U\)</span>: for each <span
+class="math inline">\(x \in U\)</span> there is <span
+class="math inline">\(r&gt;0\)</span> with <span
+class="math inline">\(B(x,r) \subseteq U\)</span>. A set <span
+class="math inline">\(F \subseteq M\)</span> is <strong>closed</strong>
+if its complement <span class="math inline">\(M \setminus F\)</span> is
+open.</p>
+<h3 id="proposition-3.4-open-balls-are-open">Proposition 3.4 (open balls
+are open)</h3>
+<p>For every <span class="math inline">\(x\)</span> and <span
+class="math inline">\(r&gt;0\)</span>, the set <span
+class="math inline">\(B(x,r)\)</span> is open.</p>
+<p><em>Proof.</em> Let <span class="math inline">\(y \in
+B(x,r)\)</span>, so <span class="math inline">\(d(x,y) &lt; r\)</span>.
+Put <span class="math inline">\(\rho = r - d(x,y) &gt; 0\)</span>. If
+<span class="math inline">\(z \in B(y,\rho)\)</span> then, by (M4),
+<span class="math inline">\(d(x,z) \le d(x,y) + d(y,z) &lt; d(x,y) +
+\rho = r\)</span>, so <span class="math inline">\(z \in B(x,r)\)</span>.
+Thus <span class="math inline">\(B(y,\rho) \subseteq B(x,r)\)</span>,
+proving openness. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="theorem-3.5-a-metric-induces-a-topology-the-metric-topology">Theorem
+3.5 (a metric induces a topology — the metric topology)</h3>
+<p>Let <span class="math inline">\(\tau\)</span> be the collection of
+all open subsets of <span class="math inline">\((M,d)\)</span>
+(Definition 3.3). Then <span class="math inline">\(\tau\)</span> is a
+topology on <span class="math inline">\(M\)</span> in the sense of
+Definition 3.1 — the <strong>metric topology</strong>. Concretely:</p>
+<ol type="1">
+<li><span class="math inline">\(\varnothing \in \tau\)</span> and <span
+class="math inline">\(M \in \tau\)</span>;</li>
+<li>any union <span class="math inline">\(\bigcup_{i \in I} U_i\)</span>
+of sets in <span class="math inline">\(\tau\)</span> is in <span
+class="math inline">\(\tau\)</span>;</li>
+<li>any <em>finite</em> intersection <span class="math inline">\(U_1
+\cap \dots \cap U_k\)</span> of sets in <span
+class="math inline">\(\tau\)</span> is in <span
+class="math inline">\(\tau\)</span>.</li>
+</ol>
+<p><em>Proof.</em> (1) <span class="math inline">\(\varnothing\)</span>
+is open vacuously; <span class="math inline">\(M\)</span> is open since
+every ball lies in <span class="math inline">\(M\)</span>. (2) If <span
+class="math inline">\(x \in \bigcup_i U_i\)</span> then <span
+class="math inline">\(x \in U_{i_0}\)</span> for some <span
+class="math inline">\(i_0\)</span>; openness of <span
+class="math inline">\(U_{i_0}\)</span> gives a ball <span
+class="math inline">\(B(x,r) \subseteq U_{i_0} \subseteq \bigcup_i
+U_i\)</span>. (3) If <span class="math inline">\(x \in \bigcap_{j=1}^k
+U_j\)</span>, choose <span class="math inline">\(r_j&gt;0\)</span> with
+<span class="math inline">\(B(x,r_j) \subseteq U_j\)</span>, and set
+<span class="math inline">\(r = \min(r_1,\dots,r_k) &gt; 0\)</span>;
+then <span class="math inline">\(B(x,r) \subseteq U_j\)</span> for every
+<span class="math inline">\(j\)</span>, hence <span
+class="math inline">\(B(x,r) \subseteq \bigcap_j U_j\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (for the theorist — metrizability).</strong> Theorem
+3.5 says <em>every metric space is a topological space</em>, so the
+metric notions of “open” and “closed” are instances of the abstract ones
+in Definition 3.1. The converse fails: not every topology arises from a
+metric. A topological space whose topology <em>does</em> come from some
+metric is called <strong>metrizable</strong>; some important spaces are
+not (the weak topologies of Chapter 6), which is exactly why the general
+language of Definition 3.1 is worth having. We will use topological
+language where it clarifies, but our spaces will almost always be
+metric.</p>
+</blockquote>
+<h3 id="why-finite-in-3">Why “finite” in (3)?</h3>
+<p>Infinite intersections of open sets need not be open: in <span
+class="math inline">\(\mathbb{R}\)</span>, <span
+class="math inline">\(\bigcap_{n\ge1} (-\tfrac1n, \tfrac1n) =
+\{0\}\)</span>, which is not open. This is not a defect; it is the
+reason closed sets (where the roles of finite/arbitrary swap by De
+Morgan) are an independent and necessary notion.</p>
+<h3 id="definition-3.6-interior-closure-limit-point">Definition 3.6
+(interior, closure, limit point)</h3>
+<p>Let <span class="math inline">\(A \subseteq M\)</span>. - The
+<strong>interior</strong> <span class="math inline">\(A^\circ\)</span>
+is the union of all open subsets of <span
+class="math inline">\(A\)</span>: <span class="math display">\[
+  A^\circ = \bigcup \{\, U : U \text{ open and } U \subseteq A \,\}.
+  \]</span> - The <strong>closure</strong> <span
+class="math inline">\(\bar A\)</span> is the intersection of all closed
+sets containing <span class="math inline">\(A\)</span>: <span
+class="math display">\[
+  \bar A = \bigcap \{\, F : F \text{ closed and } A \subseteq F \,\}.
+  \]</span> - A point <span class="math inline">\(x\)</span> is a
+<strong>limit point</strong> (or accumulation point) of <span
+class="math inline">\(A\)</span> if every ball <span
+class="math inline">\(B(x,r)\)</span> contains a point of <span
+class="math inline">\(A\)</span> other than <span
+class="math inline">\(x\)</span>.</p>
+<p>From Definition 3.6, the extremal character of <span
+class="math inline">\(A^\circ\)</span> and <span
+class="math inline">\(\bar A\)</span> follows at once — no ad hoc
+largest or smallest set is assumed.</p>
+<h3 id="corollary-3.7-interior-is-the-largest-open-subset">Corollary 3.7
+(interior is the largest open subset)</h3>
+<p><span class="math inline">\(A^\circ\)</span> is open, <span
+class="math inline">\(A^\circ \subseteq A\)</span>, and is the largest
+open subset of <span class="math inline">\(A\)</span>.</p>
+<p><em>Proof.</em> The union is non-empty (<span
+class="math inline">\(\varnothing \subseteq A\)</span>) and open by
+Theorem 3.5(2); every open <span class="math inline">\(U \subseteq
+A\)</span> lies in it. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-3.8-closure-is-the-smallest-closed-superset">Corollary
+3.8 (closure is the smallest closed superset)</h3>
+<p><span class="math inline">\(\bar A\)</span> is closed, <span
+class="math inline">\(A \subseteq \bar A\)</span>, and is the smallest
+closed set containing <span class="math inline">\(A\)</span>.</p>
+<p><em>Proof.</em> The intersection is non-empty (<span
+class="math inline">\(A \subseteq M\)</span> and <span
+class="math inline">\(M\)</span> is closed). Its complement is a union
+of open sets <span class="math inline">\(M\setminus F\)</span>, hence
+open. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-3.9-interior-via-balls">Corollary 3.9 (interior via
+balls)</h3>
+<p><span class="math inline">\(x \in A^\circ\)</span> iff <span
+class="math inline">\(B(x,r) \subseteq A\)</span> for some <span
+class="math inline">\(r&gt;0\)</span>.</p>
+<p><em>Proof.</em> Open balls are open (Proposition 3.4); conversely,
+any open <span class="math inline">\(U\)</span> with <span
+class="math inline">\(x \in U \subseteq A\)</span> contains some <span
+class="math inline">\(B(x,r)\)</span> (Definition 3.3). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>In a metric space, closeness can always be detected by sequences — a
+convenience not available in general topological spaces, and one we will
+lean on constantly.</p>
+<h3
+id="proposition-3.10-sequential-description-of-closure-and-closedness">Proposition
+3.10 (sequential description of closure and closedness)</h3>
+<p>Let <span class="math inline">\(A \subseteq M\)</span>. 1. <span
+class="math inline">\(A\)</span> is closed if and only if it contains
+the limit of every convergent sequence of its points: <span
+class="math inline">\(a_n \in A,\ a_n \to x \implies x \in A\)</span>.
+2. <span class="math inline">\(x \in \bar A\)</span> if and only if
+there is a sequence <span class="math inline">\((a_n)\)</span> in <span
+class="math inline">\(A\)</span> with <span class="math inline">\(a_n
+\to x\)</span>.</p>
+<p><em>Proof.</em> (1) (<span
+class="math inline">\(\Rightarrow\)</span>) Let <span
+class="math inline">\(A\)</span> be closed, <span
+class="math inline">\(a_n \in A\)</span>, <span
+class="math inline">\(a_n \to x\)</span>. If <span
+class="math inline">\(x \notin A\)</span>, then <span
+class="math inline">\(x\)</span> lies in the open set <span
+class="math inline">\(M\setminus A\)</span>, so some <span
+class="math inline">\(B(x,r) \subseteq M\setminus
+A\)</span>; but <span class="math inline">\(a_n \to x\)</span> forces
+<span class="math inline">\(a_n \in B(x,r)\)</span> for large <span
+class="math inline">\(n\)</span>, contradicting <span
+class="math inline">\(a_n \in A\)</span>. Hence <span
+class="math inline">\(x \in A\)</span>. (<span
+class="math inline">\(\Leftarrow\)</span>) Suppose <span
+class="math inline">\(A\)</span> contains all such limits; we show <span
+class="math inline">\(M \setminus A\)</span> is open. If not, some <span
+class="math inline">\(x \in M\setminus A\)</span> has every <span
+class="math inline">\(B(x,1/n)\)</span> meeting <span
+class="math inline">\(A\)</span>, giving <span class="math inline">\(a_n
+\in A \cap B(x,1/n)\)</span> with <span class="math inline">\(a_n \to
+x\)</span>; by hypothesis <span class="math inline">\(x \in A\)</span>,
+contradiction. So <span class="math inline">\(M\setminus A\)</span> is
+open and <span class="math inline">\(A\)</span> is closed.</p>
+<ol start="2" type="1">
+<li>(<span class="math inline">\(\Leftarrow\)</span>) Suppose <span
+class="math inline">\(a_n \in A\)</span>, <span
+class="math inline">\(a_n \to x\)</span>. Any closed set <span
+class="math inline">\(F \supseteq A\)</span> contains all the <span
+class="math inline">\(a_n\)</span> and, being closed, their limit <span
+class="math inline">\(x\)</span> (by part 1); since <span
+class="math inline">\(\bar A\)</span> is such an <span
+class="math inline">\(F\)</span>, <span class="math inline">\(x \in \bar
+A\)</span>. (<span class="math inline">\(\Rightarrow\)</span>) Suppose
+<span class="math inline">\(x \in \bar A\)</span>. We claim every ball
+<span class="math inline">\(B(x,1/n)\)</span> meets <span
+class="math inline">\(A\)</span>. If some <span
+class="math inline">\(B(x,1/n_0)\)</span> missed <span
+class="math inline">\(A\)</span>, then <span class="math inline">\(A
+\subseteq M
+\setminus B(x,1/n_0)\)</span>, which is closed (complement of an open
+ball) and excludes <span class="math inline">\(x\)</span>; this closed
+set would then contain <span class="math inline">\(\bar A \ni x\)</span>
+— contradiction. So pick <span class="math inline">\(a_n \in A \cap
+B(x,1/n)\)</span>; then <span class="math inline">\(d(a_n,x) &lt; 1/n
+\to 0\)</span>, i.e. <span class="math inline">\(a_n \to x\)</span>.
+<span class="math inline">\(\blacksquare\)</span></li>
+</ol>
+<h3 id="corollary-3.11-closure-via-balls">Corollary 3.11 (closure via
+balls)</h3>
+<p>Let <span class="math inline">\(A \subseteq M\)</span> and <span
+class="math inline">\(x \in M\)</span>. Then <span
+class="math inline">\(x \in \bar A\)</span> if and only if for every
+<span class="math inline">\(r&gt;0\)</span>, the ball <span
+class="math inline">\(B(x,r)\)</span> contains a point of <span
+class="math inline">\(A\)</span>.</p>
+<p><em>Proof.</em> (<span class="math inline">\(\Rightarrow\)</span>) If
+<span class="math inline">\(x \in \bar A\)</span>, the proof of
+Proposition 3.10(2) shows that each <span
+class="math inline">\(B(x,1/n)\)</span> meets <span
+class="math inline">\(A\)</span>; hence every <span
+class="math inline">\(B(x,r)\)</span> does. (<span
+class="math inline">\(\Leftarrow\)</span>) If every <span
+class="math inline">\(B(x,r)\)</span> meets <span
+class="math inline">\(A\)</span>, pick <span class="math inline">\(a_n
+\in A \cap B(x,1/n)\)</span>; then <span class="math inline">\(a_n \to
+x\)</span>, so Proposition 3.10(2) gives <span class="math inline">\(x
+\in \bar A\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="definition-3.12-dense-subset">Definition 3.12 (dense
+subset)</h3>
+<p>A subset <span class="math inline">\(D \subseteq X\)</span> of a
+topological space <span class="math inline">\((X,\tau)\)</span> is
+<strong>dense</strong> in <span class="math inline">\(X\)</span> if
+<span class="math inline">\(\bar D = X\)</span> (equivalently, <span
+class="math inline">\(X \subseteq \bar D\)</span>). In a metric space,
+by Corollary 3.11, <span class="math inline">\(D\)</span> is dense in
+<span class="math inline">\(X\)</span> if and only if every ball <span
+class="math inline">\(B(x,r)\)</span> contains a point of <span
+class="math inline">\(D\)</span>.</p>
+<h3 id="definition-3.13-subspace-topology">Definition 3.13 (subspace
+topology)</h3>
+<p>Let <span class="math inline">\((X,\tau)\)</span> be a topological
+space and <span class="math inline">\(S \subseteq X\)</span>. The
+<strong>subspace topology</strong> on <span
+class="math inline">\(S\)</span> is <span class="math display">\[
+\tau_S = \{\, U \cap S : U \in \tau \,\}.
+\]</span> A set <span class="math inline">\(V \subseteq S\)</span> is
+<strong>open in <span class="math inline">\(S\)</span></strong> (or open
+<em>relative to</em> <span class="math inline">\(S\)</span>) if <span
+class="math inline">\(V \in \tau_S\)</span>.</p>
+<h3 id="lemma-3.14-equality-of-topologies">Lemma 3.14 (equality of
+topologies)</h3>
+<p>Two topologies <span class="math inline">\(\tau\)</span> and <span
+class="math inline">\(\sigma\)</span> on the same set <span
+class="math inline">\(X\)</span> are equal if and only if every <span
+class="math inline">\(\tau\)</span>-open set is <span
+class="math inline">\(\sigma\)</span>-open and every <span
+class="math inline">\(\sigma\)</span>-open set is <span
+class="math inline">\(\tau\)</span>-open.</p>
+<p><em>Proof.</em> By definition, <span class="math inline">\(\tau =
+\sigma\)</span> if and only if <span class="math inline">\(\tau
+\subseteq \sigma\)</span> and <span class="math inline">\(\sigma
+\subseteq \tau\)</span>, i.e. each open set of either topology is open
+in the other. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="proposition-3.15-subspace-topology-in-a-metric-space">Proposition
+3.15 (subspace topology in a metric space)</h3>
+<p>Let <span class="math inline">\((M,d)\)</span> be a metric space and
+<span class="math inline">\(S \subseteq M\)</span> non-empty. Equip
+<span class="math inline">\(S\)</span> with the restricted metric <span
+class="math inline">\(d|_{S \times S}\)</span> (Proposition 1.10). Then
+the metric topology on <span class="math inline">\((S,d|_{S \times
+S})\)</span> coincides with the subspace topology inherited from <span
+class="math inline">\((M,d)\)</span>.</p>
+<p><em>Proof.</em> By Lemma 3.14, it suffices to show that every open
+set in one topology is open in the other.</p>
+<p><em>Subspace-open <span class="math inline">\(\Rightarrow\)</span>
+metric-open on <span class="math inline">\(S\)</span>.</em> Let <span
+class="math inline">\(V \subseteq S\)</span> be open in the subspace
+topology. Then <span class="math inline">\(V = U \cap S\)</span> for
+some open <span class="math inline">\(U \subseteq M\)</span>. Fix <span
+class="math inline">\(x \in V\)</span>; pick <span
+class="math inline">\(r&gt;0\)</span> with <span
+class="math inline">\(B(x,r) \subseteq U\)</span>. The set <span
+class="math inline">\(B(x,r) \cap S\)</span> is open in the metric
+topology on <span class="math inline">\(S\)</span> (it is a metric ball
+in <span class="math inline">\(S\)</span>), and <span
+class="math inline">\(x \in B(x,r) \cap S \subseteq U \cap S =
+V\)</span>. So <span class="math inline">\(V\)</span> is a union of sets
+open in the metric topology on <span class="math inline">\(S\)</span>,
+hence is metric-open on <span class="math inline">\(S\)</span>.</p>
+<p><em>Metric-open on <span class="math inline">\(S\)</span> <span
+class="math inline">\(\Rightarrow\)</span> subspace-open.</em> Let <span
+class="math inline">\(V \subseteq S\)</span> be open in the metric
+topology on <span class="math inline">\(S\)</span>. For each <span
+class="math inline">\(x \in V\)</span> choose <span
+class="math inline">\(r_x&gt;0\)</span> with <span
+class="math inline">\(B(x,r_x) \cap S \subseteq V\)</span> (metric ball
+in <span class="math inline">\(S\)</span>). Each <span
+class="math inline">\(B(x,r_x)\)</span> is open in <span
+class="math inline">\(M\)</span>, so <span
+class="math inline">\(B(x,r_x) \cap S\)</span> is open in the subspace
+topology; thus <span class="math inline">\(V = \bigcup_{x \in V}
+B(x,r_x) \cap S\)</span> is subspace-open. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="definition-3.16-topological-basis">Definition 3.16 (topological
+basis)</h3>
+<p>Let <span class="math inline">\((X,\tau)\)</span> be a topological
+space. A family <span class="math inline">\(\mathcal{B} \subseteq
+\tau\)</span> is a <strong>basis</strong> (or <strong>base</strong>) for
+<span class="math inline">\(\tau\)</span> if every open set is a union
+of members of <span class="math inline">\(\mathcal{B}\)</span>: <span
+class="math display">\[
+U \in \tau \quad\Longrightarrow\quad U = \bigcup_{\substack{B \in
+\mathcal{B}\\ B \subseteq U}} B.
+\]</span></p>
+<h3 id="lemma-3.17-basis-criterion">Lemma 3.17 (basis criterion)</h3>
+<p>A family <span class="math inline">\(\mathcal{B} \subseteq
+\tau\)</span> is a basis if and only if for every open <span
+class="math inline">\(U\)</span> with <span class="math inline">\(x \in
+U\)</span>, there exists <span class="math inline">\(B \in
+\mathcal{B}\)</span> with <span class="math inline">\(x \in B \subseteq
+U\)</span>.</p>
+<p><em>Proof.</em> (<span class="math inline">\(\Rightarrow\)</span>) If
+<span class="math inline">\(U\)</span> is open and <span
+class="math inline">\(x \in U\)</span>, write <span
+class="math inline">\(U = \bigcup_{B \subseteq U} B\)</span>; some <span
+class="math inline">\(B\)</span> containing <span
+class="math inline">\(x\)</span> lies in the union. (<span
+class="math inline">\(\Leftarrow\)</span>) If <span
+class="math inline">\(U\)</span> is open, for each <span
+class="math inline">\(x \in U\)</span> pick <span
+class="math inline">\(B_x \in \mathcal{B}\)</span> with <span
+class="math inline">\(x \in B_x \subseteq U\)</span>. Then <span
+class="math inline">\(U = \bigcup_{x \in U} B_x\)</span> is a union of
+basis elements. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="definition-3.18-separable-second-countable">Definition 3.18
+(separable, second countable)</h3>
+<p>A topological space <span class="math inline">\((X,\tau)\)</span> is
+<strong>separable</strong> if it has a countable dense subset
+(Definition 3.12). It is <strong>second countable</strong> if it has a
+countable basis for <span class="math inline">\(\tau\)</span>.</p>
+<h3
+id="proposition-3.19-a-dense-set-gives-a-countable-basis-in-a-metric-space">Proposition
+3.19 (a dense set gives a countable basis in a metric space)</h3>
+<p>Let <span class="math inline">\((M,d)\)</span> be a metric space and
+<span class="math inline">\(D = \{q_j\}_{j \ge 1} \subseteq M\)</span> a
+dense subset. Then <span class="math display">\[
+\mathcal{B} = \{\, B(q_j, 1/m) : j,m \ge 1 \,\}
+\]</span> is a countable basis for the metric topology on <span
+class="math inline">\(M\)</span>.</p>
+<p><em>Proof.</em> Countability is clear. For Lemma 3.17, fix open <span
+class="math inline">\(U\)</span> and <span class="math inline">\(x \in
+U\)</span>, and choose <span class="math inline">\(r&gt;0\)</span> with
+<span class="math inline">\(B(x,r) \subseteq U\)</span>. By the
+Archimedean property pick <span class="math inline">\(m \ge 1\)</span>
+with <span class="math inline">\(1/m &lt; r/2\)</span>, and then by
+density pick <span class="math inline">\(q_j \in D\)</span> with <span
+class="math inline">\(d(x,q_j) &lt; 1/m\)</span>. Then <span
+class="math inline">\(x \in B(q_j,1/m)\)</span>, and for any <span
+class="math inline">\(y \in B(q_j,1/m)\)</span>, <span
+class="math display">\[
+d(y,x) \le d(y,q_j) + d(q_j,x) &lt; \tfrac1m + \tfrac1m = \tfrac2m &lt;
+r,
+\]</span> so <span class="math inline">\(y \in B(x,r) \subseteq
+U\)</span>. Thus <span class="math inline">\(x \in B(q_j,1/m) \subseteq
+U\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="corollary-3.20-separable-metric-spaces-are-second-countable">Corollary
+3.20 (separable metric spaces are second countable)</h3>
+<p>A separable metric space is second countable.</p>
+<p><em>Proof.</em> A dense countable subset yields the countable basis
+of Proposition 3.19. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="proposition-3.21-lindelöf-second-countable-spaces">Proposition
+3.21 (Lindelöf: second countable spaces)</h3>
+<p>If <span class="math inline">\((X,\tau)\)</span> is second countable,
+then every open cover of <span class="math inline">\(X\)</span> has a
+countable subcover.</p>
+<p><em>Proof.</em> Let <span
+class="math inline">\(\mathcal{B}=\{B_n\}_{n \ge 1}\)</span> be a
+countable basis and <span
+class="math inline">\(\{U_\alpha\}_\alpha\)</span> an open cover of
+<span class="math inline">\(X\)</span>. Let <span
+class="math display">\[
+N = \{\, n \ge 1 : B_n \subseteq U_\alpha \text{ for some } \alpha \,\},
+\]</span> and for each <span class="math inline">\(n \in N\)</span>
+choose one index <span class="math inline">\(\alpha(n)\)</span> with
+<span class="math inline">\(B_n \subseteq
+U_{\alpha(n)}\)</span>. The family <span
+class="math inline">\(\{U_{\alpha(n)}\}_{n \in N}\)</span> is countable;
+it remains to check it covers <span class="math inline">\(X\)</span>.
+Given <span class="math inline">\(x \in X\)</span>, pick <span
+class="math inline">\(\alpha\)</span> with <span class="math inline">\(x
+\in U_\alpha\)</span>. Since <span
+class="math inline">\(U_\alpha\)</span> is open, Lemma 3.17 supplies
+some <span class="math inline">\(B_n\)</span> with <span
+class="math inline">\(x \in B_n \subseteq
+U_\alpha\)</span>; this <span class="math inline">\(n\)</span> lies in
+<span class="math inline">\(N\)</span>, and <span
+class="math inline">\(x \in B_n \subseteq U_{\alpha(n)}\)</span>. Hence
+<span class="math inline">\(\{U_{\alpha(n)}\}_{n \in N}\)</span> is a
+countable subcover. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Remark (countable choice).</strong> Selecting one <span
+class="math inline">\(\alpha(n)\)</span> for each <span
+class="math inline">\(n \in N\)</span> is an instance of
+<strong>countable choice</strong> (AC<span
+class="math inline">\(_\omega\)</span>), since <span
+class="math inline">\(N\)</span> is countable. In concrete arguments the
+cover is usually given with a countable index set, and one may then
+take, for each <span class="math inline">\(n \in N\)</span>, the least
+index <span class="math inline">\(\alpha\)</span> with <span
+class="math inline">\(B_n \subseteq
+U_\alpha\)</span> — no choice axiom needed.</p>
+</blockquote>
+<h3 id="example-3.22-closed-balls-are-closed">Example 3.22 (closed balls
+are closed)</h3>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in the proof of
+<strong>Theorem 7.8</strong> (the closed unit ball of <span
+class="math inline">\(C[0,1]\)</span> is not compact).</p>
+</blockquote>
+<p><span class="math inline">\(\bar B(x,r)\)</span> is closed: if <span
+class="math inline">\(a_n \in \bar B(x,r)\)</span> and <span
+class="math inline">\(a_n \to y\)</span>, then by continuity of distance
+(Example 4.3 below, or directly via the reverse triangle inequality)
+<span class="math inline">\(d(x,y) = \lim_n d(x,a_n) \le r\)</span>, so
+<span class="math inline">\(y \in \bar B(x,r)\)</span>. By Proposition
+3.10(1), it is closed. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 5.</strong> In <span
+class="math inline">\(\mathbb{R}\)</span> with the usual metric, find
+<span class="math inline">\(A^\circ\)</span>, <span
+class="math inline">\(\bar A\)</span>, and the set of limit points for
+<span class="math inline">\(A = (0,1] \cup \{2\}\)</span>.</p>
+<p><strong>Exercise 6.</strong> Show that in the discrete metric
+(Example 1.4), <em>every</em> subset is both open and closed, and a
+sequence converges iff it is eventually constant.</p>
+</blockquote>
+<hr />
+<h2 id="continuity">4. Continuity</h2>
+<h3 id="definition-4.1-continuity">Definition 4.1 (continuity)</h3>
+<p>Let <span class="math inline">\((M, d_M)\)</span> and <span
+class="math inline">\((N, d_N)\)</span> be metric spaces. A map <span
+class="math inline">\(f : M \to N\)</span> is
+<strong>continuous</strong> if the preimage of every open set is open:
+for every open <span class="math inline">\(U \subseteq N\)</span>, the
+set <span class="math inline">\(f^{-1}(U)\)</span> is open in <span
+class="math inline">\(M\)</span>.</p>
+<blockquote>
+<p><strong>Remark.</strong> This definition never mentions <span
+class="math inline">\(\delta\)</span>, <span
+class="math inline">\(\varepsilon\)</span>, or even the metrics — it
+depends only on which sets are open. It is therefore the definition of
+continuity for maps between arbitrary <em>topological spaces</em>;
+metric spaces are a special case. That continuity is ultimately a
+statement about open sets, not numbers, is one of the clarifying gifts
+of topology.</p>
+</blockquote>
+<p>The <span class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span> and sequential formulations
+familiar from analysis are equivalent characterisations specific to the
+metric setting.</p>
+<h3
+id="proposition-4.2-varepsilondelta-and-sequential-characterisations">Proposition
+4.2 (<span class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span> and sequential
+characterisations)</h3>
+<p>For <span class="math inline">\(f : M \to N\)</span> between metric
+spaces, the following are equivalent: 1. <span
+class="math inline">\(f\)</span> is continuous (Definition 4.1); 2.
+<strong>(<span class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span>)</strong> for every <span
+class="math inline">\(x_0 \in M\)</span> and <span
+class="math inline">\(\varepsilon &gt; 0\)</span> there is <span
+class="math inline">\(\delta &gt; 0\)</span> such that <span
+class="math inline">\(d_M(x, x_0) &lt; \delta \implies d_N(f(x), f(x_0))
+&lt;
+   \varepsilon\)</span>; 3. <strong>(sequential)</strong> <span
+class="math inline">\(x_n \to x\)</span> in <span
+class="math inline">\(M\)</span> implies <span
+class="math inline">\(f(x_n) \to f(x)\)</span> in <span
+class="math inline">\(N\)</span>.</p>
+<p>We say <span class="math inline">\(f\)</span> is <strong>continuous
+at <span class="math inline">\(x_0\)</span></strong> if condition (2)
+holds at that specific point; thus <span
+class="math inline">\(f\)</span> is continuous iff it is continuous at
+every point.</p>
+<p><em>Proof.</em> <strong>(1 <span
+class="math inline">\(\Rightarrow\)</span> 2).</strong> Fix <span
+class="math inline">\(x_0\)</span> and <span
+class="math inline">\(\varepsilon&gt;0\)</span>. The ball <span
+class="math inline">\(B(f(x_0),\varepsilon)\)</span> is open in <span
+class="math inline">\(N\)</span> (Proposition 3.4), so <span
+class="math inline">\(f^{-1}(B(f(x_0),\varepsilon))\)</span> is open in
+<span class="math inline">\(M\)</span> and contains <span
+class="math inline">\(x_0\)</span>; hence it contains some <span
+class="math inline">\(B(x_0,\delta)\)</span>, which says exactly <span
+class="math inline">\(d_M(x,x_0)&lt;\delta \Rightarrow
+d_N(f(x),f(x_0))&lt;\varepsilon\)</span>.</p>
+<p><strong>(2 <span class="math inline">\(\Rightarrow\)</span>
+1).</strong> Let <span class="math inline">\(U \subseteq N\)</span> be
+open and <span class="math inline">\(x \in f^{-1}(U)\)</span>, so <span
+class="math inline">\(f(x) \in U\)</span>; pick <span
+class="math inline">\(\varepsilon&gt;0\)</span> with <span
+class="math inline">\(B(f(x),\varepsilon) \subseteq U\)</span>.
+Condition (2) at <span class="math inline">\(x\)</span> gives <span
+class="math inline">\(\delta\)</span> with <span
+class="math inline">\(f(B(x,\delta)) \subseteq
+B(f(x),\varepsilon) \subseteq U\)</span>, i.e. <span
+class="math inline">\(B(x,\delta) \subseteq f^{-1}(U)\)</span>. So <span
+class="math inline">\(f^{-1}(U)\)</span> is open.</p>
+<p><strong>(2 <span class="math inline">\(\Rightarrow\)</span>
+3).</strong> Let <span class="math inline">\(x_n \to x\)</span> and
+<span class="math inline">\(\varepsilon&gt;0\)</span>. Choose <span
+class="math inline">\(\delta\)</span> from (2) at <span
+class="math inline">\(x\)</span>; since <span class="math inline">\(x_n
+\to x\)</span>, eventually <span
+class="math inline">\(d_M(x_n,x)&lt;\delta\)</span>, hence <span
+class="math inline">\(d_N(f(x_n),f(x))&lt;\varepsilon\)</span>. So <span
+class="math inline">\(f(x_n)\to f(x)\)</span>.</p>
+<p><strong>(3 <span class="math inline">\(\Rightarrow\)</span>
+2).</strong> Contrapositive: suppose (2) fails at some <span
+class="math inline">\(x\)</span>. Then some <span
+class="math inline">\(\varepsilon&gt;0\)</span> resists every <span
+class="math inline">\(\delta\)</span>; taking <span
+class="math inline">\(\delta = 1/n\)</span> gives points <span
+class="math inline">\(x_n\)</span> with <span
+class="math inline">\(d_M(x_n,x)&lt;1/n\)</span> but <span
+class="math inline">\(d_N(f(x_n),f(x)) \ge \varepsilon\)</span>. Then
+<span class="math inline">\(x_n \to x\)</span> while <span
+class="math inline">\(f(x_n) \not\to f(x)\)</span>, contradicting (3).
+<span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-4.3-distance-is-continuous">Example 4.3 (distance is
+continuous)</h3>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in <strong>Example
+3.22</strong> (closed balls are closed), which supports <strong>Theorem
+7.8</strong>.</p>
+</blockquote>
+<p>For fixed <span class="math inline">\(a\)</span>, the map <span
+class="math inline">\(x \mapsto d(a,x)\)</span> from <span
+class="math inline">\(M\)</span> to <span
+class="math inline">\(\mathbb{R}\)</span> is continuous: by the reverse
+triangle inequality (Proposition 1.10), <span
+class="math inline">\(|d(a,x) - d(a,x&#39;)| \le
+d(x,x&#39;)\)</span>, so <span class="math inline">\(x_n \to x\)</span>
+gives <span class="math inline">\(d(a,x_n) \to d(a,x)\)</span>. (This
+justified the limit step in Example 3.22.) <span
+class="math inline">\(\square\)</span></p>
+<h3
+id="example-4.4-evaluation-continuous-in-d_infty-discontinuous-in-d_1">Example
+4.4 (evaluation: continuous in <span
+class="math inline">\(d_\infty\)</span>, discontinuous in <span
+class="math inline">\(d_1\)</span>)</h3>
+<blockquote>
+<p>Cited in the solution of <strong>Exercise 10</strong> and in Chapter
+5 (§5), where the discontinuity is traced to its source; the seed of
+Chapter 8 (RKHS).</p>
+</blockquote>
+<p>Fix <span class="math inline">\(t_0 \in [a,b]\)</span> and consider
+the <strong>evaluation functional</strong> <span
+class="math inline">\(\operatorname{ev}_{t_0} : C[a,b] \to
+\mathbb{R}\)</span>, <span
+class="math inline">\(\operatorname{ev}_{t_0}(f) =
+f(t_0)\)</span>. - On <span class="math inline">\((C[a,b],
+d_\infty)\)</span> it is continuous. We verify the <span
+class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span> condition of Proposition 4.2(2) at
+an arbitrary <span class="math inline">\(f \in C[a,b]\)</span>: for
+every <span class="math inline">\(\varepsilon&gt;0\)</span>, take <span
+class="math inline">\(\delta = \varepsilon\)</span>. If <span
+class="math inline">\(d_\infty(g,f) &lt; \delta\)</span>, then <span
+class="math inline">\(|\operatorname{ev}_{t_0}(g) -
+\operatorname{ev}_{t_0}(f)|
+  = |g(t_0) - f(t_0)| \le \sup_t |g(t)-f(t)| = d_\infty(g,f) &lt;
+\varepsilon\)</span>. In fact <span
+class="math inline">\(\operatorname{ev}_{t_0}\)</span> is
+<strong>Lipschitz</strong> with constant <span
+class="math inline">\(1\)</span>, since the same inequality holds with
+<span class="math inline">\(\varepsilon\)</span> replaced by <span
+class="math inline">\(d_\infty(g,f)\)</span>. - On <span
+class="math inline">\((C[a,b], d_1)\)</span> it is
+<strong>discontinuous</strong>. Using the moving spikes of Theorem 2.6
+(with <span class="math inline">\(t_0 = 0\)</span>): here <span
+class="math inline">\(f_n \to 0\)</span> means <span
+class="math inline">\(d_1(f_n,0) \to 0\)</span> (Theorem 2.6 computes
+<span class="math inline">\(\int|f_n| = 1/(2n) \to 0\)</span>), so the
+limit <strong>in this space</strong> is the continuous zero function.
+Pointwise the spikes suggest a step “<span
+class="math inline">\(1\)</span> at <span
+class="math inline">\(t=0\)</span>, <span
+class="math inline">\(0\)</span> elsewhere,” but that function is not in
+<span class="math inline">\(C[a,b]\)</span>, and in <span
+class="math inline">\(d_1\)</span> it is indistinguishable from <span
+class="math inline">\(0\)</span> anyway (they differ only on a set of
+measure zero). Yet <span class="math inline">\(\operatorname{ev}_0(f_n)
+= f_n(0) = 1 \not\to 0 =
+  \operatorname{ev}_0(0)\)</span>: <span
+class="math inline">\(d_1\)</span> declares <span
+class="math inline">\(f_n\)</span> close to <span
+class="math inline">\(0\)</span>, but evaluation at <span
+class="math inline">\(t=0\)</span> does not. By Proposition 4.2(3),
+<span class="math inline">\(\operatorname{ev}_0\)</span> is not
+continuous on <span class="math inline">\((C[a,b], d_1)\)</span>.</p>
+<p><span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading (a preview of the whole subject).</strong> “Read off
+the value at a point” sounds like the most innocent operation
+imaginable, yet on <span class="math inline">\((C[a,b],d_1)\)</span> it
+is discontinuous: two functions can be close in <span
+class="math inline">\(d_1\)</span> yet have wildly different values at
+<span class="math inline">\(t_0\)</span>. This is impossible in <span
+class="math inline">\(\mathbb{R}^n\)</span>, where every linear map is
+continuous, and it is our first real taste of infinite-dimensional life
+(developed systematically in Chapter 6). The desire for spaces in which
+evaluation <em>is</em> continuous singles out the <strong>reproducing
+kernel Hilbert spaces</strong> of Chapter 8.</p>
+</blockquote>
+<h3
+id="definition-4.5-isometry-homeomorphism-equivalent-metrics">Definition
+4.5 (isometry, homeomorphism, equivalent metrics)</h3>
+<p>A bijection <span class="math inline">\(f : M \to N\)</span> is: - an
+<strong>isometry</strong> if <span class="math inline">\(d_N(f(x),f(y))
+= d_M(x,y)\)</span> for all <span class="math inline">\(x,y\)</span> (it
+preserves distance exactly); - a <strong>homeomorphism</strong> if <span
+class="math inline">\(f\)</span> and <span
+class="math inline">\(f^{-1}\)</span> are both continuous (it preserves
+the topology — open sets, convergence, continuity — but not necessarily
+distances).</p>
+<p>Two metrics <span class="math inline">\(d, d&#39;\)</span> on the
+<em>same</em> set <span class="math inline">\(M\)</span> are
+<strong>topologically equivalent</strong> if the identity map <span
+class="math inline">\((M,d) \to (M,d&#39;)\)</span> is a homeomorphism,
+i.e. they have the same open sets (equivalently, the same convergent
+sequences).</p>
+<h3 id="example-4.6-equivalent-metrics-need-not-be-equal">Example 4.6
+(equivalent metrics need not be equal)</h3>
+<p>On any metric space, <span class="math inline">\(d&#39;(x,y) =
+\min(d(x,y), 1)\)</span> is a metric (Exercise 7) topologically
+equivalent to <span class="math inline">\(d\)</span>: for <span
+class="math inline">\(\varepsilon&lt;1\)</span>, <span
+class="math inline">\(d\)</span>-balls and <span
+class="math inline">\(d&#39;\)</span>-balls of radius <span
+class="math inline">\(\varepsilon\)</span> coincide, so the same
+sequences converge. Yet <span class="math inline">\(d&#39;\)</span> is
+bounded and <span class="math inline">\(d\)</span> may not be —
+<em>distances differ, topology agrees.</em> By contrast, Theorem 2.6
+shows <span class="math inline">\(d_\infty\)</span> and <span
+class="math inline">\(d_1\)</span> on <span
+class="math inline">\(C[0,1]\)</span> are <strong>not</strong>
+topologically equivalent: they disagree about which sequences converge.
+<span class="math inline">\(\square\)</span></p>
+<h3
+id="proposition-4.7-homeomorphisms-preserve-open-and-closed-sets">Proposition
+4.7 (homeomorphisms preserve open and closed sets)</h3>
+<p>Let <span class="math inline">\(f : M \to N\)</span> be a
+homeomorphism. For every <span class="math inline">\(A \subseteq
+M\)</span>: <span class="math inline">\(A\)</span> is closed in <span
+class="math inline">\(M\)</span> if and only if <span
+class="math inline">\(f(A)\)</span> is closed in <span
+class="math inline">\(N\)</span>, and <span
+class="math inline">\(A\)</span> is open in <span
+class="math inline">\(M\)</span> if and only if <span
+class="math inline">\(f(A)\)</span> is open in <span
+class="math inline">\(N\)</span>.</p>
+<p><em>Proof.</em> We first show <span class="math inline">\(f\)</span>
+maps closed sets to closed sets. Suppose <span class="math inline">\(C
+\subseteq M\)</span> is closed; we verify <span
+class="math inline">\(f(C)\)</span> is closed by the sequential
+criterion (Proposition 3.10(1)). Suppose <span
+class="math inline">\((y_n) \subseteq f(C)\)</span> with <span
+class="math inline">\(y_n \to y\)</span> in <span
+class="math inline">\(N\)</span>, and write <span
+class="math inline">\(y_n = f(x_n)\)</span> with <span
+class="math inline">\(x_n \in C\)</span>. Since <span
+class="math inline">\(f^{-1}\)</span> is continuous, applying it to
+<span class="math inline">\(y_n \to y\)</span> gives <span
+class="math inline">\(x_n = f^{-1}(y_n) \to f^{-1}(y) =: x\)</span>
+(sequential continuity, Proposition 4.2). The points <span
+class="math inline">\(x_n\)</span> lie in the closed set <span
+class="math inline">\(C\)</span>, so its limit satisfies <span
+class="math inline">\(x \in C\)</span> (Proposition 3.10(1)); hence
+<span class="math inline">\(y = f(x) \in f(C)\)</span>. By Proposition
+3.10(1), <span class="math inline">\(f(C)\)</span> is closed.</p>
+<p>Applying this to the homeomorphism <span class="math inline">\(f^{-1}
+: N \to M\)</span> shows <span class="math inline">\(f^{-1}\)</span>
+likewise maps closed sets to closed sets; so if <span
+class="math inline">\(f(A)\)</span> is closed then <span
+class="math inline">\(A = f^{-1}(f(A))\)</span> is closed (using that
+<span class="math inline">\(f\)</span> is a bijection, Definition 4.5),
+which is the converse. This proves the closed-set equivalence. For open
+sets, <span class="math inline">\(f\)</span> being a bijection gives
+<span class="math inline">\(f(M \setminus A) = N \setminus
+f(A)\)</span>: if <span class="math inline">\(A\)</span> is open then
+<span class="math inline">\(M \setminus A\)</span> is closed (Definition
+3.3), so <span class="math inline">\(N \setminus f(A)\)</span> is closed
+by the closed-set case, i.e. <span class="math inline">\(f(A)\)</span>
+is open; the converse follows the same way through <span
+class="math inline">\(f^{-1}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-4.8-lipschitz-maps-are-continuous">Corollary 4.8
+(Lipschitz maps are continuous)</h3>
+<p>A map <span class="math inline">\(f : M \to N\)</span> between metric
+spaces is <strong>Lipschitz</strong> if there is a constant <span
+class="math inline">\(L \ge 0\)</span> with <span
+class="math inline">\(d_N(f(x), f(y)) \le L\, d_M(x, y)\)</span> for all
+<span class="math inline">\(x, y \in M\)</span>. Every Lipschitz map is
+continuous.</p>
+<p><em>Proof.</em> We verify the <span
+class="math inline">\(\varepsilon\)</span>–<span
+class="math inline">\(\delta\)</span> condition of Proposition 4.2(2) at
+an arbitrary <span class="math inline">\(x_0 \in M\)</span>. Suppose
+<span class="math inline">\(\varepsilon &gt; 0\)</span>. If <span
+class="math inline">\(L = 0\)</span> then <span
+class="math inline">\(d_N(f(x), f(x_0)) \le 0 &lt; \varepsilon\)</span>
+for every <span class="math inline">\(x\)</span>, so any <span
+class="math inline">\(\delta &gt; 0\)</span> works. If <span
+class="math inline">\(L &gt; 0\)</span>, take <span
+class="math inline">\(\delta = \varepsilon / L\)</span>: whenever <span
+class="math inline">\(d_M(x, x_0) &lt; \delta\)</span>, <span
+class="math display">\[
+d_N(f(x), f(x_0)) \le L\, d_M(x, x_0) &lt; L\delta = \varepsilon .
+\]</span> In either case Proposition 4.2(2) holds at <span
+class="math inline">\(x_0\)</span>; as <span
+class="math inline">\(x_0\)</span> was arbitrary, <span
+class="math inline">\(f\)</span> is continuous (Proposition 4.2). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Exercise 7.</strong> Verify <span
+class="math inline">\(d&#39; = \min(d,1)\)</span> satisfies (M4). (Hint:
+consider cases according to whether the terms exceed <span
+class="math inline">\(1\)</span>.)</p>
+<p><strong>Exercise 8.</strong> Show that an isometry is automatically a
+homeomorphism, but a homeomorphism need not be an isometry (give an
+example on <span class="math inline">\(\mathbb{R}\)</span>).</p>
+</blockquote>
+<hr />
+<h2 id="completeness">5. Completeness</h2>
+<p>We now reach the property that decides whether a space is fit for
+analysis at all. The trouble is that Definition 2.1 of convergence
+<em>names the limit</em>: to say <span class="math inline">\(x_n \to
+x\)</span> we must already possess <span
+class="math inline">\(x\)</span>. But when constructing a function as a
+limit of approximations — a Fourier series, a spline fit, an iterative
+estimate — we typically do <strong>not</strong> have the limit in
+advance; we only know the terms are bunching together. We need an
+<em>internal</em> test for convergence.</p>
+<h3 id="definition-5.1-cauchy-sequence">Definition 5.1 (Cauchy
+sequence)</h3>
+<p>A sequence <span class="math inline">\((x_n)\)</span> in <span
+class="math inline">\((M,d)\)</span> is <strong>Cauchy</strong> if for
+every <span class="math inline">\(\varepsilon&gt;0\)</span> there is
+<span class="math inline">\(N\)</span> such that <span
+class="math inline">\(d(x_m, x_n) &lt; \varepsilon\)</span> for all
+<span class="math inline">\(m,n \ge N\)</span>. (The terms become
+arbitrarily close <em>to each other</em> — no limit is named.)</p>
+<h3 id="proposition-5.2-convergent-rightarrow-cauchy">Proposition 5.2
+(convergent <span class="math inline">\(\Rightarrow\)</span>
+Cauchy)</h3>
+<p>Every convergent sequence is Cauchy.</p>
+<p><em>Proof.</em> If <span class="math inline">\(x_n \to x\)</span>,
+given <span class="math inline">\(\varepsilon&gt;0\)</span> pick <span
+class="math inline">\(N\)</span> with <span
+class="math inline">\(d(x_n,x) &lt;
+\varepsilon/2\)</span> for <span class="math inline">\(n \ge N\)</span>.
+Then for <span class="math inline">\(m,n \ge N\)</span>, by (M4), <span
+class="math inline">\(d(x_m,x_n) \le d(x_m,x) + d(x,x_n) &lt;
+\varepsilon\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="lemma-5.3-cauchy-convergent-subsequence">Lemma 5.3 (Cauchy +
+convergent subsequence)</h3>
+<p>If <span class="math inline">\((x_n)\)</span> is Cauchy in <span
+class="math inline">\((M,d)\)</span> and a subsequence <span
+class="math inline">\(x_{n_k} \to x\)</span>, then <span
+class="math inline">\(x_n \to x\)</span> (to the same limit).</p>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in the proof of
+<strong>Theorem 7.6</strong> (compact <span
+class="math inline">\(\iff\)</span> sequentially compact) and
+<strong>Ch. 2, Theorem 4.3</strong> (absolute-convergence criterion for
+completeness).</p>
+</blockquote>
+<p><em>Proof.</em> Given <span
+class="math inline">\(\varepsilon&gt;0\)</span>, pick <span
+class="math inline">\(N\)</span> with <span
+class="math inline">\(d(x_m,x_n)&lt;\varepsilon/2\)</span> for <span
+class="math inline">\(m,n\ge N\)</span>, and pick <span
+class="math inline">\(k\)</span> with <span class="math inline">\(n_k\ge
+N\)</span> and <span
+class="math inline">\(d(x_{n_k},x)&lt;\varepsilon/2\)</span>. Then for
+<span class="math inline">\(n\ge N\)</span>, by (M4), <span
+class="math inline">\(d(x_n,x)\le
+d(x_n,x_{n_k})+d(x_{n_k},x)&lt;\varepsilon\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>The converse — that every Cauchy sequence converges — is
+<strong>not</strong> automatic, and its truth is precisely the property
+we want.</p>
+<h3 id="definition-5.4-complete-metric-space">Definition 5.4 (complete
+metric space)</h3>
+<p><span class="math inline">\((M,d)\)</span> is
+<strong>complete</strong> if every Cauchy sequence in <span
+class="math inline">\(M\)</span> converges to a point of <span
+class="math inline">\(M\)</span>. Symbolically, <span
+class="math display">\[
+(M,d) \text{ is complete}
+\;\Longleftrightarrow\;
+\forall\,(x_n) \subseteq M:\;
+\Big(\forall\,\varepsilon&gt;0\;\exists\,N\;\forall\,m,n\ge N:\;
+d(x_m,x_n)&lt;\varepsilon\Big)
+\Longrightarrow
+\Big(\exists\,x\in M:\; d(x_n,x)\to 0\Big).
+\]</span> (The hypothesis is “<span class="math inline">\((x_n)\)</span>
+is Cauchy” (Definition 5.1); the conclusion is “<span
+class="math inline">\(x_n \to x\)</span> in <span
+class="math inline">\(M\)</span>” (Definition 2.1).)</p>
+<blockquote>
+<p><strong>Reading.</strong> A complete space has “no holes”: any
+sequence that <em>deserves</em> to converge (its terms cluster) actually
+does, and lands inside the space. Incompleteness means a sequence can
+aim at a target that is missing — the limit exists in some larger world
+but not here.</p>
+</blockquote>
+<h3 id="example-5.5-mathbbq-is-incomplete-mathbbr-is-complete">Example
+5.5 (<span class="math inline">\(\mathbb{Q}\)</span> is incomplete;
+<span class="math inline">\(\mathbb{R}\)</span> is complete)</h3>
+<blockquote>
+<p><strong>Proof-essential.</strong> Cited in the proof of
+<strong>Theorem 5.7</strong> (<span class="math inline">\((C[a,b],
+d_\infty)\)</span> is complete).</p>
+</blockquote>
+<p>In <span class="math inline">\(\mathbb{Q}\)</span> with <span
+class="math inline">\(d(x,y)=|x-y|\)</span>, the decimal truncations of
+<span class="math inline">\(\sqrt 2\)</span>, <span
+class="math inline">\(x_n = 1.41421\ldots\)</span> (<span
+class="math inline">\(n\)</span> digits), are Cauchy but converge to
+<span class="math inline">\(\sqrt 2 \notin
+\mathbb{Q}\)</span>: a hole. That <span
+class="math inline">\(\mathbb{R}\)</span> <em>is</em> complete is the
+defining property of the reals from your analysis course (equivalent to
+the least-upper-bound axiom); we take it as known. <span
+class="math inline">\(\square\)</span></p>
+<h3 id="theorem-5.6-mathbbrn-is-complete">Theorem 5.6 (<span
+class="math inline">\(\mathbb{R}^n\)</span> is complete)</h3>
+<p><span class="math inline">\((\mathbb{R}^n, d_2)\)</span> is
+complete.</p>
+<p><em>Proof.</em> Let <span class="math inline">\((x^{(k)})\)</span> be
+Cauchy in <span class="math inline">\(\mathbb{R}^n\)</span>. For each
+coordinate <span class="math inline">\(i\)</span>, <span
+class="math inline">\(|x^{(k)}_i - x^{(\ell)}_i| \le d_2(x^{(k)},
+x^{(\ell)})\)</span>, so <span
+class="math inline">\((x^{(k)}_i)_k\)</span> is Cauchy in <span
+class="math inline">\(\mathbb{R}\)</span>, hence converges to some <span
+class="math inline">\(x_i\)</span> (completeness of <span
+class="math inline">\(\mathbb{R}\)</span>). Let <span
+class="math inline">\(x = (x_1,\dots,x_n)\)</span>. By Example 2.3,
+coordinatewise convergence is convergence in <span
+class="math inline">\(d_2\)</span>, so <span
+class="math inline">\(x^{(k)} \to x \in \mathbb{R}^n\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>The pattern of Theorem 5.6 — Cauchy in the space forces Cauchy in a
+known complete space, then reassemble the limit and check it lives in
+the space — is the template for every completeness proof below.</p>
+<h3 id="theorem-5.7-cab-d_infty-is-complete">Theorem 5.7 (<span
+class="math inline">\((C[a,b], d_\infty)\)</span> is complete)</h3>
+<p>The space of continuous functions with the supremum metric is
+complete.</p>
+<p><em>Proof.</em> By Definition 5.4 we must show: every <span
+class="math inline">\(d_\infty\)</span>-Cauchy sequence <span
+class="math inline">\((f_n)\)</span> in <span
+class="math inline">\(C[a,b]\)</span> converges in <span
+class="math inline">\(d_\infty\)</span> to some <span
+class="math inline">\(f \in C[a,b]\)</span> (Definition 2.1: <span
+class="math inline">\(d_\infty(f_n,f) \to 0\)</span>).</p>
+<p>Let <span class="math inline">\((f_n)\)</span> be <span
+class="math inline">\(d_\infty\)</span>-Cauchy. We build a limit
+function <span class="math inline">\(f\)</span>, prove <span
+class="math inline">\(f_n \to f\)</span> in <span
+class="math inline">\(d_\infty\)</span>, and verify <span
+class="math inline">\(f \in C[a,b]\)</span>.</p>
+<p><strong>Step 1 (define a candidate limit pointwise).</strong> Fix
+<span class="math inline">\(t \in [a,b]\)</span>. For all <span
+class="math inline">\(m,n\)</span>, <span class="math inline">\(|f_n(t)
+- f_m(t)| \le d_\infty(f_n,f_m)\)</span> (as in Example 2.4: one value
+is bounded by the sup). Since <span class="math inline">\((f_n)\)</span>
+is Cauchy, <span class="math inline">\((f_n(t))_n\)</span> is Cauchy in
+<span class="math inline">\(\mathbb{R}\)</span>, hence convergent
+(completeness of <span class="math inline">\(\mathbb{R}\)</span>,
+Example 5.5). Define <span class="math display">\[
+f(t) := \lim_{n\to\infty} f_n(t).
+\]</span> This defines a function <span class="math inline">\(f : [a,b]
+\to \mathbb{R}\)</span> (not yet known to be continuous or to be the
+<span class="math inline">\(d_\infty\)</span>-limit).</p>
+<p><strong>Step 2 (<span class="math inline">\(f_n \to f\)</span> in
+<span class="math inline">\(d_\infty\)</span>).</strong> Let <span
+class="math inline">\(\varepsilon &gt; 0\)</span>. Because <span
+class="math inline">\((f_n)\)</span> is Cauchy, choose <span
+class="math inline">\(N\)</span> with <span
+class="math inline">\(d_\infty(f_n,f_m) &lt; \varepsilon\)</span> for
+all <span class="math inline">\(m,n \ge N\)</span> (Definition 5.1). Fix
+<span class="math inline">\(n \ge N\)</span> and <span
+class="math inline">\(t \in [a,b]\)</span>. Suppose <span
+class="math inline">\(\eta&gt;0\)</span>. By the definition of <span
+class="math inline">\(f(t)\)</span> choose <span class="math inline">\(m
+\ge N\)</span> large enough that <span class="math inline">\(|f_m(t) -
+f(t)| &lt; \eta\)</span>. Then, by the triangle inequality in <span
+class="math inline">\(\mathbb{R}\)</span>, <span class="math display">\[
+|f_n(t) - f(t)|
+\le |f_n(t) - f_m(t)| + |f_m(t) - f(t)|
+&lt; \varepsilon + \eta.
+\]</span> Since <span class="math inline">\(\eta\)</span> was arbitrary,
+<span class="math inline">\(|f_n(t) - f(t)| \le \varepsilon\)</span>.
+Because <span class="math inline">\(t\)</span> was arbitrary, <span
+class="math inline">\(\sup_{t \in [a,b]} |f_n(t) - f(t)| \le
+\varepsilon\)</span>, i.e. <span class="math inline">\(d_\infty(f_n,f)
+\le \varepsilon\)</span>, for all <span class="math inline">\(n \ge
+N\)</span>. Hence <span class="math inline">\(d_\infty(f_n,f) \to
+0\)</span> (Definition 2.1), so <span class="math inline">\(f_n \to
+f\)</span> in <span class="math inline">\(d_\infty\)</span> — uniform
+convergence, in the sense of Example 2.4.</p>
+<p><strong>Step 3 (<span class="math inline">\(f \in
+C[a,b]\)</span>).</strong></p>
+<p><em>What is to be shown.</em> By Proposition 4.2(2) (with <span
+class="math inline">\(M = [a,b]\)</span> carrying <span
+class="math inline">\(|y-x|\)</span>, <span class="math inline">\(N =
+\mathbb{R}\)</span> carrying <span
+class="math inline">\(|s-t|\)</span>), <span class="math inline">\(f \in
+C[a,b]\)</span> exactly when <span class="math inline">\(f\)</span> is
+continuous at each <span class="math inline">\(x_0 \in [a,b]\)</span>,
+i.e. when <span class="math display">\[
+\forall\, x_0 \in
+[a,b]\;\forall\,\varepsilon&gt;0\;\exists\,\delta&gt;0:\quad
+|y - x_0| &lt; \delta \implies |f(y) - f(x_0)| &lt; \varepsilon.
+\tag{$\ast$}
+\]</span> We prove <span class="math inline">\((\ast)\)</span>.</p>
+<p><em>Deduction.</em> Fix <span class="math inline">\(x_0 \in
+[a,b]\)</span> and <span class="math inline">\(\varepsilon &gt;
+0\)</span>. Since <span class="math inline">\(d_\infty(f_n,f) \to
+0\)</span> by Step 2, choose <span class="math inline">\(n\)</span> with
+<span class="math inline">\(d_\infty(f_n,f) &lt; \varepsilon/3\)</span>;
+then <span class="math inline">\(|f_n(t) - f(t)| &lt;
+\varepsilon/3\)</span> for every <span class="math inline">\(t \in
+[a,b]\)</span>. This <span class="math inline">\(f_n\)</span> is
+continuous at <span class="math inline">\(x_0\)</span>, so by
+Proposition 4.2(2) there is <span class="math inline">\(\delta &gt;
+0\)</span> with <span class="math display">\[
+|y - x_0| &lt; \delta \implies |f_n(y) - f_n(x_0)| &lt; \varepsilon/3.
+\]</span> Now suppose <span class="math inline">\(|y - x_0| &lt;
+\delta\)</span>. Inserting <span class="math inline">\(f_n\)</span> and
+applying the triangle inequality in <span
+class="math inline">\(\mathbb{R}\)</span>, <span class="math display">\[
+|f(y) - f(x_0)|
+\le \underbrace{|f(y) - f_n(y)|}_{&lt;\,\varepsilon/3}
++ \underbrace{|f_n(y) - f_n(x_0)|}_{&lt;\,\varepsilon/3}
++ \underbrace{|f_n(x_0) - f(x_0)|}_{&lt;\,\varepsilon/3}
+&lt; \varepsilon,
+\]</span> the first and third terms bounded by <span
+class="math inline">\(d_\infty(f_n,f) &lt; \varepsilon/3\)</span> and
+the middle by the choice of <span
+class="math inline">\(\delta\)</span>.</p>
+<p><em>Conclusion.</em> The displayed <span
+class="math inline">\(\delta\)</span> witnesses the implication in <span
+class="math inline">\((\ast)\)</span> at <span
+class="math inline">\(x_0\)</span> for the given <span
+class="math inline">\(\varepsilon\)</span>. Since <span
+class="math inline">\(\varepsilon&gt;0\)</span> and <span
+class="math inline">\(x_0 \in [a,b]\)</span> were arbitrary, <span
+class="math inline">\((\ast)\)</span> holds, so <span
+class="math inline">\(f\)</span> is continuous on <span
+class="math inline">\([a,b]\)</span>; that is, <span
+class="math inline">\(f \in
+C[a,b]\)</span>, as was to be shown.</p>
+<p><strong>Conclusion.</strong> The Cauchy sequence <span
+class="math inline">\((f_n)\)</span> converges in <span
+class="math inline">\(d_\infty\)</span> to a point <span
+class="math inline">\(f \in C[a,b]\)</span>. Therefore <span
+class="math inline">\((C[a,b], d_\infty)\)</span> is complete
+(Definition 5.4). <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Step 3 is the crux: the limit <em>stays
+continuous</em>, so it remains in <span
+class="math inline">\(C[a,b]\)</span>. The sup-metric and continuity are
+compatible. The next theorem shows the <span
+class="math inline">\(L^1\)</span>-metric and continuity are
+<strong>not</strong> — and that single incompatibility reshapes the
+whole book.</p>
+</blockquote>
+<h3 id="the-decisive-negative-result">The decisive negative result</h3>
+<h3 id="theorem-5.8-c01-d_1-is-not-complete">Theorem 5.8 (<span
+class="math inline">\((C[0,1], d_1)\)</span> is <strong>not</strong>
+complete)</h3>
+<p>Recall (Example 1.9) that on <span
+class="math inline">\(C[0,1]\)</span>, <span class="math display">\[
+d_1(f,g) = \int_0^1 |f(t) - g(t)|\,dt .
+\]</span> There is a <span class="math inline">\(d_1\)</span>-Cauchy
+sequence of continuous functions on <span
+class="math inline">\([0,1]\)</span> with no limit in <span
+class="math inline">\(C[0,1]\)</span>.</p>
+<p><em>Proof.</em> Define continuous “ramps” climbing from <span
+class="math inline">\(0\)</span> to <span
+class="math inline">\(1\)</span> ever more steeply across the midpoint:
+<span class="math display">\[
+f_n(t) = \begin{cases}
+0, &amp; 0 \le t \le \tfrac12,\\[2pt]
+n\big(t - \tfrac12\big), &amp; \tfrac12 \le t \le \tfrac12 +
+\tfrac1n,\\[2pt]
+1, &amp; \tfrac12 + \tfrac1n \le t \le 1.
+\end{cases}
+\]</span> Let <span class="math inline">\(s\)</span> be the step
+function <span class="math inline">\(s(t) = 0\)</span> on <span
+class="math inline">\([0,\tfrac12]\)</span> and <span
+class="math inline">\(s(t)=1\)</span> on <span
+class="math inline">\((\tfrac12, 1]\)</span> (note <span
+class="math inline">\(s \notin C[0,1]\)</span>, but <span
+class="math inline">\(s\)</span> is integrable). The functions <span
+class="math inline">\(f_n\)</span> and <span
+class="math inline">\(s\)</span> agree except on <span
+class="math inline">\([\tfrac12, \tfrac12 + \tfrac1n]\)</span>, where
+both lie in <span class="math inline">\([0,1]\)</span>, so <span
+class="math display">\[
+\int_0^1 |f_n - s|\,dt \le \int_{1/2}^{1/2 + 1/n} 1 \,dt = \frac1n.
+\]</span> <em>Cauchy:</em> <span class="math inline">\(d_1(f_n,f_m) \le
+\int|f_n - s| + \int|s - f_m| \le \tfrac1n + \tfrac1m
+\to 0\)</span>. So <span class="math inline">\((f_n)\)</span> is <span
+class="math inline">\(d_1\)</span>-Cauchy. <em>No continuous limit:</em>
+suppose <span class="math inline">\(g \in C[0,1]\)</span> with <span
+class="math inline">\(d_1(f_n, g) \to 0\)</span>. Then <span
+class="math inline">\(\int_0^1 |g - s| \le \int|g - f_n| + \int|f_n - s|
+\to 0\)</span>, so <span class="math inline">\(\int_0^1 |g - s| =
+0\)</span>. On <span class="math inline">\([0,\tfrac12)\)</span> this
+forces <span class="math inline">\(\int_0^{1/2}|g| = 0\)</span> with
+<span class="math inline">\(g\)</span> continuous, hence <span
+class="math inline">\(g \equiv 0\)</span> there (by the Example 1.9
+argument), and by continuity <span class="math inline">\(g(\tfrac12) =
+0\)</span>. On <span class="math inline">\((\tfrac12, 1]\)</span>
+likewise <span class="math inline">\(g \equiv 1\)</span>, and by
+continuity <span class="math inline">\(g(\tfrac12) = 1\)</span>. Thus
+<span class="math inline">\(g(\tfrac12) = 0\)</span> and <span
+class="math inline">\(g(\tfrac12) = 1\)</span> — impossible. So no such
+<span class="math inline">\(g\)</span> exists. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (for the theorist — completeness is a property of the
+<em>metric</em>).</strong> The <em>same set</em> <span
+class="math inline">\(C[0,1]\)</span> is complete under <span
+class="math inline">\(d_\infty\)</span> (Theorem 5.7) and incomplete
+under <span class="math inline">\(d_1\)</span> (Theorem 5.8).
+Completeness is not a property of a set of functions; it is a property
+of the set <em>together with its metric</em>. The Cauchy ramps “want” to
+converge to the step function <span class="math inline">\(s\)</span>,
+but <span class="math inline">\(s\)</span> is the wrong kind of object
+for <span class="math inline">\(C[0,1]\)</span>: it is discontinuous.
+The space is too small for its own Cauchy sequences.</p>
+<p><strong>In practice.</strong> This is exactly why the integral-based
+(<span class="math inline">\(L^2\)</span>, <span
+class="math inline">\(L^1\)</span>) function spaces that dominate FDA
+cannot be built from continuous functions alone. To get a
+<em>complete</em> space under an integral metric we must (a) enlarge the
+class of functions beyond continuous ones, and (b) upgrade the integral
+so that limits behave — these are the <strong>Lebesgue measurable
+functions</strong> and the <strong>Lebesgue integral</strong> of Chapter
+5. The single theorem you have just read is the reason measure theory
+enters this book at all.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> Show <span
+class="math inline">\((0,1]\)</span> with the usual metric is incomplete
+by exhibiting a Cauchy sequence with no limit in <span
+class="math inline">\((0,1]\)</span>. Then show <span
+class="math inline">\([0,1]\)</span> <em>is</em> complete (use that it
+is closed in the complete space <span
+class="math inline">\(\mathbb{R}\)</span> — see Proposition 5.9).</p>
+<p><strong>Exercise 10.</strong> Where does the proof of Theorem 5.7
+break down if we try to run it for <span
+class="math inline">\(d_1\)</span> in place of <span
+class="math inline">\(d_\infty\)</span>? (Pin the failure to a specific
+step.)</p>
+</blockquote>
+<h3
+id="proposition-5.9-completeness-passes-to-closed-subspaces">Proposition
+5.9 (completeness passes to closed subspaces)</h3>
+<p>Let <span class="math inline">\((M,d)\)</span> be complete and <span
+class="math inline">\(S \subseteq M\)</span>. Then <span
+class="math inline">\((S, d)\)</span> is complete if and only if <span
+class="math inline">\(S\)</span> is closed in <span
+class="math inline">\(M\)</span>.</p>
+<p><em>Proof.</em> (<span class="math inline">\(\Leftarrow\)</span>) Let
+<span class="math inline">\(S\)</span> be closed and <span
+class="math inline">\((x_n)\)</span> Cauchy in <span
+class="math inline">\(S\)</span>. It is Cauchy in the complete space
+<span class="math inline">\(M\)</span>, so <span
+class="math inline">\(x_n \to x \in M\)</span>; closedness of <span
+class="math inline">\(S\)</span> and Proposition 3.10(1) give <span
+class="math inline">\(x \in S\)</span>. (<span
+class="math inline">\(\Rightarrow\)</span>) Let <span
+class="math inline">\(S\)</span> be complete and <span
+class="math inline">\(x \in \bar S\)</span>; by Proposition 3.10(2)
+there are <span class="math inline">\(x_n \in S\)</span> with <span
+class="math inline">\(x_n \to x\)</span>. A convergent sequence is
+Cauchy (Proposition 5.2), so by completeness of <span
+class="math inline">\(S\)</span> it converges <em>in <span
+class="math inline">\(S\)</span></em>, and by uniqueness of limits
+(Proposition 2.2) its limit is <span class="math inline">\(x\)</span>;
+hence <span class="math inline">\(x \in S\)</span>. So <span
+class="math inline">\(\bar S \subseteq S\)</span>, i.e. <span
+class="math inline">\(S\)</span> is closed. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="completion-filling-the-holes">6. Completion: filling the
+holes</h2>
+<p>Theorem 5.8 leaves a constructive question: given an incomplete
+space, can we always <em>add</em> the missing limits to obtain a
+complete one — without disturbing the points we already have? Yes, and
+the construction is the abstract version of building <span
+class="math inline">\(\mathbb{R}\)</span> from <span
+class="math inline">\(\mathbb{Q}\)</span>.</p>
+<h3 id="theorem-6.1-existence-and-uniqueness-of-the-completion">Theorem
+6.1 (existence and uniqueness of the completion)</h3>
+<blockquote>
+<p><strong>⏭️ Proof skippable (statement is load-bearing — keep
+it).</strong> Later chapters cite only the <em>statement and
+uniqueness</em> of the completion (Ch2 §6; Ch5 Cor 7.2, where <span
+class="math inline">\(L^p\)</span> is identified as <em>the</em>
+completion of <span class="math inline">\(C[a,b]\)</span>), and <span
+class="math inline">\(L^p\)</span> is built concretely in Ch5
+regardless. You may skip the abstract construction proof below, but do
+<strong>not</strong> cut the statement.</p>
+</blockquote>
+<p>For every metric space <span class="math inline">\((M,d)\)</span>
+there is a complete metric space <span class="math inline">\((\widehat
+M, \widehat d)\)</span> and an isometry <span
+class="math inline">\(\iota : M \to \widehat M\)</span> whose image
+<span class="math inline">\(\iota(M)\)</span> is <strong>dense</strong>
+in <span class="math inline">\(\widehat M\)</span> (Definition 3.12).
+Moreover, if <span class="math inline">\((\widehat M&#39;, \widehat
+d&#39;)\)</span> is another complete metric space with an isometry <span
+class="math inline">\(\iota&#39; : M \to \widehat M&#39;\)</span> and
+dense image, then there is a <strong>unique isometry</strong> <span
+class="math inline">\(\xi : \widehat M \to \widehat M&#39;\)</span>
+making the diagram commute: <span class="math display">\[
+\begin{CD}
+M @&gt;\iota&gt;&gt; \widehat M \\
+@V{\iota&#39;}VV @VV{\xi}V \\
+\widehat M&#39; @= \widehat M&#39;
+\end{CD}
+\qquad\text{i.e.}\quad \xi \circ \iota = \iota&#39;.
+\]</span> We call <span class="math inline">\(\widehat M\)</span> the
+<strong>completion</strong> of <span
+class="math inline">\(M\)</span>.</p>
+<p><em>Proof (sketch — the idea matters more than the bookkeeping).</em>
+Call two Cauchy sequences <span class="math inline">\((x_n),
+(y_n)\)</span> in <span class="math inline">\(M\)</span>
+<em>equivalent</em> if <span class="math inline">\(d(x_n,y_n) \to
+0\)</span>; this is an equivalence relation (uses (M4)). Let <span
+class="math inline">\(\widehat M\)</span> be the set of equivalence
+classes, and define <span class="math display">\[
+\widehat d\big([(x_n)], [(y_n)]\big) = \lim_{n} d(x_n, y_n),
+\]</span> the limit existing because <span
+class="math inline">\(\big(d(x_n,y_n)\big)\)</span> is Cauchy in <span
+class="math inline">\(\mathbb{R}\)</span> (by the reverse triangle
+inequality) and independent of representatives. One checks <span
+class="math inline">\(\widehat d\)</span> is a metric, that <span
+class="math inline">\(\iota(x) = [(x,x,x,\dots)]\)</span> (constant
+sequences) is an isometry, that <span
+class="math inline">\(\iota(M)\)</span> is dense in <span
+class="math inline">\(\widehat M\)</span> (Definition 3.12; a class
+<span class="math inline">\([(x_n)]\)</span> is the limit of the
+constants <span class="math inline">\(\iota(x_n)\)</span>), and that
+<span class="math inline">\(\widehat M\)</span> is complete (a Cauchy
+sequence of classes is approximated by constants, which assemble into a
+representing Cauchy sequence).</p>
+<p><em>Uniqueness (categorical view).</em> Any two completions <span
+class="math inline">\((\widehat M,\iota)\)</span> and <span
+class="math inline">\((\widehat M&#39;,\iota&#39;)\)</span> as above are
+isometric via a map <span class="math inline">\(\xi\)</span> commuting
+with the embeddings of <span class="math inline">\(M\)</span>. On the
+dense subset <span class="math inline">\(\iota(M) \subset \widehat
+M\)</span>, define <span class="math inline">\(\xi(\iota(x)) :=
+\iota&#39;(x)\)</span>; this is a well-defined isometry. A uniformly
+continuous map on a dense subset of a complete space extends uniquely to
+the whole space, giving <span class="math inline">\(\xi : \widehat M \to
+\widehat M&#39;\)</span>; the extension is still an isometry, and any
+other <span class="math inline">\(\xi&#39;\)</span> with <span
+class="math inline">\(\xi&#39; \circ \iota = \iota&#39;\)</span> must
+agree with <span class="math inline">\(\xi\)</span> on <span
+class="math inline">\(\iota(M)\)</span>, hence everywhere. So the
+completion is <strong>unique up to a unique</strong> commuting isometry
+— the usual universal-property formulation: <span
+class="math inline">\(\widehat
+M\)</span> is the “smallest” complete metric space receiving <span
+class="math inline">\(M\)</span> isometrically, and any other complete
+extension of <span class="math inline">\(M\)</span> factors through it.
+<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (where <span class="math inline">\(L^2\)</span> comes
+from).</strong> This is the official birth certificate of the spaces we
+will use. The completion of <span class="math inline">\(C[a,b]\)</span>
+under the <span class="math inline">\(d_1\)</span>-metric is the
+Lebesgue space <span class="math inline">\(L^1[a,b]\)</span>; under the
+analogous quadratic metric <span class="math inline">\(d_2(f,g) =
+\big(\int_a^b |f-g|^2\big)^{1/2}\)</span> it is <strong><span
+class="math inline">\(L^2[a,b]\)</span></strong>, the central Hilbert
+space of this book (Chapters 3, 5). The “missing limits” we adjoin are
+the (equivalence classes of) Lebesgue-integrable functions. So <span
+class="math inline">\(L^2\)</span> is not an arbitrary definition handed
+down from on high; it is <em>forced</em> — it is the smallest complete
+space containing the continuous functions under the quadratic integral
+metric. (The precise properties we assume of <span
+class="math inline">\(L^2[a,b]\)</span> before its Chapter 5
+construction are collected in Assumption 3.3 of Chapter 3.)</p>
+</blockquote>
+<hr />
+<h2 id="compactness">7. Compactness</h2>
+<p>The last great property. In <span
+class="math inline">\(\mathbb{R}^n\)</span>, “closed and bounded” was
+the magic phrase guaranteeing that sequences cluster and continuous
+functions attain their extremes — the engine behind existence of
+solutions, estimators, and optima. We isolate the property responsible,
+see that it survives to function spaces in spirit, but discover it is
+<em>much rarer</em> there. This rarity is the third pillar of the
+chapter and a recurring theme of the book.</p>
+<h3 id="definition-7.1-open-cover-compactness">Definition 7.1 (open
+cover, compactness)</h3>
+<p>An <strong>open cover</strong> of <span class="math inline">\(K
+\subseteq M\)</span> is a family <span
+class="math inline">\(\{U_i\}_{i\in I}\)</span> of open sets with <span
+class="math inline">\(K \subseteq \bigcup_{i} U_i\)</span>. A
+<strong>subcover</strong> is a subfamily that still covers <span
+class="math inline">\(K\)</span>. The set <span
+class="math inline">\(K\)</span> is <strong>compact</strong> if every
+open cover of <span class="math inline">\(K\)</span> has a
+<em>finite</em> subcover.</p>
+<h3 id="definition-7.2-sequential-compactness">Definition 7.2
+(sequential compactness)</h3>
+<p><span class="math inline">\(K \subseteq M\)</span> is
+<strong>sequentially compact</strong> if every sequence in <span
+class="math inline">\(K\)</span> has a subsequence converging to a point
+of <span class="math inline">\(K\)</span>.</p>
+<p>These two formulations of “no room to escape” coincide for metric
+spaces — a theorem we will use freely in both directions.</p>
+<h3 id="lemma-7.3-subsequence-vs.-balls">Lemma 7.3 (subsequence
+vs. balls)</h3>
+<p>Let <span class="math inline">\((x_n)\)</span> be a sequence in a
+metric space <span class="math inline">\((M,d)\)</span> and <span
+class="math inline">\(y \in M\)</span>. No subsequence of <span
+class="math inline">\((x_n)\)</span> converges to <span
+class="math inline">\(y\)</span> if and only if there exists <span
+class="math inline">\(r&gt;0\)</span> such that <span
+class="math inline">\(B(y,r)\)</span> contains <span
+class="math inline">\(x_n\)</span> for only finitely many <span
+class="math inline">\(n\)</span>.</p>
+<p><em>Proof.</em> (<span class="math inline">\(\Rightarrow\)</span>)
+Suppose, for contradiction, that no such <span
+class="math inline">\(r\)</span> exists: for every <span
+class="math inline">\(k \ge 1\)</span>, the ball <span
+class="math inline">\(B(y,1/k)\)</span> contains <span
+class="math inline">\(x_n\)</span> for infinitely many <span
+class="math inline">\(n\)</span>. Choose <span
+class="math inline">\(n_1\)</span> with <span
+class="math inline">\(d(x_{n_1},y)&lt;1\)</span>. Having chosen <span
+class="math inline">\(n_{k-1}\)</span>, the ball <span
+class="math inline">\(B(y,1/k)\)</span> still contains infinitely many
+indices <span class="math inline">\(n\)</span> (only finitely many <span
+class="math inline">\(n \le
+n_{k-1}\)</span> are excluded), so pick <span class="math inline">\(n_k
+&gt; n_{k-1}\)</span> with <span
+class="math inline">\(d(x_{n_k},y)&lt;1/k\)</span>. Inductively <span
+class="math inline">\((n_k)\)</span> is strictly increasing and <span
+class="math inline">\(d(x_{n_k},y)&lt;1/k \to 0\)</span>, so <span
+class="math inline">\(x_{n_k} \to y\)</span> — a subsequence converging
+to <span class="math inline">\(y\)</span>, contradicting the hypothesis.
+(<span class="math inline">\(\Leftarrow\)</span>) If <span
+class="math inline">\(B(y,r)\)</span> contains <span
+class="math inline">\(x_n\)</span> for only finitely many <span
+class="math inline">\(n\)</span>, then every tail of <span
+class="math inline">\((x_n)\)</span> eventually lies outside <span
+class="math inline">\(B(y,r)\)</span>, so no subsequence can converge to
+<span class="math inline">\(y\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="definition-7.4-bounded-set-diameter">Definition 7.4 (bounded
+set, diameter)</h3>
+<p>A subset <span class="math inline">\(A \subseteq M\)</span> is
+<strong>bounded</strong> if it is contained in some open ball: <span
+class="math inline">\(A \subseteq B(x_0, R)\)</span> for some <span
+class="math inline">\(x_0 \in M\)</span> and <span
+class="math inline">\(R&gt;0\)</span>. Its <strong>diameter</strong> is
+<span class="math display">\[
+\operatorname{diam} A = \sup_{x,y \in A} d(x,y) \in [0,\infty].
+\]</span> For non-empty <span class="math inline">\(A\)</span>,
+boundedness is equivalent to <span
+class="math inline">\(\operatorname{diam} A &lt; \infty\)</span>: if
+<span class="math inline">\(A \subseteq B(x_0,R)\)</span> then <span
+class="math inline">\(\operatorname{diam} A \le 2R\)</span> by (M4), and
+conversely <span class="math inline">\(A \subseteq
+B(a,\operatorname{diam} A + 1)\)</span> for any <span
+class="math inline">\(a \in A\)</span>.</p>
+<h3 id="definition-7.5-totally-bounded">Definition 7.5 (totally
+bounded)</h3>
+<p>A subset <span class="math inline">\(K\)</span> of a metric space is
+<strong>totally bounded</strong> if for every <span
+class="math inline">\(\varepsilon&gt;0\)</span> there are finitely many
+points <span class="math inline">\(x_1,\dots,x_n \in K\)</span> with
+<span class="math inline">\(K \subseteq \bigcup_{i=1}^n
+B(x_i,\varepsilon)\)</span>. (Such a finite family is an <strong><span
+class="math inline">\(\varepsilon\)</span>-net</strong> for <span
+class="math inline">\(K\)</span>.)</p>
+<h3
+id="theorem-7.6-compact-iff-sequentially-compact-in-metric-spaces">Theorem
+7.6 (compact <span class="math inline">\(\iff\)</span> sequentially
+compact, in metric spaces)</h3>
+<p>For a subset <span class="math inline">\(K\)</span> of a metric
+space, compactness and sequential compactness are equivalent.</p>
+<p><em>Proof.</em></p>
+<p><strong>(<span class="math inline">\(\Rightarrow\)</span>) Compact
+<span class="math inline">\(\Rightarrow\)</span> sequentially
+compact.</strong> Let <span class="math inline">\(K\)</span> be compact
+and <span class="math inline">\((x_n) \subseteq K\)</span>. Suppose, for
+contradiction, that <span class="math inline">\((x_n)\)</span> has no
+subsequence converging to a point of <span
+class="math inline">\(K\)</span>. Then for each <span
+class="math inline">\(y \in K\)</span> Lemma 7.3 provides <span
+class="math inline">\(r_y&gt;0\)</span> with <span
+class="math inline">\(d(x_n,y)&lt;r_y\)</span> for only finitely many
+<span class="math inline">\(n\)</span>. The balls <span
+class="math inline">\(\{B(y,r_y):y\in K\}\)</span> cover <span
+class="math inline">\(K\)</span>, so compactness gives a finite subcover
+<span
+class="math inline">\(B(y_1,r_{y_1}),\dots,B(y_k,r_{y_k})\)</span>.
+These together contain <span class="math inline">\(x_n\)</span> for only
+finitely many indices <span class="math inline">\(n\)</span> —
+impossible, since every <span class="math inline">\(x_n\)</span> lies in
+<span class="math inline">\(K\)</span> and the sequence is infinite.
+Hence a convergent subsequence exists.</p>
+<p><strong>(<span class="math inline">\(\Leftarrow\)</span>)
+Sequentially compact <span class="math inline">\(\Rightarrow\)</span>
+compact.</strong> Let <span class="math inline">\(K\)</span> be
+sequentially compact. We show <span class="math inline">\(K\)</span> is
+totally bounded and complete (as a subspace of <span
+class="math inline">\(M\)</span>), then that these force every open
+cover to have a finite subcover.</p>
+<p><em>Step 1 (total boundedness).</em> We must show that for every
+<span class="math inline">\(\varepsilon&gt;0\)</span> there is a finite
+<span class="math inline">\(\varepsilon\)</span>-net for <span
+class="math inline">\(K\)</span>. We argue by contradiction: assume
+there exists <span class="math inline">\(\varepsilon&gt;0\)</span> where
+no finite family <span class="math inline">\(\{x_1,\dots,x_n\}\subseteq
+K\)</span> covers <span class="math inline">\(K\)</span> by <span
+class="math inline">\(\varepsilon\)</span>-balls.</p>
+<p><em>Building an <span
+class="math inline">\(\varepsilon\)</span>-separated sequence.</em> We
+may assume <span class="math inline">\(K\neq\varnothing\)</span>: if
+<span class="math inline">\(K=\varnothing\)</span>, total boundedness,
+sequential compactness, and compactness all hold vacuously, so the
+theorem is automatic. Pick <span class="math inline">\(x_1\in K\)</span>
+arbitrarily. Having chosen <span
+class="math inline">\(x_1,\dots,x_{n-1}\)</span>, the finite set <span
+class="math inline">\(\{x_1,\dots,x_{n-1}\}\)</span> cannot be an <span
+class="math inline">\(\varepsilon\)</span>-net (it is finite, and we
+assumed no finite <span class="math inline">\(\varepsilon\)</span>-net
+exists), so some <span class="math inline">\(y\in K\)</span> lies
+outside <span
+class="math inline">\(\bigcup_{m=1}^{n-1}B(x_m,\varepsilon)\)</span>.
+Choose <span class="math inline">\(x_n:=y\)</span>. Then <span
+class="math inline">\(d(x_n,x_m)\ge\varepsilon\)</span> for all <span
+class="math inline">\(m&lt;n\)</span>. Repeating this gives a sequence
+<span class="math inline">\((x_n)\subseteq K\)</span> in which any two
+distinct terms are at least <span
+class="math inline">\(\varepsilon\)</span> apart.</p>
+<p><em>No subsequence can converge.</em> Let <span
+class="math inline">\((x_{n_k})\)</span> be any subsequence. Its terms
+are distinct and pairwise at distance <span
+class="math inline">\(\ge\varepsilon\)</span>, so <span
+class="math inline">\((x_{n_k})\)</span> is not Cauchy; since every
+convergent sequence is Cauchy (Proposition 5.2), it does not converge.
+Thus <span class="math inline">\((x_n)\)</span> has no convergent
+subsequence, contradicting sequential compactness. Therefore a finite
+<span class="math inline">\(\varepsilon\)</span>-net exists, and <span
+class="math inline">\(K\)</span> is totally bounded.</p>
+<p><em>Step 2 (completeness).</em> Let <span
+class="math inline">\((x_n)\)</span> be Cauchy in <span
+class="math inline">\(K\)</span>. Sequential compactness gives a
+subsequence <span class="math inline">\(x_{n_k} \to x \in K\)</span>. By
+Lemma 5.3, <span class="math inline">\(x_n \to x \in K\)</span>, so
+<span class="math inline">\(K\)</span> is complete.</p>
+<p><em>Step 3 (a countable subcover).</em> By total boundedness (Step
+1), for each <span class="math inline">\(k\ge1\)</span> pick a finite
+<span class="math inline">\((1/k)\)</span>-net <span
+class="math inline">\(\mathcal{N}_k\subseteq K\)</span> and set <span
+class="math inline">\(D:=\bigcup_{k\ge1}\mathcal{N}_k\)</span>. Then
+<span class="math inline">\(D\)</span> is countable (a countable union
+of finite sets). To see <span class="math inline">\(D\)</span> is dense
+in <span class="math inline">\(K\)</span> (Definition 3.12), fix <span
+class="math inline">\(x\in K\)</span> and <span
+class="math inline">\(r&gt;0\)</span>. Choose <span
+class="math inline">\(k&gt;1/r\)</span> and <span
+class="math inline">\(q\in\mathcal{N}_k\)</span> with <span
+class="math inline">\(x\in B(q,1/k)\)</span>; then <span
+class="math inline">\(q\in D\)</span> and <span
+class="math inline">\(d(x,q)&lt;1/k&lt;r\)</span>, so <span
+class="math inline">\(B(x,r)\cap D\neq\varnothing\)</span>. By Corollary
+3.11, <span class="math inline">\(x\in\bar D\)</span>. So <span
+class="math inline">\(K\)</span> is separable (Definition 3.18).</p>
+<p>Equip <span class="math inline">\(K\)</span> with the subspace
+topology from <span class="math inline">\((M,d)\)</span> (Definition
+3.13); by Proposition 3.15 this agrees with the metric topology on <span
+class="math inline">\((K,d|_{K\times K})\)</span>. Enumerate <span
+class="math inline">\(D=\{q_j\}_{j\ge1}\)</span>. Proposition 3.19
+applied to <span class="math inline">\((K,d|_{K\times K})\)</span> with
+dense subset <span class="math inline">\(D\)</span> gives a countable
+basis <span class="math inline">\(\mathcal{B}=\{B(q_j,1/m):
+j,m\ge1\}\)</span> for the topology on <span
+class="math inline">\(K\)</span>; thus <span
+class="math inline">\(K\)</span> is second countable. Now let <span
+class="math inline">\(\{U_\alpha\}\)</span> be an open cover of <span
+class="math inline">\(K\)</span> in <span
+class="math inline">\(M\)</span> (Definition 7.1). Then <span
+class="math inline">\(\{U_\alpha \cap K\}\)</span> is an open cover of
+<span class="math inline">\(K\)</span> in the subspace topology, since
+each <span class="math inline">\(U_\alpha \cap K\)</span> is open in
+<span class="math inline">\(K\)</span> and <span
+class="math inline">\(\bigcup_\alpha (U_\alpha \cap K)
+= (\bigcup_\alpha U_\alpha) \cap K = K\)</span>. By Proposition 3.21
+(Lindelöf), there is a countable subfamily <span
+class="math inline">\(\{U_{\alpha_n} \cap K\}_{n\ge1}\)</span> still
+covering <span class="math inline">\(K\)</span>. Then <span
+class="math inline">\(\{U_{\alpha_n}\}_{n\ge1}\)</span> is a
+<strong>countable</strong> subcover of the original cover (renaming
+<span class="math inline">\(U_{\alpha_n}=:U_n\)</span>).</p>
+<p><em>Step 4 (finite subcover).</em> Suppose <span
+class="math inline">\(\{U_n\}_{n\ge1}\)</span> covers <span
+class="math inline">\(K\)</span> but no finite subfamily does. Then for
+each <span class="math inline">\(n\)</span> the set <span
+class="math inline">\(K\setminus(U_1\cup\cdots\cup U_n)\)</span> is
+nonempty; pick <span class="math inline">\(x_n\)</span> there.
+Sequential compactness gives <span class="math inline">\(x_{n_k}\to x\in
+K\)</span>. Choose <span class="math inline">\(m\)</span> with <span
+class="math inline">\(x\in U_m\)</span>. Since <span
+class="math inline">\(U_m\)</span> is open, <span
+class="math inline">\(B(x,r)\subseteq U_m\)</span> for some <span
+class="math inline">\(r&gt;0\)</span>. For large <span
+class="math inline">\(k\)</span>, <span class="math inline">\(x_{n_k}\in
+B(x,r)\subseteq U_m\)</span>. But <span class="math inline">\(n_k\ge
+m\)</span> forces <span class="math inline">\(x_{n_k}\notin
+U_m\)</span>, contradiction. Hence <span
+class="math inline">\(U_1,\dots,U_N\)</span> cover <span
+class="math inline">\(K\)</span> for some <span
+class="math inline">\(N\)</span>, and <span
+class="math inline">\(K\)</span> is compact. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> The forward direction uses open covers; the
+converse uses sequences until the last step, where total boundedness
+yields a countable dense set, hence a countable basis (Proposition 3.19)
+and a countable subcover via Lindelöf (Proposition 3.21), reducing the
+problem to a diagonal sequence argument. We will use the equivalence as
+a black box later; the sequential formulation is the one that survives
+in infinite dimensions.</p>
+</blockquote>
+<h3 id="theorem-7.7-bolzanoweierstrass-heineborel-in-mathbbrn">Theorem
+7.7 (Bolzano–Weierstrass / Heine–Borel in <span
+class="math inline">\(\mathbb{R}^n\)</span>)</h3>
+<p>A subset of <span class="math inline">\(\mathbb{R}^n\)</span> is
+compact if and only if it is closed and bounded.</p>
+<p><em>Proof.</em> (<span class="math inline">\(\Rightarrow\)</span>) A
+compact set is sequentially compact (Theorem 7.6), hence bounded (else a
+sequence with <span class="math inline">\(d(x_n, x_0) \to
+\infty\)</span> has no convergent subsequence) and closed (a limit of
+points of <span class="math inline">\(K\)</span> is the limit of a
+convergent subsequence, which lies in <span
+class="math inline">\(K\)</span>). (<span
+class="math inline">\(\Leftarrow\)</span>) This is the
+Bolzano–Weierstrass theorem from analysis: a bounded sequence in <span
+class="math inline">\(\mathbb{R}^n\)</span> has a convergent subsequence
+(bisect a box containing the sequence repeatedly; one half always holds
+infinitely many terms), and if <span class="math inline">\(K\)</span> is
+closed the limit lies in <span class="math inline">\(K\)</span>. So
+<span class="math inline">\(K\)</span> is sequentially compact, hence
+compact. <span class="math inline">\(\blacksquare\)</span></p>
+<p>Now the surprise the Prologue promised. In infinite dimensions,
+“closed and bounded” is <strong>no longer enough</strong> for
+compactness.</p>
+<h3 id="theorem-7.8-the-closed-unit-ball-of-c01-is-not-compact">Theorem
+7.8 (the closed unit ball of <span class="math inline">\(C[0,1]\)</span>
+is not compact)</h3>
+<p>In <span class="math inline">\((C[0,1], d_\infty)\)</span>, the
+closed ball <span class="math inline">\(\bar B(0,1) = \{f :
+d_\infty(f,0) \le 1\}\)</span> is closed and bounded but
+<strong>not</strong> compact.</p>
+<p><em>Proof.</em> Closed (Example 3.22) and bounded (by definition,
+diameter <span class="math inline">\(\le 2\)</span>). For
+non-compactness we exhibit a sequence in <span
+class="math inline">\(\bar B(0,1)\)</span> with no convergent
+subsequence. Let <span class="math inline">\(g_n\)</span> be the tent of
+height <span class="math inline">\(1\)</span> supported on <span
+class="math inline">\([\tfrac{1}{n+1}, \tfrac1n]\)</span>: <span
+class="math display">\[
+g_n(t) = \max\!\Big(0,\; 1 - 2(n+1)n\,\big|\,t - c_n\,\big|\Big),
+\qquad c_n = \tfrac12\big(\tfrac{1}{n+1} + \tfrac1n\big),
+\]</span> a continuous bump peaking at <span
+class="math inline">\(1\)</span> at the midpoint <span
+class="math inline">\(c_n\)</span> of its interval and <span
+class="math inline">\(0\)</span> outside it. Distinct supports <span
+class="math inline">\([\tfrac{1}{n+1},\tfrac1n]\)</span> overlap at most
+in a shared endpoint, where both bumps vanish; so for <span
+class="math inline">\(n \ne m\)</span> the peak of <span
+class="math inline">\(g_n\)</span> sits where <span
+class="math inline">\(g_m = 0\)</span> (and vice versa), giving <span
+class="math display">\[
+d_\infty(g_n, g_m) = \sup_t |g_n(t) - g_m(t)| = 1.
+\]</span> Every <span class="math inline">\(g_n \in \bar
+B(0,1)\)</span>. But any subsequence has all pairwise distances equal to
+<span class="math inline">\(1\)</span>, so it is not Cauchy, hence
+(Proposition 5.2) not convergent. Thus no convergent subsequence exists,
+and <span class="math inline">\(\bar B(0,1)\)</span> fails sequential
+compactness; by Theorem 7.6 it is not compact. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (for the theorist — why infinite dimension is
+different).</strong> The bumps <span class="math inline">\(g_n\)</span>
+march off to “different directions” forever without piling up: there is
+endless room to spread out. This is impossible in <span
+class="math inline">\(\mathbb{R}^n\)</span>, where only finitely many
+directions exist and a bounded sequence must crowd together. In fact
+this failure is <em>characteristic</em>: a normed space has compact
+closed unit ball <strong>if and only if</strong> it is
+finite-dimensional (Riesz’s lemma, Chapter 2). The moral for the rest of
+the book: in infinite dimensions, boundedness no longer buys you a
+convergent subsequence, so the existence of optima — a best
+approximation, a maximum-likelihood fit, a mean shape — is a theorem to
+be proved, not a reflex. The two repairs we will use are
+<strong>convexity + completeness</strong> (the projection theorem,
+Chapter 3) and <strong>compact operators</strong> (Chapter 7).</p>
+</blockquote>
+<p>What property <em>does</em> characterize compact sets of functions?
+Boundedness must be supplemented by a uniform control on
+oscillation.</p>
+<h3 id="theorem-7.9-arzelàascoli">Theorem 7.9 (Arzelà–Ascoli)</h3>
+<blockquote>
+<p><strong>Skippable (fast-track to FDA/EFDA).</strong> Not cited in any
+later proof, and its proof is already omitted here. The compactness fact
+the rest of the book uses is the <em>failure</em> of compactness in
+infinite dimensions (Thm 7.8), not this positive criterion. Keep Thm
+7.6–7.8: they feed Heine–Borel (Thm 7.7) and Riesz’s lemma, which are
+cited in Ch2 and Ch7.</p>
+</blockquote>
+<p>A subset <span class="math inline">\(K \subseteq (C[a,b],
+d_\infty)\)</span> has compact closure if and only if it is <strong>(i)
+bounded</strong> (<span class="math inline">\(\sup_{f\in K}
+d_\infty(f,0) &lt; \infty\)</span>) and <strong>(ii)
+equicontinuous</strong>: for every <span
+class="math inline">\(\varepsilon&gt;0\)</span> there is <span
+class="math inline">\(\delta&gt;0\)</span> such that <span
+class="math inline">\(|s - t| &lt; \delta \implies |f(s) - f(t)| &lt;
+\varepsilon\)</span> for <em>all</em> <span class="math inline">\(f \in
+K\)</span> simultaneously.</p>
+<p><em>Proof.</em> Omitted (a diagonal-subsequence argument; see any
+analysis text). We state it because it is <em>the</em> compactness
+criterion in function spaces and we will invoke its spirit later. The
+bumps <span class="math inline">\(g_n\)</span> of Theorem 7.8 violate
+(ii): near their peaks they oscillate by <span
+class="math inline">\(1\)</span> over intervals shrinking to <span
+class="math inline">\(0\)</span>, so no single <span
+class="math inline">\(\delta\)</span> works for all <span
+class="math inline">\(n\)</span> — which is exactly why they failed to
+cluster. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Compactness in <span
+class="math inline">\(C[a,b]\)</span> = bounded <strong>plus</strong>
+“uniformly wiggle-free.” Equicontinuity is the missing ingredient, and
+it is precisely the kind of smoothness control that regularization and
+smoothing impose on estimated curves in Chapter 11 — one reason those
+methods restore the good behavior that raw infinite-dimensional spaces
+lack.</p>
+</blockquote>
+<p>Finally, the payoff that makes compactness worth all this: continuous
+functions on compact sets attain their extremes. This is the existence
+guarantee behind every optimization in Parts II and III.</p>
+<h3
+id="theorem-7.10-continuous-image-of-a-compact-set-extreme-value-theorem">Theorem
+7.10 (continuous image of a compact set; extreme value theorem)</h3>
+<p>Let <span class="math inline">\(K \subseteq M\)</span> be compact and
+<span class="math inline">\(f : K \to N\)</span> continuous. Then <span
+class="math inline">\(f(K)\)</span> is compact. In particular, if <span
+class="math inline">\(N = \mathbb{R}\)</span>, then <span
+class="math inline">\(f\)</span> is bounded on <span
+class="math inline">\(K\)</span> and <strong>attains</strong> its
+supremum and infimum.</p>
+<p><em>Proof.</em> Let <span class="math inline">\(\{V_\alpha\}\)</span>
+be an open cover of <span class="math inline">\(f(K)\)</span> in <span
+class="math inline">\(N\)</span>. By continuity of <span
+class="math inline">\(f : K \to N\)</span> (Definition 4.1, with <span
+class="math inline">\(K\)</span> carrying the subspace topology from
+Proposition 3.15), each <span
+class="math inline">\(f^{-1}(V_\alpha)\)</span> is open in <span
+class="math inline">\(K\)</span>. If <span class="math inline">\(x \in
+K\)</span>, then <span class="math inline">\(f(x) \in f(K) \subseteq
+\bigcup_\alpha V_\alpha\)</span>, so <span class="math inline">\(x \in
+\bigcup_\alpha
+f^{-1}(V_\alpha)\)</span>; thus <span
+class="math inline">\(\{f^{-1}(V_\alpha)\}\)</span> is an open cover of
+<span class="math inline">\(K\)</span>. Since <span
+class="math inline">\(K\)</span> is compact (Definition 7.1), finitely
+many suffice: <span class="math inline">\(K \subseteq
+f^{-1}(V_{\alpha_1}) \cup \cdots \cup f^{-1}(V_{\alpha_k})\)</span>.
+Applying <span class="math inline">\(f\)</span> gives <span
+class="math inline">\(f(K) \subseteq V_{\alpha_1} \cup \cdots \cup
+V_{\alpha_k}\)</span>, so <span class="math inline">\(f(K)\)</span> is
+compact.</p>
+<p>For <span class="math inline">\(N = \mathbb{R}\)</span>: <span
+class="math inline">\(f(K)\)</span> is a compact subset of <span
+class="math inline">\(\mathbb{R}\)</span>, hence closed and bounded
+(Theorem 7.7). Being non-empty and bounded above, <span
+class="math inline">\(f(K)\)</span> has a finite supremum <span
+class="math inline">\(S = \sup f(K)\)</span>; every interval <span
+class="math inline">\((S-\varepsilon, S+\varepsilon)\)</span> contains a
+point of <span class="math inline">\(f(K)\)</span> — otherwise <span
+class="math inline">\(S-\varepsilon\)</span> would be a smaller upper
+bound — so <span class="math inline">\(S \in \overline{f(K)}\)</span> by
+the Corollary 3.11. As <span class="math inline">\(f(K)\)</span> is
+closed, <span class="math inline">\(\overline{f(K)} = f(K)\)</span>,
+whence <span class="math inline">\(S = f(x^\star)\)</span> for some
+<span class="math inline">\(x^\star \in K\)</span>. Likewise for the
+infimum. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (this is why we cared).</strong> Theorem 7.10 (with
+<span class="math inline">\(K = [a,b]\)</span>) is the source of the
+“<span class="math inline">\(\max\)</span>/<span
+class="math inline">\(\sup\)</span> is attained” facts we used freely in
+Examples 1.8 and 4.4. More importantly, it is the prototype of every
+<em>existence-of-optimizer</em> argument to come: to know a best
+alignment, a Karcher mean, or a least-squares fit <em>exists</em>, we
+will find a compact set on which a continuous objective lives and invoke
+this theorem. Theorem 7.8 is the warning that in infinite dimensions we
+cannot get that compact set for free.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 11 (*necessary).</strong> Prove that a compact
+subset of any metric space is closed and bounded (the easy half of
+Heine–Borel, valid in general).</p>
+<p><strong>Exercise 12.</strong> Use Theorem 7.10 to prove that a
+continuous function <span class="math inline">\(f : [a,b] \to
+\mathbb{R}\)</span> is uniformly continuous. (Hint: if not, produce
+<span class="math inline">\(x_n, y_n\)</span> with <span
+class="math inline">\(|x_n - y_n| \to 0\)</span> but <span
+class="math inline">\(|f(x_n)-f(y_n)| \ge \varepsilon\)</span>, then
+extract a convergent subsequence of <span
+class="math inline">\((x_n)\)</span>.)</p>
+</blockquote>
+<h3 id="proposition-7.11-isometries-preserve-boundedness">Proposition
+7.11 (isometries preserve boundedness)</h3>
+<p>Let <span class="math inline">\(f : M \to N\)</span> be an isometry.
+Then <span class="math inline">\(f\)</span> maps bounded sets to bounded
+sets, and so does its inverse <span
+class="math inline">\(f^{-1}\)</span>.</p>
+<p><em>Proof.</em> Suppose <span class="math inline">\(A \subseteq
+M\)</span> is bounded, say <span class="math inline">\(A \subseteq
+B(x_0, R)\)</span> for some <span class="math inline">\(x_0 \in
+M\)</span> and <span class="math inline">\(R &gt; 0\)</span> (Definition
+7.4). For each <span class="math inline">\(x \in A\)</span>, distance
+preservation gives <span class="math inline">\(d_N(f(x), f(x_0)) =
+d_M(x, x_0) &lt; R\)</span> (Definition 4.5), so <span
+class="math inline">\(f(A) \subseteq B(f(x_0), R)\)</span>; hence <span
+class="math inline">\(f(A)\)</span> is bounded. Being a bijection that
+preserves distance, <span class="math inline">\(f\)</span> has inverse
+<span class="math inline">\(f^{-1} : N \to M\)</span> which is again an
+isometry, so the same argument shows <span
+class="math inline">\(f^{-1}\)</span> maps bounded sets to bounded sets.
+<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="the-complex-scalars">8. The complex scalars</h2>
+<p>Everything so far concerned arbitrary metric spaces, so nothing in
+this chapter needs revisiting; but our concrete examples — <span
+class="math inline">\(\mathbb{R}^n\)</span>, <span
+class="math inline">\(C[a,b]\)</span> — were built over the
+<em>real</em> numbers. From Chapter 2 onward every space carries a field
+of <strong>scalars</strong> <span
+class="math inline">\(\mathbb{F}\)</span>, which is either <span
+class="math inline">\(\mathbb{R}\)</span> or <span
+class="math inline">\(\mathbb{C}\)</span>, and the complex case is not a
+luxury: the Fourier basis of Chapter 4 and the spectral theory of
+Chapter 7 live naturally over <span
+class="math inline">\(\mathbb{C}\)</span>. This section records, with
+proofs, <strong>every fact about <span
+class="math inline">\(\mathbb{C}\)</span> that the remainder of the book
+uses</strong>. The four propositions below are necessary — each is cited
+later — and they are sufficient: no later argument will need anything
+more about complex numbers. A reader who prefers to work over <span
+class="math inline">\(\mathbb{R}\)</span> may read <span
+class="math inline">\(\overline{z} = z\)</span> throughout the book, and
+every statement collapses to a known real one.</p>
+<p>Recall the notation: a complex number is <span
+class="math inline">\(z = a + bi\)</span> with <span
+class="math inline">\(a, b \in \mathbb{R}\)</span>; its <strong>real and
+imaginary parts</strong> are <span class="math inline">\(\mathrm{Re}\,z
+= a\)</span> and <span class="math inline">\(\mathrm{Im}\,z =
+b\)</span>, its <strong>conjugate</strong> is <span
+class="math inline">\(\overline{z} = a - bi\)</span>, and its
+<strong>modulus</strong> is <span class="math inline">\(|z| = \sqrt{a^2
++ b^2}\)</span>. For real <span class="math inline">\(z\)</span> the
+modulus is the absolute value, so the notation <span
+class="math inline">\(|\cdot|\)</span> is unambiguous over <span
+class="math inline">\(\mathbb{F}\)</span>.</p>
+<h3 id="proposition-8.1-arithmetic-of-conjugate-and-modulus">Proposition
+8.1 (arithmetic of conjugate and modulus)</h3>
+<p>For all <span class="math inline">\(z, w \in \mathbb{C}\)</span>:</p>
+<ol type="1">
+<li><strong>(Conjugation respects the operations.)</strong> <span
+class="math inline">\(\overline{z + w} = \overline{z} +
+\overline{w}\)</span>, <span class="math inline">\(\overline{zw} =
+\overline{z}\,\overline{w}\)</span>, <span
+class="math inline">\(\overline{\overline{z}} = z\)</span>, and <span
+class="math inline">\(\mathrm{Re}\,z = \tfrac12(z +
+\overline{z})\)</span>, <span class="math inline">\(\mathrm{Im}\,z =
+\tfrac1{2i}(z - \overline{z})\)</span>.</li>
+<li><strong>(Modulus via conjugate; multiplicativity.)</strong> <span
+class="math inline">\(z\overline{z} = |z|^2\)</span>, <span
+class="math inline">\(|\overline{z}| = |z|\)</span>, and <span
+class="math inline">\(|zw| = |z|\,|w|\)</span>.</li>
+<li><strong>(Component bounds.)</strong> <span
+class="math inline">\(|\mathrm{Re}\,z| \le |z|\)</span> and <span
+class="math inline">\(|\mathrm{Im}\,z| \le
+|z|\)</span>; in particular <span class="math inline">\(\mathrm{Re}\,z
+\le |z|\)</span>.</li>
+<li><strong>(Triangle inequality.)</strong> <span
+class="math inline">\(|z + w| \le |z| + |w|\)</span>; iterating, <span
+class="math inline">\(\big|\sum_{i=1}^k z_i\big| \le \sum_{i=1}^k
+|z_i|\)</span>; and the reverse form <span
+class="math inline">\(\big|\,|z| - |w|\,\big| \le |z - w|\)</span>.</li>
+</ol>
+<p><em>Proof.</em> We must verify (1)–(4) for arbitrary <span
+class="math inline">\(z = a + bi\)</span> and <span
+class="math inline">\(w = c + di\)</span> with <span
+class="math inline">\(a, b, c, d \in \mathbb{R}\)</span>.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\overline{z+w} = (a+c) - (b+d)i =
+\overline{z} + \overline{w}\)</span>. Since <span
+class="math inline">\(zw = (ac - bd) + (ad + bc)i\)</span>, both <span
+class="math inline">\(\overline{zw}\)</span> and <span
+class="math inline">\(\overline{z}\,\overline{w} = (a - bi)(c -
+di)\)</span> equal <span class="math inline">\((ac - bd) - (ad +
+bc)i\)</span>. Next, <span class="math inline">\(\overline{\overline{z}}
+= a + bi = z\)</span>; and <span class="math inline">\(\tfrac12(z +
+\overline{z}) =
+a = \mathrm{Re}\,z\)</span>, <span class="math inline">\(\tfrac1{2i}(z -
+\overline{z}) = \tfrac{2bi}{2i} = b =
+\mathrm{Im}\,z\)</span>.</p></li>
+<li><p><span class="math inline">\(z\overline{z} = (a+bi)(a-bi) = a^2 +
+b^2 = |z|^2\)</span>, and <span class="math inline">\(|\overline{z}| =
+\sqrt{a^2 + (-b)^2} = |z|\)</span>. For multiplicativity: by (1) and the
+identity just proved, <span class="math inline">\(|zw|^2 =
+zw\,\overline{zw} = (z\overline{z})(w\overline{w}) =
+|z|^2|w|^2\)</span>; taking square roots of non-negative reals gives
+<span class="math inline">\(|zw| = |z||w|\)</span>.</p></li>
+<li><p><span class="math inline">\(|\mathrm{Re}\,z| = \sqrt{a^2} \le
+\sqrt{a^2 + b^2} = |z|\)</span>, and likewise for <span
+class="math inline">\(\mathrm{Im}\,z\)</span>; finally <span
+class="math inline">\(\mathrm{Re}\,z \le |\mathrm{Re}\,z| \le
+|z|\)</span>.</p></li>
+<li><p>By (1) and (2), <span class="math display">\[
+|z+w|^2 = (z+w)(\overline{z} + \overline{w})
+= z\overline{z} + z\overline{w} + w\overline{z} + w\overline{w}
+= |z|^2 + 2\,\mathrm{Re}(z\overline{w}) + |w|^2 ,
+\]</span> since <span class="math inline">\(w\overline{z} =
+\overline{z\overline{w}}\)</span> by (1), and <span
+class="math inline">\(u + \overline{u}
+= 2\,\mathrm{Re}\,u\)</span> by (1). By (3) and (2), <span
+class="math inline">\(\mathrm{Re}(z\overline{w}) \le
+|z\overline{w}| = |z||w|\)</span>, so <span
+class="math inline">\(|z+w|^2 \le (|z| + |w|)^2\)</span>; take square
+roots. The iterate follows by induction on <span
+class="math inline">\(k\)</span>. For the reverse form, <span
+class="math inline">\(|z| =
+|(z-w) + w| \le |z-w| + |w|\)</span> gives <span
+class="math inline">\(|z| - |w| \le |z-w|\)</span>; exchanging <span
+class="math inline">\(z\)</span> and <span
+class="math inline">\(w\)</span> gives the other bound, exactly as in
+Proposition 1.10(2). <span
+class="math inline">\(\blacksquare\)</span></p></li>
+</ol>
+<h3
+id="proposition-8.2-mathbbc-is-mathbbr2-as-a-metric-space-completeness-and-heineborel">Proposition
+8.2 (<span class="math inline">\(\mathbb{C}\)</span> is <span
+class="math inline">\(\mathbb{R}^2\)</span> as a metric space;
+completeness and Heine–Borel)</h3>
+<p>On <span class="math inline">\(\mathbb{F}^n\)</span> define <span
+class="math inline">\(d_2(z,w) = \big(\sum_{j=1}^n |z_j -
+w_j|^2\big)^{1/2}\)</span> (for <span class="math inline">\(\mathbb{F} =
+\mathbb{R}\)</span> this is Example 1.5). The map <span
+class="math inline">\(\iota(z) =
+(\mathrm{Re}\,z,\ \mathrm{Im}\,z)\)</span> is a bijection of <span
+class="math inline">\(\mathbb{C}\)</span> onto <span
+class="math inline">\(\mathbb{R}^2\)</span> with <span
+class="math display">\[
+|z - w| = d_2\big(\iota(z), \iota(w)\big) \qquad (z, w \in \mathbb{C}),
+\]</span> so <span class="math inline">\(d_2\)</span> is a metric on
+<span class="math inline">\(\mathbb{C}\)</span> and <span
+class="math inline">\(\iota\)</span> is an isometry (Definition 4.5);
+applying <span class="math inline">\(\iota\)</span> in each coordinate
+makes <span class="math inline">\((\mathbb{C}^n, d_2)\)</span> isometric
+to <span class="math inline">\((\mathbb{R}^{2n}, d_2)\)</span> (Exercise
+13). Consequently:</p>
+<ol type="1">
+<li>a sequence converges in <span
+class="math inline">\(\mathbb{C}\)</span> iff its real and imaginary
+parts converge in <span class="math inline">\(\mathbb{R}\)</span>;</li>
+<li><span class="math inline">\(\mathbb{C}\)</span> is complete; more
+generally <span class="math inline">\((\mathbb{F}^n, d_2)\)</span> is
+complete;</li>
+<li><strong>(Heine–Borel over <span
+class="math inline">\(\mathbb{F}\)</span>.)</strong> A subset of <span
+class="math inline">\((\mathbb{F}^n, d_2)\)</span> is compact iff it is
+closed and bounded.</li>
+</ol>
+<p><em>Proof.</em> <span class="math inline">\(\iota\)</span> is a
+bijection, with inverse <span class="math inline">\((a,b) \mapsto a +
+bi\)</span>. Suppose <span class="math inline">\(z = a + bi\)</span> and
+<span class="math inline">\(w = c + di\)</span>. Then, by the definition
+of the modulus, <span class="math display">\[
+|z - w|^2 = (a-c)^2 + (b-d)^2 = d_2\big(\iota(z), \iota(w)\big)^2 .
+\]</span> This identity transports the metric axioms, which <span
+class="math inline">\(d_2\)</span> satisfies on <span
+class="math inline">\(\mathbb{R}^2\)</span> (Example 1.5), back to <span
+class="math inline">\(\mathbb{C}\)</span>; and it says precisely that
+the bijection <span class="math inline">\(\iota\)</span> preserves
+distances, i.e. is an isometry (Definition 4.5). The same computation in
+each coordinate handles <span
+class="math inline">\(\mathbb{C}^n\)</span> (Exercise 13). By Exercise
+8, these isometries and their inverses are homeomorphisms.</p>
+<ol type="1">
+<li><p>By Exercise 8, <span class="math inline">\(z_n \to z\)</span> in
+<span class="math inline">\(\mathbb{C}\)</span> iff <span
+class="math inline">\(\iota(z_n) \to \iota(z)\)</span> in <span
+class="math inline">\(\mathbb{R}^2\)</span>, which by Example 2.3 holds
+iff both coordinates converge — that is, iff <span
+class="math inline">\(\mathrm{Re}\,z_n \to \mathrm{Re}\,z\)</span> and
+<span class="math inline">\(\mathrm{Im}\,z_n \to
+\mathrm{Im}\,z\)</span>.</p></li>
+<li><p>We must show every Cauchy sequence in <span
+class="math inline">\((\mathbb{F}^n, d_2)\)</span> converges. For <span
+class="math inline">\(\mathbb{F} = \mathbb{R}\)</span> this is Theorem
+5.6. Suppose <span class="math inline">\((z^{(k)})\)</span> is Cauchy in
+<span class="math inline">\((\mathbb{C}^n, d_2)\)</span>. Its image
+under the isometry above is Cauchy in <span
+class="math inline">\(\mathbb{R}^{2n}\)</span> (the distances are equal,
+Definition 5.1), hence converges to some <span class="math inline">\(x
+\in \mathbb{R}^{2n}\)</span> (Theorem 5.6); applying the inverse
+isometry, <span class="math inline">\(z^{(k)}\)</span> converges to the
+point corresponding to <span class="math inline">\(x\)</span> (Exercise
+8). The case <span class="math inline">\(n = 1\)</span> is the
+completeness of <span
+class="math inline">\(\mathbb{C}\)</span>.</p></li>
+<li><p>For <span class="math inline">\(\mathbb{F} = \mathbb{R}\)</span>
+this is Theorem 7.7. Over <span
+class="math inline">\(\mathbb{C}\)</span>: the isometry <span
+class="math inline">\(\iota\)</span> and its inverse preserve closed
+sets (they are homeomorphisms — Proposition 4.7), bounded sets
+(Proposition 7.8), and compact sets (continuous images of compact sets
+are compact, Theorem 7.10). Hence <span class="math inline">\(A
+\subseteq
+\mathbb{C}^n\)</span> is compact iff <span
+class="math inline">\(\iota(A) \subseteq \mathbb{R}^{2n}\)</span> is
+compact, and is closed and bounded iff <span
+class="math inline">\(\iota(A)\)</span> is; Theorem 7.7 in <span
+class="math inline">\(\mathbb{R}^{2n}\)</span> completes the
+equivalence. <span class="math inline">\(\blacksquare\)</span></p></li>
+</ol>
+<blockquote>
+<p><strong>Reading.</strong> This is why the complex case costs nothing
+new: <em>metrically</em>, <span
+class="math inline">\(\mathbb{C}\)</span> <strong>is</strong> the
+Euclidean plane, and every theorem of this chapter applies to it as
+such. What the plane does not have is the multiplication and conjugation
+— the algebra that Proposition 8.1 supplied.</p>
+</blockquote>
+<h3
+id="proposition-8.3-spaces-of-mathbbf-valued-continuous-functions">Proposition
+8.3 (spaces of <span class="math inline">\(\mathbb{F}\)</span>-valued
+continuous functions)</h3>
+<p>Let <span class="math inline">\(C([a,b], \mathbb{F})\)</span> denote
+the set of continuous functions <span class="math inline">\(f : [a,b]
+\to \mathbb{F}\)</span> (Definition 4.1, with <span
+class="math inline">\(\mathbb{F}\)</span> carrying the metric of
+Proposition 8.2; for <span class="math inline">\(\mathbb{F} =
+\mathbb{R}\)</span> this is the <span
+class="math inline">\(C[a,b]\)</span> of Example 1.8). Then:</p>
+<ol type="1">
+<li>if <span class="math inline">\(f \in C([a,b], \mathbb{F})\)</span>,
+then <span class="math inline">\(|f| : [a,b] \to \mathbb{R}\)</span> is
+continuous, and <span class="math inline">\(\sup_{t}|f(t)|\)</span> is
+finite and attained;</li>
+<li><span class="math inline">\(d_\infty(f,g) = \max_{t}|f(t) -
+g(t)|\)</span> is a metric on <span class="math inline">\(C([a,b],
+\mathbb{F})\)</span>, and <span class="math inline">\(\big(C([a,b],
+\mathbb{F}),\ d_\infty\big)\)</span> is <strong>complete</strong>;</li>
+<li><span class="math inline">\(d_1(f,g) = \int_a^b |f - g|\)</span> is
+a metric on <span class="math inline">\(C([a,b],
+\mathbb{F})\)</span>.</li>
+</ol>
+<p><em>Proof.</em> (1) We verify the sequential criterion (Proposition
+4.2(3)) for <span class="math inline">\(|f|\)</span>. Suppose <span
+class="math inline">\(t_n \to t\)</span> in <span
+class="math inline">\([a,b]\)</span>. Then <span
+class="math inline">\(f(t_n) \to f(t)\)</span> (Proposition 4.2(3) for
+<span class="math inline">\(f\)</span>), and by the reverse form of the
+triangle inequality (Proposition 8.1(4)), <span
+class="math inline">\(\big|\,|f(t_n)| - |f(t)|\,\big| \le |f(t_n) -
+f(t)| \to 0\)</span>; so <span class="math inline">\(|f|(t_n) \to
+|f|(t)\)</span>, and <span class="math inline">\(|f|\)</span> is
+continuous. The interval <span class="math inline">\([a,b]\)</span> is
+closed and bounded in <span class="math inline">\(\mathbb{R}\)</span>,
+hence compact (Theorem 7.7), so the continuous real-valued <span
+class="math inline">\(|f|\)</span> attains its supremum (Theorem
+7.10).</p>
+<ol start="2" type="1">
+<li>The difference of two continuous <span
+class="math inline">\(\mathbb{F}\)</span>-valued functions is
+continuous: <span class="math inline">\(|(f-g)(t_n) - (f-g)(t)| \le
+|f(t_n) - f(t)| + |g(t_n) - g(t)| \to
+0\)</span> by Proposition 8.1(4) and Proposition 4.2(3). So by (1) the
+maximum defining <span class="math inline">\(d_\infty(f,g)\)</span> is
+finite and attained. The metric axioms follow exactly as in Example 1.8,
+with the pointwise triangle inequality now Proposition 8.1(4): for each
+<span class="math inline">\(t\)</span>, $|f(t) - h(t)| |f(t) - g(t)| +
+|g(t) - h(t)| d_(f,g)</li>
+</ol>
+<ul>
+<li>d_(g,h)$, and taking the supremum over <span
+class="math inline">\(t\)</span> gives (M4); (M1)–(M3) are immediate
+((M2) because <span class="math inline">\(|z| = 0\)</span> forces <span
+class="math inline">\(z = 0\)</span>).</li>
+</ul>
+<p>For completeness we must show every <span
+class="math inline">\(d_\infty\)</span>-Cauchy sequence converges in the
+space (Definition 5.4). The proof of Theorem 5.7 applies with exactly
+two substitutions. In Step 1, the pointwise values <span
+class="math inline">\((f_n(t))_n\)</span> are Cauchy in <span
+class="math inline">\(\mathbb{F}\)</span> by the same estimate, and
+converge because <span class="math inline">\(\mathbb{F}\)</span> is
+complete — Proposition 8.2(2) in place of Example 5.5. In Steps 2 and 3,
+every appeal to the triangle inequality in <span
+class="math inline">\(\mathbb{R}\)</span> becomes Proposition 8.1(4). No
+other property of the codomain enters that proof, so the Cauchy sequence
+converges in <span class="math inline">\(d_\infty\)</span> to a limit in
+<span class="math inline">\(C([a,b], \mathbb{F})\)</span>.</p>
+<ol start="3" type="1">
+<li>By (1) applied to <span class="math inline">\(f - g\)</span>
+(continuous, as shown in (2)), the integrand <span
+class="math inline">\(|f - g|\)</span> is a continuous real-valued
+function, hence Riemann integrable, and <span
+class="math inline">\(d_1\)</span> is well defined. The axioms follow as
+in Example 1.9: (M4) by integrating the pointwise inequality of
+Proposition 8.1(4); (M2) because <span class="math inline">\(\int_a^b
+|f-g| = 0\)</span> with <span class="math inline">\(|f-g|\)</span>
+continuous and non-negative forces <span class="math inline">\(|f-g|
+\equiv 0\)</span> (the Example 1.9 argument), i.e. <span
+class="math inline">\(f = g\)</span>. <span
+class="math inline">\(\blacksquare\)</span></li>
+</ol>
+<h3 id="proposition-8.4-the-complex-exponential">Proposition 8.4 (the
+complex exponential)</h3>
+<p>For an <span class="math inline">\(\mathbb{F}\)</span>-valued
+function of a real variable we take derivative and integral
+<strong>componentwise</strong>: if <span class="math inline">\(f = u +
+iv\)</span> with <span class="math inline">\(u, v : [a,b] \to
+\mathbb{R}\)</span>, then <span class="math inline">\(f&#39; := u&#39; +
+iv&#39;\)</span> (when <span class="math inline">\(u, v\)</span> are
+differentiable) and <span class="math inline">\(\int_a^b f :=
+\int_a^b u + i\int_a^b v\)</span> (when <span class="math inline">\(u,
+v\)</span> are Riemann integrable). With these conventions the
+fundamental theorem of calculus holds for <span
+class="math inline">\(\mathbb{F}\)</span>-valued functions — if <span
+class="math inline">\(F&#39; = f\)</span> on <span
+class="math inline">\([a,b]\)</span> with <span
+class="math inline">\(f\)</span> continuous, then <span
+class="math inline">\(\int_a^b f =
+F(b) - F(a)\)</span> — by applying the real fundamental theorem to each
+component. Define, for <span class="math inline">\(t \in
+\mathbb{R}\)</span>, <span class="math display">\[
+e^{it} := \cos t + i\sin t .
+\]</span> Then for all <span class="math inline">\(s, t, \omega \in
+\mathbb{R}\)</span> and <span class="math inline">\(n \in
+\mathbb{Z}\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(|e^{it}| = 1\)</span>, <span
+class="math inline">\(\overline{e^{it}} = e^{-it}\)</span>, and <span
+class="math inline">\((e^{it})^{-1} = e^{-it}\)</span>;</li>
+<li><span class="math inline">\(e^{i(s+t)} = e^{is}e^{it}\)</span>, and
+<span class="math inline">\((e^{it})^n = e^{int}\)</span>;</li>
+<li><span class="math inline">\(\frac{d}{dt}e^{i\omega t} = i\omega\,
+e^{i\omega t}\)</span>; hence for <span class="math inline">\(\omega \ne
+0\)</span>, the function <span class="math inline">\(t \mapsto
+e^{i\omega t}/(i\omega)\)</span> is an antiderivative of <span
+class="math inline">\(e^{i\omega t}\)</span>;</li>
+<li><span class="math inline">\(e^{it} = 1\)</span> if and only if <span
+class="math inline">\(t \in 2\pi\mathbb{Z}\)</span>; in particular <span
+class="math inline">\(e^{2\pi i k} = 1\)</span> for all <span
+class="math inline">\(k \in \mathbb{Z}\)</span>, and <span
+class="math inline">\(t \mapsto e^{2\pi i n t}\)</span> is <span
+class="math inline">\(1\)</span>-periodic.</li>
+</ol>
+<p><em>Proof.</em> (1) <span class="math inline">\(|e^{it}|^2 = \cos^2 t
++ \sin^2 t = 1\)</span> by the Pythagorean identity. <span
+class="math inline">\(\overline{e^{it}} = \cos t - i\sin t = \cos(-t) +
+i\sin(-t) =
+e^{-it}\)</span>, since cosine is even and sine is odd. By Proposition
+8.1(2), <span class="math inline">\(e^{it}\,\overline{e^{it}} =
+|e^{it}|^2 = 1\)</span>, so <span class="math inline">\(e^{-it} =
+\overline{e^{it}}\)</span> is the multiplicative inverse of <span
+class="math inline">\(e^{it}\)</span>.</p>
+<ol start="2" type="1">
+<li><p>By the angle-addition formulas, <span class="math display">\[
+e^{is}e^{it} = (\cos s\cos t - \sin s\sin t) + i(\sin s\cos t + \cos
+s\sin t)
+= \cos(s+t) + i\sin(s+t) = e^{i(s+t)} .
+\]</span> For <span class="math inline">\(n \ge 0\)</span>, <span
+class="math inline">\((e^{it})^n = e^{int}\)</span> follows by induction
+(the case <span class="math inline">\(n = 0\)</span> reads <span
+class="math inline">\(1 = 1\)</span>); for <span class="math inline">\(n
+&lt; 0\)</span>, combine the positive case with the inverse formula of
+(1).</p></li>
+<li><p>Componentwise, <span class="math inline">\(\frac{d}{dt}\cos\omega
+t = -\omega\sin\omega t\)</span> and <span
+class="math inline">\(\frac{d}{dt}\sin\omega t = \omega\cos\omega
+t\)</span>, so <span class="math display">\[
+\frac{d}{dt}e^{i\omega t} = -\omega\sin\omega t + i\,\omega\cos\omega t
+= i\omega\,(\cos\omega t + i\sin\omega t) = i\omega\, e^{i\omega t},
+\]</span> using <span class="math inline">\(i \cdot i = -1\)</span>.
+Dividing by the non-zero constant <span
+class="math inline">\(i\omega\)</span> gives the antiderivative
+claim.</p></li>
+<li><p><span class="math inline">\(e^{it} = 1\)</span> means <span
+class="math inline">\(\cos t = 1\)</span> and <span
+class="math inline">\(\sin t = 0\)</span>; from real analysis, <span
+class="math inline">\(\cos t = 1\)</span> exactly when <span
+class="math inline">\(t \in 2\pi\mathbb{Z}\)</span>, and then <span
+class="math inline">\(\sin t = 0\)</span> automatically. Periodicity:
+<span class="math inline">\(e^{2\pi i n(t+1)} = e^{2\pi i n t}\,e^{2\pi
+i n} =
+e^{2\pi i n t}\)</span> by (2) and <span class="math inline">\(e^{2\pi i
+n} = 1\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p></li>
+</ol>
+<blockquote>
+<p><strong>Reading (this section is the book’s entire complex
+toolkit).</strong> Propositions 8.1–8.4 are <em>all</em> the book ever
+uses about <span class="math inline">\(\mathbb{C}\)</span>: later
+chapters cite them and nothing else. Each earns its keep: 8.1 powers the
+norm axioms and the Hölder–Minkowski inequalities of Chapter 2 and the
+inner-product algebra of Chapter 3; 8.2 — the completeness of <span
+class="math inline">\(\mathbb{F}\)</span> and Heine–Borel — is what the
+finite-dimensional theory of Chapter 2 (equivalence of norms, Riesz’s
+theorem) stands on; 8.3 makes <span class="math inline">\(C([a,b],
+\mathbb{F})\)</span> a complete metric space, hence (Chapter 2) a Banach
+space; and 8.4 is exactly what the Fourier basis <span
+class="math inline">\(e^{2\pi i n t}\)</span> of Chapter 4 requires.
+Nothing here involves complex <em>analysis</em> proper — no holomorphy,
+no contour integrals: for this book, <span
+class="math inline">\(\mathbb{C}\)</span> is just <span
+class="math inline">\(\mathbb{R}^2\)</span> with a multiplication.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 13 (*necessary).</strong> Write out the
+coordinatewise computation behind Proposition 8.2: under <span
+class="math inline">\((z_1,\dots,z_n) \mapsto (\mathrm{Re}\,z_1,\
+\mathrm{Im}\,z_1,\ \dots,\ \mathrm{Re}\,z_n,\
+\mathrm{Im}\,z_n)\)</span>, the quantity <span
+class="math inline">\(\big(\sum_{j=1}^n |z_j -
+w_j|^2\big)^{1/2}\)</span> on <span
+class="math inline">\(\mathbb{C}^n\)</span> equals the Euclidean
+distance <span class="math inline">\(d_2\)</span> on <span
+class="math inline">\(\mathbb{R}^{2n}\)</span>, and the map is a
+bijection.</p>
+<p><strong>Exercise 14 (the integral triangle inequality over <span
+class="math inline">\(\mathbb{C}\)</span>).</strong> For continuous
+<span class="math inline">\(f : [a,b] \to \mathbb{C}\)</span>, prove
+<span class="math inline">\(\big|\int_a^b f\big| \le
+\int_a^b |f|\)</span>. (Hint: the case <span class="math inline">\(\int
+f = 0\)</span> is trivial; otherwise set <span class="math inline">\(c =
+\overline{\int f}\,/\,\big|\int f\big|\)</span>, check <span
+class="math inline">\(|c| = 1\)</span> and <span
+class="math inline">\(c\int f =
+\big|\int f\big|\)</span>, and use the <span
+class="math inline">\(\mathbb{C}\)</span>-linearity of the componentwise
+integral together with Proposition 8.1(3).)</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-2">9. What we built, and
+the bridge to Chapter 2</h2>
+<p>From a single function <span class="math inline">\(d\)</span> obeying
+four axioms we obtained the entire vocabulary of nearness:</p>
+<ul>
+<li><strong>convergence</strong> and the uniqueness of limits (§2);</li>
+<li><strong>open/closed sets</strong> and the <strong>topology</strong>
+a metric induces, with the topological view of continuity as “preimages
+of open sets are open” (§3–4);</li>
+<li><strong>completeness</strong> — the no-holes property that lets
+limits of approximations live inside the space — and the pivotal
+discovery that <span class="math inline">\(C[a,b]\)</span> is complete
+under <span class="math inline">\(d_\infty\)</span> but
+<strong>not</strong> under <span class="math inline">\(d_1\)</span>,
+which forces the Lebesgue spaces upon us (§5), reachable abstractly by
+<strong>completion</strong> (§6);</li>
+<li><strong>compactness</strong>, its equivalence with sequential
+compactness, the Heine–Borel theorem, the <strong>failure</strong> of
+“closed + bounded <span class="math inline">\(\Rightarrow\)</span>
+compact” in infinite dimensions, its repair by Arzelà–Ascoli, and the
+extreme value theorem that underwrites existence of optima (§7);</li>
+<li>the <strong>complex scalar toolkit</strong> (§8): metrically <span
+class="math inline">\(\mathbb{C}\)</span> is <span
+class="math inline">\(\mathbb{R}^2\)</span>, so all of the above applies
+to it verbatim; the modulus arithmetic, completeness and Heine–Borel for
+<span class="math inline">\(\mathbb{F}^n\)</span>, the spaces <span
+class="math inline">\(C([a,b],\mathbb{F})\)</span>, and the complex
+exponential — everything the rest of the book uses about <span
+class="math inline">\(\mathbb{C}\)</span>.</li>
+</ul>
+<p>Two of these — Theorems 5.8 and 7.5 — are not technicalities but
+signposts: they mark exactly where infinite-dimensional function spaces
+depart from <span class="math inline">\(\mathbb{R}^n\)</span>, and they
+name the two repairs (Lebesgue completion; compact operators) that the
+rest of Part I will build.</p>
+<p><strong>What is still missing.</strong> Throughout, we measured
+distance but never used the fact that functions can be <em>added and
+scaled</em>. Yet the very first demand of statistics (Prologue §2) was
+the sample mean <span class="math inline">\(\frac1n\sum f_i\)</span> —
+pure linear algebra. The next chapter fuses the two: it puts a
+<em>length</em> <span class="math inline">\(\|\cdot\|\)</span> on a
+vector space so that distance <span class="math inline">\(d(x,y) =
+\|x-y\|\)</span> is <strong>compatible with the linear
+structure</strong>. Complete normed spaces are <strong>Banach
+spaces</strong>, and they are the arena in which adding data, scaling
+data, and taking limits of data all coexist. After that, Chapter 3 adds
+the inner product — angle and orthogonality — and the geometry of <span
+class="math inline">\(\mathbb{R}^n\)</span> will be ours again, now for
+functions.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> For the discrete metric: (M1) values are
+<span class="math inline">\(0\)</span> or <span
+class="math inline">\(1\)</span>, both <span class="math inline">\(\ge
+0\)</span>. (M2) <span class="math inline">\(d(x,y)=0\)</span> holds
+exactly when <span class="math inline">\(x=y\)</span> by definition.
+(M3) <span class="math inline">\(x=y \iff y=x\)</span>, so the
+two-valued rule is symmetric. (M4) was checked in Example 1.4. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> For <span
+class="math inline">\(d_\infty\)</span>: <span
+class="math inline">\(\max_i|x_i-z_i| \le \max_i(|x_i-y_i|+|y_i-z_i|)
+\le \max_i|x_i-y_i| + \max_i|y_i-z_i|\)</span>, using <span
+class="math inline">\(|a+b|\le|a|+|b|\)</span> coordinatewise and <span
+class="math inline">\(\max(a_i+b_i)\le\max a_i+\max b_i\)</span>. For
+<span class="math inline">\(d_1\)</span>: sum the scalar inequalities
+<span class="math inline">\(|x_i-z_i|\le|x_i-y_i|+|y_i-z_i|\)</span>
+over <span class="math inline">\(i\)</span>. The other axioms are
+immediate. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> <span
+class="math inline">\(\rho\)</span> is <strong>not</strong> a metric:
+(M2) fails. Take <span class="math inline">\(f\)</span> with <span
+class="math inline">\(\int_a^b f = 0\)</span> but <span
+class="math inline">\(f \not\equiv 0\)</span> (e.g. on <span
+class="math inline">\([0,1]\)</span>, <span class="math inline">\(f(t) =
+t - \tfrac12\)</span>). Then <span class="math inline">\(\rho(f, 0) =
+|\int_a^b f| = 0\)</span> although <span class="math inline">\(f \ne
+0\)</span>. (It does satisfy (M1), (M3), (M4) — it is a
+<em>pseudometric</em>.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> The implication <span
+class="math inline">\(d_\infty \to d_1\)</span> <strong>is</strong>
+automatic: <span class="math inline">\(\int_0^1
+|f_n - f|\,dt \le \int_0^1 d_\infty(f_n,f)\,dt = d_\infty(f_n,f) \to
+0\)</span>. The reverse fails by Theorem 2.6. Hence on <span
+class="math inline">\(C[0,1]\)</span>, <span
+class="math inline">\(d_\infty\)</span>-convergence implies <span
+class="math inline">\(d_1\)</span>-convergence but not conversely: <span
+class="math inline">\(d_\infty\)</span> is strictly stronger. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> For <span class="math inline">\(A =
+(0,1] \cup \{2\}\)</span> in <span
+class="math inline">\(\mathbb{R}\)</span>: interior <span
+class="math inline">\(A^\circ =
+(0,1)\)</span> (the isolated point <span
+class="math inline">\(2\)</span> and the endpoint <span
+class="math inline">\(1\)</span> have no surrounding interval in <span
+class="math inline">\(A\)</span>); closure <span
+class="math inline">\(\bar A = [0,1] \cup \{2\}\)</span> (adjoin the
+missing limit <span class="math inline">\(0\)</span>); limit points
+<span class="math inline">\(= [0,1]\)</span> (every point of <span
+class="math inline">\([0,1]\)</span> is approached by points of <span
+class="math inline">\((0,1]\)</span>; the point <span
+class="math inline">\(2\)</span> is isolated, hence not a limit point).
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> In the discrete metric, <span
+class="math inline">\(B(x,r) = \{x\}\)</span> for <span
+class="math inline">\(r \le 1\)</span> and <span
+class="math inline">\(B(x,r) = M\)</span> for <span
+class="math inline">\(r&gt;1\)</span>. Singletons are open (take <span
+class="math inline">\(r = \tfrac12\)</span>), so every set is a union of
+singletons, hence open; complements are then open too, so every set is
+also closed (“clopen”). If <span class="math inline">\(x_n \to
+x\)</span> then eventually <span class="math inline">\(d(x_n,x) &lt;
+1\)</span>, forcing <span class="math inline">\(d(x_n,x)=0\)</span>,
+i.e. <span class="math inline">\(x_n = x\)</span>: convergence means
+eventual constancy. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> Let <span class="math inline">\(d&#39; =
+\min(d,1)\)</span>. (M1)–(M3) are inherited. (M4): we must show <span
+class="math inline">\(d&#39;(x,z) \le d&#39;(x,y) +
+d&#39;(y,z)\)</span>. If either right-hand term equals <span
+class="math inline">\(1\)</span>, the right side is <span
+class="math inline">\(\ge 1 \ge d&#39;(x,z)\)</span>. Otherwise <span
+class="math inline">\(d&#39;(x,y) = d(x,y)\)</span> and <span
+class="math inline">\(d&#39;(y,z) = d(y,z)\)</span>, and <span
+class="math inline">\(d&#39;(x,z) \le d(x,z) \le d(x,y) + d(y,z) =
+d&#39;(x,y) + d&#39;(y,z)\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> If <span
+class="math inline">\(f\)</span> is an isometry then <span
+class="math inline">\(d_N(f(x_n),f(x)) = d_M(x_n,x)\)</span>, so <span
+class="math inline">\(x_n \to x \iff f(x_n) \to f(x)\)</span>; the same
+applies to <span class="math inline">\(f^{-1}\)</span>, so both are
+continuous and <span class="math inline">\(f\)</span> is a
+homeomorphism. Conversely <span class="math inline">\(f : \mathbb{R} \to
+\mathbb{R}\)</span>, <span class="math inline">\(f(x) = 2x\)</span>, is
+a homeomorphism but not an isometry (<span
+class="math inline">\(d(f(0),f(1)) = 2 \ne 1\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> In <span
+class="math inline">\((0,1]\)</span>, the sequence <span
+class="math inline">\(x_n = 1/n\)</span> is Cauchy (it converges to
+<span class="math inline">\(0\)</span> in <span
+class="math inline">\(\mathbb{R}\)</span>, hence is Cauchy) but its only
+candidate limit <span class="math inline">\(0\)</span> lies outside
+<span class="math inline">\((0,1]\)</span>; by uniqueness of limits it
+has no limit in <span class="math inline">\((0,1]\)</span>. So <span
+class="math inline">\((0,1]\)</span> is incomplete. For <span
+class="math inline">\([0,1]\)</span>: it is closed in the complete space
+<span class="math inline">\(\mathbb{R}\)</span>, so by Proposition 5.9
+it is complete. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> Step 1 (pointwise limit) still produces
+a function <span class="math inline">\(f\)</span>, but Step 2 breaks:
+<span class="math inline">\(d_1\)</span>-Cauchyness, <span
+class="math inline">\(\int|f_n - f_m| &lt; \varepsilon\)</span>, does
+<em>not</em> give pointwise control <span
+class="math inline">\(|f_n(t)-f_m(t)| \le d_1(f_n,f_m)\)</span> — there
+is no inequality bounding a value by an integral. (Concretely, the ramps
+of Theorem 5.8 are <span class="math inline">\(d_1\)</span>-Cauchy but
+their pointwise limit is the discontinuous step <span
+class="math inline">\(s\)</span>, so even when a pointwise limit exists
+it can leave <span class="math inline">\(C[0,1]\)</span>.) The failure
+is precisely the absence of a “<span
+class="math inline">\(\,\text{value} \le \text{integral}\,\)</span>”
+bound, i.e. evaluation is <span
+class="math inline">\(d_1\)</span>-discontinuous (Example 4.4). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 11.</strong> Let <span
+class="math inline">\(K\)</span> be compact. <em>Bounded:</em> fix <span
+class="math inline">\(x_0\)</span>; the balls <span
+class="math inline">\(\{B(x_0,n)\}_{n\ge1}\)</span> cover <span
+class="math inline">\(K\)</span>, so finitely many do, hence <span
+class="math inline">\(K \subseteq
+B(x_0, N)\)</span> for some <span class="math inline">\(N\)</span>.
+<em>Closed:</em> let <span class="math inline">\(x_n \in K\)</span>,
+<span class="math inline">\(x_n \to x\)</span>. By sequential
+compactness a subsequence converges to a point of <span
+class="math inline">\(K\)</span>; by uniqueness of limits that point is
+<span class="math inline">\(x\)</span>, so <span class="math inline">\(x
+\in K\)</span>. By Proposition 3.10(1), <span
+class="math inline">\(K\)</span> is closed. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 12.</strong> Suppose <span
+class="math inline">\(f:[a,b]\to\mathbb{R}\)</span> continuous but not
+uniformly continuous. Then for some <span
+class="math inline">\(\varepsilon&gt;0\)</span> and every <span
+class="math inline">\(n\)</span> there are <span
+class="math inline">\(x_n,y_n\)</span> with <span
+class="math inline">\(|x_n - y_n| &lt; 1/n\)</span> yet <span
+class="math inline">\(|f(x_n)-f(y_n)| \ge \varepsilon\)</span>. By
+Bolzano–Weierstrass (Theorem 7.7) pass to <span
+class="math inline">\(x_{n_k} \to c \in [a,b]\)</span>; then <span
+class="math inline">\(y_{n_k} \to c\)</span> too (since <span
+class="math inline">\(|x_{n_k}-y_{n_k}| \to 0\)</span>). Continuity
+gives <span class="math inline">\(f(x_{n_k}) \to f(c)\)</span> and <span
+class="math inline">\(f(y_{n_k}) \to f(c)\)</span>, so <span
+class="math inline">\(|f(x_{n_k}) - f(y_{n_k})| \to 0\)</span>,
+contradicting <span class="math inline">\(\ge \varepsilon\)</span>.
+Hence <span class="math inline">\(f\)</span> is uniformly continuous.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 13.</strong> The map is a bijection, with inverse
+<span class="math inline">\((a_1, b_1, \dots, a_n,
+b_n) \mapsto (a_1 + b_1 i, \dots, a_n + b_n i)\)</span>. Writing <span
+class="math inline">\(z_j = a_j + b_j i\)</span> and <span
+class="math inline">\(w_j = c_j + d_j i\)</span>, the definition of the
+modulus gives <span class="math inline">\(|z_j - w_j|^2 =
+(a_j - c_j)^2 + (b_j - d_j)^2\)</span>, so <span class="math display">\[
+\sum_{j=1}^n |z_j - w_j|^2
+= \sum_{j=1}^n \big[(a_j - c_j)^2 + (b_j - d_j)^2\big] ,
+\]</span> which is the sum of the <span
+class="math inline">\(2n\)</span> squared coordinate differences of the
+image points in <span class="math inline">\(\mathbb{R}^{2n}\)</span> —
+the square of their <span class="math inline">\(d_2\)</span>-distance
+(Example 1.5). Taking square roots gives the isometry identity. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 14.</strong> First, the componentwise integral is
+<span class="math inline">\(\mathbb{C}\)</span>-linear: for <span
+class="math inline">\(\alpha = p + qi\)</span> and <span
+class="math inline">\(f = u + iv\)</span>, <span
+class="math inline">\(\alpha f = (pu - qv) + i(qu + pv)\)</span>, so
+<span class="math inline">\(\int \alpha f = p\int u - q\int v +
+i\big(q\int u + p\int v\big) = (p + qi)
+\big(\int u + i\int v\big) = \alpha \int f\)</span>, by linearity of the
+real integral. If <span class="math inline">\(\int f = 0\)</span> the
+claim is trivial. Otherwise set <span class="math inline">\(c =
+\overline{\int f}\,/\,
+\big|\int f\big|\)</span>; then <span class="math inline">\(|c| =
+1\)</span> and <span class="math inline">\(c\int f = \big|\int f\big|^2
+/ \big|\int
+f\big| = \big|\int f\big|\)</span> by Proposition 8.1(2). The functions
+<span class="math inline">\(cf\)</span> and <span
+class="math inline">\(\mathrm{Re}(cf)\)</span> are continuous (<span
+class="math inline">\(|cf(t) - cf(s)| = |f(t) - f(s)|\)</span> and <span
+class="math inline">\(|\mathrm{Re}(cf(t)) - \mathrm{Re}(cf(s))| \le
+|cf(t) - cf(s)|\)</span>, by Proposition 8.1(2),(3)), hence integrable.
+Therefore <span class="math display">\[
+\Big|\int f\Big| = c\int f = \int cf = \int \mathrm{Re}(cf)
+\le \int |cf| = \int |f| ,
+\]</span> using in turn: <span
+class="math inline">\(\mathbb{C}\)</span>-linearity; that <span
+class="math inline">\(\int cf = \big|\int f\big|\)</span> is
+<em>real</em>, so it equals its real part, which is <span
+class="math inline">\(\int \mathrm{Re}(cf)\)</span> by the componentwise
+definition; the pointwise bound <span
+class="math inline">\(\mathrm{Re}(cf(t)) \le |cf(t)|\)</span>
+(Proposition 8.1(3)) with monotonicity of the real integral; and <span
+class="math inline">\(|cf| =
+|c||f| = |f|\)</span> (Proposition 8.1(2)). <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="00_prologue.md">Prologue</a> · <a
+href="README.md">README</a> · → <a href="02_normed_banach.md">Chapter 2:
+Normed &amp; Banach spaces</a></p>
+</body>
+</html>

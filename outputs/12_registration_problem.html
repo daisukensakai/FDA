@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 12 — The Registration Problem</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-12-the-registration-problem"
+id="toc-chapter-12-the-registration-problem">Chapter 12 — The
+Registration Problem</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#phase-and-amplitude" id="toc-phase-and-amplitude">1. Phase
+and amplitude</a>
+<ul>
+<li><a href="#definition-1.1-phase-and-amplitude-variation"
+id="toc-definition-1.1-phase-and-amplitude-variation">Definition 1.1
+(phase and amplitude variation)</a></li>
+</ul></li>
+<li><a href="#warping-functions-and-the-group-gamma"
+id="toc-warping-functions-and-the-group-gamma">2. Warping functions and
+the group <span class="math inline">\(\Gamma\)</span></a>
+<ul>
+<li><a href="#definition-2.1-warping-function-the-group-gamma"
+id="toc-definition-2.1-warping-function-the-group-gamma">Definition 2.1
+(warping function; the group <span
+class="math inline">\(\Gamma\)</span>)</a></li>
+<li><a href="#proposition-2.2-gamma-is-a-group-acting-on-functions"
+id="toc-proposition-2.2-gamma-is-a-group-acting-on-functions">Proposition
+2.2 (<span class="math inline">\(\Gamma\)</span> is a group acting on
+functions)</a></li>
+<li><a
+href="#proposition-2.3-warpings-are-probability-distribution-functions"
+id="toc-proposition-2.3-warpings-are-probability-distribution-functions">Proposition
+2.3 (warpings are probability distribution functions)</a></li>
+</ul></li>
+<li><a href="#the-registration-problem-stated"
+id="toc-the-registration-problem-stated">3. The registration problem,
+stated</a>
+<ul>
+<li><a href="#problem-3.1-registration-alignment"
+id="toc-problem-3.1-registration-alignment">Problem 3.1 (registration /
+alignment)</a></li>
+</ul></li>
+<li><a href="#why-the-l2-metric-is-the-wrong-ruler"
+id="toc-why-the-l2-metric-is-the-wrong-ruler">4. Why the <span
+class="math inline">\(L^2\)</span> metric is the wrong ruler</a>
+<ul>
+<li><a href="#failure-1-the-l2-distance-is-not-warping-invariant"
+id="toc-failure-1-the-l2-distance-is-not-warping-invariant">Failure 1:
+the <span class="math inline">\(L^2\)</span> distance is not
+warping-invariant</a></li>
+<li><a href="#proposition-4.1-l2-is-not-gamma-invariant"
+id="toc-proposition-4.1-l2-is-not-gamma-invariant">Proposition 4.1
+(<span class="math inline">\(L^2\)</span> is not <span
+class="math inline">\(\Gamma\)</span>-invariant)</a></li>
+<li><a href="#example-4.2-a-concrete-discrepancy"
+id="toc-example-4.2-a-concrete-discrepancy">Example 4.2 (a concrete
+discrepancy)</a></li>
+<li><a href="#failure-2-pinching-any-curve-can-be-warped-into-nothing"
+id="toc-failure-2-pinching-any-curve-can-be-warped-into-nothing">Failure
+2: pinching — any curve can be warped into nothing</a></li>
+<li><a href="#theorem-4.3-the-pinching-catastrophe"
+id="toc-theorem-4.3-the-pinching-catastrophe">Theorem 4.3 (the pinching
+catastrophe)</a></li>
+<li><a href="#failure-3-asymmetry" id="toc-failure-3-asymmetry">Failure
+3: asymmetry</a></li>
+</ul></li>
+<li><a href="#phase-variation-also-breaks-the-mean-and-pca"
+id="toc-phase-variation-also-breaks-the-mean-and-pca">5. Phase variation
+also breaks the mean and PCA</a>
+<ul>
+<li><a
+href="#proposition-5.1-the-cross-sectional-mean-blurs-under-phase-variation"
+id="toc-proposition-5.1-the-cross-sectional-mean-blurs-under-phase-variation">Proposition
+5.1 (the cross-sectional mean blurs under phase variation)</a></li>
+</ul></li>
+<li><a href="#what-we-need-a-warping-invariant-geometry"
+id="toc-what-we-need-a-warping-invariant-geometry">6. What we need: a
+warping-invariant geometry</a>
+<ul>
+<li><a href="#the-wish-list" id="toc-the-wish-list">The wish
+list</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-part-iii"
+id="toc-what-we-built-and-the-bridge-to-part-iii">7. What we built, and
+the bridge to Part III</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-12-the-registration-problem">Chapter 12 — The
+Registration Problem</h1>
+<p><em>This chapter is the hinge of the book. Part II built a complete
+statistical theory on the <span class="math inline">\(L^2\)</span>
+geometry — mean, covariance, functional PCA, smoothing — and Chapter 10
+§7 warned that this geometry misrepresents curves differing in
+<strong>timing</strong>. Here we make the warning precise and turn it
+into a research program. We define <strong>phase</strong> (timing) and
+<strong>amplitude</strong> (shape) variation, build the <strong>group of
+warping functions</strong> that re-times curves, and then prove the
+negative results that force Part III: the <span
+class="math inline">\(L^2\)</span> distance is <strong>not
+invariant</strong> under warping; minimizing it over warpings is
+degenerate (the <strong>pinching</strong> catastrophe); and phase
+variation corrupts both the mean and PCA. The chapter ends with a
+precise wish list — a warping-invariant metric — which the Fisher–Rao
+metric of Part III answers.</em></p>
+<p><strong>Prerequisites.</strong> <a href="01_metric_spaces.md">Chapter
+1</a> (metrics), <a href="05_lebesgue_lp.md">Chapter 5</a> (<span
+class="math inline">\(L^2\)</span>, change of variables), <a
+href="10_karhunen_loeve_fpca.md">Chapter 10</a> (fPCA and the §7
+time-shift example), the <a href="00_prologue.md">Prologue</a> (growth
+curves, the two-bump mean). Undergraduate calculus (monotone changes of
+variable).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> Two definitions and three
+impossibilities. The <strong>warping group</strong> <span
+class="math inline">\(\Gamma\)</span> (Definition 2.1) acts on functions
+by re-timing. The <span class="math inline">\(L^2\)</span> distance is
+<strong>not <span
+class="math inline">\(\Gamma\)</span>-invariant</strong> (Proposition
+4.1), it permits <strong>pinching to zero</strong> (Theorem 4.3), and
+the cross-sectional <strong>mean blurs</strong> under phase variation
+(Proposition 5.1). The cure named at the end — a warping-invariant
+distance (the wish list of §6) — is the whole content of Part III.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Recall the growth curves of the Prologue. Two children can differ
+because one is simply taller at every age (<strong>amplitude</strong>: a
+difference in the <span class="math inline">\(y\)</span>-values) or
+because one’s adolescent growth spurt comes earlier
+(<strong>phase</strong>: a difference along the <span
+class="math inline">\(t\)</span>-axis). The standard <span
+class="math inline">\(L^2\)</span> machinery compares curves <em>at
+fixed times</em> — it asks “how different are <span
+class="math inline">\(f(t)\)</span> and <span
+class="math inline">\(g(t)\)</span> for each <span
+class="math inline">\(t\)</span>?” — which is exactly right for
+amplitude and exactly wrong for phase: two identical spurts shifted in
+time look, to <span class="math inline">\(L^2\)</span>, like large
+disagreement everywhere between the spurts. The consequences (Chapter 10
+§7, Prologue) are concrete and bad: blurred means, inflated variances,
+PCA spending many components on one timing parameter.</p>
+<p>The fix must operate on the <strong>time axis itself</strong>,
+treating <em>when</em> things happen as data to be aligned. This chapter
+sets up the problem — phase/amplitude, the warping group, the
+registration task — and then demonstrates, by explicit computation, that
+the obvious approach (align by minimizing <span
+class="math inline">\(L^2\)</span> distance) is not merely suboptimal
+but <em>fundamentally broken</em>. That demonstration is the motivation
+for the new geometry of Part III.</p>
+<hr />
+<h2 id="phase-and-amplitude">1. Phase and amplitude</h2>
+<h3 id="definition-1.1-phase-and-amplitude-variation">Definition 1.1
+(phase and amplitude variation)</h3>
+<p>Consider functions <span class="math inline">\(f : [0,1] \to
+\mathbb{R}\)</span>. <strong>Amplitude variation</strong> is variation
+in the <em>values</em> a curve takes (its height, shape, the magnitude
+of its features). <strong>Phase variation</strong> is variation in the
+<em>timing</em> of those features (when a peak occurs, how fast a rise
+happens) — formally, variation produced by re-parameterizing the
+domain.</p>
+<p>The idealized model separates them. A collection of curves exhibits
+<strong>pure phase variation</strong> if <span class="math display">\[
+f_i(t) = g\big(\gamma_i(t)\big), \qquad i = 1,\dots,n,
+\]</span> for a single <strong>template</strong> <span
+class="math inline">\(g\)</span> and individual <strong>warping
+functions</strong> <span class="math inline">\(\gamma_i\)</span> (§2):
+every curve is the <em>same shape</em>, re-timed. The general model
+allows both, <span class="math display">\[
+f_i = g_i \circ \gamma_i,
+\]</span> where the <span class="math inline">\(g_i\)</span> (the
+<strong>aligned shapes</strong>, carrying amplitude) differ and the
+<span class="math inline">\(\gamma_i\)</span> (carrying phase) re-time
+them. The <strong>registration problem</strong> is to recover this
+separation from the observed <span
+class="math inline">\(f_i\)</span>.</p>
+<blockquote>
+<p><strong>Reading (the running example).</strong> For growth-velocity
+curves, <span class="math inline">\(g_i\)</span> encodes <em>how
+big</em> each child’s growth spurt is (amplitude) and <span
+class="math inline">\(\gamma_i\)</span> encodes <em>when</em> it happens
+(phase). A child with an early spurt has a <span
+class="math inline">\(\gamma_i\)</span> that “runs the clock fast” early
+on. The scientific questions — is the spurt earlier in girls? does
+nutrition affect its magnitude? — are questions about <span
+class="math inline">\(\gamma_i\)</span> (phase) and <span
+class="math inline">\(g_i\)</span> (amplitude) <em>separately</em>, and
+conflating them, as <span class="math inline">\(L^2\)</span> does,
+answers neither.</p>
+</blockquote>
+<hr />
+<h2 id="warping-functions-and-the-group-gamma">2. Warping functions and
+the group <span class="math inline">\(\Gamma\)</span></h2>
+<p>The mathematical object carrying phase is the warping function.</p>
+<h3 id="definition-2.1-warping-function-the-group-gamma">Definition 2.1
+(warping function; the group <span
+class="math inline">\(\Gamma\)</span>)</h3>
+<p>A <strong>warping function</strong> (or time-warp,
+reparameterization) of <span class="math inline">\([0,1]\)</span> is a
+map <span class="math inline">\(\gamma : [0,1] \to [0,1]\)</span> that
+is - <strong>boundary-preserving:</strong> <span
+class="math inline">\(\gamma(0) = 0\)</span>, <span
+class="math inline">\(\gamma(1) = 1\)</span>; - <strong>strictly
+increasing</strong> and continuous (an orientation-preserving
+homeomorphism; for the smooth theory, a diffeomorphism with <span
+class="math inline">\(\gamma&#39; &gt; 0\)</span>).</p>
+<p>Let <span class="math inline">\(\Gamma\)</span> denote the set of all
+warping functions. The group acts on a function <span
+class="math inline">\(f\)</span> by <strong>composition</strong>
+(re-timing): <span class="math inline">\((f, \gamma) \mapsto f \circ
+\gamma\)</span>.</p>
+<h3
+id="proposition-2.2-gamma-is-a-group-acting-on-functions">Proposition
+2.2 (<span class="math inline">\(\Gamma\)</span> is a group acting on
+functions)</h3>
+<p><span class="math inline">\(\Gamma\)</span> is a group under
+composition <span class="math inline">\(\circ\)</span>, with identity
+<span class="math inline">\(\gamma_{\mathrm{id}}(t)
+= t\)</span> and inverses <span class="math inline">\(\gamma^{-1} \in
+\Gamma\)</span>. The map <span class="math inline">\((f,\gamma) \mapsto
+f\circ\gamma\)</span> is a <strong>right group action</strong>: <span
+class="math inline">\((f\circ\gamma_1)\circ\gamma_2 =
+f\circ(\gamma_1\circ
+\gamma_2)\)</span> and <span
+class="math inline">\(f\circ\gamma_{\mathrm{id}} = f\)</span>.</p>
+<p><em>Proof.</em> <em>Closure:</em> if <span
+class="math inline">\(\gamma_1,\gamma_2 \in \Gamma\)</span>, then <span
+class="math inline">\(\gamma_1\circ\gamma_2\)</span> is continuous,
+strictly increasing (a composition of strictly increasing maps), and
+fixes <span class="math inline">\(0,1\)</span> (since <span
+class="math inline">\(\gamma_2(0)=0 \Rightarrow
+\gamma_1(\gamma_2(0))=\gamma_1(0)=0\)</span>, likewise at <span
+class="math inline">\(1\)</span>); so <span
+class="math inline">\(\gamma_1\circ\gamma_2 \in \Gamma\)</span>.
+<em>Identity:</em> <span class="math inline">\(\gamma_{\mathrm
+{id}} \in \Gamma\)</span> and <span
+class="math inline">\(\gamma\circ\gamma_{\mathrm{id}} =
+\gamma_{\mathrm{id}}\circ
+\gamma = \gamma\)</span>. <em>Inverses:</em> a strictly increasing
+continuous bijection of <span class="math inline">\([0,1]\)</span>
+fixing endpoints has an inverse with the same properties, so <span
+class="math inline">\(\gamma^{-1}\in\Gamma\)</span>. Associativity of
+<span class="math inline">\(\circ\)</span> is automatic. The action
+axioms are the associativity and identity laws of composition. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="proposition-2.3-warpings-are-probability-distribution-functions">Proposition
+2.3 (warpings are probability distribution functions)</h3>
+<p>Every <span class="math inline">\(\gamma \in \Gamma\)</span> (smooth)
+satisfies <span class="math inline">\(\gamma&#39; &gt; 0\)</span> and
+<span class="math display">\[
+\int_0^1 \gamma&#39;(t)\,dt = \gamma(1) - \gamma(0) = 1 ,
+\]</span> so <span class="math inline">\(\gamma&#39;\)</span> is a
+probability density on <span class="math inline">\([0,1]\)</span> and
+<span class="math inline">\(\gamma\)</span> is its cumulative
+distribution function.</p>
+<p><em>Proof.</em> The fundamental theorem of calculus and the boundary
+conditions. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (a hint of the geometry to come).</strong>
+Proposition 2.3 is small but prophetic. Because <span
+class="math inline">\(\int_0^1 \gamma&#39; = 1\)</span>, the function
+<span class="math inline">\(\sqrt{\gamma&#39;}\)</span> satisfies <span
+class="math inline">\(\int_0^1 (\sqrt{\gamma&#39;})^2 = 1\)</span> — it
+is a <strong>unit vector in <span
+class="math inline">\(L^2\)</span></strong>, a point on the unit sphere.
+The warping group is thereby identified with (half of) the unit sphere
+of <span class="math inline">\(L^2\)</span>, a <em>curved</em> but
+completely understood space. This is the seed of the Fisher–Rao metric
+and the square-root velocity transform (Chapters 15–16): the right
+coordinates for warpings are square roots of derivatives, living on a
+sphere. Hold this thought; it is the whole trick of Part III in
+embryo.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1.</strong> Prove <span
+class="math inline">\(\Gamma\)</span> is closed under composition and
+inverses in full detail, including that <span
+class="math inline">\(\gamma^{-1}\)</span> is strictly increasing and
+boundary-preserving.</p>
+<p><strong>Exercise 2.</strong> Verify the right-action identities <span
+class="math inline">\((f\circ\gamma_1)\circ\gamma_2 =
+f\circ(\gamma_1\circ\gamma_2)\)</span> and <span
+class="math inline">\(f\circ\gamma_{\mathrm{id}} = f\)</span>, and
+explain why it is a <em>right</em> (not left) action.</p>
+<p><strong>Exercise 3.</strong> Show <span
+class="math inline">\(\int_0^1\gamma&#39;(t)\,dt = 1\)</span> for <span
+class="math inline">\(\gamma\in\Gamma\)</span>, and deduce <span
+class="math inline">\(\|\sqrt{\gamma&#39;}\|_{L^2} = 1\)</span>: every
+warping’s square-root derivative lies on the unit sphere of <span
+class="math inline">\(L^2\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="the-registration-problem-stated">3. The registration problem,
+stated</h2>
+<h3 id="problem-3.1-registration-alignment">Problem 3.1 (registration /
+alignment)</h3>
+<p>Given observed functions <span class="math inline">\(f_1, \dots,
+f_n\)</span>, find warpings <span class="math inline">\(\gamma_1, \dots,
+\gamma_n \in \Gamma\)</span> and a template <span
+class="math inline">\(\mu\)</span> such that the
+<strong>aligned</strong> functions <span class="math inline">\(f_i \circ
+\gamma_i\)</span> are as close to <span
+class="math inline">\(\mu\)</span> (and to each other) as possible —
+thereby splitting each <span class="math inline">\(f_i\)</span> into its
+<strong>amplitude</strong> part (the aligned <span
+class="math inline">\(f_i \circ \gamma_i\)</span>) and its
+<strong>phase</strong> part (the warping <span
+class="math inline">\(\gamma_i\)</span>).</p>
+<p>To make “as close as possible” precise we need a discrepancy <span
+class="math inline">\(D(f, g)\)</span>, and we align by solving <span
+class="math display">\[
+\gamma^\star = \arg\min_{\gamma \in \Gamma} D\big(f\circ\gamma,\
+\mu\big) .
+\]</span> The entire question is <strong>which <span
+class="math inline">\(D\)</span></strong>. The instinctive choice — and
+the one every naive implementation reaches for — is the <span
+class="math inline">\(L^2\)</span> distance, <span
+class="math inline">\(D(f,g) = \|f - g\|_{L^2}\)</span>. The rest of
+this chapter shows, by three explicit failures, that this choice is not
+merely suboptimal but degenerate.</p>
+<hr />
+<h2 id="why-the-l2-metric-is-the-wrong-ruler">4. Why the <span
+class="math inline">\(L^2\)</span> metric is the wrong ruler</h2>
+<h3 id="failure-1-the-l2-distance-is-not-warping-invariant">Failure 1:
+the <span class="math inline">\(L^2\)</span> distance is not
+warping-invariant</h3>
+<p>A distance fit to measure <em>shape</em> should not change when we
+re-time both curves the same way: warping the clock identically for
+<span class="math inline">\(f\)</span> and <span
+class="math inline">\(g\)</span> rewrites their parameterization but not
+their relationship. We would want <span class="math display">\[
+d(f\circ\gamma,\ g\circ\gamma) = d(f, g) \qquad\text{for all
+}\gamma\in\Gamma \quad(\textbf{warping-invariance}).
+\]</span> The <span class="math inline">\(L^2\)</span> distance fails
+this.</p>
+<h3 id="proposition-4.1-l2-is-not-gamma-invariant">Proposition 4.1
+(<span class="math inline">\(L^2\)</span> is not <span
+class="math inline">\(\Gamma\)</span>-invariant)</h3>
+<p>In general <span class="math inline">\(\|f\circ\gamma -
+g\circ\gamma\|_{L^2} \ne \|f - g\|_{L^2}\)</span>. Precisely, by the
+change of variables <span class="math inline">\(s = \gamma(t)\)</span>,
+<span class="math display">\[
+\|f\circ\gamma - g\circ\gamma\|_{L^2}^2 = \int_0^1 \big(f(\gamma(t)) -
+g(\gamma(t))\big)^2\,dt
+= \int_0^1 \big(f(s) -
+g(s)\big)^2\,\frac{1}{\gamma&#39;(\gamma^{-1}(s))}\,ds,
+\]</span> which equals <span
+class="math inline">\(\|f-g\|_{L^2}^2\)</span> for all <span
+class="math inline">\(f,g\)</span> <strong>iff</strong> <span
+class="math inline">\(\gamma = \gamma_{\mathrm{id}}\)</span>.</p>
+<p><em>Proof.</em> The substitution <span class="math inline">\(s =
+\gamma(t)\)</span>, <span class="math inline">\(ds =
+\gamma&#39;(t)\,dt\)</span>, gives the weight <span
+class="math inline">\(w = 1/\gamma&#39;(\gamma^{-1}(\cdot))\)</span>. If
+<span class="math inline">\(\gamma = \gamma_{\mathrm{id}}\)</span> then
+<span class="math inline">\(w
+\equiv 1\)</span> and the two sides agree. Conversely, if <span
+class="math inline">\(\gamma \ne \gamma_{\mathrm{id}}\)</span> then
+<span class="math inline">\(\gamma&#39; \not\equiv 1\)</span>, so the
+continuous weight <span class="math inline">\(w\)</span> differs from
+<span class="math inline">\(1\)</span> — say <span
+class="math inline">\(w &lt; 1\)</span> (or <span
+class="math inline">\(&gt; 1\)</span>) — on some open interval <span
+class="math inline">\(I\)</span>; choosing <span class="math inline">\(f
+- g\)</span> continuous, supported in <span
+class="math inline">\(I\)</span>, and not identically <span
+class="math inline">\(0\)</span> makes the weighted and unweighted
+integrals differ. So equality for <strong>all</strong> <span
+class="math inline">\(f, g\)</span> forces <span class="math inline">\(w
+\equiv 1\)</span>, i.e. <span class="math inline">\(\gamma =
+\gamma_{\mathrm{id}}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-4.2-a-concrete-discrepancy">Example 4.2 (a concrete
+discrepancy)</h3>
+<p>Take <span class="math inline">\(f(s) - g(s) = s\)</span> and <span
+class="math inline">\(\gamma(t) = t^2\)</span> (so <span
+class="math inline">\(f\circ\gamma - g\circ\gamma =
+t^2\)</span>). Then <span class="math inline">\(\|f - g\|^2 = \int_0^1
+s^2\,ds = \tfrac13\)</span>, but <span
+class="math inline">\(\|f\circ\gamma -
+g\circ\gamma\|^2 = \int_0^1 t^4\,dt = \tfrac15 \ne \tfrac13\)</span>.
+The same pair of curves, identically re-timed, has a <em>different</em>
+<span class="math inline">\(L^2\)</span> distance. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Non-invariance means <span
+class="math inline">\(L^2\)</span> does not see the geometry “modulo
+timing” at all — it conflates a change of parameterization with a change
+of shape. The warping group acts on <span class="math inline">\((L^2,
+\|\cdot\|)\)</span> <strong>not</strong> by isometries, so there is no
+hope of pushing the metric down to the space of shapes (orbits). This is
+the structural defect; the next failure shows its violent
+consequence.</p>
+</blockquote>
+<h3 id="failure-2-pinching-any-curve-can-be-warped-into-nothing">Failure
+2: pinching — any curve can be warped into nothing</h3>
+<p>If non-invariance were the only problem, one might still hope that
+minimizing <span class="math inline">\(\|f
+\circ\gamma - \mu\|\)</span> over <span
+class="math inline">\(\gamma\)</span> gives a sensible alignment. It
+does not: the minimization is <strong>degenerate</strong>, because
+warping can drive the <span class="math inline">\(L^2\)</span> norm to
+zero.</p>
+<h3 id="theorem-4.3-the-pinching-catastrophe">Theorem 4.3 (the pinching
+catastrophe)</h3>
+<p>Let <span class="math inline">\(f \in C[0,1]\)</span> with <span
+class="math inline">\(f(0) = 0\)</span>. Then <span
+class="math display">\[
+\inf_{\gamma \in \Gamma} \|f\circ\gamma\|_{L^2} = 0 .
+\]</span> That is, <span class="math inline">\(f\)</span> can be warped
+to be arbitrarily close to the zero function. (More generally, for any
+<span class="math inline">\(f\)</span> one can drive <span
+class="math inline">\(\|f\circ\gamma - \mu\|\)</span> near its infimum
+by such degeneracy, destroying amplitude information.)</p>
+<p><em>Proof.</em> Fix <span class="math inline">\(\delta \in
+(0,1)\)</span> and let <span class="math inline">\(\gamma_\delta \in
+\Gamma\)</span> be a warping that maps <span class="math inline">\([0,
+1-\delta]\)</span> into <span class="math inline">\([0,\delta]\)</span>
+and <span class="math inline">\([1-\delta, 1]\)</span> onto <span
+class="math inline">\([\delta, 1]\)</span> (e.g. piecewise linear;
+smooth it slightly to stay in <span
+class="math inline">\(\Gamma\)</span>). Then <span
+class="math display">\[
+\|f\circ\gamma_\delta\|_{L^2}^2 = \int_0^{1-\delta}
+f(\gamma_\delta(t))^2\,dt +
+\int_{1-\delta}^1 f(\gamma_\delta(t))^2\,dt .
+\]</span> On the first interval <span
+class="math inline">\(\gamma_\delta(t) \in [0,\delta]\)</span>, so <span
+class="math inline">\(f(\gamma_\delta(t))^2
+\le m_\delta^2\)</span> where <span class="math inline">\(m_\delta =
+\sup_{[0,\delta]}|f| \to 0\)</span> as <span
+class="math inline">\(\delta\to0\)</span> (since <span
+class="math inline">\(f\)</span> is continuous and <span
+class="math inline">\(f(0)=0\)</span>); the first integral is <span
+class="math inline">\(\le m_\delta^2 \to 0\)</span>. On the second
+interval <span class="math inline">\(f(\gamma_\delta(t))^2 \le
+\|f\|_\infty^2\)</span> over a set of length <span
+class="math inline">\(\delta\)</span>, contributing <span
+class="math inline">\(\le \delta\|f\|_\infty^2 \to 0\)</span>. Hence
+<span class="math inline">\(\|f\circ\gamma_\delta
+\|_{L^2} \to 0\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the catastrophe).</strong> The warping <span
+class="math inline">\(\gamma_\delta\)</span> “parks the clock” near
+<span class="math inline">\(t=0\)</span> — where <span
+class="math inline">\(f\)</span> vanishes — for almost all of <span
+class="math inline">\([0,1]\)</span>, then sprints through the rest in a
+sliver of time. Under <span class="math inline">\(L^2\)</span>, the
+curve <span class="math inline">\(f\)</span> is thereby <em>erased</em>.
+The immediate corollary is fatal: minimizing <span
+class="math inline">\(\|f\circ\gamma - g\|\)</span> over <span
+class="math inline">\(\Gamma\)</span> can make <strong>any</strong>
+<span class="math inline">\(f\)</span> look like (a piece of)
+<strong>any</strong> <span class="math inline">\(g\)</span>, so “best
+<span class="math inline">\(L^2\)</span> alignment” declares unrelated
+curves identical. The amplitude information — the very thing
+registration is meant to preserve — is annihilated. This is not a
+numerical nuisance to be regularized away; it is the <span
+class="math inline">\(L^2\)</span> norm telling us, correctly, that it
+does not measure shape.</p>
+</blockquote>
+<h3 id="failure-3-asymmetry">Failure 3: asymmetry</h3>
+<p>There is a third, quieter defect: aligning <span
+class="math inline">\(f\)</span> to <span
+class="math inline">\(g\)</span> and aligning <span
+class="math inline">\(g\)</span> to <span
+class="math inline">\(f\)</span> give different answers, <span
+class="math inline">\(\min_\gamma\|f\circ\gamma - g\| \ne
+\min_\gamma\|g\circ\gamma -
+f\|\)</span> in general (Exercise 6). A genuine notion of distance
+between shapes must be symmetric; the greedy <span
+class="math inline">\(L^2\)</span> alignment is not even that.</p>
+<blockquote>
+<p><strong>Exercise 4.</strong> Carry out the change of variables in
+Proposition 4.1 and confirm the weight <span
+class="math inline">\(1/\gamma&#39;(\gamma^{-1}(s))\)</span>; verify
+Example 4.2 numerically.</p>
+<p><strong>Exercise 5.</strong> Make the pinching construction explicit:
+write a formula for a piecewise-linear <span
+class="math inline">\(\gamma_\delta\)</span> as in Theorem 4.3 and bound
+<span class="math inline">\(\|f\circ\gamma_\delta
+\|_{L^2}\)</span> for <span class="math inline">\(f(t) = t\)</span>,
+showing it <span class="math inline">\(\to 0\)</span>.</p>
+<p><strong>Exercise 6 (*necessary).</strong> Exhibit <span
+class="math inline">\(f, g\)</span> for which <span
+class="math inline">\(\min_\gamma\|f\circ\gamma - g\|_{L^2} \ne
+\min_\gamma\|g\circ\gamma - f\|_{L^2}\)</span>, confirming the asymmetry
+of greedy <span class="math inline">\(L^2\)</span> alignment.</p>
+</blockquote>
+<hr />
+<h2 id="phase-variation-also-breaks-the-mean-and-pca">5. Phase variation
+also breaks the mean and PCA</h2>
+<p>The failures above concern <em>distance</em>; the next concerns the
+most basic <em>statistic</em>, confirming that ignoring phase corrupts
+inference, not just geometry.</p>
+<h3
+id="proposition-5.1-the-cross-sectional-mean-blurs-under-phase-variation">Proposition
+5.1 (the cross-sectional mean blurs under phase variation)</h3>
+<p>Suppose <span class="math inline">\(f_i(t) = g(t - \tau_i)\)</span>
+(shifts of a template <span class="math inline">\(g\)</span>, on the
+circle), with <span class="math inline">\(\tau_i\)</span> i.i.d. from a
+density <span class="math inline">\(p\)</span>. Then the cross-sectional
+mean converges, <span class="math display">\[
+\bar f_n(t) = \frac1n\sum_{i=1}^n g(t - \tau_i)
+\xrightarrow[n\to\infty]{} \mathbb{E}\,g(t-\tau) = (g * p)(t),
+\]</span> the <strong>convolution</strong> of the template with the
+shift density. Convolution <strong>lowers and widens</strong> every
+peak: <span class="math inline">\(\max_t (g*p)(t) \le \max_t
+g(t)\)</span>, and the inequality is <strong>strict</strong> whenever
+<span class="math inline">\(g\)</span> attains its maximum at a single
+point and <span class="math inline">\(p\)</span> is not a point mass.
+(For a <span class="math inline">\(g\)</span> with a flat plateau at its
+maximum, a <span class="math inline">\(p\)</span> concentrated within
+the plateau’s width can preserve the peak — the strict-maximum
+hypothesis is what rules this out.)</p>
+<p><em>Proof.</em> The convergence is the law of large numbers
+pointwise. Convolution is an average of shifted copies, <span
+class="math inline">\((g*p)(t) = \int g(t-\tau)p(\tau)\,d\tau\)</span>,
+a weighted mean of values of <span class="math inline">\(g\)</span>,
+hence bounded by <span class="math inline">\(\max g\)</span>. Now
+suppose <span class="math inline">\(g\)</span> has its maximum only at
+<span class="math inline">\(t^\star\)</span> and <span
+class="math inline">\(p\)</span> is not a point mass. Fix <span
+class="math inline">\(t\)</span>: the integrand attains <span
+class="math inline">\(\max g\)</span> only at the single point <span
+class="math inline">\(\tau = t - t^\star\)</span>, which carries <span
+class="math inline">\(p\)</span>-mass <span class="math inline">\(&lt;
+1\)</span>, so <span class="math display">\[
+\max g - (g*p)(t) = \int \big(\max g - g(t-\tau)\big)\,p(\tau)\,d\tau
+&gt; 0,
+\]</span> the integrand being <span class="math inline">\(&gt;
+0\)</span> off a set of <span class="math inline">\(p\)</span>-mass less
+than one. Hence <span class="math inline">\((g*p)(t) &lt; \max
+g\)</span> for every <span class="math inline">\(t\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the two-bump artifact, quantified).</strong> This is
+the Prologue’s blurred mean made rigorous: the average of time-shifted
+curves is the template <em>smeared</em> by the timing distribution, so a
+single sharp spurt at varying times becomes a low, wide bump — or, for a
+bimodal shift distribution, the <strong>two half-height bumps</strong>
+of the Prologue, a feature <em>no individual curve has</em>. The
+cross-sectional mean is not estimating the shape <span
+class="math inline">\(g\)</span>; it is estimating <span
+class="math inline">\(g*p\)</span>, a different and misleading object.
+Together with the fPCA spectrum inflation of Chapter 10 §7, this shows
+phase variation corrupts <strong>both</strong> the first moment (mean)
+and the second (covariance/PCA). <strong>Registration is a prerequisite
+for valid functional statistics, not a cosmetic preprocessing
+step.</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 7.</strong> For <span
+class="math inline">\(g\)</span> a unit-height triangular bump and <span
+class="math inline">\(\tau\)</span> uniform on <span
+class="math inline">\([-a,a]\)</span>, compute <span
+class="math inline">\(g * p\)</span> and show its peak height is
+strictly less than <span class="math inline">\(1\)</span> and decreasing
+in <span class="math inline">\(a\)</span> — the mean flattens as phase
+variation grows.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-need-a-warping-invariant-geometry">6. What we need: a
+warping-invariant geometry</h2>
+<p>The failures are not accidents of a bad implementation; they are the
+<span class="math inline">\(L^2\)</span> norm correctly reporting that
+it measures <em>vertical</em> discrepancy at fixed times, which is not
+shape. To register curves we need a different ruler. The requirements,
+read off from the failures, are precise.</p>
+<h3 id="the-wish-list">The wish list</h3>
+<p>We seek a distance <span class="math inline">\(d\)</span> on
+functions such that:</p>
+<ol type="1">
+<li><strong>Warping-invariance:</strong> <span
+class="math inline">\(d(f\circ\gamma,\ g\circ\gamma) = d(f, g)\)</span>
+for all <span class="math inline">\(\gamma \in \Gamma\)</span> — the
+warping group acts by <strong>isometries</strong>. (This is exactly what
+<span class="math inline">\(L^2\)</span> lacks, Proposition 4.1.)</li>
+<li><strong>No pinching:</strong> invariance <em>forces</em> this — if
+<span class="math inline">\(d(f\circ\gamma, 0) = d(f, 0)\)</span> for
+all <span class="math inline">\(\gamma\)</span>, then warping cannot
+shrink <span class="math inline">\(f\)</span> toward <span
+class="math inline">\(0\)</span>, so the catastrophe of Theorem 4.3 is
+impossible (Exercise 8).</li>
+<li><strong>A genuine metric on shapes:</strong> with an invariant <span
+class="math inline">\(d\)</span>, the <strong>orbit</strong> <span
+class="math inline">\([f] = \{f
+\circ\gamma : \gamma\in\Gamma\}\)</span> (all re-timings of <span
+class="math inline">\(f\)</span> — the <em>shape</em> of <span
+class="math inline">\(f\)</span>) is the natural object, and the
+quotient <span class="math display">\[
+d_{\mathrm{amp}}([f],[g]) = \inf_{\gamma\in\Gamma} d\big(f,\
+g\circ\gamma\big)
+\]</span> becomes a genuine (symmetric, triangle-obeying) metric on
+shapes — the <strong>amplitude distance</strong> (Exercise 9).</li>
+<li><strong>A metric on phase too:</strong> the warpings <span
+class="math inline">\(\gamma\)</span> themselves should carry a metric,
+so that “how much re-timing” is quantified — the <strong>phase
+distance</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Reading (the answer, previewed).</strong> Such a <span
+class="math inline">\(d\)</span> exists and is, up to scaling,
+<strong>unique</strong>: the <strong>Fisher–Rao metric</strong> (Chapter
+15), which arises from information geometry and is invariant to warping
+precisely because warping acts on it by isometries. By itself it is a
+<em>curved</em> (Riemannian) metric, awkward to compute. The decisive
+device is the <strong>square-root velocity transform</strong> (Chapter
+16), <span class="math inline">\(f
+\mapsto q = \operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span>, under
+which the Fisher–Rao metric becomes the <strong>ordinary <span
+class="math inline">\(L^2\)</span> metric</strong> — and warping acts on
+the <span class="math inline">\(q\)</span>’s by an <em>isometry</em> (a
+rotation by <span class="math inline">\(\sqrt{\gamma&#39;}\)</span>,
+recall Proposition 2.3!). Then all the Hilbert-space machinery of Part I
+returns, now applied to objects whose distances are warping-invariant:
+orbits become points in a quotient with a true metric, amplitude and
+phase separate cleanly (Chapter 17), and statistics — means (Chapter
+18), PCA — can be done on shapes. The wish list is met in full.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8 (*necessary).</strong> Prove that
+warping-invariance precludes pinching: if <span
+class="math inline">\(d(f\circ
+\gamma, 0) = d(f,0)\)</span> for all <span
+class="math inline">\(\gamma\)</span>, then <span
+class="math inline">\(\inf_\gamma d(f\circ\gamma, 0) =
+d(f,0) &gt; 0\)</span> for <span class="math inline">\(f \ne
+0\)</span>.</p>
+<p><strong>Exercise 9 (*necessary).</strong> Show that if <span
+class="math inline">\(d\)</span> is a warping-invariant metric and the
+action is by isometries, then <span
+class="math inline">\(d_{\mathrm{amp}}([f],[g]) = \inf_\gamma d(f,
+g\circ\gamma)\)</span> is symmetric and satisfies the triangle
+inequality on orbits (a genuine metric, assuming orbits are closed).
+Where does invariance enter each property?</p>
+<p><strong>Exercise 10.</strong> Show the family <span
+class="math inline">\(\gamma_a(t) = t^a\)</span>, <span
+class="math inline">\(a &gt; 0\)</span>, lies in <span
+class="math inline">\(\Gamma\)</span>, and that as <span
+class="math inline">\(a \to \infty\)</span> (or <span
+class="math inline">\(a \to 0\)</span>) it becomes pinching-like,
+concentrating the clock near an endpoint — a one-parameter window into
+the degeneracy of <span class="math inline">\(\Gamma\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-part-iii">7. What we built, and
+the bridge to Part III</h2>
+<p>This chapter diagnosed, precisely, why Part II’s geometry cannot
+register curves:</p>
+<ul>
+<li><strong>phase vs amplitude</strong> variation, and the registration
+goal of separating them via warpings <span class="math inline">\(f_i =
+g_i\circ\gamma_i\)</span> (§1);</li>
+<li>the <strong>warping group</strong> <span
+class="math inline">\(\Gamma\)</span> and its right action on functions,
+with the prophetic fact that <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span> is a unit vector
+(§2);</li>
+<li>the <strong>registration problem</strong> as minimizing a
+discrepancy over <span class="math inline">\(\Gamma\)</span> (§3);</li>
+<li>the <strong>three failures of <span
+class="math inline">\(L^2\)</span></strong>: non-invariance (Prop. 4.1),
+the <strong>pinching catastrophe</strong> that erases any curve (Theorem
+4.3), and asymmetry (§4);</li>
+<li>the corruption of the <strong>mean</strong> (and, with Chapter 10,
+PCA) by phase variation, showing registration is necessary for valid
+statistics (§5);</li>
+<li>the <strong>wish list</strong>: a warping-invariant metric, which
+kills pinching, yields a true amplitude metric on orbits, and a phase
+metric on warpings (§6).</li>
+</ul>
+<p><strong>Part II is complete.</strong> We have a full <span
+class="math inline">\(L^2\)</span>-based theory <em>and</em> a sharp
+account of its one structural limitation.</p>
+<p><strong>Part III answers the wish list.</strong> Chapter 13 develops
+the geometry of <span class="math inline">\(\Gamma\)</span> as a group
+acting on function space — orbits, sections, the quotient — making
+“shape” and “registration” rigorous. Chapter 14 deepens the <span
+class="math inline">\(L^2\)</span> autopsy. Chapter 15 constructs the
+<strong>Fisher–Rao metric</strong>, the essentially unique
+warping-invariant Riemannian metric, and explains its
+information-geometry origin. Chapter 16 introduces the
+<strong>square-root velocity transform</strong>, which flattens
+Fisher–Rao into <span class="math inline">\(L^2\)</span> and turns
+warping into a genuine isometry — the computational miracle. Chapter 17
+then separates <strong>amplitude and phase</strong>, defining the
+elastic distance and aligning by dynamic programming; Chapter 18 does
+<strong>statistics</strong> (template means, elastic PCA) in the new
+geometry; and Chapter 19 extends everything to <strong>curves and
+shapes</strong> in <span class="math inline">\(\mathbb{R}^n\)</span>.
+The unit vector <span class="math inline">\(\sqrt{\gamma&#39;}\)</span>
+glimpsed in §2 will be the hinge of it all.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> Let <span
+class="math inline">\(\gamma_1,\gamma_2 \in \Gamma\)</span>.
+<em>Composition:</em> <span class="math inline">\(\gamma_1\circ
+\gamma_2\)</span> is continuous; strictly increasing because <span
+class="math inline">\(t &lt; t&#39; \Rightarrow \gamma_2(t)
+&lt; \gamma_2(t&#39;) \Rightarrow \gamma_1(\gamma_2(t)) &lt;
+\gamma_1(\gamma_2(t&#39;))\)</span>; and fixes endpoints, <span
+class="math inline">\(\gamma_1(\gamma_2(0)) = \gamma_1(0) = 0\)</span>,
+similarly <span class="math inline">\(1\)</span>. <em>Inverse:</em> a
+continuous strictly increasing bijection <span
+class="math inline">\([0,1]\to[0,1]\)</span> has a continuous inverse
+(continuity of inverse of a monotone bijection on a compact interval),
+strictly increasing (order-preserving), with <span
+class="math inline">\(\gamma^{-1}(0)=0\)</span>, <span
+class="math inline">\(\gamma^{-1}(1)=1\)</span>. So <span
+class="math inline">\(\gamma^{-1}\in\Gamma\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span
+class="math inline">\(((f\circ\gamma_1)\circ\gamma_2)(t) =
+(f\circ\gamma_1)(\gamma_2(t)) =
+f(\gamma_1(\gamma_2(t))) = (f\circ(\gamma_1\circ\gamma_2))(t)\)</span>,
+and <span class="math inline">\(f\circ\gamma_
+{\mathrm{id}} = f\)</span>. It is a <em>right</em> action because the
+group element appears on the right and composition order reverses under
+the action’s associativity in the sense <span
+class="math inline">\((f\cdot\gamma_1)\cdot\gamma_2 =
+f\cdot(\gamma_1\circ\gamma_2)\)</span> — matching a right action’s <span
+class="math inline">\(g_1\)</span>-then-<span
+class="math inline">\(g_2\)</span> giving <span
+class="math inline">\(g_1 g_2\)</span>. (A left action would need <span
+class="math inline">\(\gamma_2\circ
+\gamma_1\)</span>.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> <span
+class="math inline">\(\int_0^1\gamma&#39;(t)\,dt = \gamma(1)-\gamma(0) =
+1\)</span> by the fundamental theorem of calculus and the boundary
+conditions. Hence <span class="math inline">\(\|\sqrt{\gamma&#39;}
+\|_{L^2}^2 = \int_0^1 (\sqrt{\gamma&#39;})^2 = \int_0^1\gamma&#39; =
+1\)</span>, so <span class="math inline">\(\sqrt{\gamma&#39;}\)</span>
+is a unit vector — a point on the unit sphere of <span
+class="math inline">\(L^2\)</span>, the geometric home of warpings in
+Part III. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> With <span
+class="math inline">\(s=\gamma(t)\)</span>, <span
+class="math inline">\(ds = \gamma&#39;(t)\,dt\)</span> so <span
+class="math inline">\(dt = ds/\gamma&#39;(t) =
+ds/\gamma&#39;(\gamma^{-1}(s))\)</span>; substituting into <span
+class="math inline">\(\int_0^1(f(\gamma(t))-g(\gamma(t)))^2
+dt\)</span> gives <span class="math inline">\(\int_0^1
+(f(s)-g(s))^2/\gamma&#39;(\gamma^{-1}(s))\,ds\)</span>. For Example 4.2,
+<span class="math inline">\(f-g = \mathrm{id}\)</span>, <span
+class="math inline">\(\gamma = (\cdot)^2\)</span>: directly <span
+class="math inline">\(\int_0^1(t^2)^2dt = 1/5\)</span> versus <span
+class="math inline">\(\|f-g\|^2 = \int_0^1 s^2 ds = 1/3\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> Take <span
+class="math inline">\(\gamma_\delta(t) =
+\frac{\delta}{1-\delta}t\)</span> on <span
+class="math inline">\([0,1-\delta]\)</span> and <span
+class="math inline">\(\gamma_\delta(t) = \delta +
+\frac{1-\delta}{\delta}(t-(1-\delta))\)</span> on <span
+class="math inline">\([1-\delta,
+1]\)</span> (piecewise linear, increasing, fixing <span
+class="math inline">\(0,1\)</span>). For <span
+class="math inline">\(f(t)=t\)</span>: <span
+class="math inline">\(\int_0^{1-\delta}
+\gamma_\delta(t)^2 dt = \int_0^{1-\delta}(\tfrac{\delta}{1-\delta}t)^2
+dt = \tfrac
+{\delta^2}{(1-\delta)^2}\cdot\tfrac{(1-\delta)^3}{3} =
+\tfrac{\delta^2(1-\delta)}3 \to
+0\)</span>, and <span class="math inline">\(\int_{1-\delta}^1
+\gamma_\delta^2 \le \int_{1-\delta}^1 1\,dt = \delta \to
+0\)</span>. So <span class="math inline">\(\|f\circ\gamma_\delta\|^2 \to
+0\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> Take <span class="math inline">\(f(t) =
+t\)</span> and the constant <span class="math inline">\(g \equiv
+1\)</span>. Constants are fixed by warping (<span
+class="math inline">\(g\circ\gamma = g\)</span> for every <span
+class="math inline">\(\gamma\)</span>), so <span class="math display">\[
+\inf_\gamma \|g\circ\gamma - f\|_{L^2} = \|1 - t\|_{L^2} =
+\tfrac{1}{\sqrt3} &gt; 0 .
+\]</span> In the other direction the infimum is <span
+class="math inline">\(0\)</span>, by a pinching warp that parks the
+clock where <span class="math inline">\(f \approx 1\)</span>: let <span
+class="math inline">\(\gamma_\delta\)</span> map <span
+class="math inline">\([0,\delta]\)</span> onto <span
+class="math inline">\([0, 1-\delta]\)</span> linearly and <span
+class="math inline">\([\delta,1]\)</span> onto <span
+class="math inline">\([1-\delta,1]\)</span>. For <span
+class="math inline">\(t \ge \delta\)</span>, <span
+class="math inline">\(f(\gamma_\delta(t)) = \gamma_\delta(t) \ge
+1-\delta\)</span>, so <span class="math inline">\(|f\circ\gamma_\delta -
+1|
+\le \delta\)</span> there, while on <span
+class="math inline">\([0,\delta]\)</span> it is <span
+class="math inline">\(\le 1\)</span>; hence <span
+class="math inline">\(\|f\circ\gamma_\delta - g\|_{L^2}^2 \le \delta +
+\delta^2 \to 0\)</span>. So <span
+class="math inline">\(\inf_\gamma\|f\circ\gamma - g\| = 0 \ne
+\tfrac{1}{\sqrt3} = \inf_\gamma\|g\circ
+\gamma - f\|\)</span>: greedy <span class="math inline">\(L^2\)</span>
+alignment is not even symmetric — and the mechanism is exactly the
+pinching of Theorem 4.3. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> For a unit triangle <span
+class="math inline">\(g\)</span> peaked at <span
+class="math inline">\(0\)</span> and <span
+class="math inline">\(\tau\sim\mathrm{Unif}
+[-a,a]\)</span> (<span class="math inline">\(p = \tfrac1{2a}\mathbf
+1_{[-a,a]}\)</span>), <span class="math inline">\((g*p)(t) =
+\tfrac1{2a}\int_{-a}^a
+g(t-\tau)\,d\tau = \tfrac1{2a}\int_{t-a}^{t+a} g(u)\,du\)</span>, the
+<strong>moving average</strong> of <span
+class="math inline">\(g\)</span> over a window of width <span
+class="math inline">\(2a\)</span>. Its peak (at <span
+class="math inline">\(t=0\)</span>) is <span
+class="math inline">\(\tfrac1{2a}\int_{-a}^a g =
+\tfrac{1}{2a}\cdot(\text{area of } g\text{ near }0) &lt; g(0) =
+1\)</span> for <span class="math inline">\(a&gt;0\)</span>, and
+decreases as <span class="math inline">\(a\)</span> grows (wider
+averaging window). So the mean flattens with more phase spread. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> If <span
+class="math inline">\(d(f\circ\gamma, 0) = d(f, 0)\)</span> for every
+<span class="math inline">\(\gamma\in\Gamma\)</span>, then the set <span
+class="math inline">\(\{d(f\circ\gamma, 0) : \gamma\in\Gamma\}\)</span>
+is the single value <span class="math inline">\(\{d(f,0)\}\)</span>, so
+<span class="math inline">\(\inf_\gamma d(f\circ\gamma, 0) =
+d(f,0)\)</span>. For <span class="math inline">\(f\ne0\)</span>, <span
+class="math inline">\(d(f,0)&gt;0\)</span> (a metric), so the infimum is
+bounded away from <span class="math inline">\(0\)</span>: no warping
+shrinks <span class="math inline">\(f\)</span> to nothing, and the
+pinching of Theorem 4.3 cannot occur. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> <em>Symmetry:</em> using the group
+structure and invariance, <span class="math inline">\(d_{\mathrm
+{amp}}([f],[g]) = \inf_\gamma d(f, g\circ\gamma) = \inf_\gamma
+d(f\circ\gamma^{-1}, g)\)</span> (invariance, warping both by <span
+class="math inline">\(\gamma^{-1}\)</span>) <span
+class="math inline">\(= \inf_{\eta} d(g, f\circ\eta) =
+d_{\mathrm{amp}}([g],[f])\)</span> (relabel <span
+class="math inline">\(\eta=\gamma^{-1}\)</span>, symmetry of <span
+class="math inline">\(d\)</span>). <em>Triangle:</em> for orbits <span
+class="math inline">\([f],[g],[h]\)</span>, choose <span
+class="math inline">\(\gamma_1\)</span> with <span
+class="math inline">\(d(f, g\circ\gamma_1)\)</span> near <span
+class="math inline">\(d_{\mathrm{amp}}([f],[g])\)</span> and <span
+class="math inline">\(\gamma_2\)</span> with <span
+class="math inline">\(d(g, h\circ\gamma_2)\)</span> near <span
+class="math inline">\(d_{\mathrm{amp}}([g],[h])\)</span>. Invariance
+(warp both arguments by <span class="math inline">\(\gamma_1\)</span>)
+gives <span class="math inline">\(d(g\circ\gamma_1,\
+h\circ\gamma_2\circ\gamma_1) = d(g, h\circ\gamma_2)\)</span>, so the
+triangle inequality for <span class="math inline">\(d\)</span> yields
+<span class="math display">\[
+d\big(f,\ h\circ(\gamma_2\circ\gamma_1)\big) \le d(f, g\circ\gamma_1) +
+d(g\circ\gamma_1,\ h\circ\gamma_2\circ\gamma_1);
+\]</span> since <span
+class="math inline">\(h\circ(\gamma_2\circ\gamma_1) \in [h]\)</span>,
+taking infima gives <span
+class="math inline">\(d_{\mathrm{amp}}([f],[h]) \le
+d_{\mathrm{amp}}([f],[g]) + d_{\mathrm{amp}}([g],[h])\)</span>.
+Invariance enters in moving warpings across both arguments without
+changing <span class="math inline">\(d\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> <span class="math inline">\(\gamma_a(t)
+= t^a\)</span> has <span class="math inline">\(\gamma_a(0)=0\)</span>,
+<span class="math inline">\(\gamma_a(1)=1\)</span>, and <span
+class="math inline">\(\gamma_a&#39;(t) = a t^{a-1} &gt; 0\)</span> on
+<span class="math inline">\((0,1]\)</span> — strictly increasing, so
+<span class="math inline">\(\gamma_a\in
+\Gamma\)</span> for every <span class="math inline">\(a&gt;0\)</span>.
+As <span class="math inline">\(a\to\infty\)</span>, <span
+class="math inline">\(\gamma_a(t)\to0\)</span> for <span
+class="math inline">\(t&lt;1\)</span> and <span
+class="math inline">\(=1\)</span> at <span
+class="math inline">\(t=1\)</span>: the clock “parks” near <span
+class="math inline">\(0\)</span> until the very end, then jumps — the
+pinching profile near <span class="math inline">\(t=1\)</span>. As <span
+class="math inline">\(a\to0^+\)</span>, <span
+class="math inline">\(\gamma_a(t)\to1\)</span> for <span
+class="math inline">\(t&gt;0\)</span>: parks near <span
+class="math inline">\(1\)</span>. These extremes concentrate <span
+class="math inline">\(\gamma_a&#39;\)</span> (the density of Prop. 2.3)
+at an endpoint, illustrating how <span
+class="math inline">\(\Gamma\)</span> approaches degenerate,
+norm-collapsing maps. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="11_estimation_smoothing.md">Chapter 11: Estimation —
+smoothing &amp; splines</a> · <a href="README.md">README</a> · → <a
+href="13_warping_group_actions.md">Chapter 13: Warping &amp; group
+actions</a> <em>(Part III begins)</em></p>
+</body>
+</html>

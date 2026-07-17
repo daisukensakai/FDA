@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 4 — Orthonormal Bases and Fourier Series</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-4-orthonormal-bases-and-fourier-series"
+id="toc-chapter-4-orthonormal-bases-and-fourier-series">Chapter 4 —
+Orthonormal Bases and Fourier Series</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#fourier-coefficients-and-finite-projections"
+id="toc-fourier-coefficients-and-finite-projections">1. Fourier
+coefficients and finite projections</a>
+<ul>
+<li><a href="#definition-1.1-orthonormal-system-fourier-coefficients"
+id="toc-definition-1.1-orthonormal-system-fourier-coefficients">Definition
+1.1 (orthonormal system, Fourier coefficients)</a></li>
+<li><a
+href="#proposition-1.2-the-partial-sum-is-the-projection-best-approximation"
+id="toc-proposition-1.2-the-partial-sum-is-the-projection-best-approximation">Proposition
+1.2 (the partial sum is the projection; best approximation)</a></li>
+</ul></li>
+<li><a href="#bessels-inequality-and-the-rieszfischer-theorem"
+id="toc-bessels-inequality-and-the-rieszfischer-theorem">2. Bessel’s
+inequality and the Riesz–Fischer theorem</a>
+<ul>
+<li><a href="#theorem-2.1-bessels-inequality"
+id="toc-theorem-2.1-bessels-inequality">Theorem 2.1 (Bessel’s
+inequality)</a></li>
+<li><a href="#corollary-2.2-coefficients-are-square-summable-and-vanish"
+id="toc-corollary-2.2-coefficients-are-square-summable-and-vanish">Corollary
+2.2 (coefficients are square-summable and vanish)</a></li>
+<li><a href="#theorem-2.3-rieszfischer"
+id="toc-theorem-2.3-rieszfischer">Theorem 2.3 (Riesz–Fischer)</a></li>
+<li><a href="#definition-2.4-algebraic-span-and-closed-span"
+id="toc-definition-2.4-algebraic-span-and-closed-span">Definition 2.4
+(algebraic span and closed span)</a></li>
+<li><a href="#proposition-2.5-span-and-closed-span-are-subspaces"
+id="toc-proposition-2.5-span-and-closed-span-are-subspaces">Proposition
+2.5 (span and closed span are subspaces)</a></li>
+<li><a
+href="#theorem-2.6-the-fourier-series-converges-to-the-projection"
+id="toc-theorem-2.6-the-fourier-series-converges-to-the-projection">Theorem
+2.6 (the Fourier series converges to the projection)</a></li>
+</ul></li>
+<li><a href="#complete-orthonormal-systems-orthonormal-bases"
+id="toc-complete-orthonormal-systems-orthonormal-bases">3. Complete
+orthonormal systems (orthonormal bases)</a>
+<ul>
+<li><a href="#definition-3.1-orthonormal-basis"
+id="toc-definition-3.1-orthonormal-basis">Definition 3.1 (orthonormal
+basis)</a></li>
+<li><a href="#theorem-3.2-characterizations-of-completeness"
+id="toc-theorem-3.2-characterizations-of-completeness">Theorem 3.2
+(characterizations of completeness)</a></li>
+<li><a href="#example-3.3-an-orthonormal-system-that-is-not-a-basis"
+id="toc-example-3.3-an-orthonormal-system-that-is-not-a-basis">Example
+3.3 (an orthonormal system that is not a basis)</a></li>
+</ul></li>
+<li><a href="#existence-separability-and-gramschmidt"
+id="toc-existence-separability-and-gramschmidt">4. Existence:
+separability and Gram–Schmidt</a>
+<ul>
+<li><a href="#definition-4.1-separable"
+id="toc-definition-4.1-separable">Definition 4.1 (separable)</a></li>
+<li><a href="#theorem-4.2-gramschmidt-orthonormalization"
+id="toc-theorem-4.2-gramschmidt-orthonormalization">Theorem 4.2
+(Gram–Schmidt orthonormalization)</a></li>
+<li><a href="#theorem-4.3-separable-iff-countable-orthonormal-basis"
+id="toc-theorem-4.3-separable-iff-countable-orthonormal-basis">Theorem
+4.3 (separable <span class="math inline">\(\iff\)</span> countable
+orthonormal basis)</a></li>
+</ul></li>
+<li><a href="#the-trigonometric-system-and-classical-fourier-series"
+id="toc-the-trigonometric-system-and-classical-fourier-series">5. The
+trigonometric system and classical Fourier series</a>
+<ul>
+<li><a href="#proposition-5.1-the-trigonometric-system-is-orthonormal"
+id="toc-proposition-5.1-the-trigonometric-system-is-orthonormal">Proposition
+5.1 (the trigonometric system is orthonormal)</a></li>
+<li><a href="#theorem-5.2-completeness-of-the-trigonometric-system"
+id="toc-theorem-5.2-completeness-of-the-trigonometric-system">Theorem
+5.2 (completeness of the trigonometric system)</a></li>
+<li><a href="#corollary-5.3-classical-fourier-series-and-parseval"
+id="toc-corollary-5.3-classical-fourier-series-and-parseval">Corollary
+5.3 (classical Fourier series and Parseval)</a></li>
+<li><a href="#example-5.4-parseval-computes-sum-1n2-pi26"
+id="toc-example-5.4-parseval-computes-sum-1n2-pi26">Example 5.4
+(Parseval computes <span class="math inline">\(\sum 1/n^2 =
+\pi^2/6\)</span>)</a></li>
+</ul></li>
+<li><a href="#a-second-basis-legendre-polynomials"
+id="toc-a-second-basis-legendre-polynomials">6. A second basis: Legendre
+polynomials</a>
+<ul>
+<li><a href="#example-6.1-legendre-polynomials"
+id="toc-example-6.1-legendre-polynomials">Example 6.1 (Legendre
+polynomials)</a></li>
+<li><a href="#theorem-6.2-legendre-completeness"
+id="toc-theorem-6.2-legendre-completeness">Theorem 6.2 (Legendre
+completeness)</a></li>
+</ul></li>
+<li><a
+href="#the-structure-theorem-every-separable-hilbert-space-is-ell2"
+id="toc-the-structure-theorem-every-separable-hilbert-space-is-ell2">7.
+The structure theorem: every separable Hilbert space is <span
+class="math inline">\(\ell^2\)</span></a>
+<ul>
+<li><a href="#theorem-7.1-coordinate-isomorphism"
+id="toc-theorem-7.1-coordinate-isomorphism">Theorem 7.1 (coordinate
+isomorphism)</a></li>
+<li><a href="#corollary-7.2-uniqueness-of-separable-hilbert-space"
+id="toc-corollary-7.2-uniqueness-of-separable-hilbert-space">Corollary
+7.2 (uniqueness of separable Hilbert space)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-5"
+id="toc-what-we-built-and-the-bridge-to-chapter-5">8. What we built, and
+the bridge to Chapter 5</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-4-orthonormal-bases-and-fourier-series">Chapter 4 —
+Orthonormal Bases and Fourier Series</h1>
+<p><em>Projection (Chapter 3) lets us find the best approximation of a
+function inside a subspace; this chapter turns that approximation into
+<strong>coordinates</strong>. With an orthonormal basis <span
+class="math inline">\((e_k)\)</span>, every function becomes a list of
+numbers <span class="math inline">\(\langle f,
+e_k\rangle\)</span>, projection becomes “keep some coordinates and drop
+the rest,” and the abstract Hilbert space <span
+class="math inline">\(L^2[0,1]\)</span> reveals itself to be a perfect
+copy of the concrete sequence space <span
+class="math inline">\(\ell^2\)</span>. This is the bridge from geometry
+to computation: once functional data are coordinates, every later method
+— smoothing, regression, functional PCA — is linear algebra on
+(truncated) coefficient vectors.</em></p>
+<p><strong>Prerequisites.</strong> <a
+href="03_hilbert_spaces.md">Chapter 3</a> (inner product, Pythagoras,
+projection onto closed subspaces, <span class="math inline">\(H =
+M\oplus M^\perp\)</span>, the density test <span
+class="math inline">\(M^\perp=\{0\}\iff\overline M=H\)</span>,
+continuity of <span
+class="math inline">\(\langle\cdot,\cdot\rangle\)</span>); <a
+href="02_normed_banach.md">Chapter 2</a> (completeness, <span
+class="math inline">\(\ell^2\)</span>); the complex exponential (Prop.
+8.4 of <a href="01_metric_spaces.md">Chapter 1</a>, §8). From analysis
+we will <em>cite</em> two classical density results (Weierstrass and
+Fejér).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> <strong>Bessel’s
+inequality</strong> (Theorem 2.1) says the coordinate sequence lands in
+<span class="math inline">\(\ell^2\)</span>;
+<strong>Riesz–Fischer</strong> (Theorem 2.3) says every <span
+class="math inline">\(\ell^2\)</span> sequence reassembles into a
+function. Between them sits the <strong>completeness theorem</strong>
+(Theorem 3.2): five equivalent ways to say a system is rich enough to
+expand everything — of which “<span
+class="math inline">\(\{e_k\}^\perp=\{0\}\)</span>” is the one we
+actually check. Together they give the <strong>structure
+theorem</strong> (Theorem 7.1): the coordinate map is a unitary
+isomorphism <span class="math inline">\(H \cong \ell^2\)</span>.
+Everything else is examples.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>In <span class="math inline">\(\mathbb{R}^n\)</span> the standard
+basis lets us write <span class="math inline">\(x = \sum_i x_i
+e_i\)</span> with <span class="math inline">\(x_i =
+x \cdot e_i\)</span>, and projecting onto a coordinate subspace is just
+“zero out the other coordinates.” We want the same for functions: an
+orthonormal family <span class="math inline">\((e_k)\)</span> such that
+<span class="math display">\[
+f = \sum_{k} \langle f, e_k\rangle\, e_k ,
+\]</span> with the coordinates <span class="math inline">\(\langle f,
+e_k\rangle\)</span> — the <strong>Fourier coefficients</strong> of <span
+class="math inline">\(f\)</span> — behaving like the entries of a
+vector. Three questions organize the chapter:</p>
+<ol type="1">
+<li><em>When does the series on the right converge, and to what?</em>
+(§1–§2: it always converges, to the projection of <span
+class="math inline">\(f\)</span> onto the closed span of the <span
+class="math inline">\(e_k\)</span>.)</li>
+<li><em>When does it equal <span class="math inline">\(f\)</span>
+itself?</em> (§3: exactly when the system is <strong>complete</strong> —
+and we give a usable test.)</li>
+<li><em>Do such bases exist, and what do they buy us?</em> (§4–§7: yes
+for separable spaces, via Gram–Schmidt; concretely the trigonometric and
+Legendre systems; and abstractly the isomorphism <span
+class="math inline">\(L^2 \cong \ell^2\)</span>.)</li>
+</ol>
+<hr />
+<h2 id="fourier-coefficients-and-finite-projections">1. Fourier
+coefficients and finite projections</h2>
+<h3
+id="definition-1.1-orthonormal-system-fourier-coefficients">Definition
+1.1 (orthonormal system, Fourier coefficients)</h3>
+<p>A finite or countable family <span class="math inline">\((e_k)_{k\in
+K}\)</span> in an inner product space <span
+class="math inline">\(H\)</span> is an <strong>orthonormal system
+(ONS)</strong> if <span class="math inline">\(\langle e_j, e_k\rangle =
+\delta_{jk}\)</span>. For <span class="math inline">\(f \in
+H\)</span>, the scalars <span class="math display">\[
+\hat f_k := \langle f, e_k\rangle \qquad (k \in K)
+\]</span> are the <strong>Fourier coefficients</strong> of <span
+class="math inline">\(f\)</span> with respect to <span
+class="math inline">\((e_k)\)</span>, and <span
+class="math inline">\(\sum_k \hat
+f_k e_k\)</span> is its <strong>Fourier series</strong>. (This is
+notation for the formal series — no convergence is claimed yet; that is
+settled in §2.)</p>
+<h3
+id="proposition-1.2-the-partial-sum-is-the-projection-best-approximation">Proposition
+1.2 (the partial sum is the projection; best approximation)</h3>
+<p>Let <span class="math inline">\(H\)</span> be a Hilbert space, let
+<span class="math inline">\(f \in H\)</span>, and let <span
+class="math inline">\(e_1,\dots,e_n\)</span> be an orthonormal family in
+<span class="math inline">\(H\)</span>. Write <span
+class="math inline">\(M_n :=
+\operatorname{span}\{e_1,\dots,e_n\}\)</span> and <span
+class="math inline">\(s_n := \sum_{k=1}^n \hat f_k e_k\)</span>, where
+<span class="math inline">\(\hat f_k := \langle f, e_k\rangle\)</span>
+(Definition 1.1). Then:</p>
+<ol type="1">
+<li><span class="math inline">\(s_n = P_{M_n} f\)</span>, the orthogonal
+projection of <span class="math inline">\(f\)</span> onto <span
+class="math inline">\(M_n\)</span>;</li>
+<li><strong>(best approximation)</strong> among all <span
+class="math inline">\(m \in M_n\)</span>, <span
+class="math inline">\(s_n\)</span> minimizes <span
+class="math inline">\(\|f - m\|\)</span>;</li>
+<li><strong>(Pythagorean bookkeeping)</strong> <span
+class="math inline">\(\|s_n\|^2 = \sum_{k=1}^n |\hat f_k|^2\)</span> and
+<span class="math display">\[
+\|f - s_n\|^2 = \|f\|^2 - \sum_{k=1}^n |\hat f_k|^2 .
+\]</span></li>
+</ol>
+<p><em>Proof.</em> Suppose <span class="math inline">\(H\)</span> is a
+Hilbert space, <span class="math inline">\(f \in H\)</span>, and <span
+class="math inline">\(e_1,\dots,e_n\)</span> is an orthonormal family in
+<span class="math inline">\(H\)</span>. Let <span
+class="math inline">\(M_n :=
+\operatorname{span}\{e_1,\dots,e_n\}\)</span> and <span
+class="math inline">\(s_n := \sum_{k=1}^n \hat f_k e_k\)</span> with
+<span class="math inline">\(\hat f_k := \langle f,
+e_k\rangle\)</span>.</p>
+<p><em>(1).</em> We need to show <span class="math inline">\(s_n =
+P_{M_n} f\)</span>. The subspace <span
+class="math inline">\(M_n\)</span> is finite-dimensional, hence closed
+in <span class="math inline">\(H\)</span> by Corollary 6.4(2) of Chapter
+2. By the normal-equations characterization in Theorem 4.3 of Chapter 3,
+it therefore suffices to show <span class="math inline">\(s_n \in
+M_n\)</span> and <span class="math inline">\(f - s_n \perp
+M_n\)</span>.</p>
+<p>By construction <span class="math inline">\(s_n\)</span> is a linear
+combination of <span class="math inline">\(e_1,\dots,e_n\)</span>, so
+<span class="math inline">\(s_n \in
+M_n\)</span>. Suppose <span class="math inline">\(j \in
+\{1,\dots,n\}\)</span>. Linearity of the inner product in the first slot
+and orthonormality give <span class="math display">\[
+\langle f - s_n, e_j\rangle
+= \langle f, e_j\rangle - \sum_{k=1}^n \hat f_k\,\langle e_k, e_j\rangle
+= \hat f_j - \sum_{k=1}^n \hat f_k\,\delta_{kj}
+= \hat f_j - \hat f_j = 0 .
+\]</span> Now suppose <span class="math inline">\(m \in M_n\)</span>.
+Then <span class="math inline">\(m = \sum_{j=1}^n \alpha_j e_j\)</span>
+for some scalars <span
+class="math inline">\(\alpha_1,\dots,\alpha_n\)</span>, and
+conjugate-linearity in the second slot yields <span
+class="math display">\[
+\langle f - s_n, m\rangle
+= \sum_{j=1}^n \overline{\alpha_j}\,\langle f - s_n, e_j\rangle = 0 .
+\]</span> Thus <span class="math inline">\(f - s_n \perp M_n\)</span>.
+Theorem 4.3 of Chapter 3 therefore gives <span class="math inline">\(s_n
+=
+P_{M_n} f\)</span>.</p>
+<p><em>(2).</em> We need to show that <span class="math inline">\(\|f -
+s_n\| = \min_{m \in M_n}\|f - m\|\)</span>. By (1) and the nearest-point
+characterization in Theorem 4.3(1) of Chapter 3, <span
+class="math inline">\(s_n\)</span> is the unique nearest point of <span
+class="math inline">\(M_n\)</span> to <span
+class="math inline">\(f\)</span>, so the claim holds.</p>
+<p><em>(3).</em> We need to show <span class="math inline">\(\|s_n\|^2 =
+\sum_{k=1}^n |\hat f_k|^2\)</span> and <span class="math inline">\(\|f -
+s_n\|^2 = \|f\|^2 - \sum_{k=1}^n |\hat f_k|^2\)</span>. Expanding the
+squared norm and using orthonormality, <span class="math display">\[
+\begin{aligned}
+\|s_n\|^2
+&amp;= \Big\langle \sum_{k=1}^n \hat f_k e_k,\; \sum_{j=1}^n \hat f_j
+e_j\Big\rangle
+= \sum_{k=1}^n \sum_{j=1}^n \hat f_k\,\overline{\hat f_j}\,\langle e_k,
+e_j\rangle \\
+&amp;= \sum_{k=1}^n \sum_{j=1}^n \hat f_k\,\overline{\hat
+f_j}\,\delta_{kj}
+= \sum_{k=1}^n |\hat f_k|^2 .
+\end{aligned}
+\]</span> From (1) we have <span class="math inline">\(s_n \in
+M_n\)</span> and <span class="math inline">\(f - s_n \perp M_n\)</span>,
+so in particular <span class="math inline">\(s_n \perp (f -
+s_n)\)</span>. Writing <span class="math inline">\(f = s_n + (f -
+s_n)\)</span> and applying Pythagoras (Proposition 2.4 of Chapter 3)
+gives <span class="math inline">\(\|f\|^2 = \|s_n\|^2 + \|f -
+s_n\|^2\)</span>. Rearranging and substituting the identity just proved
+yields <span class="math inline">\(\|f - s_n\|^2 = \|f\|^2 -
+\sum_{k=1}^n |\hat f_k|^2\)</span>.</p>
+<p>Thus (1)–(3) hold. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Equation (3) is the whole game in
+miniature: the coordinates <span class="math inline">\(\hat f_k\)</span>
+“use up” the norm of <span class="math inline">\(f\)</span>, and the
+leftover <span class="math inline">\(\|f - s_n\|^2\)</span> is the
+approximation error. To approximate <span
+class="math inline">\(f\)</span> better, add more basis terms; the error
+can only decrease. The practitioner’s truncated Fourier (or spline, or
+PCA) representation is exactly <span class="math inline">\(s_n\)</span>,
+and (3) is the variance-accounted-for identity reported in every
+functional PCA scree plot.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1 (optional).</strong> For orthonormal <span
+class="math inline">\(e_1,\dots,e_n\)</span> and scalars <span
+class="math inline">\(a_k\)</span>, prove <span
+class="math inline">\(\big\|\sum_k a_k e_k\big\|^2 = \sum_k
+|a_k|^2\)</span>, and deduce that the coefficient choice <span
+class="math inline">\(a_k = \hat f_k\)</span> is the <em>unique</em>
+minimizer in Proposition 1.2(2). (Hint: expand <span
+class="math inline">\(\|f - \sum_k a_k e_k\|^2\)</span> and complete the
+square.) Both claims already follow from Proposition 1.2(2)–(3) via
+Theorem 4.3 of Chapter 3; this exercise is an alternative route that
+avoids citing the projection theorem.</p>
+</blockquote>
+<hr />
+<h2 id="bessels-inequality-and-the-rieszfischer-theorem">2. Bessel’s
+inequality and the Riesz–Fischer theorem</h2>
+<p>Letting <span class="math inline">\(n \to \infty\)</span> in
+Proposition 1.2(3) turns finite bookkeeping into two load-bearing
+theorems.</p>
+<h3 id="theorem-2.1-bessels-inequality">Theorem 2.1 (Bessel’s
+inequality)</h3>
+<p>For any orthonormal system <span
+class="math inline">\((e_k)_{k\ge1}\)</span> and any <span
+class="math inline">\(f \in H\)</span>, <span class="math display">\[
+\sum_{k=1}^\infty |\langle f, e_k\rangle|^2 \;\le\; \|f\|^2 .
+\]</span></p>
+<p><em>Proof.</em> By Proposition 1.2(3), <span
+class="math inline">\(\sum_{k=1}^n |\hat f_k|^2 = \|f\|^2 - \|f -
+s_n\|^2 \le \|f\|^2\)</span> for every <span
+class="math inline">\(n\)</span>. The partial sums of the nonnegative
+series are bounded by <span class="math inline">\(\|f\|^2\)</span>, so
+the series converges and its sum is <span class="math inline">\(\le
+\|f\|^2\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="corollary-2.2-coefficients-are-square-summable-and-vanish">Corollary
+2.2 (coefficients are square-summable and vanish)</h3>
+<p>For every <span class="math inline">\(f\)</span>, the coefficient
+sequence <span class="math inline">\((\hat f_k) \in \ell^2\)</span>, and
+in particular <span class="math inline">\(\langle f, e_k\rangle \to
+0\)</span> as <span class="math inline">\(k \to \infty\)</span>.</p>
+<p><em>Proof.</em> Square-summability is Bessel; the terms of a
+convergent series tend to <span class="math inline">\(0\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> “<span class="math inline">\(\langle f,
+e_k\rangle \to 0\)</span>” is the abstract <strong>Riemann–Lebesgue
+lemma</strong>: high-frequency overlaps with a fixed function die out.
+It is also our first quantitative grip on the non-compactness of Chapter
+2 — see Exercise 2.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 2 (*necessary).</strong> Show an orthonormal
+sequence <span class="math inline">\((e_k)\)</span> has <span
+class="math inline">\(\|e_k - e_m\| =
+\sqrt2\)</span> for <span class="math inline">\(k\ne m\)</span> (so no
+convergent subsequence — a direct witness to the non-compact unit ball,
+Theorem 7.3 of Ch. 2), while <span class="math inline">\(\langle e_k,
+g\rangle \to 0\)</span> for every fixed <span
+class="math inline">\(g\)</span>. This is the prototype of <strong>weak
+convergence</strong> <span class="math inline">\(e_k
+\rightharpoonup 0\)</span>.</p>
+</blockquote>
+<p>The converse direction — <em>any</em> <span
+class="math inline">\(\ell^2\)</span> sequence of coefficients assembles
+into a genuine element of <span class="math inline">\(H\)</span> — is
+where completeness of <span class="math inline">\(H\)</span> does its
+work.</p>
+<h3 id="theorem-2.3-rieszfischer">Theorem 2.3 (Riesz–Fischer)</h3>
+<p>Let <span class="math inline">\((e_k)_{k\ge1}\)</span> be an
+orthonormal system in a <strong>Hilbert</strong> space <span
+class="math inline">\(H\)</span> and let <span
+class="math inline">\((a_k) \in \ell^2\)</span>. Then <span
+class="math inline">\(\sum_{k=1}^\infty a_k e_k\)</span> converges in
+<span class="math inline">\(H\)</span>, and <span
+class="math display">\[
+\Big\|\sum_{k=1}^\infty a_k e_k\Big\|^2 = \sum_{k=1}^\infty |a_k|^2 .
+\]</span></p>
+<p><em>Proof.</em> Let <span class="math inline">\(S_n = \sum_{k=1}^n
+a_k e_k\)</span>. For <span class="math inline">\(n &gt; m\)</span>,
+orthonormality and Pythagoras give <span class="math inline">\(\|S_n -
+S_m\|^2 = \sum_{k=m+1}^n |a_k|^2\)</span>, the tail of a convergent
+series, so <span class="math inline">\((S_n)\)</span> is Cauchy. By
+<strong>completeness</strong> of <span class="math inline">\(H\)</span>,
+<span class="math inline">\(S_n \to S\)</span> for some <span
+class="math inline">\(S \in H\)</span>; continuity of the norm gives
+<span class="math inline">\(\|S\|^2 = \lim_n \|S_n\|^2 =
+\lim_n \sum_{k=1}^n |a_k|^2 = \sum_k |a_k|^2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>The Fourier-series convergence theorem below projects onto the
+<strong>closed span</strong> of an orthonormal system. That notion is
+defined next; only finite linear combinations enter the algebraic span —
+infinite sums enter later, as limits.</p>
+<h3 id="definition-2.4-algebraic-span-and-closed-span">Definition 2.4
+(algebraic span and closed span)</h3>
+<p>Let <span class="math inline">\(X\)</span> be a vector space over
+<span class="math inline">\(\mathbb{F}\)</span>, and let <span
+class="math inline">\(S \subseteq X\)</span>. The <strong>algebraic
+span</strong> of <span class="math inline">\(S\)</span> is <span
+class="math display">\[
+\operatorname{span}(S)
+:=
+\Bigl\{
+\sum_{i=1}^{N} \alpha_i x_i
+\;:\;
+N \in \mathbb{N},\;
+\alpha_i \in \mathbb{F},\;
+x_i \in S
+\Bigr\},
+\]</span> with the convention <span
+class="math inline">\(\operatorname{span}(\emptyset) = \{0\}\)</span>.
+Only <strong>finite</strong> linear combinations belong to <span
+class="math inline">\(\operatorname{span}(S)\)</span>; infinite sums are
+not elements of the algebraic span by definition.</p>
+<p>Suppose <span class="math inline">\(X\)</span> carries a norm and
+<span class="math inline">\((e_k)_{k\ge1}\)</span> is a countable family
+in <span class="math inline">\(X\)</span>. Write <span
+class="math display">\[
+\operatorname{span}\{e_k : k \ge 1\}
+:= \operatorname{span}(\{e_k : k \ge 1\})
+\]</span> for the algebraic span of the family, and define the
+<strong>closed span</strong> of <span
+class="math inline">\((e_k)\)</span> by <span class="math display">\[
+\overline{\operatorname{span}}\{e_k\}
+:= \overline{\operatorname{span}(\{e_k : k \ge 1\})},
+\]</span> where <span class="math inline">\(\overline{A}\)</span>
+denotes the closure of <span class="math inline">\(A \subseteq
+X\)</span> (Definition 3.6 of Chapter 1).</p>
+<h3 id="proposition-2.5-span-and-closed-span-are-subspaces">Proposition
+2.5 (span and closed span are subspaces)</h3>
+<p>Let <span class="math inline">\(X\)</span> be a vector space over
+<span class="math inline">\(\mathbb{F}\)</span>, and let <span
+class="math inline">\(S \subseteq X\)</span>.</p>
+<ol type="1">
+<li><span class="math inline">\(\operatorname{span}(S)\)</span> is a
+linear subspace of <span class="math inline">\(X\)</span>, and it is the
+smallest subspace of <span class="math inline">\(X\)</span> containing
+<span class="math inline">\(S\)</span>.</li>
+<li>If <span class="math inline">\(X\)</span> is a normed space, then
+<span class="math inline">\(\overline{\operatorname{span}}(S)\)</span>
+is a closed linear subspace of <span class="math inline">\(X\)</span>,
+and it is the smallest closed subspace of <span
+class="math inline">\(X\)</span> containing <span
+class="math inline">\(S\)</span>.</li>
+</ol>
+<p><em>Proof.</em> <em>(1).</em> We need to show that <span
+class="math inline">\(\operatorname{span}(S)\)</span> is a subspace of
+<span class="math inline">\(X\)</span> and that every subspace of <span
+class="math inline">\(X\)</span> containing <span
+class="math inline">\(S\)</span> contains <span
+class="math inline">\(\operatorname{span}(S)\)</span>. The zero vector
+is the empty linear combination (<span class="math inline">\(N =
+0\)</span>), so <span class="math inline">\(0 \in
+\operatorname{span}(S)\)</span>. Suppose <span class="math inline">\(x =
+\sum_{i=1}^{N} \alpha_i x_i\)</span> and <span class="math inline">\(y =
+\sum_{j=1}^{M} \beta_j y_j\)</span> lie in <span
+class="math inline">\(\operatorname{span}(S)\)</span> with <span
+class="math inline">\(x_i, y_j \in S\)</span>. Then for any <span
+class="math inline">\(\lambda \in \mathbb{F}\)</span>, <span
+class="math display">\[
+\lambda x + y
+= \sum_{i=1}^{N} (\lambda\alpha_i)\, x_i + \sum_{j=1}^{M} \beta_j y_j
+\in \operatorname{span}(S),
+\]</span> so <span class="math inline">\(\operatorname{span}(S)\)</span>
+is closed under scalar multiplication and addition, hence is a subspace
+of <span class="math inline">\(X\)</span>. Suppose <span
+class="math inline">\(M \subseteq X\)</span> is a subspace with <span
+class="math inline">\(S
+\subseteq M\)</span>. Every finite linear combination of vectors in
+<span class="math inline">\(S\)</span> is built from vectors in <span
+class="math inline">\(M\)</span> by the subspace axioms, so <span
+class="math inline">\(\operatorname{span}(S) \subseteq M\)</span>.
+Conversely, <span class="math inline">\(S \subseteq
+\operatorname{span}(S)\)</span> by taking <span class="math inline">\(N
+= 1\)</span> and <span class="math inline">\(\alpha_1 = 1\)</span>. Thus
+<span class="math inline">\(\operatorname{span}(S)\)</span> is the
+smallest subspace containing <span class="math inline">\(S\)</span>.</p>
+<p><em>(2).</em> Suppose <span class="math inline">\(X\)</span> is a
+normed space. The set <span
+class="math inline">\(\overline{\operatorname{span}}(S)\)</span> is
+closed by definition of closure (Definition 3.6 of Chapter 1). Set <span
+class="math inline">\(M := \operatorname{span}(S)\)</span>. By
+<em>(1)</em>, <span class="math inline">\(M\)</span> is a subspace of
+<span class="math inline">\(X\)</span>; the argument in Step 2 of
+Corollary 5.4 of Chapter 3 (applied with <span class="math inline">\(H =
+X\)</span> and this <span class="math inline">\(M\)</span>) shows <span
+class="math inline">\(\overline{M}\)</span> is a subspace of <span
+class="math inline">\(X\)</span>. Hence <span
+class="math inline">\(\overline{\operatorname{span}}(S)\)</span> is a
+closed subspace of <span class="math inline">\(X\)</span>. Suppose <span
+class="math inline">\(N \subseteq X\)</span> is a closed subspace with
+<span class="math inline">\(S
+\subseteq N\)</span>. Then <span class="math inline">\(M =
+\operatorname{span}(S) \subseteq N\)</span> by <em>(1)</em>, so every
+limit of vectors in <span class="math inline">\(M\)</span> lies in <span
+class="math inline">\(N\)</span> (since <span
+class="math inline">\(N\)</span> is closed), and therefore <span
+class="math inline">\(\overline{\operatorname{span}}(S) = \overline{M}
+\subseteq N\)</span>. Conversely, <span class="math inline">\(S
+\subseteq \overline{\operatorname{span}}(S)\)</span>. Thus <span
+class="math inline">\(\overline{\operatorname{span}}(S)\)</span> is the
+smallest closed subspace containing <span
+class="math inline">\(S\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="theorem-2.6-the-fourier-series-converges-to-the-projection">Theorem
+2.6 (the Fourier series converges to the projection)</h3>
+<p>Let <span class="math inline">\((e_k)_{k\ge1}\)</span> be an ONS in a
+Hilbert space <span class="math inline">\(H\)</span>, and let <span
+class="math inline">\(M :=
+\overline{\operatorname{span}}\{e_k\}\)</span> be the closed span
+(Definition 2.4). Then for every <span class="math inline">\(f \in
+H\)</span>, <span class="math display">\[
+\sum_{k=1}^\infty \langle f, e_k\rangle\, e_k = P_M f .
+\]</span></p>
+<p><em>Proof.</em> Suppose <span
+class="math inline">\((e_k)_{k\ge1}\)</span> is an ONS in a Hilbert
+space <span class="math inline">\(H\)</span> and let <span
+class="math inline">\(M :=
+\overline{\operatorname{span}}\{e_k\}\)</span>. By Proposition 2.5(2),
+<span class="math inline">\(M\)</span> is a closed subspace of <span
+class="math inline">\(H\)</span>. Write <span class="math inline">\(\hat
+f_k := \langle f, e_k\rangle\)</span> and <span
+class="math inline">\(s_n := \sum_{k=1}^n \hat f_k e_k\)</span>.</p>
+<p>We need to show <span class="math inline">\(\sum_{k=1}^\infty \hat
+f_k e_k = P_M f\)</span>. By Bessel (Theorem 2.1), <span
+class="math inline">\((\hat f_k) \in \ell^2\)</span>, so by
+Riesz–Fischer (Theorem 2.3) the series converges to some <span
+class="math inline">\(s \in H\)</span>. Each partial sum <span
+class="math inline">\(s_n\)</span> is a finite linear combination of the
+<span class="math inline">\(e_k\)</span>, so <span
+class="math inline">\(s_n \in \operatorname{span}\{e_k\}\)</span>; since
+<span class="math inline">\(M\)</span> is closed, <span
+class="math inline">\(s = \lim_n s_n \in M\)</span>.</p>
+<p>Suppose <span class="math inline">\(j \ge 1\)</span>. For every <span
+class="math inline">\(n \ge j\)</span>, orthonormality gives <span
+class="math inline">\(\langle s_n, e_j\rangle = \hat f_j\)</span>; hence
+<span class="math inline">\(\lim_n \langle s_n, e_j\rangle =
+\hat f_j\)</span>. Continuity of the inner product (Proposition 2.6 of
+Chapter 3) and <span class="math inline">\(s_n \to s\)</span> give <span
+class="math inline">\(\langle s, e_j\rangle = \hat f_j = \langle f,
+e_j\rangle\)</span>, so <span class="math inline">\(\langle f - s,
+e_j\rangle = 0\)</span> for all <span class="math inline">\(j\)</span>.
+Thus <span class="math inline">\(f - s \perp
+\operatorname{span}\{e_k\}\)</span>. Suppose <span
+class="math inline">\(m \in M\)</span>. Then there exist <span
+class="math inline">\(m_n \in
+\operatorname{span}\{e_k\}\)</span> with <span class="math inline">\(m_n
+\to m\)</span>; continuity of the inner product gives <span
+class="math inline">\(\langle f - s, m\rangle = \lim_n \langle f - s,
+m_n\rangle = 0\)</span>, so <span class="math inline">\(f - s \perp
+M\)</span>, i.e. <span class="math inline">\(f - s \in
+M^\perp\)</span>.</p>
+<p>We have <span class="math inline">\(f = s + (f - s)\)</span> with
+<span class="math inline">\(s \in M\)</span> and <span
+class="math inline">\(f - s \in M^\perp\)</span>. By the uniqueness of
+the orthogonal decomposition (Theorem 4.3 of Chapter 3), <span
+class="math inline">\(s = P_M f\)</span>. Since <span
+class="math inline">\(s_n \to s\)</span>, the Fourier series <span
+class="math inline">\(\sum_k \hat f_k e_k\)</span> converges to <span
+class="math inline">\(P_M f\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> The Fourier series <em>always</em>
+converges (in <span class="math inline">\(H\)</span>) — but to the
+shadow of <span class="math inline">\(f\)</span> on the closed span of
+the system, not necessarily to <span class="math inline">\(f\)</span>.
+The closed span is the set of limits of finite combinations of the <span
+class="math inline">\(e_k\)</span>; infinite series enter only as such
+limits (via Riesz–Fischer). The series recovers <span
+class="math inline">\(f\)</span> exactly iff the projection is the
+identity, i.e. iff the span is dense. That “iff” is the next
+section.</p>
+</blockquote>
+<hr />
+<h2 id="complete-orthonormal-systems-orthonormal-bases">3. Complete
+orthonormal systems (orthonormal bases)</h2>
+<h3 id="definition-3.1-orthonormal-basis">Definition 3.1 (orthonormal
+basis)</h3>
+<p>An orthonormal system <span class="math inline">\((e_k)\)</span> in a
+Hilbert space <span class="math inline">\(H\)</span> is
+<strong>complete</strong>, or an <strong>orthonormal basis
+(ONB)</strong>, if its closed span is all of <span
+class="math inline">\(H\)</span> (Definition 2.4): <span
+class="math inline">\(\overline{\operatorname{span}}\{e_k\} =
+H\)</span>.</p>
+<h3 id="theorem-3.2-characterizations-of-completeness">Theorem 3.2
+(characterizations of completeness)</h3>
+<p>For an orthonormal system <span
+class="math inline">\((e_k)_{k\ge1}\)</span> in a Hilbert space <span
+class="math inline">\(H\)</span>, the following are equivalent:</p>
+<ol type="1">
+<li><strong>(basis)</strong> <span class="math inline">\((e_k)\)</span>
+is complete, i.e. <span
+class="math inline">\(\overline{\operatorname{span}}\{e_k\} =
+H\)</span>;</li>
+<li><strong>(expansion)</strong> <span class="math inline">\(f = \sum_k
+\langle f, e_k\rangle e_k\)</span> for every <span
+class="math inline">\(f \in H\)</span>;</li>
+<li><strong>(Parseval)</strong> <span class="math inline">\(\|f\|^2 =
+\sum_k |\langle f, e_k\rangle|^2\)</span> for every <span
+class="math inline">\(f\)</span>;</li>
+<li><strong>(generalized Parseval)</strong> <span
+class="math inline">\(\langle f,g\rangle = \sum_k \langle f,e_k\rangle
+\overline{\langle g, e_k\rangle}\)</span> for all <span
+class="math inline">\(f,g\)</span>;</li>
+<li><strong>(totality)</strong> the only <span
+class="math inline">\(f\)</span> with <span
+class="math inline">\(\langle f, e_k\rangle = 0\)</span> for all <span
+class="math inline">\(k\)</span> is <span class="math inline">\(f =
+0\)</span>; i.e. <span class="math inline">\(\{e_k\}^\perp =
+\{0\}\)</span>.</li>
+</ol>
+<p><em>Proof.</em> We need to show that (1)–(5) are equivalent. Write
+<span class="math inline">\(M :=
+\overline{\operatorname{span}}\{e_k\}\)</span> and, for each <span
+class="math inline">\(f \in H\)</span>, write <span
+class="math inline">\(\hat f_k :=
+\langle f, e_k\rangle\)</span> and <span class="math inline">\(s :=
+\sum_k \hat f_k e_k\)</span>. By Theorem 2.6, the series defining <span
+class="math inline">\(s\)</span> converges in <span
+class="math inline">\(H\)</span> and <span class="math inline">\(s = P_M
+f\)</span>. By Corollary 2.2, <span class="math inline">\((\hat f_k) \in
+\ell^2\)</span>, so Riesz–Fischer (Theorem 2.3) gives <span
+class="math inline">\(\|P_M f\|^2 = \|s\|^2 = \sum_k
+|\hat f_k|^2\)</span>.</p>
+<p><em>(1)<span class="math inline">\(\Leftrightarrow\)</span>(2).</em>
+Suppose (1), i.e. <span class="math inline">\(M = H\)</span>. Suppose
+<span class="math inline">\(f \in H\)</span>. Then <span
+class="math inline">\(f \in M\)</span>, so Theorem 4.4(3) of Chapter 3
+gives <span class="math inline">\(P_M f = f\)</span>. Thus <span
+class="math inline">\(f = \sum_k
+\hat f_k e_k\)</span>, which is (2).</p>
+<p>Conversely, suppose (2). Suppose <span class="math inline">\(f \in
+H\)</span>. Then <span class="math inline">\(f = \sum_k \hat f_k e_k =
+P_M f\)</span>, so <span class="math inline">\(f \in M\)</span>. Hence
+<span class="math inline">\(H \subseteq M\)</span>. Since <span
+class="math inline">\(M \subseteq H\)</span> always, <span
+class="math inline">\(M =
+H\)</span>, which is (1).</p>
+<p><em>(2)<span class="math inline">\(\Rightarrow\)</span>(3).</em>
+Suppose (2), and suppose <span class="math inline">\(f \in H\)</span>.
+Then <span class="math inline">\(f = s = P_M f\)</span>, so <span
+class="math inline">\(\|f\|^2 = \|P_M f\|^2 = \sum_k |\hat
+f_k|^2\)</span> by Corollary 2.2 and Riesz–Fischer (Theorem 2.3), which
+is (3).</p>
+<p><em>(3)<span class="math inline">\(\Rightarrow\)</span>(2).</em>
+Suppose (3), and suppose <span class="math inline">\(f \in H\)</span>.
+By the Pythagorean identity for projections (Theorem 4.4(2) of Chapter
+3), <span class="math display">\[
+\|f - P_M f\|^2 = \|f\|^2 - \|P_M f\|^2 = \|f\|^2 - \sum_k |\hat f_k|^2
+= 0,
+\]</span> where the middle equality used Corollary 2.2 and Riesz–Fischer
+as above and the last equality is (3). Thus <span
+class="math inline">\(P_M f = f\)</span>, i.e. <span
+class="math inline">\(f = \sum_k \hat f_k e_k\)</span>, which is
+(2).</p>
+<p><em>(2)<span class="math inline">\(\Rightarrow\)</span>(4).</em>
+Suppose (2), and suppose <span class="math inline">\(f,g \in H\)</span>.
+Then <span class="math inline">\(f = \sum_k
+\hat f_k e_k\)</span>. Continuity of the inner product (Proposition 2.6
+of Chapter 3) gives <span class="math display">\[
+\langle f, g\rangle
+= \Big\langle \sum_k \hat f_k e_k,\; g\Big\rangle
+= \sum_k \hat f_k \langle e_k, g\rangle
+= \sum_k \hat f_k \overline{\langle g, e_k\rangle},
+\]</span> which is (4).</p>
+<p><em>(4)<span class="math inline">\(\Rightarrow\)</span>(3).</em>
+Suppose (4), and suppose <span class="math inline">\(f \in H\)</span>.
+Taking <span class="math inline">\(g = f\)</span> in (4) yields <span
+class="math inline">\(\|f\|^2 = \sum_k |\hat f_k|^2\)</span>, which is
+(3).</p>
+<p><em>(1)<span class="math inline">\(\Leftrightarrow\)</span>(5).</em>
+Write <span class="math inline">\(S :=
+\operatorname{span}\{e_k\}\)</span>. We claim <span
+class="math inline">\(\{e_k\}^\perp = S^\perp\)</span>. Indeed <span
+class="math inline">\(S^\perp \subseteq \{e_k\}^\perp\)</span> because
+each <span class="math inline">\(e_k\)</span> belongs to <span
+class="math inline">\(S\)</span>. Conversely, suppose <span
+class="math inline">\(f \in \{e_k\}^\perp\)</span> and suppose <span
+class="math inline">\(s = \sum_{k=1}^N a_k e_k \in S\)</span>. Then
+<span class="math inline">\(\langle f, s\rangle = \sum_{k=1}^N a_k
+\langle f, e_k\rangle = 0\)</span>, so <span class="math inline">\(f \in
+S^\perp\)</span>.</p>
+<p>By the density test (Corollary 5.4 of Chapter 3), <span
+class="math inline">\(S\)</span> is dense in <span
+class="math inline">\(H\)</span> if and only if <span
+class="math inline">\(S^\perp = \{0\}\)</span>. Density of <span
+class="math inline">\(S\)</span> means <span class="math inline">\(M =
+\overline S = H\)</span>, i.e. (1); and <span
+class="math inline">\(S^\perp = \{e_k\}^\perp\)</span>, so <span
+class="math inline">\(S^\perp = \{0\}\)</span> is exactly (5).</p>
+<p>Thus (1)–(5) are equivalent. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the test we actually use).</strong> Criteria (2)–(4)
+are what completeness <em>gives</em> us — expansions and the energy
+identity. Criterion (5) is how we <em>prove</em> completeness in
+practice: to show a system is a basis, show the only function orthogonal
+to every member is zero. We will verify the trigonometric system this
+way in §5. Note also what (3), Parseval, means statistically: it is
+exact conservation of “energy” (squared norm) between a function and its
+coordinates — no information is lost in passing to coefficients.</p>
+</blockquote>
+<h3 id="example-3.3-an-orthonormal-system-that-is-not-a-basis">Example
+3.3 (an orthonormal system that is not a basis)</h3>
+<p>In <span class="math inline">\(\ell^2\)</span>, let <span
+class="math inline">\((e_k)_{k\ge1}\)</span> be the standard system
+(<span class="math inline">\(e_k\)</span> has a <span
+class="math inline">\(1\)</span> in slot <span
+class="math inline">\(k\)</span> and <span
+class="math inline">\(0\)</span> elsewhere) and keep only the
+even-indexed members: <span class="math inline">\(E = (e_2, e_4,
+e_6, \dots)\)</span>. This is an orthonormal system, and its closed span
+is <span class="math display">\[
+M = \{x \in \ell^2 : x_{2j-1} = 0 \ \text{for all } j\ge1\}
+\]</span> every finite combination of even <span
+class="math inline">\(e_k\)</span>’s lies in <span
+class="math inline">\(M\)</span>, and <span
+class="math inline">\(M\)</span> is closed (it is <span
+class="math inline">\(\{e_1, e_3, \dots\}^\perp\)</span>, closed by
+Proposition 5.2 of Chapter 3), so <span
+class="math inline">\(\overline{\operatorname{span}}\,E \subseteq
+M\)</span>; conversely each <span class="math inline">\(x \in M\)</span>
+is the limit of its truncations <span class="math inline">\(\sum_{j\le
+n} x_{2j}e_{2j}\)</span>, whose error <span
+class="math inline">\(\sum_{j&gt;n}|x_{2j}|^2\)</span> is the tail of a
+convergent series. The Fourier series of any <span
+class="math inline">\(x \in \ell^2\)</span> with respect to <span
+class="math inline">\(E\)</span> therefore converges to <span
+class="math inline">\(P_M x\)</span> — the sequence with its odd entries
+zeroed out (Theorem 2.6) — not to <span
+class="math inline">\(x\)</span>. For <span class="math inline">\(x =
+e_1\)</span> the series is <span class="math inline">\(0 \ne x\)</span>,
+and indeed <span class="math inline">\(e_1\)</span> is a nonzero vector
+orthogonal to every member of <span class="math inline">\(E\)</span>:
+totality (5) fails. Completeness of a system is a genuine hypothesis,
+not a formality. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 3.</strong> Deduce from Theorem 3.2 that an
+orthonormal basis is a <em>maximal</em> orthonormal system (no
+orthonormal system properly contains it), and conversely.</p>
+</blockquote>
+<hr />
+<h2 id="existence-separability-and-gramschmidt">4. Existence:
+separability and Gram–Schmidt</h2>
+<p>Do orthonormal bases exist? For the spaces of FDA the answer is yes,
+and the reason is that they are <em>separable</em>.</p>
+<h3 id="definition-4.1-separable">Definition 4.1 (separable)</h3>
+<p>A metric space is <strong>separable</strong> if it has a countable
+dense subset. (<span class="math inline">\(\mathbb{R}^n\)</span> —
+rational points; <span class="math inline">\(\ell^2\)</span> — finitely
+supported rational sequences; <span
+class="math inline">\(L^2[a,b]\)</span> — we will see, polynomials with
+rational coefficients.)</p>
+<h3 id="theorem-4.2-gramschmidt-orthonormalization">Theorem 4.2
+(Gram–Schmidt orthonormalization)</h3>
+<p>Let <span class="math inline">\(X\)</span> be an inner product space
+and let <span class="math inline">\(x_1, x_2, \dots\)</span> be linearly
+independent vectors in <span class="math inline">\(X\)</span> (a finite
+or infinite sequence). Define <span class="math display">\[
+v_1 = x_1,\quad v_n = x_n - \sum_{k=1}^{n-1}\langle x_n, u_k\rangle
+u_k,\qquad
+u_n = \frac{v_n}{\|v_n\|}\ (n\ge1).
+\]</span> Then each <span class="math inline">\(v_n \ne 0\)</span> (so
+each <span class="math inline">\(u_n\)</span> is defined), <span
+class="math inline">\((u_n)\)</span> is orthonormal, and <span
+class="math inline">\(\operatorname{span}\{u_1,\dots,u_n\} =
+\operatorname{span}\{x_1,\dots,x_n\}\)</span> for every <span
+class="math inline">\(n\)</span>.</p>
+<p><em>Proof.</em> Suppose <span class="math inline">\(X\)</span> is an
+inner product space and <span class="math inline">\(x_1, x_2,
+\dots\)</span> are linearly independent in <span
+class="math inline">\(X\)</span>. We need to show, for every <span
+class="math inline">\(n \ge 1\)</span>: (i) <span
+class="math inline">\(v_n \ne 0\)</span>; (ii) <span
+class="math inline">\(u_1, \dots, u_n\)</span> is orthonormal; (iii)
+<span class="math inline">\(\operatorname{span}\{u_1,\dots,u_n\}
+= \operatorname{span}\{x_1,\dots,x_n\}\)</span>. We induct on <span
+class="math inline">\(n\)</span>.</p>
+<p><em>Base case <span class="math inline">\(n = 1\)</span>.</em> By
+linear independence <span class="math inline">\(x_1 \ne 0\)</span>, so
+<span class="math inline">\(v_1 = x_1 \ne 0\)</span> and <span
+class="math inline">\(u_1 = v_1/\|v_1\|\)</span> is defined with <span
+class="math inline">\(\|u_1\| = 1\)</span>; and <span
+class="math inline">\(\operatorname{span}\{u_1\}
+= \operatorname{span}\{x_1\}\)</span> because <span
+class="math inline">\(u_1\)</span> is a nonzero scalar multiple of <span
+class="math inline">\(x_1\)</span>.</p>
+<p><em>Induction step.</em> Suppose <span class="math inline">\(n \ge
+2\)</span> and that (i)–(iii) hold with <span
+class="math inline">\(n-1\)</span> in place of <span
+class="math inline">\(n\)</span>.</p>
+<p><em>(i).</em> If <span class="math inline">\(v_n = 0\)</span>, then
+<span class="math inline">\(x_n = \sum_{k=1}^{n-1}\langle x_n,
+u_k\rangle u_k \in
+\operatorname{span}\{u_1,\dots,u_{n-1}\} =
+\operatorname{span}\{x_1,\dots,x_{n-1}\}\)</span> by the induction
+hypothesis (iii) — contradicting the linear independence of <span
+class="math inline">\(x_1, \dots, x_n\)</span>. Thus <span
+class="math inline">\(v_n \ne 0\)</span>, and <span
+class="math inline">\(u_n = v_n/\|v_n\|\)</span> is defined with <span
+class="math inline">\(\|u_n\| = 1\)</span>.</p>
+<p><em>(ii).</em> Suppose <span class="math inline">\(j \in
+\{1,\dots,n-1\}\)</span>. Linearity in the first slot (I2) and
+orthonormality of <span class="math inline">\(u_1,\dots,u_{n-1}\)</span>
+(induction hypothesis (ii)) give <span class="math display">\[
+\langle v_n, u_j\rangle
+= \langle x_n, u_j\rangle - \sum_{k=1}^{n-1}\langle x_n, u_k\rangle\,
+  \langle u_k, u_j\rangle
+= \langle x_n, u_j\rangle - \langle x_n, u_j\rangle = 0 ,
+\]</span> so <span class="math inline">\(u_n \perp u_j\)</span> for
+every <span class="math inline">\(j &lt; n\)</span>; with <span
+class="math inline">\(\|u_n\| = 1\)</span>, the family <span
+class="math inline">\(u_1,\dots,u_n\)</span> is orthonormal.
+(Geometrically, <span class="math inline">\(v_n\)</span> is exactly
+<span class="math inline">\(x_n\)</span> minus its projection onto <span
+class="math inline">\(\operatorname{span}\{u_1,\dots,u_{n-1}\}\)</span>,
+by Proposition 1.2.)</p>
+<p><em>(iii).</em> By its defining formula, <span
+class="math inline">\(v_n\)</span> — hence <span
+class="math inline">\(u_n\)</span> — is a linear combination of <span
+class="math inline">\(x_n\)</span> and <span
+class="math inline">\(u_1,\dots,u_{n-1}\)</span>, and <span
+class="math inline">\(u_1,\dots,u_{n-1} \in
+\operatorname{span}\{x_1,\dots,x_{n-1}\}\)</span> by the induction
+hypothesis (iii); so <span
+class="math inline">\(\operatorname{span}\{u_1,\dots,u_n\} \subseteq
+\operatorname{span}\{x_1,\dots,
+x_n\}\)</span>. Conversely, solving the defining formula for <span
+class="math inline">\(x_n\)</span> gives <span class="math inline">\(x_n
+= \|v_n\|\,u_n + \sum_{k=1}^{n-1}\langle x_n, u_k\rangle u_k \in
+\operatorname{span}\{u_1,\dots,u_n\}\)</span>, and <span
+class="math inline">\(x_1,\dots,x_{n-1} \in
+\operatorname{span}\{u_1,\dots,u_{n-1}\}\)</span> by the induction
+hypothesis (iii); so <span
+class="math inline">\(\operatorname{span}\{x_1,\dots,x_n\} \subseteq
+\operatorname{span}\{u_1,\dots,
+u_n\}\)</span>. The two inclusions give (iii).</p>
+<p>Thus (i)–(iii) hold for every <span class="math inline">\(n\)</span>
+by induction. <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-4.3-separable-iff-countable-orthonormal-basis">Theorem
+4.3 (separable <span class="math inline">\(\iff\)</span> countable
+orthonormal basis)</h3>
+<p>A Hilbert space <span class="math inline">\(H \ne \{0\}\)</span> has
+a countable orthonormal basis if and only if it is separable.</p>
+<p><em>Proof.</em> Suppose <span class="math inline">\(H \ne
+\{0\}\)</span> is a Hilbert space.</p>
+<p><em>(<span class="math inline">\(\Leftarrow\)</span>).</em> Suppose
+<span class="math inline">\(H\)</span> is separable, and let <span
+class="math inline">\(\{x_n : n \ge 1\}\)</span> be a countable dense
+subset (Definition 4.1). We need to produce a countable orthonormal
+basis. Delete every <span class="math inline">\(x_n\)</span> that lies
+in <span
+class="math inline">\(\operatorname{span}\{x_1,\dots,x_{n-1}\}\)</span>
+(for <span class="math inline">\(n = 1\)</span>: delete <span
+class="math inline">\(x_1\)</span> if <span class="math inline">\(x_1 =
+0\)</span>), and write <span class="math inline">\((y_j)\)</span> for
+the remaining finite or infinite subsequence. The family <span
+class="math inline">\((y_j)\)</span> is nonempty: if every <span
+class="math inline">\(x_n\)</span> were deleted, then every <span
+class="math inline">\(x_n\)</span> would lie in <span
+class="math inline">\(\{0\}\)</span> by induction, and the closure of
+<span class="math inline">\(\{x_n\}\)</span> would be <span
+class="math inline">\(\{0\} \ne H\)</span>, contradicting density.</p>
+<p><em>The <span class="math inline">\((y_j)\)</span> are linearly
+independent with <span class="math inline">\(\operatorname{span}\{y_j\}
+= \operatorname{span}\{x_n\}\)</span>.</em> For independence, suppose
+<span class="math inline">\(\sum_{i=1}^m \alpha_i y_{j_i} = 0\)</span>
+with <span class="math inline">\(j_1 &lt; \dots &lt; j_m\)</span> and
+some <span class="math inline">\(\alpha_i \ne 0\)</span>; take the
+largest such <span class="math inline">\(i\)</span>. Solving for <span
+class="math inline">\(y_{j_i}\)</span> shows <span
+class="math inline">\(y_{j_i} \in
+\operatorname{span}\{y_{j_1},\dots,y_{j_{i-1}}\}\)</span>, and these
+vectors are among the predecessors of <span
+class="math inline">\(y_{j_i}\)</span> in the original list — so <span
+class="math inline">\(y_{j_i}\)</span> would have been deleted, a
+contradiction. For the span: each <span
+class="math inline">\(y_j\)</span> is some <span
+class="math inline">\(x_n\)</span>, so <span
+class="math inline">\(\operatorname{span}\{y_j\} \subseteq
+\operatorname{span}\{x_n\}\)</span>; conversely, by induction on <span
+class="math inline">\(n\)</span>, each <span
+class="math inline">\(x_n\)</span> lies in <span
+class="math inline">\(\operatorname{span}\{y_j\}\)</span> — either <span
+class="math inline">\(x_n\)</span> was kept, or <span
+class="math inline">\(x_n \in
+\operatorname{span}\{x_1,\dots,x_{n-1}\}\)</span> and each of <span
+class="math inline">\(x_1,\dots,x_{n-1}\)</span> already lies in <span
+class="math inline">\(\operatorname{span}\{y_j\}\)</span> by the
+induction hypothesis.</p>
+<p>Apply Gram–Schmidt (Theorem 4.2) to <span
+class="math inline">\((y_j)\)</span>: the result is a countable
+orthonormal system <span class="math inline">\((u_j)\)</span> with <span
+class="math inline">\(\operatorname{span}\{u_j\} =
+\operatorname{span}\{y_j\} = \operatorname{span}\{x_n\}\)</span>. This
+span contains the dense set <span
+class="math inline">\(\{x_n\}\)</span>, so <span
+class="math inline">\(\overline{\operatorname{span}}\{u_j\} =
+H\)</span>. By Definition 3.1, <span
+class="math inline">\((u_j)\)</span> is a countable orthonormal basis of
+<span class="math inline">\(H\)</span>.</p>
+<p><em>(<span class="math inline">\(\Rightarrow\)</span>).</em> Suppose
+<span class="math inline">\((e_k)_{k \in K}\)</span> is a countable
+orthonormal basis of <span class="math inline">\(H\)</span>, with <span
+class="math inline">\(K\)</span> finite or <span class="math inline">\(K
+= \mathbb{N}\)</span>. We need to exhibit a countable dense subset of
+<span class="math inline">\(H\)</span>. Take <span
+class="math inline">\(D_0 \subseteq \mathbb{F}\)</span> countable and
+dense: <span class="math inline">\(\mathbb{Q}\)</span> if <span
+class="math inline">\(\mathbb{F} = \mathbb{R}\)</span>, and <span
+class="math inline">\(\mathbb{Q}+i\mathbb{Q}\)</span> if <span
+class="math inline">\(\mathbb{F} =
+\mathbb{C}\)</span> (dense because both coordinates of <span
+class="math inline">\(\mathbb{C} = \mathbb{R}^2\)</span> can be
+approximated by rationals). Let <span class="math display">\[
+D := \Big\{ \textstyle\sum_{k=1}^{n} q_k e_k \;:\; n \in \mathbb{N},\ n
+\le |K|,\
+q_k \in D_0 \Big\},
+\]</span> a countable union (over <span
+class="math inline">\(n\)</span>) of countable sets, hence
+countable.</p>
+<p><span class="math inline">\(D\)</span> is dense: suppose <span
+class="math inline">\(f \in H\)</span> and <span
+class="math inline">\(\varepsilon &gt; 0\)</span>. By the expansion
+criterion (Theorem 3.2(2)), <span class="math inline">\(f = \sum_{k}
+\hat f_k e_k\)</span>, so there is an <span
+class="math inline">\(n\)</span> with <span
+class="math inline">\(\big\|f - \sum_{k\le n}\hat f_k e_k\big\| &lt;
+\varepsilon/2\)</span> (if <span class="math inline">\(K\)</span> is
+finite, <span class="math inline">\(n = |K|\)</span> makes the sum
+exact). Choose <span class="math inline">\(q_k \in D_0\)</span> with
+<span class="math inline">\(|\hat f_k - q_k|^2 &lt;
+\varepsilon^2/(4n)\)</span> for <span class="math inline">\(k \le
+n\)</span>; then orthonormality and Pythagoras (Proposition 2.4 of
+Chapter 3) give <span class="math display">\[
+\Big\|\sum_{k\le n}\hat f_k e_k - \sum_{k\le n} q_k e_k\Big\|^2
+= \sum_{k\le n}|\hat f_k - q_k|^2 &lt; \varepsilon^2/4 .
+\]</span> By the triangle inequality, <span
+class="math inline">\(\big\|f - \sum_{k\le n} q_k e_k\big\| &lt;
+\varepsilon\)</span>, and <span class="math inline">\(\sum_{k\le n} q_k
+e_k \in D\)</span>. Thus <span class="math inline">\(D\)</span> is a
+countable dense subset, and <span class="math inline">\(H\)</span> is
+separable. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>In practice.</strong> Separability is the quiet hypothesis
+that makes computation possible: it guarantees a <em>countable</em>
+coordinate system, so a function is a sequence of numbers and a finite
+truncation is a finite vector. Every function space in this book — <span
+class="math inline">\(\ell^2\)</span>, <span
+class="math inline">\(L^2[a,b]\)</span>, the Sobolev spaces behind
+splines — is separable, which is why FDA reduces, faithfully, to
+numerical linear algebra on coefficient vectors.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4.</strong> Prove <span
+class="math inline">\(\ell^2\)</span> is separable by exhibiting a
+countable dense set. (Hint: finitely supported sequences with entries in
+<span class="math inline">\(\mathbb{Q}+i\mathbb{Q}\)</span>.)</p>
+</blockquote>
+<hr />
+<h2 id="the-trigonometric-system-and-classical-fourier-series">5. The
+trigonometric system and classical Fourier series</h2>
+<p>We now exhibit a concrete orthonormal basis of <span
+class="math inline">\(L^2[0,1]\)</span> and reap the classical Fourier
+theory as a special case.</p>
+<h3
+id="proposition-5.1-the-trigonometric-system-is-orthonormal">Proposition
+5.1 (the trigonometric system is orthonormal)</h3>
+<p>On the complex Hilbert space <span
+class="math inline">\(L^2[0,1]\)</span> (with <span
+class="math inline">\(\langle f,g\rangle = \int_0^1
+f\overline g\)</span>), the functions <span class="math display">\[
+\varphi_n(t) = e^{2\pi i n t}, \qquad n \in \mathbb{Z},
+\]</span> form an orthonormal system.</p>
+<p><em>Proof.</em> <span class="math inline">\(\langle \varphi_n,
+\varphi_m\rangle = \int_0^1 e^{2\pi i (n-m)t}\,dt\)</span>, since the
+integrand is <span class="math inline">\(\varphi_n\overline{\varphi_m} =
+e^{2\pi int}\,
+e^{-2\pi imt} = e^{2\pi i(n-m)t}\)</span> (Prop. 8.4(1),(2) of Ch. 1).
+For <span class="math inline">\(n = m\)</span> the integral is <span
+class="math inline">\(1\)</span>; for <span class="math inline">\(n \ne
+m\)</span> it equals <span class="math inline">\(\big[\frac{e^{2\pi
+i(n-m)t}}
+{2\pi i (n-m)}\big]_0^1 = 0\)</span> since <span
+class="math inline">\(e^{2\pi i(n-m)} = 1\)</span> — the componentwise
+integral, the antiderivative of <span class="math inline">\(e^{i\omega
+t}\)</span>, and <span class="math inline">\(e^{2\pi i k} = 1\)</span>
+are all Prop. 8.4 of Ch. 1. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-5.2-completeness-of-the-trigonometric-system">Theorem
+5.2 (completeness of the trigonometric system)</h3>
+<p><span class="math inline">\((\varphi_n)_{n\in\mathbb{Z}}\)</span> is
+an orthonormal <strong>basis</strong> of <span
+class="math inline">\(L^2[0,1]\)</span>.</p>
+<p><em>Proof.</em> By Definition 3.1 we need to show <span
+class="math inline">\(\overline{\operatorname{span}}
+\{\varphi_n\} = L^2[0,1]\)</span> — that is, that the
+<strong>trigonometric polynomials</strong> <span class="math inline">\(T
+:= \operatorname{span}\{\varphi_n : n \in \mathbb{Z}\}\)</span> are
+dense in <span class="math inline">\(L^2[0,1]\)</span>.</p>
+<p><em>Step 1 (continuous periodic functions are dense in <span
+class="math inline">\(L^2[0,1]\)</span>).</em> Suppose <span
+class="math inline">\(f \in
+C[0,1]\)</span> and <span class="math inline">\(\varepsilon \in
+(0,1)\)</span>. Let <span class="math inline">\(f_\varepsilon\)</span>
+agree with <span class="math inline">\(f\)</span> on <span
+class="math inline">\([0, 1-\varepsilon]\)</span> and run linearly from
+<span class="math inline">\(f(1-\varepsilon)\)</span> to <span
+class="math inline">\(f(0)\)</span> on <span
+class="math inline">\([1-\varepsilon, 1]\)</span>. Then <span
+class="math inline">\(f_\varepsilon\)</span> is continuous with <span
+class="math inline">\(f_\varepsilon(1) = f(0) =
+f_\varepsilon(0)\)</span> — periodic. On <span
+class="math inline">\([1-\varepsilon,1]\)</span> both <span
+class="math inline">\(|f| \le \|f\|_\infty\)</span> and <span
+class="math inline">\(|f_\varepsilon| \le \|f\|_\infty\)</span> (the
+linear segment runs between two values of <span
+class="math inline">\(f\)</span>), so <span class="math inline">\(|f -
+f_\varepsilon| \le
+2\|f\|_\infty\)</span> there, while <span class="math inline">\(f -
+f_\varepsilon = 0\)</span> elsewhere; hence <span
+class="math display">\[
+\|f - f_\varepsilon\|_2^2 = \int_{1-\varepsilon}^{1} |f -
+f_\varepsilon|^2
+\le 4\|f\|_\infty^2\,\varepsilon \xrightarrow[\varepsilon \to 0]{} 0 .
+\]</span> So continuous periodic functions are <span
+class="math inline">\(\|\cdot\|_2\)</span>-dense in <span
+class="math inline">\(C[0,1]\)</span>; and <span
+class="math inline">\(C[0,1]\)</span> is dense in <span
+class="math inline">\(L^2[0,1]\)</span> by (L2) of the working interface
+(Assumption 3.3 of Chapter 3). Chaining the two approximations with the
+triangle inequality: continuous periodic functions are dense in <span
+class="math inline">\(L^2[0,1]\)</span>.</p>
+<p><em>Step 2 (trigonometric polynomials are uniformly dense among
+continuous periodic functions — the one imported fact).</em>
+<strong>Fejér’s theorem</strong>, the classical import flagged in the
+Prerequisites and the only step of this proof not proved in this book,
+states: for a continuous <span class="math inline">\(1\)</span>-periodic
+<span class="math inline">\(g\)</span>, the Cesàro means of its Fourier
+partial sums — which are trigonometric polynomials — converge to <span
+class="math inline">\(g\)</span> <strong>uniformly</strong>. In
+particular, for every such <span class="math inline">\(g\)</span> and
+<span class="math inline">\(\varepsilon &gt; 0\)</span> there is a <span
+class="math inline">\(p \in T\)</span> with <span
+class="math inline">\(\|g - p\|_\infty &lt; \varepsilon\)</span>. Since
+<span class="math inline">\(\|h\|_2^2 = \int_0^1|h|^2
+\le \|h\|_\infty^2\)</span>, uniform approximation implies <span
+class="math inline">\(\|\cdot\|_2\)</span>-approximation.</p>
+<p><em>Step 3 (chain and conclude).</em> Suppose <span
+class="math inline">\(h \in L^2[0,1]\)</span> and <span
+class="math inline">\(\varepsilon &gt; 0\)</span>. By Step 1, take a
+continuous periodic <span class="math inline">\(g\)</span> with <span
+class="math inline">\(\|h - g\|_2 &lt; \varepsilon/2\)</span>; by Step
+2, take <span class="math inline">\(p \in T\)</span> with <span
+class="math inline">\(\|g - p\|_2 \le \|g - p\|_\infty &lt;
+\varepsilon/2\)</span>. Then <span class="math inline">\(\|h - p\|_2
+&lt; \varepsilon\)</span>. Thus <span class="math inline">\(T\)</span>
+is dense in <span class="math inline">\(L^2[0,1]\)</span>, i.e. <span
+class="math inline">\(\overline{\operatorname{span}}\{\varphi_n\} =
+L^2[0,1]\)</span>, and <span class="math inline">\((\varphi_n)\)</span>
+is an orthonormal basis by Definition 3.1. (Equivalently, in the
+language of the totality test: density of <span
+class="math inline">\(T\)</span> gives <span
+class="math inline">\(\{\varphi_n\}^\perp = T^\perp = \{0\}\)</span> by
+the density test, Corollary 5.4 of Chapter 3 — criterion (5) of Theorem
+3.2.) <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-5.3-classical-fourier-series-and-parseval">Corollary
+5.3 (classical Fourier series and Parseval)</h3>
+<p>Every <span class="math inline">\(f \in L^2[0,1]\)</span> has the
+<strong>Fourier expansion</strong>, convergent in <span
+class="math inline">\(L^2\)</span>, <span class="math display">\[
+f = \sum_{n\in\mathbb{Z}} \hat f_n\, \varphi_n, \qquad
+\hat f_n = \int_0^1 f(t)\, e^{-2\pi i n t}\,dt,
+\]</span> and <strong>Parseval’s identity</strong> holds: <span
+class="math inline">\(\displaystyle \int_0^1 |f|^2 =
+\sum_{n\in\mathbb{Z}} |\hat f_n|^2\)</span>.</p>
+<p><em>Proof.</em> Immediate from Theorem 5.2 and the expansion/Parseval
+equivalences of Theorem 3.2. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-5.4-parseval-computes-sum-1n2-pi26">Example 5.4
+(Parseval computes <span class="math inline">\(\sum 1/n^2 =
+\pi^2/6\)</span>)</h3>
+<blockquote>
+<p><strong>⏭️ Skippable.</strong> A cultural payoff, not a dependency.
+(Ch10 reuses the <em>value</em> <span class="math inline">\(\sum 1/n^2 =
+\pi^2/6\)</span> as a standard fact when checking the Brownian
+eigenvalue sum, but it does not use this example.)</p>
+</blockquote>
+<p>Take <span class="math inline">\(f(t) = t\)</span> on <span
+class="math inline">\([0,1]\)</span>. Then <span
+class="math inline">\(\hat f_0 = \int_0^1 t\,dt = \tfrac12\)</span>, and
+for <span class="math inline">\(n \ne 0\)</span>, integration by parts
+gives <span class="math display">\[
+\hat f_n = \int_0^1 t\,e^{-2\pi i n t}\,dt
+= \Big[\frac{t\,e^{-2\pi i n t}}{-2\pi i n}\Big]_0^1
+- \int_0^1 \frac{e^{-2\pi i n t}}{-2\pi i n}\,dt
+= \frac{1}{-2\pi i n} = \frac{i}{2\pi n},
+\]</span> since <span class="math inline">\(e^{-2\pi i n} = 1\)</span>
+and the remaining integral vanishes (it is <span
+class="math inline">\(\langle \varphi_0, \varphi_n\rangle\)</span> up to
+a constant — the <span class="math inline">\(n \ne m\)</span>
+computation of Proposition 5.1). So <span class="math inline">\(|\hat
+f_n|^2 =
+\tfrac{1}{4\pi^2 n^2}\)</span> for <span class="math inline">\(n\ne
+0\)</span>. Parseval reads <span class="math display">\[
+\int_0^1 t^2\,dt = \frac13 = |\hat f_0|^2 + \sum_{n\ne 0}\frac{1}{4\pi^2
+n^2}
+= \frac14 + \frac{2}{4\pi^2}\sum_{n=1}^\infty \frac1{n^2}.
+\]</span> Hence <span class="math inline">\(\tfrac13 - \tfrac14 =
+\tfrac{1}{12} = \tfrac{1}{2\pi^2}\sum_{n\ge1} n^{-2}\)</span>, giving
+the famous <span class="math display">\[
+\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}. \qquad\square
+\]</span></p>
+<blockquote>
+<p><strong>Reading (for the theorist).</strong> A purely geometric
+statement — “the energy of a function equals the energy of its
+coordinates” — evaluates a number-theoretic series. This is the
+explanatory power of the Hilbert-space viewpoint: Parseval is the
+Pythagorean theorem with infinitely many legs, and Euler’s identity is
+one instance.</p>
+</blockquote>
+<blockquote>
+<p><strong>In practice (the Fourier basis representation of functional
+data).</strong> Truncating to <span class="math inline">\(|n| \le
+N\)</span> gives <span class="math inline">\(s_N = P_{M_N}f\)</span>,
+the <em>best</em> approximation of <span
+class="math inline">\(f\)</span> by frequencies up to <span
+class="math inline">\(N\)</span> (Prop. 1.2) — i.e. a
+<strong>smoother</strong> that keeps low frequencies and discards high
+ones. Representing each datum <span class="math inline">\(f_i\)</span>
+by its first <span class="math inline">\(2N+1\)</span> Fourier
+coefficients turns a sample of curves into a matrix of numbers, on which
+ordinary multivariate methods run. This is the classical “basis
+expansion” workflow of applied FDA. Two cautions the theory makes
+precise: (i) convergence is in <span class="math inline">\(L^2\)</span>,
+<strong>not</strong> necessarily pointwise — near a jump the partial
+sums overshoot (the <em>Gibbs phenomenon</em>); (ii) the Fourier basis
+is fixed in advance, whereas Chapter 10’s functional PCA will derive a
+basis <em>from the data</em>, optimal for the sample at hand.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 5.</strong> Show the real trigonometric system <span
+class="math inline">\(\{1\} \cup \{\sqrt2\cos
+2\pi k t,\ \sqrt2\sin 2\pi k t : k\ge1\}\)</span> is orthonormal in the
+real <span class="math inline">\(L^2[0,1]\)</span>. (It is the real
+repackaging of <span class="math inline">\((\varphi_n)\)</span>, hence
+also a basis.)</p>
+<p><strong>Exercise 6.</strong> Apply Parseval to the real Fourier
+series of the square wave <span class="math inline">\(f(t) =
+\operatorname{sign}(\sin 2\pi t)\)</span> to evaluate <span
+class="math inline">\(\sum_{k\ge0}
+(2k+1)^{-2} = \pi^2/8\)</span>.</p>
+<p><strong>Exercise 7.</strong> Show <span class="math inline">\(\|f -
+s_N\|^2 = \sum_{|n|&gt;N}|\hat f_n|^2 \to 0\)</span>, and that for <span
+class="math inline">\(1\)</span>-periodic <span class="math inline">\(f
+\in C^1\)</span> the rate is <span class="math inline">\(\|f - s_N\| =
+O(1/N)\)</span>. (Hint: integrate by parts to get <span
+class="math inline">\(\hat f_n = \widehat{f&#39;}_n/(2\pi i n)\)</span>;
+smoother data <span class="math inline">\(\Rightarrow\)</span> faster
+decay <span class="math inline">\(\Rightarrow\)</span> fewer
+coordinates.)</p>
+</blockquote>
+<hr />
+<h2 id="a-second-basis-legendre-polynomials">6. A second basis: Legendre
+polynomials</h2>
+<p>The trigonometric basis is not the only one, and a different choice
+suits different data. Applying Gram–Schmidt to the monomials produces
+the orthogonal polynomials.</p>
+<h3 id="example-6.1-legendre-polynomials">Example 6.1 (Legendre
+polynomials)</h3>
+<blockquote>
+<p><strong>⏭️ Skippable (with Thm 6.2).</strong> A <em>second</em>
+concrete orthonormal basis. The trigonometric system already carries the
+practitioner intuition (“a function becomes a list of coefficients”),
+and KL later builds its own basis, so no specific basis is load-bearing.
+Nothing downstream depends on Legendre — Ch5’s density theorem
+<em>backs</em> this result, not the other way around.</p>
+</blockquote>
+<p>In <span class="math inline">\(L^2[-1,1]\)</span>, the monomials
+<span class="math inline">\(1, t, t^2, \dots\)</span> are linearly
+independent. Gram– Schmidt (Theorem 4.2) yields an orthonormal sequence
+<span class="math inline">\((p_k)\)</span>, the <strong>normalized
+Legendre polynomials</strong>. The first three: <span
+class="math display">\[
+p_0 = \tfrac{1}{\sqrt2}, \qquad
+p_1 = \sqrt{\tfrac32}\,t, \qquad
+p_2 = \sqrt{\tfrac{45}{8}}\,\big(t^2 - \tfrac13\big),
+\]</span> computed from <span class="math inline">\(\|1\|^2 =
+2\)</span>, <span class="math inline">\(\langle t,1\rangle = 0\)</span>,
+<span class="math inline">\(\|t\|^2 = \tfrac23\)</span>, and <span
+class="math inline">\(\langle t^2, 1\rangle = \tfrac23\)</span>, <span
+class="math inline">\(\langle t^2, t\rangle = 0\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 8.</strong> Carry out the Gram–Schmidt computation
+to verify <span class="math inline">\(p_0, p_1, p_2\)</span> above,
+including the normalization <span class="math inline">\(\|t^2 -
+\tfrac13\|^2 = \tfrac{8}{45}\)</span>.</p>
+</blockquote>
+<h3 id="theorem-6.2-legendre-completeness">Theorem 6.2 (Legendre
+completeness)</h3>
+<blockquote>
+<p><strong>⏭️ Skippable.</strong> Travels with Example 6.1; not cited
+downstream.</p>
+</blockquote>
+<p><span class="math inline">\((p_k)_{k\ge0}\)</span> is an orthonormal
+basis of <span class="math inline">\(L^2[-1,1]\)</span>.</p>
+<p><em>Proof.</em> We need to show <span
+class="math inline">\(\overline{\operatorname{span}}\{p_k\} =
+L^2[-1,1]\)</span> (Definition 3.1). By the span preservation of
+Gram–Schmidt (Theorem 4.2), <span
+class="math inline">\(\operatorname{span}\{p_k : k \ge 0\} =
+\operatorname{span}\{t^k : k \ge 0\}\)</span> — the polynomials. The
+<strong>Weierstrass approximation theorem</strong> — the second
+classical import flagged in the Prerequisites — states that polynomials
+are dense in <span class="math inline">\((C[-1,1],
+\|\cdot\|_\infty)\)</span>. Since <span class="math inline">\(\|h\|_2^2
+= \int_{-1}^1 |h|^2 \le
+2\|h\|_\infty^2\)</span>, i.e. <span class="math inline">\(\|h\|_2 \le
+\sqrt2\,\|h\|_\infty\)</span>, they are then <span
+class="math inline">\(\|\cdot\|_2\)</span>-dense in <span
+class="math inline">\(C[-1,1]\)</span>; and <span
+class="math inline">\(C[-1,1]\)</span> is dense in <span
+class="math inline">\(L^2[-1,1]\)</span> by (L2) of Assumption 3.3 of
+Chapter 3. Chaining the two approximations with the triangle inequality
+(as in Step 3 of Theorem 5.2), the polynomials are dense in <span
+class="math inline">\(L^2[-1,1]\)</span>. Thus <span
+class="math inline">\(\overline{\operatorname{span}}\{p_k\} =
+L^2[-1,1]\)</span>, and <span class="math inline">\((p_k)\)</span> is an
+orthonormal basis. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>In practice.</strong> Expanding functional data in a few
+Legendre (or, on <span class="math inline">\([0,1]\)</span>, shifted
+Legendre) polynomials is <strong>orthogonal polynomial
+regression</strong>: a smooth, low-degree representation, well suited to
+gently varying curves with no periodicity. Splines (Chapter 11) provide
+yet another basis, better for local features. The point of the abstract
+theory is that <em>all</em> of these are the same construction — an
+orthonormal basis and its Fourier coefficients — so one set of theorems
+(Bessel, Parseval, projection) serves them all.</p>
+</blockquote>
+<hr />
+<h2 id="the-structure-theorem-every-separable-hilbert-space-is-ell2">7.
+The structure theorem: every separable Hilbert space is <span
+class="math inline">\(\ell^2\)</span></h2>
+<p>We can now state the result that makes “abstract” Hilbert space
+concrete.</p>
+<h3 id="theorem-7.1-coordinate-isomorphism">Theorem 7.1 (coordinate
+isomorphism)</h3>
+<p>Let <span class="math inline">\((e_k)_{k\ge1}\)</span> be an
+orthonormal basis of a Hilbert space <span
+class="math inline">\(H\)</span>. The <strong>coordinate map</strong>
+<span class="math display">\[
+U : H \to \ell^2, \qquad U f = \big(\langle f, e_k\rangle\big)_{k\ge1},
+\]</span> is a <strong>unitary isomorphism</strong>: it is linear,
+bijective, and inner-product preserving, <span
+class="math inline">\(\langle Uf, Ug\rangle_{\ell^2} = \langle f,
+g\rangle_H\)</span> (in particular <span
+class="math inline">\(\|Uf\|_{\ell^2} = \|f\|_H\)</span>).</p>
+<p><em>Proof.</em> Suppose <span
+class="math inline">\((e_k)_{k\ge1}\)</span> is an orthonormal basis of
+a Hilbert space <span class="math inline">\(H\)</span>. We need to show:
+(i) <span class="math inline">\(Uf \in \ell^2\)</span> for every <span
+class="math inline">\(f \in H\)</span>, so <span
+class="math inline">\(U\)</span> is well defined; (ii) <span
+class="math inline">\(U\)</span> is linear; (iii) <span
+class="math inline">\(U\)</span> preserves inner products; (iv) <span
+class="math inline">\(U\)</span> is injective; (v) <span
+class="math inline">\(U\)</span> is surjective.</p>
+<p><em>(i).</em> Bessel’s inequality (Theorem 2.1): <span
+class="math inline">\(\sum_k |\langle f, e_k\rangle|^2 \le
+\|f\|^2 &lt; \infty\)</span>, so <span class="math inline">\(Uf \in
+\ell^2\)</span>.</p>
+<p><em>(ii).</em> Each coordinate map <span class="math inline">\(f
+\mapsto \langle f, e_k\rangle\)</span> is linear by (I2) of Chapter 3,
+so <span class="math inline">\(U(\lambda f + g) = \lambda\,Uf +
+Ug\)</span> coordinatewise.</p>
+<p><em>(iii).</em> This is generalized Parseval, Theorem 3.2(4) —
+available because <span class="math inline">\((e_k)\)</span> is
+complete: <span class="math inline">\(\langle Uf, Ug\rangle_{\ell^2} =
+\sum_k \hat f_k
+\overline{\hat g_k} = \langle f, g\rangle_H\)</span>.</p>
+<p><em>(iv).</em> Taking <span class="math inline">\(g = f\)</span> in
+(iii) gives the isometry <span class="math inline">\(\|Uf\|_{\ell^2} =
+\|f\|_H\)</span>. If <span class="math inline">\(Uf = Ug\)</span> then,
+by (ii), <span class="math inline">\(\|f - g\|_H = \|U(f-g)\|_{\ell^2} =
+0\)</span>, so <span class="math inline">\(f = g\)</span>.</p>
+<p><em>(v).</em> Suppose <span class="math inline">\((a_k) \in
+\ell^2\)</span>. By Riesz–Fischer (Theorem 2.3) the series <span
+class="math inline">\(f := \sum_k a_k e_k\)</span> converges in <span
+class="math inline">\(H\)</span>. Suppose <span class="math inline">\(j
+\ge 1\)</span>. Continuity of the inner product (Proposition 2.6 of
+Chapter 3) and orthonormality give <span class="math inline">\(\langle
+f, e_j\rangle = \lim_n \sum_{k\le n} a_k \langle e_k, e_j\rangle =
+a_j\)</span> (Exercise 9 works this out), so <span
+class="math inline">\(Uf = (a_k)\)</span>.</p>
+<p>Thus <span class="math inline">\(U\)</span> is a linear, bijective,
+inner-product-preserving map: a unitary isomorphism. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Exercise 9.</strong> Fill in the surjectivity step: given
+<span class="math inline">\((a_k)\in\ell^2\)</span>, verify directly
+that <span class="math inline">\(f = \sum_k a_k e_k\)</span> has <span
+class="math inline">\(\langle f, e_j\rangle = a_j\)</span>.</p>
+<p><strong>Exercise 10.</strong> Interpret generalized Parseval (Theorem
+3.2(4)) as the statement “<span class="math inline">\(U\)</span>
+preserves inner products”: <span class="math inline">\(\langle
+f,g\rangle_H = \langle Uf, Ug
+\rangle_{\ell^2}\)</span>. What does setting <span
+class="math inline">\(g = f\)</span> recover?</p>
+</blockquote>
+<h3 id="corollary-7.2-uniqueness-of-separable-hilbert-space">Corollary
+7.2 (uniqueness of separable Hilbert space)</h3>
+<p>Every separable infinite-dimensional Hilbert space is unitarily
+isomorphic to <span class="math inline">\(\ell^2\)</span>. In
+particular, <span class="math display">\[
+L^2[0,1] \;\cong\; \ell^2 .
+\]</span> All such spaces are “the same” Hilbert space, differing only
+in the costume their elements wear (functions, sequences, …).</p>
+<p><em>Proof.</em> Suppose <span class="math inline">\(H\)</span> is a
+separable infinite-dimensional Hilbert space. By Theorem 4.3, <span
+class="math inline">\(H\)</span> has a countable orthonormal basis <span
+class="math inline">\((e_k)\)</span>. The basis must be infinite: a
+finite orthonormal basis <span
+class="math inline">\(e_1,\dots,e_N\)</span> would give <span
+class="math inline">\(H =
+\overline{\operatorname{span}}\{e_1,\dots,e_N\} =
+\operatorname{span}\{e_1,\dots,
+e_N\}\)</span> (finite-dimensional subspaces are closed, Corollary 6.4
+of Chapter 2), making <span class="math inline">\(\dim H \le N\)</span>
+— contradicting infinite-dimensionality. By Theorem 7.1, the coordinate
+map <span class="math inline">\(U : H \to \ell^2\)</span> is a unitary
+isomorphism. Thus <span class="math inline">\(H \cong
+\ell^2\)</span>.</p>
+<p>For <span class="math inline">\(H = L^2[0,1]\)</span>: the
+trigonometric system is a countable orthonormal basis (Theorem 5.2), so
+<span class="math inline">\(L^2[0,1]\)</span> is separable by Theorem
+4.3; and it is infinite-dimensional because the <span
+class="math inline">\(\varphi_n\)</span> are infinitely many pairwise
+orthogonal unit vectors, hence linearly independent (Exercise 6 of
+Chapter 3). Thus <span class="math inline">\(L^2[0,1] \cong
+\ell^2\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (why FDA is computable — and what is lost).</strong>
+Corollary 7.2 is the theoretical license for everything practical. A
+datum <span class="math inline">\(f \in L^2[0,1]\)</span> — an
+infinite-dimensional object — <em>is</em>, faithfully and without loss,
+a coordinate sequence <span class="math inline">\((\hat f_k) \in
+\ell^2\)</span>; truncating to the first <span
+class="math inline">\(N\)</span> coordinates is honest approximation
+with controlled error <span class="math inline">\(\|f - s_N\|^2 =
+\sum_{k&gt;N}|\hat
+f_k|^2\)</span> (Prop. 1.2). This is precisely why a continuum of
+methods designed for <span class="math inline">\(\mathbb{R}^N\)</span>
+transfer to functional data. The isomorphism is <em>isometric</em>, so
+it preserves all the geometry — distances, angles, projections — that
+Part II will use. What the bare isomorphism does <strong>not</strong>
+preserve is structure beyond the inner product: pointwise values
+(evaluation is discontinuous, Ch. 1), derivatives (smoothness), and —
+crucially for Part III — the action of warping the <span
+class="math inline">\(x\)</span>-axis. Those extra structures are
+exactly what later chapters must add back by hand.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-5">8. What we built, and
+the bridge to Chapter 5</h2>
+<p>We converted projection into coordinates:</p>
+<ul>
+<li><strong>Fourier coefficients</strong> <span
+class="math inline">\(\hat f_k = \langle f, e_k\rangle\)</span>, with
+the partial sum <span class="math inline">\(s_n\)</span> the <em>best
+approximation</em> in <span
+class="math inline">\(\operatorname{span}\{e_1,\dots,e_n\}\)</span>
+(Prop. 1.2);</li>
+<li><strong>Bessel</strong> <span class="math inline">\(\sum_k|\hat
+f_k|^2 \le \|f\|^2\)</span> (coordinates are square-summable) and
+<strong>Riesz–Fischer</strong> (every <span
+class="math inline">\(\ell^2\)</span> coordinate vector reassembles into
+a function), with the Fourier series converging to the
+<strong>projection onto the closed span</strong> (Theorem 2.6);</li>
+<li>the <strong>completeness theorem</strong> (Theorem 3.2) — basis
+<span class="math inline">\(\Leftrightarrow\)</span> expansion <span
+class="math inline">\(\Leftrightarrow\)</span> Parseval <span
+class="math inline">\(\Leftrightarrow\)</span> totality — with totality
+as the working test;</li>
+<li>existence via <strong>separability and Gram–Schmidt</strong> (§4),
+and the concrete <strong>trigonometric</strong> and
+<strong>Legendre</strong> bases (§5–§6), the latter giving <span
+class="math inline">\(\sum 1/n^2 = \pi^2/6\)</span> from Parseval;</li>
+<li>the <strong>structure theorem</strong> <span class="math inline">\(H
+\cong \ell^2\)</span> (Theorem 7.1), so <span
+class="math inline">\(L^2[0,1]\)</span> is <span
+class="math inline">\(\ell^2\)</span> in disguise — the bridge from
+geometry to computation.</li>
+</ul>
+<p><strong>The debt we have incurred.</strong> Three times now we have
+<em>used</em> facts about <span class="math inline">\(L^2[a,b]\)</span>
+that we have not yet proved — precisely the axioms of the working
+interface (Assumption 3.3 of Ch. 3): that it is
+<strong>complete</strong> (L1) (so Riesz–Fischer applies), that it is
+the <strong>completion of <span
+class="math inline">\(C[a,b]\)</span></strong> (L2) (so continuous
+functions are dense), and that this density makes the trigonometric and
+Legendre systems complete. All three rest on building <span
+class="math inline">\(L^2\)</span> properly — which requires replacing
+the Riemann integral with the <strong>Lebesgue integral</strong>, the
+only integral under which the limit theorems behave and the space comes
+out complete. Chapter 5 pays this debt: it constructs the Lebesgue
+spaces <span class="math inline">\(L^p[a,b]\)</span>, proves <span
+class="math inline">\(L^2\)</span> is a separable Hilbert space with the
+dense subsets we have been assuming, and states Hölder and Minkowski in
+their final form. With <span class="math inline">\(L^2\)</span>
+rigorously in hand, Part I turns to <strong>operators</strong> (Chapter
+6) — and once we can diagonalize the right operator (Chapter 7), the
+<em>data themselves</em> will hand us an orthonormal basis, and
+statistics on functions begins.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> Orthonormality gives <span
+class="math inline">\(\big\|\sum_k a_k e_k\big\|^2 = \sum_{j,k}
+a_k\overline{a_j}\langle e_k,e_j\rangle = \sum_k |a_k|^2\)</span>. Then
+<span class="math display">\[
+\Big\|f - \sum_k a_k e_k\Big\|^2 = \|f\|^2 -
+\sum_k\big(a_k\overline{\hat f_k} +
+\overline{a_k}\hat f_k\big) + \sum_k|a_k|^2 = \|f\|^2 - \sum_k|\hat
+f_k|^2 +
+\sum_k |a_k - \hat f_k|^2 ,
+\]</span> by completing the square. This is minimized exactly when <span
+class="math inline">\(a_k = \hat f_k\)</span> for all <span
+class="math inline">\(k\)</span> (making the last sum <span
+class="math inline">\(0\)</span>), and the minimum value is <span
+class="math inline">\(\|f\|^2 - \sum_k|\hat
+f_k|^2\)</span>, recovering Proposition 1.2(2)–(3) and its uniqueness.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2 (orthonormal sequences expose
+non-compactness).</strong> <em>Statement:</em> In an
+infinite-dimensional Hilbert space, an orthonormal sequence <span
+class="math inline">\((e_k)\)</span> has <span
+class="math inline">\(\|e_k -
+e_m\| = \sqrt2\)</span> for <span class="math inline">\(k\ne m\)</span>
+(so no convergent subsequence), yet <span class="math inline">\(\langle
+e_k, g
+\rangle \to 0\)</span> for every fixed <span
+class="math inline">\(g\)</span>. <em>Solution:</em> <span
+class="math inline">\(\|e_k - e_m\|^2 = \|e_k\|^2 +
+\|e_m\|^2 = 2\)</span> by Pythagoras. Thus <span
+class="math inline">\((e_k)\)</span> lies in the closed unit ball but is
+not Cauchy on any subsequence — a direct witness to Riesz’s theorem (Ch.
+2, Theorem 7.3) that the unit ball is non-compact. The convergence <span
+class="math inline">\(\langle e_k, g
+\rangle \to 0\)</span> is Corollary 2.2 (Bessel). (So <span
+class="math inline">\(e_k \to 0\)</span> <em>weakly</em> but not in norm
+— the prototype of weak convergence, which we meet again in Chapter 6.)
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> If <span
+class="math inline">\((e_k)\)</span> is a basis and <span
+class="math inline">\(u\)</span> is a unit vector orthogonal to every
+<span class="math inline">\(e_k\)</span>, then <span
+class="math inline">\(u \in \{e_k\}^\perp = \{0\}\)</span> by Theorem
+3.2(5), contradiction — so no orthonormal system strictly contains it;
+it is maximal. Conversely, if <span class="math inline">\((e_k)\)</span>
+is maximal but not complete, then <span
+class="math inline">\(\{e_k\}^\perp \ne \{0\}\)</span> contains a unit
+vector <span class="math inline">\(u\)</span>, and <span
+class="math inline">\((e_k)\cup\{u\}\)</span> is a strictly larger
+orthonormal system — contradicting maximality. So maximal <span
+class="math inline">\(\Leftrightarrow\)</span> complete. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4 (<span class="math inline">\(\ell^2\)</span> is
+separable).</strong> The set <span class="math inline">\(D\)</span> of
+sequences that are eventually <span class="math inline">\(0\)</span>
+with each nonzero entry in <span
+class="math inline">\(\mathbb{Q}+i\mathbb{Q}\)</span> is countable (a
+countable union over the support length of countable sets). Given <span
+class="math inline">\(x\in\ell^2\)</span> and <span
+class="math inline">\(\varepsilon&gt;0\)</span>, pick <span
+class="math inline">\(N\)</span> with <span
+class="math inline">\(\sum_{k&gt;N}|x_k|^2 &lt;
+\varepsilon^2/2\)</span>, then rationals <span
+class="math inline">\(q_k\)</span> (<span class="math inline">\(k\le
+N\)</span>) with <span class="math inline">\(\sum_{k\le N}|x_k - q_k|^2
+&lt; \varepsilon^2/2\)</span>; the sequence <span
+class="math inline">\(q = (q_1,\dots,q_N,0,\dots)\in D\)</span> has
+<span class="math inline">\(\|x - q\|_2 &lt; \varepsilon\)</span>. So
+<span class="math inline">\(D\)</span> is dense and <span
+class="math inline">\(\ell^2\)</span> separable. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> Using <span
+class="math inline">\(\cos\alpha =
+\tfrac12(e^{i\alpha}+e^{-i\alpha})\)</span>, <span
+class="math inline">\(\sin
+\alpha = \tfrac1{2i}(e^{i\alpha}-e^{-i\alpha})\)</span> with <span
+class="math inline">\(\alpha = 2\pi k t\)</span>, each real function is
+a combination of <span class="math inline">\(\varphi_{\pm k}\)</span>.
+Direct integration gives <span class="math inline">\(\int_0^1
+\cos2\pi k t\,\cos2\pi\ell t\,dt = \tfrac12\delta_{k\ell}\)</span>, the
+same for sines, and <span class="math inline">\(\int_0^1\cos2\pi
+kt\,\sin2\pi\ell t\,dt = 0\)</span> (odd/even symmetry), while <span
+class="math inline">\(\int_0^1
+1\,dt = 1\)</span>. The factors <span
+class="math inline">\(\sqrt2\)</span> normalize the cosines and sines to
+unit norm; the constant <span class="math inline">\(1\)</span> already
+has unit norm. Orthonormality follows. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> The odd square wave <span
+class="math inline">\(f(t) = \operatorname{sign}(\sin 2\pi t)\)</span>
+has real Fourier sine series <span class="math inline">\(f(t) =
+\frac4\pi\sum_{k\ge0}\frac{\sin(2\pi(2k+1)t)}
+{2k+1}\)</span>. With the orthonormal sines <span
+class="math inline">\(\sqrt2\sin2\pi m t\)</span>, the coefficient of
+the <span class="math inline">\((2k+1)\)</span>-th is <span
+class="math inline">\(\frac4\pi\cdot\frac1{2k+1}\cdot\frac1{\sqrt2}\)</span>,
+and Parseval gives <span class="math inline">\(\|f\|^2 = \int_0^1 1\,dt
+= 1 = \sum_{k\ge0}\big(\tfrac{4}{\pi\sqrt2(2k+1)}\big)^2
+= \frac{8}{\pi^2}\sum_{k\ge0}\frac1{(2k+1)^2}\)</span>. Hence <span
+class="math inline">\(\sum_{k\ge0}(2k+1)^{-2} =
+\pi^2/8\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7 (a data-flavored truncation bound).</strong>
+<em>Statement:</em> For <span class="math inline">\(f \in
+L^2[0,1]\)</span> with Fourier coefficients <span
+class="math inline">\((\hat f_n)\)</span> and <span
+class="math inline">\(s_N = \sum_{|n|\le N}\hat f_n
+\varphi_n\)</span>, show <span class="math inline">\(\|f - s_N\|^2 =
+\sum_{|n|&gt;N}|\hat f_n|^2 \to 0\)</span>, and that if <span
+class="math inline">\(f\)</span> is continuously differentiable and
+<span class="math inline">\(1\)</span>-periodic then <span
+class="math inline">\(\|f - s_N\| = O(1/N)\)</span>. <em>Solution:</em>
+the first identity is Prop. 1.2(3) in the limit (the tail of a
+convergent series, <span class="math inline">\(\to 0\)</span>). For the
+rate, integration by parts gives <span class="math inline">\(\hat f_n =
+\widehat{f&#39;}_n/(2\pi i n)\)</span>, so <span
+class="math inline">\(|\hat f_n|^2 = |\widehat{f&#39;}_n|^2/(4\pi^2
+n^2)\)</span>; since <span class="math inline">\(1/n^2 \le
+1/N^2\)</span> for <span class="math inline">\(|n| &gt; N\)</span>,
+<span class="math inline">\(\sum_{|n|&gt;N}|\hat f_n|^2 \le
+\frac{1}{4\pi^2 N^2}\sum_n |\widehat{f&#39;}_n|^2\)</span>, and <span
+class="math inline">\(\sum_n|\widehat{f&#39;}_n|^2 = \|f&#39;\|_2^2 &lt;
+\infty\)</span> by Parseval, giving <span
+class="math inline">\(O(1/N^2)\)</span> in squared norm, i.e. <span
+class="math inline">\(O(1/N)\)</span> in norm. (Smoother data <span
+class="math inline">\(\Rightarrow\)</span> faster coefficient decay
+<span class="math inline">\(\Rightarrow\)</span> fewer coordinates
+needed — the quantitative basis of smoothing.) <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8 (Legendre check).</strong> <span
+class="math inline">\(u_0 = 1/\|1\| = 1/\sqrt2\)</span>. <span
+class="math inline">\(v_1 = t - \langle t,
+u_0\rangle u_0 = t\)</span> (as <span class="math inline">\(\int_{-1}^1
+t\,dt = 0\)</span>), <span class="math inline">\(\|t\|^2 = \int_{-1}^1
+t^2 =
+\tfrac23\)</span>, so <span class="math inline">\(u_1 = t/\sqrt{2/3} =
+\sqrt{3/2}\,t\)</span>. <span class="math inline">\(v_2 = t^2 - \langle
+t^2, u_0
+\rangle u_0 - \langle t^2, u_1\rangle u_1 = t^2 - \tfrac13\)</span>
+(since <span class="math inline">\(\int_{-1}^1 t^2
+= \tfrac23\)</span> and <span class="math inline">\(\int_{-1}^1 t^3 =
+0\)</span>); <span class="math inline">\(\|t^2 - \tfrac13\|^2 =
+\int_{-1}^1
+(t^2-\tfrac13)^2 = \tfrac{8}{45}\)</span>, so <span
+class="math inline">\(u_2 = \sqrt{45/8}\,(t^2 - \tfrac13)\)</span>,
+matching Example 6.1. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9 (<span class="math inline">\(U\)</span> is unitary
+— surjectivity step).</strong> Given <span
+class="math inline">\((a_k)\in\ell^2\)</span>, define <span
+class="math inline">\(f = \sum_k a_k e_k\)</span>, convergent by
+Riesz–Fischer. For each <span class="math inline">\(j\)</span>, <span
+class="math inline">\(\langle f, e_j
+\rangle = \langle \lim_n \sum_{k\le n} a_k e_k,\, e_j\rangle = \lim_n
+\sum_{k\le n}
+a_k\langle e_k, e_j\rangle = a_j\)</span> (continuity of <span
+class="math inline">\(\langle\cdot, e_j\rangle\)</span>). So <span
+class="math inline">\(Uf = (a_k)\)</span> and <span
+class="math inline">\(U\)</span> is onto; with isometry (from
+generalized Parseval) it is a unitary isomorphism. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10 (generalized Parseval = polarization in
+coordinates).</strong> From Theorem 3.2(4), <span
+class="math inline">\(\langle f, g\rangle = \sum_k \hat
+f_k\overline{\hat g_k} =
+\langle Uf, Ug\rangle_{\ell^2}\)</span>: the inner product of two
+functions equals the <span class="math inline">\(\ell^2\)</span> inner
+product of their coordinate sequences. Setting <span
+class="math inline">\(g=f\)</span> recovers Parseval; the identity is
+the statement that <span class="math inline">\(U\)</span> preserves
+inner products, i.e. is unitary. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="03_hilbert_spaces.md">Chapter 3: Inner product &amp;
+Hilbert spaces</a> · <a href="README.md">README</a> · → <a
+href="05_lebesgue_lp.md">Chapter 5: The Lebesgue spaces <span
+class="math inline">\(L^p\)</span></a></p>
+</body>
+</html>

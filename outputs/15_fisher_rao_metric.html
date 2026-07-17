@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 15 — The Fisher–Rao Metric</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-15-the-fisherrao-metric"
+id="toc-chapter-15-the-fisherrao-metric">Chapter 15 — The Fisher–Rao
+Metric</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#the-fisher-information-metric"
+id="toc-the-fisher-information-metric">1. The Fisher information
+metric</a>
+<ul>
+<li><a href="#definition-1.1-fisher-information-metric"
+id="toc-definition-1.1-fisher-information-metric">Definition 1.1 (Fisher
+information metric)</a></li>
+<li><a href="#example-1.2-two-classic-informations"
+id="toc-example-1.2-two-classic-informations">Example 1.2 (two classic
+informations)</a></li>
+</ul></li>
+<li><a href="#the-half-density-embedding-densities-become-a-sphere"
+id="toc-the-half-density-embedding-densities-become-a-sphere">2. The
+half-density embedding: densities become a sphere</a>
+<ul>
+<li><a
+href="#theorem-2.1-the-square-root-flattens-fisherrao-to-the-round-metric"
+id="toc-theorem-2.1-the-square-root-flattens-fisherrao-to-the-round-metric">Theorem
+2.1 (the square-root flattens Fisher–Rao to the round metric)</a></li>
+</ul></li>
+<li><a href="#warpings-as-densities-the-fisherrao-phase-metric"
+id="toc-warpings-as-densities-the-fisherrao-phase-metric">3. Warpings as
+densities: the Fisher–Rao phase metric</a>
+<ul>
+<li><a href="#definition-3.1-fisherrao-metric-on-gamma"
+id="toc-definition-3.1-fisherrao-metric-on-gamma">Definition 3.1
+(Fisher–Rao metric on <span
+class="math inline">\(\Gamma\)</span>)</a></li>
+<li><a href="#theorem-3.2-d_mathrmfr-on-gamma-is-warping-invariant"
+id="toc-theorem-3.2-d_mathrmfr-on-gamma-is-warping-invariant">Theorem
+3.2 (<span class="math inline">\(d_{\mathrm{FR}}\)</span> on <span
+class="math inline">\(\Gamma\)</span> is warping-invariant)</a></li>
+</ul></li>
+<li><a href="#the-non-parametric-fisherrao-metric-on-curves"
+id="toc-the-non-parametric-fisherrao-metric-on-curves">4. The
+non-parametric Fisher–Rao metric on curves</a>
+<ul>
+<li><a href="#definition-4.1-non-parametric-fisherrao-metric"
+id="toc-definition-4.1-non-parametric-fisherrao-metric">Definition 4.1
+(non-parametric Fisher–Rao metric)</a></li>
+<li><a href="#theorem-4.2-invariance-and-the-information-form"
+id="toc-theorem-4.2-invariance-and-the-information-form">Theorem 4.2
+(invariance, and the information form)</a></li>
+</ul></li>
+<li><a href="#uniqueness-the-metric-is-forced-not-chosen"
+id="toc-uniqueness-the-metric-is-forced-not-chosen">5. Uniqueness: the
+metric is forced, not chosen</a>
+<ul>
+<li><a href="#theorem-5.1-čencovs-uniqueness-theorem-cited"
+id="toc-theorem-5.1-čencovs-uniqueness-theorem-cited">Theorem 5.1
+(Čencov’s uniqueness theorem — cited)</a></li>
+<li><a href="#corollary-5.2-the-elastic-metric-is-forced"
+id="toc-corollary-5.2-the-elastic-metric-is-forced">Corollary 5.2 (the
+elastic metric is forced)</a></li>
+</ul></li>
+<li><a href="#geodesics-morphing-one-curve-into-another"
+id="toc-geodesics-morphing-one-curve-into-another">6. Geodesics:
+morphing one curve into another</a>
+<ul>
+<li><a
+href="#proposition-6.1-geodesics-in-srvf-space-are-straight-lines"
+id="toc-proposition-6.1-geodesics-in-srvf-space-are-straight-lines">Proposition
+6.1 (geodesics in SRVF space are straight lines)</a></li>
+<li><a
+href="#proposition-6.2-geodesics-between-warpings-are-great-circles"
+id="toc-proposition-6.2-geodesics-between-warpings-are-great-circles">Proposition
+6.2 (geodesics between warpings are great circles)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-16"
+id="toc-what-we-built-and-the-bridge-to-chapter-16">7. What we built,
+and the bridge to Chapter 16</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-15-the-fisherrao-metric">Chapter 15 — The Fisher–Rao
+Metric</h1>
+<p><em>Chapter 14 proved that a warping-invariant metric cannot be a
+flat inner product on function values — it must be a Riemannian metric,
+curved, varying from point to point. This chapter constructs it, and the
+construction is not an invention but a </em>recognition<em>: the metric
+we need is the <strong>Fisher–Rao metric</strong> of information
+geometry, the natural Riemannian metric on probability distributions.
+Its defining virtue is <strong>uniqueness</strong> — by Čencov’s theorem
+it is, up to scale, the </em>only* metric invariant under the relevant
+transformations — so elastic FDA does not <em>choose</em> a geometry, it
+<em>discovers the forced one</em>. The half-density embedding <span
+class="math inline">\(p \mapsto
+\sqrt p\)</span> turns the Fisher–Rao metric into the round metric of a
+sphere, making it explicit; restricted to warpings it is the phase
+distance <span class="math inline">\(\arccos\int\sqrt{\gamma_1&#39;
+\gamma_2&#39;}\)</span> glimpsed in Chapter 13; and the square-root
+velocity transform is exactly the chart that <strong>flattens</strong>
+it to the ordinary <span class="math inline">\(L^2\)</span> metric of
+Chapter 14.*</p>
+<p><strong>Prerequisites.</strong> <a
+href="13_warping_group_actions.md">Chapter 13</a> (half-density map,
+isometric action, sphere geometry), <a href="14_why_l2_fails.md">Chapter
+14</a> (impossibility of an invariant value-metric, the SRVF <span
+class="math inline">\(q_f\)</span> and the invariance of <span
+class="math inline">\(\|q_f - q_g\|\)</span>), <a
+href="03_hilbert_spaces.md">Chapter 3</a> (unit sphere of <span
+class="math inline">\(L^2\)</span>). Undergraduate probability
+(densities, expectation) and multivariable calculus (Riemannian line
+element as a quadratic form on tangents). One cited deep theorem:
+Čencov’s uniqueness.</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The <strong>Fisher
+information</strong> defines a Riemannian metric on densities
+(Definition 1.1), and the <strong>half-density <span
+class="math inline">\(\sqrt p\)</span></strong> turns it into <span
+class="math inline">\(4\times\)</span> the round sphere metric (Theorem
+2.1) — so the Fisher–Rao distance is an <strong>angle</strong>, <span
+class="math inline">\(\arccos\int\sqrt{p_1 p_2}\)</span>. Restricted to
+warpings (<span class="math inline">\(\gamma
+\leftrightarrow \gamma&#39;\)</span>) this is the <strong>phase
+metric</strong> (Theorem 3.2), invariant by the isometric action of
+Chapter 13. Extended to curves via the <strong>SRVF</strong> it is the
+non-parametric Fisher–Rao metric <span class="math inline">\(\|q_f -
+q_g\|\)</span> (Theorem 4.2), with information form <span
+class="math inline">\(\int(\delta f&#39;)^2/(4f&#39;)\)</span>.
+<strong>Čencov</strong> (Theorem 5.1) makes it the <em>unique</em>
+invariant choice.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Why should the geometry of <em>probability distributions</em> have
+anything to do with aligning <em>curves</em>? The link is the
+observation of Chapter 12: a warping <span
+class="math inline">\(\gamma\)</span> has <span
+class="math inline">\(\int_0^1 \gamma&#39; = 1\)</span>, so <span
+class="math inline">\(\gamma&#39;\)</span> is a <strong>probability
+density</strong> and <span class="math inline">\(\gamma\)</span> its
+cumulative distribution function. Re-timing a curve is reparameterizing
+it by a density. The natural, invariant geometry of densities is
+therefore the natural, invariant geometry of warpings — and, extended
+through the derivative, of curves. That geometry is Fisher–Rao.</p>
+<p>We proceed: the Fisher information metric on parametric families (§1,
+the warm-up); the half-density embedding that makes it spherical and
+explicit (§2); its restriction to the warping group, recovering the
+phase distance (§3); its extension to curves via the SRVF, recovering
+the elastic distance and revealing the information-form (§4); the
+uniqueness that makes it forced (§5); and explicit geodesics for
+computation (§6).</p>
+<hr />
+<h2 id="the-fisher-information-metric">1. The Fisher information
+metric</h2>
+<p>We begin where information geometry begins: a family of probability
+densities indexed by parameters, and the natural way to measure distance
+between them.</p>
+<h3 id="definition-1.1-fisher-information-metric">Definition 1.1 (Fisher
+information metric)</h3>
+<p>Let <span class="math inline">\(\{p_\theta :
+\theta\in\Theta\subseteq\mathbb{R}^k\}\)</span> be a smooth family of
+probability densities on a sample space. The <strong>Fisher information
+matrix</strong> is <span class="math display">\[
+I(\theta)_{ij} = \mathbb{E}_\theta\!\Big[\frac{\partial \log
+p_\theta}{\partial\theta_i}\,\frac{\partial \log
+p_\theta}{\partial\theta_j}\Big] = \int \frac{\partial_i
+p_\theta\,\partial_j p_\theta}{p_\theta} ,
+\]</span> and the <strong>Fisher–Rao Riemannian metric</strong> on <span
+class="math inline">\(\Theta\)</span> is the line element <span
+class="math display">\[
+ds^2 = \sum_{i,j} I(\theta)_{ij}\,d\theta_i\,d\theta_j .
+\]</span></p>
+<h3 id="example-1.2-two-classic-informations">Example 1.2 (two classic
+informations)</h3>
+<ul>
+<li><strong>Location family</strong> <span
+class="math inline">\(p_\theta(x) = \phi(x-\theta)\)</span> (e.g. <span
+class="math inline">\(\mathcal N(\theta,1)\)</span>): <span
+class="math inline">\(\partial_\theta\log p =
+-\phi&#39;/\phi\,(x-\theta)\)</span> evaluates to <span
+class="math inline">\(I(\theta) =
+\mathbb{E}[(X-\theta)^2] = 1\)</span> — flat.</li>
+<li><strong>Bernoulli</strong> <span
+class="math inline">\(p_\theta(1)=\theta\)</span>, <span
+class="math inline">\(p_\theta(0)=1-\theta\)</span>: <span
+class="math inline">\(I(\theta) =
+\frac{1}{\theta} + \frac{1}{1-\theta} =
+\frac{1}{\theta(1-\theta)}\)</span> — curved, blowing up at the boundary
+(distinguishing <span class="math inline">\(\theta = 0.01\)</span> from
+<span class="math inline">\(0.02\)</span> is “easier” than <span
+class="math inline">\(0.50\)</span> from <span
+class="math inline">\(0.51\)</span>). <span
+class="math inline">\(\square\)</span></li>
+</ul>
+<blockquote>
+<p><strong>Exercise 1.</strong> Compute the Fisher information <span
+class="math inline">\(I(\theta)\)</span> for the <span
+class="math inline">\(\mathcal
+N(\theta,1)\)</span> family (answer <span
+class="math inline">\(1\)</span>) and for Bernoulli<span
+class="math inline">\((\theta)\)</span> (answer <span
+class="math inline">\(1/(\theta(1-
+\theta))\)</span>).</p>
+</blockquote>
+<blockquote>
+<p><strong>Reading (why this metric).</strong> The Fisher information
+measures how distinguishable nearby distributions are: large <span
+class="math inline">\(I\)</span> means a small parameter change produces
+a statistically detectable change in the distribution. Distance in the
+Fisher–Rao metric is therefore <em>statistical distinguishability</em> —
+the right notion of “how far apart” two distributions are. Crucially
+(and this is the link to registration), this distinguishability does not
+depend on how we <em>coordinatize</em> the sample space: relabeling
+outcomes by an invertible transformation cannot change how
+distinguishable two distributions are. That invariance is the Fisher–Rao
+metric’s signature, and it is exactly the warping invariance we
+need.</p>
+</blockquote>
+<hr />
+<h2 id="the-half-density-embedding-densities-become-a-sphere">2. The
+half-density embedding: densities become a sphere</h2>
+<p>The Fisher–Rao metric looks complicated — a <span
+class="math inline">\(\theta\)</span>-dependent quadratic form. A single
+change of variable makes it the simplest curved geometry there is: the
+round sphere.</p>
+<h3
+id="theorem-2.1-the-square-root-flattens-fisherrao-to-the-round-metric">Theorem
+2.1 (the square-root flattens Fisher–Rao to the round metric)</h3>
+<p>Map a density <span class="math inline">\(p\)</span> to its
+<strong>half-density</strong> <span class="math inline">\(s = \sqrt
+p\)</span>. Then <span class="math inline">\(\|s\|_{L^2}^2 = \int p
+= 1\)</span>, so <span class="math inline">\(s\)</span> lies on the unit
+sphere of <span class="math inline">\(L^2\)</span>, and the Fisher–Rao
+metric becomes <span class="math display">\[
+ds^2_{\mathrm{FR}} = \int \frac{(\delta p)^2}{p} = 4\int (\delta s)^2 =
+4\,\|\delta s\|_{L^2}^2 ,
+\]</span> i.e. <strong>four times the standard round metric</strong> on
+the unit sphere. Consequently the Fisher–Rao geodesic distance between
+densities is an angle: <span class="math display">\[
+d_{\mathrm{FR}}(p_1, p_2) = 2\arccos\!\int \sqrt{p_1 p_2} \;=\;
+2\arccos\langle \sqrt{p_1}, \sqrt{p_2}\rangle ,
+\]</span> where <span class="math inline">\(\int\sqrt{p_1 p_2}\)</span>
+is the <strong>Bhattacharyya affinity</strong>.</p>
+<p><em>Proof.</em> From <span class="math inline">\(s = \sqrt
+p\)</span>, <span class="math inline">\(\delta p = 2s\,\delta
+s\)</span>, so <span class="math inline">\((\delta p)^2/p = (2s\delta
+s)^2/s^2 = 4(\delta s)^2\)</span>; integrating gives <span
+class="math inline">\(ds^2_{\mathrm{FR}} = 4\|\delta s\|^2\)</span>. The
+nonparametric Fisher metric <span class="math inline">\(\int(\delta
+p)^2/p\)</span> is the infinitesimal form of the Fisher information
+(Definition 1.1) for the “full” density family. Since the half-densities
+lie on the unit sphere and the metric is <span
+class="math inline">\(4\times\)</span> the sphere’s round metric,
+geodesics are great circles — that great circles are the
+length-minimizing paths on the unit sphere of a Hilbert space is a
+classical fact we cite (and whose formulas we verify in §6) — and the
+distance is <span class="math inline">\(2\times\)</span> the
+great-circle angle <span class="math inline">\(\arccos\langle s_1,
+s_2\rangle = \arccos\int\sqrt{p_1 p_2}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the round-sphere miracle).</strong> This is the same
+move as Chapter 13’s half-density map, now with its meaning revealed.
+The space of probability densities with the Fisher–Rao metric is, after
+<span class="math inline">\(p \mapsto \sqrt p\)</span>, simply a
+<strong>piece of a sphere</strong> — a space of constant positive
+curvature, the most explicit curved geometry possible. Distances are
+angles; geodesics are great circles; everything is computable in closed
+form. The “square root” that kept appearing (<span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span>, <span
+class="math inline">\(\sqrt{|f&#39;|}\)</span>) is the
+<strong>half-density of information geometry</strong>, and its job is
+always the same: turn a complicated invariant metric into the round
+metric of a sphere. (Scale conventions differ — using the half-density
+directly, without the factor <span class="math inline">\(2\)</span>,
+gives <span class="math inline">\(\arccos\int\sqrt{p_1p_2}\)</span>; we
+adopt that convention below to match Chapter 13.)</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 2.</strong> Carry out <span
+class="math inline">\(ds^2_{\mathrm{FR}} = \int(\delta p)^2/p =
+4\int(\delta
+s)^2\)</span> with <span class="math inline">\(s = \sqrt p\)</span>,
+confirming Fisher–Rao is <span class="math inline">\(4\times\)</span>
+the round metric.</p>
+<p><strong>Exercise 3.</strong> Show <span
+class="math inline">\(d_{\mathrm{FR}}(p_1,p_2) = 2\arccos\int\sqrt{p_1
+p_2}\)</span> and identify the Bhattacharyya affinity <span
+class="math inline">\(\int\sqrt{p_1 p_2}\)</span> (equal to <span
+class="math inline">\(1\)</span> iff <span class="math inline">\(p_1 =
+p_2\)</span>).</p>
+</blockquote>
+<hr />
+<h2 id="warpings-as-densities-the-fisherrao-phase-metric">3. Warpings as
+densities: the Fisher–Rao phase metric</h2>
+<p>Now specialize to warpings, using <span class="math inline">\(\gamma
+\leftrightarrow \gamma&#39;\)</span> (warping <span
+class="math inline">\(\to\)</span> its density).</p>
+<h3 id="definition-3.1-fisherrao-metric-on-gamma">Definition 3.1
+(Fisher–Rao metric on <span class="math inline">\(\Gamma\)</span>)</h3>
+<p>Identify <span class="math inline">\(\gamma\in\Gamma\)</span> with
+the density <span class="math inline">\(\gamma&#39;\)</span> (Chapter
+12, Proposition 2.3) and hence with the half-density <span
+class="math inline">\(\psi = \sqrt{\gamma&#39;}\in\mathcal S_+\)</span>
+(Chapter 13, Theorem 5.1). The <strong>Fisher–Rao distance on <span
+class="math inline">\(\Gamma\)</span></strong> is the great-circle
+distance of the half-densities: <span class="math display">\[
+d_{\mathrm{FR}}(\gamma_1,\gamma_2) = \arccos\langle\psi_1,\psi_2\rangle
+= \arccos\!\int_0^1 \sqrt{\gamma_1&#39;(t)\,\gamma_2&#39;(t)}\,dt
+\;\in[0,\tfrac\pi2) .
+\]</span></p>
+<p>This is precisely the phase distance previewed in Chapter 13
+(Definition 5.2). Its defining property — the one Chapter 12’s wish list
+demanded — is invariance.</p>
+<h3 id="theorem-3.2-d_mathrmfr-on-gamma-is-warping-invariant">Theorem
+3.2 (<span class="math inline">\(d_{\mathrm{FR}}\)</span> on <span
+class="math inline">\(\Gamma\)</span> is warping-invariant)</h3>
+<p>For all <span
+class="math inline">\(\gamma_1,\gamma_2,\gamma\in\Gamma\)</span>, <span
+class="math display">\[
+d_{\mathrm{FR}}(\gamma_1\circ\gamma,\ \gamma_2\circ\gamma) =
+d_{\mathrm{FR}}(\gamma_1,\gamma_2) .
+\]</span></p>
+<p><em>Proof.</em> In half-density coordinates, <span
+class="math inline">\(\psi_{\gamma_i\circ\gamma} = (\psi_i\circ
+\gamma)\sqrt{\gamma&#39;} = \psi_i * \gamma\)</span> (Chapter 13,
+Theorem 5.3 / its composition law). That action preserves the inner
+product, <span class="math inline">\(\langle\psi_1*\gamma, \psi_2*\gamma
+\rangle = \langle\psi_1,\psi_2\rangle\)</span> (Theorem 5.3 of Chapter
+13), so <span class="math inline">\(\arccos\langle\cdot,\cdot
+\rangle\)</span> is unchanged. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the phase metric, secured).</strong> The Fisher–Rao
+metric makes <span class="math inline">\(\Gamma\)</span> — the awkward,
+infinite-dimensional, nonlinear group of warpings — into a piece of a
+round sphere, with an invariant, symmetric, closed-form distance. This
+is the <strong>metric on phase</strong> (wish-list item 4): “how much
+re-timing separates two schedules” is the angle between their
+half-densities. The identity warping <span
+class="math inline">\(\gamma_{\mathrm{id}} \leftrightarrow
+\psi\equiv1\)</span> is the “north pole,” and a warping’s distance from
+the identity, <span
+class="math inline">\(\arccos\int\sqrt{\gamma&#39;}\)</span>, measures
+how much it distorts the clock. Statistics on phase (Chapter 18) is
+statistics on this sphere.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4.</strong> Compute <span
+class="math inline">\(d_{\mathrm{FR}}(\gamma_1,\gamma_2)\)</span> for
+<span class="math inline">\(\gamma_1 =
+\mathrm{id}\)</span> and <span class="math inline">\(\gamma_2(t) =
+t^2\)</span> (answer <span
+class="math inline">\(\arccos\tfrac{2\sqrt2}{3} \approx
+0.34\)</span>).</p>
+<p><strong>Exercise 5.</strong> Prove Theorem 3.2 (invariance of the
+phase metric) from the isometric composition law <span
+class="math inline">\(\psi_{\gamma_i\circ\gamma} =
+\psi_i*\gamma\)</span> of Chapter 13.</p>
+</blockquote>
+<hr />
+<h2 id="the-non-parametric-fisherrao-metric-on-curves">4. The
+non-parametric Fisher–Rao metric on curves</h2>
+<p>We now extend from warpings (monotone, density-like) to <em>all</em>
+curves, via the SRVF — recovering the elastic distance of Chapter 14 and
+exposing its Riemannian form.</p>
+<h3 id="definition-4.1-non-parametric-fisherrao-metric">Definition 4.1
+(non-parametric Fisher–Rao metric)</h3>
+<p>For absolutely continuous <span class="math inline">\(f\)</span> with
+<span class="math inline">\(f&#39;\in L^2\)</span>, represented by its
+SRVF <span class="math inline">\(q_f =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span> (Chapter 14), the
+<strong>(non-parametric) Fisher–Rao metric</strong> is the pullback of
+the <span class="math inline">\(L^2\)</span> metric under <span
+class="math inline">\(f\mapsto q_f\)</span>. Its geodesic distance is
+<span class="math display">\[
+d_{\mathrm{FR}}(f, g) = \|q_f - q_g\|_{L^2} .
+\]</span></p>
+<h3 id="theorem-4.2-invariance-and-the-information-form">Theorem 4.2
+(invariance, and the information form)</h3>
+<p>The non-parametric Fisher–Rao metric is
+<strong>warping-invariant</strong>, <span
+class="math inline">\(d_{\mathrm{FR}}(f
+\circ\gamma, g\circ\gamma) = d_{\mathrm{FR}}(f,g)\)</span>. For a
+monotone increasing <span class="math inline">\(f\)</span> (so <span
+class="math inline">\(q_f = \sqrt{f&#39;}\)</span>), the Riemannian line
+element is the <strong>Fisher information form</strong> <span
+class="math display">\[
+ds^2_{\mathrm{FR}} = \int_0^1 (\delta q_f)^2 = \int_0^1 \frac{(\delta
+f&#39;)^2}{4\,f&#39;} ,
+\]</span> identical to the Fisher metric <span
+class="math inline">\(\int(\delta p)^2/p\)</span> on densities (Theorem
+2.1) with <span class="math inline">\(p = f&#39;\)</span>.</p>
+<p><em>Proof.</em> Invariance is Theorem 4.2 of Chapter 14 (<span
+class="math inline">\(\|q_{f\circ\gamma} - q_{g\circ
+\gamma}\| = \|q_f - q_g\|\)</span>, via the isometric action). For the
+form: with <span class="math inline">\(q_f =
+\sqrt{f&#39;}\)</span>, a tangent perturbation <span
+class="math inline">\(\delta f\)</span> gives <span
+class="math inline">\(\delta q_f = \delta f&#39;/(2\sqrt
+{f&#39;})\)</span>, so <span class="math inline">\((\delta q_f)^2 =
+(\delta f&#39;)^2/(4f&#39;)\)</span>; integrating gives the line
+element, which is the density Fisher metric with <span
+class="math inline">\(p = f&#39;\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the unity revealed).</strong> Three objects we have
+built separately are now one. The <strong>elastic distance</strong>
+<span class="math inline">\(\|q_f - q_g\|\)</span> (Chapter 14, found
+almost by luck) is the <strong>geodesic distance</strong> of the
+non-parametric <strong>Fisher–Rao metric</strong>, and that metric is
+the <strong>Fisher information metric</strong> applied to the
+<em>velocity density</em> <span class="math inline">\(f&#39;\)</span>.
+The square root in the SRVF is the half-density of §2; the invariance is
+the information-geometric invariance of §1; the <span
+class="math inline">\(L^2\)</span>-flatness is the round-sphere picture
+of §2 with the unit-norm constraint relaxed (general curves have <span
+class="math inline">\(\|q_f\|^2
+= \int|f&#39;| =\)</span> total variation, not fixed to <span
+class="math inline">\(1\)</span>, so the SRVF space is <em>flat</em>
+<span class="math inline">\(L^2\)</span>, not a sphere — the source of
+the clean linear geodesics in §6). For monotone curves and warpings,
+where $f’ $ is fixed, we are back on the sphere. This is why warpings
+get a <em>spherical</em> geometry (phase) and general amplitudes get a
+<em>flat</em> one — a distinction that organizes all of Chapter 17.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 6.</strong> Derive the information form <span
+class="math inline">\(ds^2_{\mathrm{FR}} = \int(\delta f&#39;)^2/
+(4f&#39;)\)</span> for monotone <span class="math inline">\(f\)</span>
+from <span class="math inline">\(q_f = \sqrt{f&#39;}\)</span>, matching
+the density Fisher metric with <span class="math inline">\(p =
+f&#39;\)</span>.</p>
+<p><strong>Exercise 7.</strong> Show <span
+class="math inline">\(d_{\mathrm{FR}}(f,g) = \|q_f - q_g\|\)</span> is a
+metric on curves <em>modulo additive constants</em> (<span
+class="math inline">\(d_{\mathrm{FR}}(f, f+c) = 0\)</span>), inheriting
+symmetry and the triangle inequality from <span
+class="math inline">\(L^2\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="uniqueness-the-metric-is-forced-not-chosen">5. Uniqueness: the
+metric is forced, not chosen</h2>
+<p>The deepest justification for Fisher–Rao is that there is no
+alternative.</p>
+<h3 id="theorem-5.1-čencovs-uniqueness-theorem-cited">Theorem 5.1
+(Čencov’s uniqueness theorem — cited)</h3>
+<p>On the manifold of probability distributions (on a fixed finite
+sample space, and in the appropriate infinite-dimensional sense), the
+Fisher–Rao metric is, up to a positive scalar, the
+<strong>unique</strong> Riemannian metric invariant under sufficient
+statistics (Markov morphisms) — equivalently, invariant under the
+relevant reparameterizations of the sample space.</p>
+<p><em>Proof.</em> Beyond our scope; this is the foundational theorem of
+information geometry (Čencov 1972; Campbell; Ay–Jost–Lê–Schwachhöfer for
+the infinite-dimensional/general case). <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="corollary-5.2-the-elastic-metric-is-forced">Corollary 5.2 (the
+elastic metric is forced)</h3>
+<p>Any Riemannian metric on curves that is invariant under the warping
+group <span class="math inline">\(\Gamma\)</span> is, up to scale, the
+non-parametric Fisher–Rao metric. In particular the elastic distance
+<span class="math inline">\(\|q_f - q_g\|\)</span> is not one modeling
+choice among many — it is the essentially unique warping-invariant
+option.</p>
+<p><em>Proof.</em> Warping invariance is exactly the reparameterization
+invariance of Čencov’s theorem (warpings of <span
+class="math inline">\([0,1]\)</span> are the relevant sample-space
+transformations, with <span class="math inline">\(\gamma&#39;\)</span>
+the density), so any invariant metric must be a multiple of Fisher–Rao.
+<span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (why this resolves Chapter 14).</strong> Chapter 14
+proved no invariant <em>flat</em> metric exists on function values
+(Theorem 2.1). Čencov proves a unique invariant <em>Riemannian</em>
+metric <strong>does</strong> exist — and it is flat not on the values
+but on the SRVF representation <span class="math inline">\(q_f\)</span>.
+The apparent contradiction dissolves: invariance forces curvature in
+<span class="math inline">\(f\)</span>-coordinates, and the SRVF is
+precisely the chart that straightens it. There is exactly one invariant
+geometry, we have found it, and it is computable. Elastic FDA is
+therefore not a method to be compared against rivals on the same
+footing; within the requirement of warping invariance, it is
+<em>the</em> theory. This uniqueness is the intellectual payoff of Part
+III.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8.</strong> Explain, using Čencov’s theorem, why one
+cannot “tune” the elastic metric for a particular dataset without
+sacrificing warping invariance — and why that is a feature, not a
+limitation.</p>
+</blockquote>
+<hr />
+<h2 id="geodesics-morphing-one-curve-into-another">6. Geodesics:
+morphing one curve into another</h2>
+<p>Because Fisher–Rao is flat in SRVF coordinates (for general curves)
+or spherical (for warpings/densities), its geodesics — the shortest
+invariant paths, used to <em>interpolate</em> and to <em>average</em>
+(Chapter 18) — are explicit.</p>
+<h3
+id="proposition-6.1-geodesics-in-srvf-space-are-straight-lines">Proposition
+6.1 (geodesics in SRVF space are straight lines)</h3>
+<p>For curves <span class="math inline">\(f, g\)</span> (modulo additive
+constants), the Fisher–Rao geodesic is the straight line between their
+SRVFs, <span class="math display">\[
+q_\tau = (1-\tau)\,q_f + \tau\,q_g, \qquad \tau\in[0,1],
+\]</span> pulled back to functions <span
+class="math inline">\(f_\tau\)</span> via the inverse SRVF (Chapter 16).
+Its length is <span class="math inline">\(\|q_f - q_g\| =
+d_{\mathrm{FR}}(f,g)\)</span>.</p>
+<p><em>Proof.</em> In flat <span class="math inline">\(L^2\)</span> the
+geodesic between <span class="math inline">\(q_f\)</span> and <span
+class="math inline">\(q_g\)</span> is the line segment, of length <span
+class="math inline">\(\|q_f - q_g\|\)</span>; the SRVF map is an
+isometry onto its image, so the pullback is the Fisher–Rao geodesic of
+the stated length. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="proposition-6.2-geodesics-between-warpings-are-great-circles">Proposition
+6.2 (geodesics between warpings are great circles)</h3>
+<p>For warpings <span class="math inline">\(\gamma_1,\gamma_2\)</span>
+with half-densities <span class="math inline">\(\psi_1,\psi_2\)</span>
+and angle <span class="math inline">\(\theta =
+\arccos\langle\psi_1,\psi_2\rangle\)</span>, the Fisher–Rao geodesic is
+the spherical interpolation (SLERP) <span class="math display">\[
+\psi_\tau = \frac{\sin((1-\tau)\theta)}{\sin\theta}\,\psi_1 +
+\frac{\sin(\tau\theta)}{\sin\theta}\,\psi_2, \qquad \tau\in[0,1],
+\]</span> with endpoints <span class="math inline">\(\psi_{\tau=0} =
+\psi_1\)</span> and <span class="math inline">\(\psi_{\tau=1} =
+\psi_2\)</span>, with <span class="math inline">\(\|\psi_\tau\| =
+1\)</span> throughout, and length <span class="math inline">\(\theta =
+d_{\mathrm{FR}}(\gamma_1,\gamma_2)\)</span>.</p>
+<p><em>Proof.</em> The great-circle (constant-speed geodesic) on the
+unit sphere between two unit vectors is the SLERP formula (minimality of
+great circles is the classical fact cited in Theorem 2.1); one checks
+<span class="math inline">\(\|\psi_\tau\| = 1\)</span> and the endpoint
+conditions directly, and the arc length equals the angle <span
+class="math inline">\(\theta\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>In practice.</strong> These geodesics are what a practitioner
+sees as <strong>morphing</strong>: a continuous, shortest,
+warping-invariant deformation of one curve (or warping) into another.
+The midpoint <span class="math inline">\(\tau = \tfrac12\)</span> is the
+geodesic average of two curves — the two-sample case of the elastic
+(Karcher) mean of Chapter 18, which, unlike the blurred cross-sectional
+mean (Chapter 12), preserves shape. Linear interpolation of SRVFs is the
+computational workhorse of elastic FDA.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> Verify Proposition 6.2: check <span
+class="math inline">\(\psi_0 = \psi_1\)</span>, <span
+class="math inline">\(\psi_1 = \psi_2\)</span> (endpoints), <span
+class="math inline">\(\|\psi_\tau\| = 1\)</span> for all <span
+class="math inline">\(\tau\)</span>, and that the curve has constant
+speed <span class="math inline">\(\theta\)</span>.</p>
+<p><strong>Exercise 10.</strong> Examine the great-circle geodesic as
+<span class="math inline">\(\gamma_1\to\gamma_2\)</span> (so <span
+class="math inline">\(\theta\to0\)</span>) and as <span
+class="math inline">\(\gamma_2\)</span> approaches a degenerate warping
+(<span class="math inline">\(\theta\to\pi/2\)</span>): show degeneracy
+is confined to the closed boundary <span
+class="math inline">\(\partial\mathcal S_+\)</span>, the spherical
+analogue of pinching.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-16">7. What we built,
+and the bridge to Chapter 16</h2>
+<p>We constructed the warping-invariant geometry from first
+(information-geometric) principles:</p>
+<ul>
+<li>the <strong>Fisher information metric</strong> on densities —
+<em>statistical distinguishability</em>, invariant by construction
+(§1);</li>
+<li>the <strong>half-density embedding</strong> <span
+class="math inline">\(p\mapsto\sqrt p\)</span>, turning Fisher–Rao into
+the <strong>round sphere metric</strong>, with distance <span
+class="math inline">\(\arccos\int\sqrt{p_1p_2}\)</span> (§2);</li>
+<li>its restriction to the <strong>warping group</strong>, recovering
+the invariant <strong>phase distance</strong> <span
+class="math inline">\(\arccos\int\sqrt{\gamma_1&#39;\gamma_2&#39;}\)</span>
+(§3);</li>
+<li>its extension to <strong>curves</strong> via the SRVF, recovering
+the <strong>elastic distance</strong> <span class="math inline">\(\|q_f
+- q_g\|\)</span> as a Fisher–Rao geodesic distance, with the
+<strong>information form</strong> <span
+class="math inline">\(\int(\delta f&#39;)^2/(4f&#39;)\)</span>
+(§4);</li>
+<li><strong>Čencov uniqueness</strong>: Fisher–Rao is the <em>only</em>
+invariant metric, so the elastic framework is forced (§5);</li>
+<li>explicit <strong>geodesics</strong> — straight lines (curves) and
+great circles (warpings) — the basis of morphing and elastic means
+(§6).</li>
+</ul>
+<p><strong>The metric is built; now we make the representation
+complete.</strong> Chapter 16 develops the <strong>square-root velocity
+transform</strong> in full: that <span class="math inline">\(f \mapsto
+q_f\)</span> is a <em>bijection</em> (with explicit inverse <span
+class="math inline">\(f(t) = f(0) + \int_0^t q_f|q_f|\)</span>) between
+curves (modulo constants) and <span class="math inline">\(L^2\)</span>,
+so nothing is lost; the precise function spaces involved; and the
+consequence that <strong>all of Part I’s Hilbert-space machinery now
+applies to <span class="math inline">\(q\)</span></strong>, but
+measuring shape. Then Chapter 17 forms the <strong>quotient</strong> by
+the warping group — the orbits of the <em>isometric</em> SRVF action are
+closed, so the amplitude distance <span
+class="math inline">\(\inf_\gamma\|q_f -
+(q_g\circ\gamma)\sqrt{\gamma&#39;}\|\)</span> is a genuine metric with
+<strong>no pinching</strong> — and separates amplitude from phase,
+aligning by dynamic programming. With the Fisher–Rao metric of this
+chapter as the ruler and the SRVF as the chart, statistics on the shapes
+of curves (Chapter 18) becomes ordinary Hilbert-space statistics in
+disguise.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> <span class="math inline">\(\mathcal
+N(\theta,1)\)</span>: <span class="math inline">\(\log p_\theta(x) =
+-\tfrac12(x-\theta)^2 +
+\text{const}\)</span>, <span class="math inline">\(\partial_\theta\log p
+= (x-\theta)\)</span>, <span class="math inline">\(I(\theta) =
+\mathbb{E}[(X-
+\theta)^2] = 1\)</span>. Bernoulli<span
+class="math inline">\((\theta)\)</span>: <span
+class="math inline">\(\log p = \mathbf 1_{x=1}\log\theta + \mathbf
+1_{x=0}\log(1-\theta)\)</span>, <span
+class="math inline">\(\partial_\theta\log p = \tfrac{\mathbf
+1_{x=1}}{\theta} -
+\tfrac{\mathbf 1_{x=0}}{1-\theta}\)</span>, and <span
+class="math inline">\(I(\theta) = \tfrac{\theta}{\theta^2} +
+\tfrac{1-\theta}{(1-\theta)^2} = \tfrac1\theta + \tfrac1{1-\theta} =
+\tfrac{1}{\theta
+(1-\theta)}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span class="math inline">\(s = \sqrt p
+\Rightarrow \int s^2 = \int p = 1\)</span> (unit sphere). With <span
+class="math inline">\(\delta p = 2s\,\delta s\)</span>: <span
+class="math inline">\(\int (\delta p)^2/p = \int (2s\delta s)^2/s^2 =
+4\int
+(\delta s)^2 = 4\|\delta s\|^2\)</span>. So the Fisher metric is <span
+class="math inline">\(4\times\)</span> the <span
+class="math inline">\(L^2\)</span> (round sphere) metric on
+half-densities. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> Geodesic distance on the unit sphere
+between <span class="math inline">\(s_1 = \sqrt{p_1}\)</span> and <span
+class="math inline">\(s_2 = \sqrt{p_2}\)</span> is the angle <span
+class="math inline">\(\arccos\langle s_1, s_2\rangle = \arccos\int\sqrt
+{p_1 p_2}\)</span>; with the factor-<span
+class="math inline">\(2\)</span> density convention, <span
+class="math inline">\(d_{\mathrm{FR}} = 2\arccos\int
+\sqrt{p_1 p_2}\)</span>. The affinity <span
+class="math inline">\(\int\sqrt{p_1 p_2}\)</span> is the Bhattacharyya
+coefficient, <span class="math inline">\(=1\)</span> iff <span
+class="math inline">\(p_1 = p_2\)</span> (distance <span
+class="math inline">\(0\)</span>) and <span class="math inline">\(\to
+0\)</span> as the densities separate (distance <span
+class="math inline">\(\to\pi\)</span> or <span
+class="math inline">\(\pi/2\)</span> per convention). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> <span
+class="math inline">\(\gamma\leftrightarrow\gamma&#39;\)</span>, <span
+class="math inline">\(\psi = \sqrt{\gamma&#39;}\)</span>, <span
+class="math inline">\(d_{\mathrm
+{FR}}(\gamma_1,\gamma_2) =
+\arccos\int\sqrt{\gamma_1&#39;\gamma_2&#39;}\)</span>. For <span
+class="math inline">\(\gamma_1 =
+\mathrm{id}\)</span> (<span class="math inline">\(\gamma_1&#39; =
+1\)</span>) and <span class="math inline">\(\gamma_2 =
+(\cdot)^2\)</span> (<span class="math inline">\(\gamma_2&#39; =
+2t\)</span>): <span class="math inline">\(\int_0^1\sqrt{1\cdot2t}\,dt =
+\sqrt2\int_0^1 t^{1/2}dt = \sqrt2\cdot\tfrac23 =
+\tfrac{2\sqrt2}{3}\approx0.943\)</span>, so <span
+class="math inline">\(d_{\mathrm{FR}} =
+\arccos(0.943)\approx0.34\)</span> rad — a moderate phase distance from
+the identity. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> <span
+class="math inline">\(\psi_{\gamma_i\circ\gamma} =
+(\psi_i\circ\gamma)\sqrt{\gamma&#39;} =
+\psi_i*\gamma\)</span> (Chapter 13, Theorem 5.3 composition law). Since
+<span class="math inline">\(\langle\psi_1*\gamma,
+\psi_2*\gamma\rangle = \langle\psi_1,\psi_2\rangle\)</span> (isometry),
+<span class="math inline">\(\arccos\langle\cdot,
+\cdot\rangle\)</span> is preserved: <span
+class="math inline">\(d_{\mathrm{FR}}(\gamma_1\circ\gamma,\gamma_2\circ\gamma)
+= d_{\mathrm{FR}}(\gamma_1,\gamma_2)\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> For increasing <span
+class="math inline">\(f\)</span>, <span class="math inline">\(q_f =
+\sqrt{f&#39;}\)</span> and <span class="math inline">\(\delta q_f =
+\delta f&#39;/(2
+\sqrt{f&#39;})\)</span> (chain rule for the square root). So <span
+class="math inline">\((\delta q_f)^2 = (\delta f&#39;)^2/(4
+f&#39;)\)</span> and <span class="math inline">\(ds^2_{\mathrm{FR}} =
+\int(\delta q_f)^2 = \int(\delta f&#39;)^2/(4f&#39;)\)</span> — the
+Fisher information form with density <span class="math inline">\(p =
+f&#39;\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> <span
+class="math inline">\(d_{\mathrm{FR}}(f,g) = \|q_f - q_g\|\)</span>
+inherits symmetry and the triangle inequality from the <span
+class="math inline">\(L^2\)</span> norm. But <span
+class="math inline">\(q_f\)</span> depends only on <span
+class="math inline">\(f&#39;\)</span>, so <span
+class="math inline">\(q_{f+c}
+= q_f\)</span>; hence <span class="math inline">\(d_{\mathrm{FR}}(f,
+f+c) = 0\)</span> although <span class="math inline">\(f \ne
+f+c\)</span>. So <span class="math inline">\(d_{\mathrm{FR}}\)</span> is
+a genuine metric on curves <strong>modulo additive constants</strong>
+(equivalently, on the derivatives), a pseudometric on functions. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> By Čencov (Theorem 5.1), the Fisher–Rao
+metric is the <em>unique</em> (up to scale) reparameterization-invariant
+metric. Any modification — a data-adaptive weight, a different exponent
+— that genuinely changes the geometry must therefore break warping
+invariance (else it would be a second invariant metric, contradicting
+uniqueness). So “tuning” the elastic metric necessarily sacrifices the
+very property (invariance to timing) that motivates elastic analysis.
+This is a feature: it means the geometry is <em>determined by the
+problem</em> (compare shapes invariantly), not by arbitrary analyst
+choices, giving reproducibility and a canonical answer. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> At <span
+class="math inline">\(\tau=0\)</span>: <span
+class="math inline">\(\psi_{\tau=0} =
+\tfrac{\sin\theta}{\sin\theta}\psi_1 + 0 =
+\psi_1\)</span>; at <span class="math inline">\(\tau=1\)</span>: <span
+class="math inline">\(\psi_{\tau=1} = 0 +
+\tfrac{\sin\theta}{\sin\theta}\psi_2 = \psi_2\)</span>. Norm: <span
+class="math inline">\(\|\psi_\tau\|^2 = a^2 + 2ab\cos\theta +
+b^2\)</span> with <span class="math inline">\(a =
+\sin((1-\tau)\theta)/\sin
+\theta\)</span>, <span class="math inline">\(b =
+\sin(\tau\theta)/\sin\theta\)</span>; the identity <span
+class="math inline">\(\sin^2((1-\tau)\theta) +
+2\sin((1-\tau)\theta)\sin(\tau\theta)\cos\theta + \sin^2(\tau\theta) =
+\sin^2\theta\)</span> (a product-to-sum computation) gives <span
+class="math inline">\(\|\psi_\tau\| = 1\)</span>. Constant speed <span
+class="math inline">\(\theta\)</span> follows since the SLERP is the
+unit-speed great circle reparameterized linearly to <span
+class="math inline">\([0,1]\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> <em>(Great-circle endpoints and
+degeneracy.)</em> For <span class="math inline">\(\gamma_1 =
+\gamma_2\)</span>, <span class="math inline">\(\theta = 0\)</span> and
+the SLERP formula is a <span class="math inline">\(0/0\)</span> limit
+equal to <span class="math inline">\(\psi_1\)</span> for all <span
+class="math inline">\(\tau\)</span> (a constant geodesic, distance <span
+class="math inline">\(0\)</span>). As <span
+class="math inline">\(\gamma_2\)</span> approaches a degenerate warping
+(half-density hitting the boundary <span
+class="math inline">\(\partial\mathcal S_+\)</span>, some <span
+class="math inline">\(\psi_2 \to 0\)</span> on a set), <span
+class="math inline">\(\theta \to \pi/2\)</span> and the geodesic
+approaches the boundary of <span class="math inline">\(\mathcal
+S_+\)</span> — the spherical analogue of pinching, now occurring only at
+the (closed) boundary, not in the interior. This is why the
+<em>closed</em> sphere geometry tames pinching: degeneracy is confined
+to a measure-zero boundary the geodesics merely approach. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="14_why_l2_fails.md">Chapter 14: Why the <span
+class="math inline">\(L^2\)</span> metric fails</a> · <a
+href="README.md">README</a> · → <a href="16_srvf_transform.md">Chapter
+16: The square-root velocity transform</a></p>
+</body>
+</html>

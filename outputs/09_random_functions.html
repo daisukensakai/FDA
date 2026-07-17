@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 9 — Random Functions</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-9-random-functions"
+id="toc-chapter-9-random-functions">Chapter 9 — Random Functions</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#random-elements-of-a-hilbert-space"
+id="toc-random-elements-of-a-hilbert-space">1. Random elements of a
+Hilbert space</a>
+<ul>
+<li><a href="#definition-1.1-random-function-random-element"
+id="toc-definition-1.1-random-function-random-element">Definition 1.1
+(random function / random element)</a></li>
+<li><a href="#definition-1.2-second-order-random-function"
+id="toc-definition-1.2-second-order-random-function">Definition 1.2
+(second-order random function)</a></li>
+<li><a href="#example-1.3-brownian-motion-as-a-random-function"
+id="toc-example-1.3-brownian-motion-as-a-random-function">Example 1.3
+(Brownian motion as a random function)</a></li>
+<li><a href="#example-1.4-a-finite-random-function"
+id="toc-example-1.4-a-finite-random-function">Example 1.4 (a finite
+random function)</a></li>
+</ul></li>
+<li><a href="#the-mean-function" id="toc-the-mean-function">2. The mean
+function</a>
+<ul>
+<li><a href="#definition-2.1-mean-element"
+id="toc-definition-2.1-mean-element">Definition 2.1 (mean
+element)</a></li>
+<li><a href="#proposition-2.2-existence-pointwise-form"
+id="toc-proposition-2.2-existence-pointwise-form">Proposition 2.2
+(existence; pointwise form)</a></li>
+</ul></li>
+<li><a href="#the-covariance-operator"
+id="toc-the-covariance-operator">3. The covariance operator</a>
+<ul>
+<li><a href="#definition-3.1-covariance-operator-and-kernel"
+id="toc-definition-3.1-covariance-operator-and-kernel">Definition 3.1
+(covariance operator and kernel)</a></li>
+<li><a
+href="#theorem-3.2-mathcal-c-is-the-integral-operator-with-kernel-c"
+id="toc-theorem-3.2-mathcal-c-is-the-integral-operator-with-kernel-c">Theorem
+3.2 (<span class="math inline">\(\mathcal C\)</span> is the integral
+operator with kernel <span class="math inline">\(c\)</span>)</a></li>
+<li><a href="#theorem-3.3-self-adjoint-and-positive"
+id="toc-theorem-3.3-self-adjoint-and-positive">Theorem 3.3 (self-adjoint
+and positive)</a></li>
+<li><a href="#theorem-3.4-trace-class-trace-total-variance"
+id="toc-theorem-3.4-trace-class-trace-total-variance">Theorem 3.4
+(trace-class; trace = total variance)</a></li>
+<li><a href="#example-3.5-brownian-covariance-again"
+id="toc-example-3.5-brownian-covariance-again">Example 3.5 (Brownian
+covariance, again)</a></li>
+</ul></li>
+<li><a href="#mercers-theorem-for-the-covariance"
+id="toc-mercers-theorem-for-the-covariance">4. Mercer’s theorem for the
+covariance</a>
+<ul>
+<li><a href="#theorem-4.1-mercer-decomposition-of-the-covariance"
+id="toc-theorem-4.1-mercer-decomposition-of-the-covariance">Theorem 4.1
+(Mercer decomposition of the covariance)</a></li>
+</ul></li>
+<li><a
+href="#estimation-sample-mean-sample-covariance-and-the-law-of-large-numbers"
+id="toc-estimation-sample-mean-sample-covariance-and-the-law-of-large-numbers">5.
+Estimation: sample mean, sample covariance, and the law of large
+numbers</a>
+<ul>
+<li><a href="#definition-5.1-empirical-mean-and-covariance"
+id="toc-definition-5.1-empirical-mean-and-covariance">Definition 5.1
+(empirical mean and covariance)</a></li>
+<li><a href="#theorem-5.2-law-of-large-numbers-for-the-mean"
+id="toc-theorem-5.2-law-of-large-numbers-for-the-mean">Theorem 5.2 (law
+of large numbers for the mean)</a></li>
+<li><a href="#theorem-5.3-consistency-of-the-sample-covariance"
+id="toc-theorem-5.3-consistency-of-the-sample-covariance">Theorem 5.3
+(consistency of the sample covariance)</a></li>
+</ul></li>
+<li><a href="#gaussian-random-functions"
+id="toc-gaussian-random-functions">6. Gaussian random functions</a>
+<ul>
+<li><a href="#definition-6.1-gaussian-random-function"
+id="toc-definition-6.1-gaussian-random-function">Definition 6.1
+(Gaussian random function)</a></li>
+<li><a
+href="#proposition-6.2-a-gaussian-is-determined-by-its-mean-and-covariance"
+id="toc-proposition-6.2-a-gaussian-is-determined-by-its-mean-and-covariance">Proposition
+6.2 (a Gaussian is determined by its mean and covariance)</a></li>
+<li><a href="#example-6.3-brownian-motion-is-gaussian"
+id="toc-example-6.3-brownian-motion-is-gaussian">Example 6.3 (Brownian
+motion is Gaussian)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-10"
+id="toc-what-we-built-and-the-bridge-to-chapter-10">7. What we built,
+and the bridge to Chapter 10</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-9-random-functions">Chapter 9 — Random Functions</h1>
+<p><em>Part II turns the geometry of Part I into statistics. The leap is
+simple to state and rich in consequence: <strong>a datum is now a random
+element of a Hilbert space.</strong> A growth curve, a spectrum, a
+temperature record — each is a single draw of a random function <span
+class="math inline">\(X\)</span> taking values in <span
+class="math inline">\(L^2[0,1]\)</span>. This chapter builds the first
+two moments of such an object: the <strong>mean function</strong> <span
+class="math inline">\(\mu = \mathbb{E}X\)</span> and the
+<strong>covariance operator</strong> <span
+class="math inline">\(\mathcal C\)</span>. The central discovery is that
+<span class="math inline">\(\mathcal C\)</span> is exactly a compact,
+positive, self-adjoint operator with finite trace — precisely the class
+the spectral theorem diagonalizes. Diagonalizing it (Chapter 10) is
+functional PCA. We also prove the laws of large numbers that make the
+sample mean and covariance consistent estimators, so the theory is not
+merely descriptive but inferential.</em></p>
+<p><strong>Prerequisites.</strong> Part I, especially <a
+href="06_operators_riesz.md">Chapter 6</a> (Riesz representation,
+integral and Hilbert–Schmidt operators, positivity), <a
+href="07_compact_spectral.md">Chapter 7</a> (compact/spectral, trace),
+<a href="08_rkhs.md">Chapter 8</a> (positive-definite kernels, Mercer).
+Undergraduate probability: probability space, random variable,
+expectation, variance, covariance, independence, the law of large
+numbers on <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The <strong>covariance
+operator</strong> <span class="math inline">\(\mathcal C\)</span>
+(Definition 3.1) has three properties, each a one-line computation: it
+is <strong>self-adjoint and positive</strong> because <span
+class="math inline">\(\langle \mathcal C h, h\rangle =
+\operatorname{Var}\langle
+X,h\rangle\)</span> (Theorem 3.3), and <strong>trace-class</strong>
+because <span class="math inline">\(\operatorname{tr}\mathcal
+C = \mathbb{E}\|X-\mu\|^2\)</span> = total variance (Theorem 3.4).
+Trace-class <span class="math inline">\(\Rightarrow\)</span>
+Hilbert–Schmidt <span class="math inline">\(\Rightarrow\)</span>
+compact, so Chapter 7 applies — that is the whole setup for functional
+PCA. The <strong>law of large numbers</strong> (Theorem 5.2) then makes
+<span class="math inline">\(\bar X_n \to \mu\)</span> and <span
+class="math inline">\(\widehat{\mathcal C}_n \to \mathcal C\)</span>,
+closing the loop from data to estimate.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>In multivariate statistics a datum is a random vector <span
+class="math inline">\(X \in \mathbb{R}^d\)</span>, summarized to second
+order by its mean <span class="math inline">\(\mu \in
+\mathbb{R}^d\)</span> and covariance matrix <span
+class="math inline">\(\Sigma \in
+\mathbb{R}^{d\times d}\)</span>; PCA diagonalizes <span
+class="math inline">\(\Sigma\)</span>. Functional data analysis is the
+same story with <span class="math inline">\(\mathbb{R}^d\)</span>
+replaced by <span class="math inline">\(H = L^2[0,1]\)</span>: the datum
+is a random function, the mean is a function, the covariance is an
+<strong>operator</strong>, and functional PCA diagonalizes that
+operator. Everything transfers — but two things need care, and getting
+them right is this chapter:</p>
+<ol type="1">
+<li><strong>What is the expectation of a random function?</strong>
+(<span class="math inline">\(\mathbb{E}X\)</span> must be an element of
+<span class="math inline">\(H\)</span>, defined so that it behaves like
+an average — §2.)</li>
+<li><strong>Why is the covariance operator diagonalizable?</strong>
+(Because it is compact, positive, self-adjoint, and trace-class — §3,
+the linchpin for Chapter 10.)</li>
+</ol>
+<p>Throughout, <span class="math inline">\((\Omega, \mathcal F, \mathbb
+P)\)</span> is a probability space, <span class="math inline">\(H =
+L^2[0,1]\)</span> (with real scalars, as functional data are real), and
+<span class="math inline">\(\mathbb E\)</span> is expectation.
+Expectation <em>is</em> a Lebesgue integral (over <span
+class="math inline">\(\Omega\)</span>), so the convergence theorems of
+Chapter 5 §4 and Fubini–Tonelli (Ch. 5, Facts 4.5 — stated there for a
+probability space paired with an interval as well) apply to <span
+class="math inline">\(\mathbb E\)</span> verbatim; we use them, often by
+name, throughout this chapter. The running example is <strong>Brownian
+motion</strong>, whose covariance operator we have already met three
+times (Chapters 6–8) and now recognize as the covariance of an actual
+random function.</p>
+<hr />
+<h2 id="random-elements-of-a-hilbert-space">1. Random elements of a
+Hilbert space</h2>
+<h3 id="definition-1.1-random-function-random-element">Definition 1.1
+(random function / random element)</h3>
+<p>A <strong>random function</strong> (random element of <span
+class="math inline">\(H\)</span>) is a map <span class="math inline">\(X
+: \Omega \to H\)</span> such that, for every <span
+class="math inline">\(h \in H\)</span>, the real-valued map <span
+class="math inline">\(\omega \mapsto \langle X(\omega),
+h\rangle\)</span> is a random variable (measurable). Equivalently —
+viewing <span class="math inline">\(X\)</span> as a <strong>stochastic
+process</strong> <span class="math inline">\(\{X(t) : t \in
+[0,1]\}\)</span> with <span class="math inline">\(X(t) =
+X(\cdot)(t)\)</span> — we require joint measurability in <span
+class="math inline">\((t,\omega)\)</span>, so that <span
+class="math inline">\(\langle X, h\rangle =
+\int_0^1 X(t)h(t)\,dt\)</span> is a random variable.</p>
+<blockquote>
+<p><strong>Reading.</strong> Two equivalent pictures: <span
+class="math inline">\(X\)</span> as a single random <em>point</em> in
+the function space <span class="math inline">\(H\)</span> (the
+“functional” view), and <span class="math inline">\(X\)</span> as a
+<em>process</em> <span class="math inline">\(X(t)\)</span> indexed by
+<span class="math inline">\(t\)</span> (the “stochastic process” view).
+The functional view makes the geometry of Part I available; the process
+view makes pointwise intuition available. They agree for separable <span
+class="math inline">\(H\)</span> (which <span
+class="math inline">\(L^2[0,1]\)</span> is, Chapter 5) — the
+measurability conditions coincide (a theorem of Pettis we use without
+proof). We move freely between them.</p>
+</blockquote>
+<h3 id="definition-1.2-second-order-random-function">Definition 1.2
+(second-order random function)</h3>
+<p><span class="math inline">\(X\)</span> is
+<strong>second-order</strong> (has finite total variance) if <span
+class="math display">\[
+\mathbb{E}\|X\|^2 = \mathbb{E}\int_0^1 X(t)^2\,dt = \int_0^1
+\mathbb{E}\,X(t)^2\,dt &lt; \infty,
+\]</span> the interchange by Tonelli (the integrand is nonnegative).
+<strong>This is the standing assumption of all of Part II.</strong> It
+guarantees <span class="math inline">\(X \in H\)</span> almost surely
+and, by Cauchy–Schwarz, <span class="math inline">\(\mathbb{E}\|X\| \le
+(\mathbb{E}\|X\|^2)^{1/2} &lt; \infty\)</span> (Exercise 1).</p>
+<h3 id="example-1.3-brownian-motion-as-a-random-function">Example 1.3
+(Brownian motion as a random function)</h3>
+<p>Standard <strong>Brownian motion</strong> <span
+class="math inline">\(W = \{W(t) : t\in[0,1]\}\)</span> has <span
+class="math inline">\(W(0)=0\)</span>, independent increments, and <span
+class="math inline">\(W(t)-W(s) \sim \mathcal N(0, t-s)\)</span>. It is
+a random element of <span class="math inline">\(L^2[0,1]\)</span>, and
+it is second-order: <span class="math display">\[
+\mathbb{E}\|W\|^2 = \int_0^1 \mathbb{E}\,W(t)^2\,dt = \int_0^1 t\,dt =
+\tfrac12 &lt; \infty .
+\]</span> We will see its mean is <span class="math inline">\(0\)</span>
+and its covariance kernel is <span
+class="math inline">\(\min(s,t)\)</span> — the kernel of Chapters 6–8.
+<span class="math inline">\(\square\)</span></p>
+<h3 id="example-1.4-a-finite-random-function">Example 1.4 (a finite
+random function)</h3>
+<p>Take orthonormal <span
+class="math inline">\(\varphi_1,\dots,\varphi_m \in H\)</span> and
+independent scalar random variables <span
+class="math inline">\(Z_1,\dots,Z_m\)</span> with <span
+class="math inline">\(\mathbb{E}Z_k = 0\)</span>, <span
+class="math inline">\(\operatorname{Var}(Z_k) =
+\sigma_k^2\)</span>. Then <span class="math inline">\(X = \sum_{k=1}^m
+Z_k\varphi_k\)</span> is a second-order random function (<span
+class="math inline">\(\mathbb{E}\|X\|^2 = \sum_k \sigma_k^2 &lt;
+\infty\)</span>). This is a <em>finite Karhunen– Loève</em> model; the
+general case (Chapter 10) lets <span class="math inline">\(m =
+\infty\)</span>. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 1 (*necessary).</strong> Show <span
+class="math inline">\(\mathbb{E}\|X\|^2 &lt; \infty\)</span> implies
+<span class="math inline">\(\mathbb{E}\|X\| &lt;
+\infty\)</span> and <span class="math inline">\(X \in H\)</span> a.s.
+(Hint: Cauchy–Schwarz / Jensen for the first; <span
+class="math inline">\(\|X\|^2 &lt; \infty\)</span> a.s. for the
+second.)</p>
+</blockquote>
+<hr />
+<h2 id="the-mean-function">2. The mean function</h2>
+<h3 id="definition-2.1-mean-element">Definition 2.1 (mean element)</h3>
+<p>The <strong>mean</strong> of a second-order random function <span
+class="math inline">\(X\)</span> is the unique element <span
+class="math inline">\(\mu =
+\mathbb{E}X \in H\)</span> satisfying <span class="math display">\[
+\langle \mu, h\rangle = \mathbb{E}\,\langle X, h\rangle \qquad \text{for
+all } h \in H .
+\]</span></p>
+<h3 id="proposition-2.2-existence-pointwise-form">Proposition 2.2
+(existence; pointwise form)</h3>
+<p>The mean exists, is unique, and satisfies <span
+class="math inline">\(\|\mu\| \le \mathbb{E}\|X\|\)</span> and <span
+class="math inline">\(\mu(t) = \mathbb{E}\,X(t)\)</span> for a.e. <span
+class="math inline">\(t\)</span>.</p>
+<p><em>Proof.</em> The map <span class="math inline">\(\ell(h) =
+\mathbb{E}\langle X, h\rangle\)</span> is linear and bounded: <span
+class="math inline">\(|\ell(h)| \le \mathbb{E}|\langle X,h\rangle| \le
+\mathbb{E}(\|X\|\,\|h\|) =
+(\mathbb{E}\|X\|)\,\|h\|\)</span>, using <span
+class="math inline">\(\mathbb{E}\|X\| &lt; \infty\)</span>. By the Riesz
+representation theorem (Theorem 4.1 of Ch. 6) there is a unique <span
+class="math inline">\(\mu \in H\)</span> with <span
+class="math inline">\(\ell(h) = \langle \mu, h\rangle\)</span>, and
+<span class="math inline">\(\|\mu\| = \|\ell\| \le
+\mathbb{E}\|X\|\)</span>. For the pointwise form, Fubini (Ch. 5, Facts
+4.5; justified by <span
+class="math inline">\(\mathbb{E}\int|X(t)h(t)|\,dt \le
+\mathbb{E}(\|X\|\|h\|) &lt; \infty\)</span>) gives <span
+class="math inline">\(\langle\mu,h\rangle = \mathbb{E}\int X(t)
+h(t)\,dt = \int \mathbb{E}[X(t)]\,h(t)\,dt\)</span> for all <span
+class="math inline">\(h\)</span>. The function <span
+class="math inline">\(t \mapsto
+\mathbb{E}X(t)\)</span> lies in <span class="math inline">\(H\)</span>
+(by Jensen, <span class="math inline">\(\int (\mathbb{E}X(t))^2\,dt \le
+\int
+\mathbb{E}[X(t)^2]\,dt = \mathbb{E}\|X\|^2 &lt; \infty\)</span>), so
+<span class="math inline">\(\mu - \mathbb{E}X(\cdot)
+\in H\)</span> is orthogonal to every <span class="math inline">\(h \in
+H\)</span> — in particular to itself — giving <span
+class="math inline">\(\mu = \mathbb{E}X(\cdot)\)</span> in <span
+class="math inline">\(H\)</span>, i.e. <span
+class="math inline">\(\mu(t) = \mathbb{E}X(t)\)</span> a.e. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> The mean function is exactly what you would
+draw: the pointwise average curve <span class="math inline">\(\mu(t) =
+\mathbb{E}X(t)\)</span>. The abstract definition via Riesz is the price
+of working in <span class="math inline">\(L^2\)</span>, where
+“pointwise” is delicate — but it pays off by placing <span
+class="math inline">\(\mu\)</span> in <span
+class="math inline">\(H\)</span> with all the geometry of Part I,
+e.g. <span class="math inline">\(\mu = \mathbb{E}X\)</span> is the
+projection-of-the-mean facts of Chapter 3 writ probabilistic. As in
+Chapter 3 (Example 5.5), <strong>the mean is the natural
+center</strong>; we routinely <em>center</em> the data, <span
+class="math inline">\(X^c = X - \mu\)</span>, so that <span
+class="math inline">\(\mathbb{E}X^c = 0\)</span>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 2.</strong> Verify the Fubini step in Proposition
+2.2 and conclude <span class="math inline">\(\mu(t) =
+\mathbb{E}X(t)\)</span>. For Brownian motion, deduce <span
+class="math inline">\(\mu \equiv 0\)</span>.</p>
+</blockquote>
+<p>From now on, unless stated otherwise, <span
+class="math inline">\(X\)</span> is centered (<span
+class="math inline">\(\mu = 0\)</span>); for general <span
+class="math inline">\(X\)</span>, replace <span
+class="math inline">\(X\)</span> by <span class="math inline">\(X -
+\mu\)</span> everywhere.</p>
+<hr />
+<h2 id="the-covariance-operator">3. The covariance operator</h2>
+<h3 id="definition-3.1-covariance-operator-and-kernel">Definition 3.1
+(covariance operator and kernel)</h3>
+<p>For a centered second-order random function <span
+class="math inline">\(X\)</span>, the <strong>covariance
+operator</strong> <span class="math inline">\(\mathcal C : H \to
+H\)</span> is defined by <span class="math display">\[
+\langle \mathcal C h, g\rangle = \mathbb{E}\big[\langle X,
+h\rangle\,\langle X, g\rangle\big]
+= \operatorname{Cov}\big(\langle X,h\rangle,\, \langle X,g\rangle\big),
+\qquad h,g \in H,
+\]</span> and the <strong>covariance kernel</strong> is <span
+class="math inline">\(c(s,t) = \operatorname{Cov}(X(s), X(t)) =
+\mathbb{E}[X(s)X(t)]\)</span>.</p>
+<h3
+id="theorem-3.2-mathcal-c-is-the-integral-operator-with-kernel-c">Theorem
+3.2 (<span class="math inline">\(\mathcal C\)</span> is the integral
+operator with kernel <span class="math inline">\(c\)</span>)</h3>
+<p><span class="math inline">\(\mathcal C\)</span> is the
+Hilbert–Schmidt integral operator with kernel <span
+class="math inline">\(c\)</span>: <span class="math display">\[
+(\mathcal C h)(s) = \int_0^1 c(s,t)\, h(t)\, dt .
+\]</span></p>
+<p><em>Proof.</em> Using <span class="math inline">\(\langle X,h\rangle
+= \int X(t)h(t)\,dt\)</span> and Fubini (Ch. 5, Facts 4.5 — applicable
+because two Cauchy–Schwarz steps bound the triple absolute integral:
+<span class="math inline">\(\mathbb{E}|X(s)X(t)| \le
+\sigma(s)\sigma(t)\)</span> with <span class="math inline">\(\sigma(t)
+:=
+(\mathbb{E}X(t)^2)^{1/2}\)</span>, and <span class="math inline">\(\iint
+\sigma(s)\sigma(t)|h(t)||g(s)| \le
+\mathbb{E}\|X\|^2\,\|h\|\,\|g\| &lt; \infty\)</span>), <span
+class="math display">\[
+\langle \mathcal C h, g\rangle = \mathbb{E}\Big[\int X(t)h(t)\,dt \int
+X(s)g(s)\,ds\Big]
+= \iint \mathbb{E}[X(s)X(t)]\,h(t)g(s)\,dt\,ds
+= \int g(s)\Big(\int c(s,t)h(t)\,dt\Big)ds,
+\]</span> which is <span class="math inline">\(\langle T_c h,
+g\rangle\)</span> for the integral operator <span
+class="math inline">\(T_c\)</span>. As this holds for all <span
+class="math inline">\(g\)</span>, <span class="math inline">\(\mathcal C
+= T_c\)</span>. Since <span class="math inline">\(c \in
+L^2([0,1]^2)\)</span> (Exercise 4), <span
+class="math inline">\(T_c\)</span> is Hilbert–Schmidt (Theorem 7.2 of
+Ch. 6). <span class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-3.3-self-adjoint-and-positive">Theorem 3.3 (self-adjoint
+and positive)</h3>
+<p><span class="math inline">\(\mathcal C\)</span> is self-adjoint and
+positive. Moreover, for every <span class="math inline">\(h\)</span>,
+<span class="math display">\[
+\langle \mathcal C h, h\rangle = \operatorname{Var}\big(\langle X,
+h\rangle\big) \ge 0 .
+\]</span></p>
+<p><em>Proof.</em> The kernel is symmetric, <span
+class="math inline">\(c(s,t) = \mathbb{E}[X(s)X(t)] = c(t,s)\)</span>,
+so <span class="math inline">\(\mathcal C = T_c\)</span> is self-adjoint
+(Example 5.3 of Ch. 6). Positivity is the displayed identity: <span
+class="math inline">\(\langle \mathcal C h, h\rangle =
+\mathbb{E}[\langle X,h
+\rangle^2] = \operatorname{Var}(\langle X,h\rangle) \ge 0\)</span>
+(variance, since <span class="math inline">\(\langle
+X,h\rangle\)</span> has mean <span
+class="math inline">\(\langle\mu,h\rangle = 0\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the statistical meaning of the spectrum).</strong>
+The identity <span class="math inline">\(\langle
+\mathcal C h, h\rangle = \operatorname{Var}\langle X, h\rangle\)</span>
+is the heart of functional PCA. Read <span class="math inline">\(\langle
+X, h\rangle\)</span> as “the value of the linear feature <span
+class="math inline">\(h\)</span> on the random curve” — a weighted
+average, a contrast, a score. Then <span class="math inline">\(\langle
+\mathcal C h, h\rangle\)</span> is the <strong>variance of that
+feature</strong>. By the Rayleigh characterization (Theorem 5.1 of Ch.
+7), the top eigenfunction <span class="math inline">\(e_1\)</span> of
+<span class="math inline">\(\mathcal
+C\)</span> <strong>maximizes <span
+class="math inline">\(\operatorname{Var}\langle X, h\rangle\)</span>
+over unit <span class="math inline">\(h\)</span></strong> — it is the
+direction in function space along which the data vary most. That is
+exactly the defining property of the first principal component. Chapter
+10 makes this official.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Prove directly from Definition 3.1 that
+<span class="math inline">\(\mathcal C\)</span> is self-adjoint and
+positive, and verify <span class="math inline">\(\langle\mathcal C h,
+h\rangle =
+\operatorname{Var}\langle X, h\rangle\)</span>.</p>
+</blockquote>
+<h3 id="theorem-3.4-trace-class-trace-total-variance">Theorem 3.4
+(trace-class; trace = total variance)</h3>
+<p><span class="math inline">\(\mathcal C\)</span> has finite trace, and
+<span class="math display">\[
+\operatorname{tr}\mathcal C := \sum_k \langle \mathcal C e_k, e_k\rangle
+= \mathbb{E}\|X\|^2 = \int_0^1 c(t,t)\,dt = \int_0^1
+\operatorname{Var}(X(t))\,dt ,
+\]</span> for any orthonormal basis <span
+class="math inline">\((e_k)\)</span> — the <strong>total
+variance</strong> of <span class="math inline">\(X\)</span>. In
+particular <span class="math inline">\(\mathcal C\)</span> is
+Hilbert–Schmidt, hence <strong>compact</strong>.</p>
+<p><em>Proof.</em> For an orthonormal basis <span
+class="math inline">\((e_k)\)</span>, <span
+class="math inline">\(\langle \mathcal C e_k, e_k\rangle =
+\mathbb{E}[\langle X, e_k\rangle^2]\)</span>, so by Tonelli and
+Parseval, <span class="math display">\[
+\sum_k \langle \mathcal C e_k, e_k\rangle = \mathbb{E}\sum_k \langle X,
+e_k\rangle^2
+= \mathbb{E}\|X\|^2 &lt; \infty .
+\]</span> The pointwise form <span
+class="math inline">\(\mathbb{E}\|X\|^2 = \int_0^1
+\mathbb{E}[X(t)^2]\,dt = \int_0^1
+c(t,t)\,dt\)</span> is Definition 1.2. Finite trace implies <span
+class="math inline">\(\sum_k \lambda_k &lt; \infty\)</span> (eigenvalues
+are <span class="math inline">\(\langle\mathcal C
+e_k,e_k\rangle\)</span> in the eigenbasis), so <span
+class="math inline">\(\sum_k\lambda_k^2 \le (\sum_k\lambda_k)^2 &lt;
+\infty\)</span>, i.e. <span class="math inline">\(\mathcal C\)</span> is
+Hilbert–Schmidt; by Theorem 1.8 of Chapter 7 it is compact. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the linchpin of Part II).</strong> Collecting
+Theorems 3.2–3.4: the covariance operator is <strong>compact, positive,
+self-adjoint, trace-class</strong>, with trace equal to the total
+variance <span class="math inline">\(\mathbb{E}\|X - \mu\|^2\)</span>.
+This is <em>precisely</em> the hypothesis of the spectral theorem
+(Chapter 7, Theorem 4.1). Therefore <span class="math inline">\(\mathcal
+C\)</span> has an orthonormal basis of eigenfunctions <span
+class="math inline">\(e_k\)</span> with eigenvalues <span
+class="math inline">\(\lambda_1 \ge \lambda_2 \ge \cdots \ge 0\)</span>
+summing to the total variance. Chapter 10 names the <span
+class="math inline">\(e_k\)</span> the <strong>principal component
+functions</strong> and the <span
+class="math inline">\(\lambda_k\)</span> the <strong>component
+variances</strong> — and that is functional PCA. Every property we
+needed was earned in Part I; here we only had to recognize the
+covariance operator as a member of the right class.</p>
+</blockquote>
+<h3 id="example-3.5-brownian-covariance-again">Example 3.5 (Brownian
+covariance, again)</h3>
+<p>For Brownian motion, <span class="math inline">\(c(s,t) =
+\operatorname{Cov}(W(s), W(t)) = \min(s,t)\)</span> (since for <span
+class="math inline">\(s \le t\)</span>, <span
+class="math inline">\(\operatorname{Cov}(W(s),W(t)) =
+\operatorname{Var}(W(s)) +
+\operatorname{Cov}(W(s), W(t)-W(s)) = s + 0\)</span>). So the covariance
+operator is the <span class="math inline">\(\min(s,t)\)</span> operator
+of Chapters 6–8. Its trace is <span class="math inline">\(\int_0^1
+\min(t,t)\,dt =
+\int_0^1 t\,dt = \tfrac12 = \mathbb{E}\|W\|^2\)</span> (Example 1.3),
+and its eigenpairs are <span class="math inline">\(\lambda_k =
+((k-\tfrac12)\pi)^{-2}\)</span>, <span class="math inline">\(e_k =
+\sqrt2\sin((k-\tfrac12)\pi t)\)</span> (Chapter 7, Example 6.1). The
+principal components of Brownian motion are sine waves, with variances
+<span class="math inline">\(\lambda_k\)</span> decaying like <span
+class="math inline">\(k^{-2}\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 4 (*necessary).</strong> Show <span
+class="math inline">\(c \in L^2([0,1]^2)\)</span> under <span
+class="math inline">\(\mathbb{E}\|X\|^2 &lt; \infty\)</span>, so that
+<span class="math inline">\(\mathcal C\)</span> is Hilbert–Schmidt.
+(Hint: by Cauchy–Schwarz, <span class="math inline">\(c(s,t)^2 \le
+c(s,s)c(t,t)\)</span>, so <span class="math inline">\(\iint c^2 \le
+(\int c(t,t)\,dt)^2 = (\mathbb{E}\|X\|^2)^2\)</span>.)</p>
+<p><strong>Exercise 5.</strong> For the finite random function <span
+class="math inline">\(X = \sum_{k=1}^m Z_k\varphi_k\)</span> (Example
+1.4, independent <span class="math inline">\(Z_k\)</span>, <span
+class="math inline">\(\operatorname{Var}Z_k = \sigma_k^2\)</span>), show
+<span class="math inline">\(\mathcal C = \sum_k
+\sigma_k^2\langle\cdot,\varphi_k\rangle\varphi_k\)</span>: the <span
+class="math inline">\(\varphi_k\)</span> are eigenfunctions with
+eigenvalues <span class="math inline">\(\sigma_k^2\)</span>. So a finite
+KL model <em>is</em> its own principal component decomposition.</p>
+</blockquote>
+<hr />
+<h2 id="mercers-theorem-for-the-covariance">4. Mercer’s theorem for the
+covariance</h2>
+<p>When the kernel <span class="math inline">\(c\)</span> is continuous
+(true for many processes, including Brownian motion), Mercer’s theorem
+(Chapter 8, Theorem 5.1) makes the eigenstructure explicit and exhibits
+the decomposition of total variance.</p>
+<h3 id="theorem-4.1-mercer-decomposition-of-the-covariance">Theorem 4.1
+(Mercer decomposition of the covariance)</h3>
+<p>If <span class="math inline">\(c\)</span> is continuous, then with
+the eigenpairs <span class="math inline">\((\lambda_k, e_k)\)</span> of
+<span class="math inline">\(\mathcal C\)</span> (<span
+class="math inline">\(\lambda_k \ge 0\)</span>, <span
+class="math inline">\(\lambda_k \downarrow 0\)</span>, <span
+class="math inline">\((e_k)\)</span> orthonormal), <span
+class="math display">\[
+c(s,t) = \sum_k \lambda_k\, e_k(s)\, e_k(t) \quad(\text{uniformly}),
+\qquad
+\sum_k \lambda_k = \int_0^1 c(t,t)\,dt = \mathbb{E}\|X\|^2 .
+\]</span></p>
+<p><em>Proof.</em> This is Mercer’s theorem applied to the continuous
+positive-definite kernel <span class="math inline">\(c\)</span>,
+together with the trace identity of Theorem 3.4. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> The total variance <span
+class="math inline">\(\mathbb{E}\|X\|^2 = \sum_k \lambda_k\)</span>
+splits into a sum of nonnegative pieces <span
+class="math inline">\(\lambda_k\)</span>, one per principal component.
+The ratio <span class="math inline">\(\lambda_k / \sum_j
+\lambda_j\)</span> is the <strong>fraction of total variance
+explained</strong> by the <span class="math inline">\(k\)</span>-th
+component — the quantity reported in every PCA. Because <span
+class="math inline">\(\lambda_k \to
+0\)</span>, a few components usually capture most of the variance, which
+is why functional data, though infinite-dimensional, are effectively
+low-dimensional. This is the precise sense in which “curves have few
+degrees of freedom.”</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 6 (*necessary).</strong> For Brownian motion (<span
+class="math inline">\(\lambda_k = ((k-\tfrac12)\pi)^{-2}\)</span>, total
+variance <span class="math inline">\(\tfrac12\)</span>), show the first
+principal component explains <span class="math inline">\(8/\pi^2 \approx
+81\%\)</span> of the total variance, and find how many components are
+needed to reach <span class="math inline">\(95\%\)</span>.</p>
+</blockquote>
+<hr />
+<h2
+id="estimation-sample-mean-sample-covariance-and-the-law-of-large-numbers">5.
+Estimation: sample mean, sample covariance, and the law of large
+numbers</h2>
+<p>In practice we observe <span class="math inline">\(X_1, \dots,
+X_n\)</span>, modeled as independent copies of <span
+class="math inline">\(X\)</span> (i.i.d. random functions). We estimate
+<span class="math inline">\(\mu\)</span> and <span
+class="math inline">\(\mathcal C\)</span> by their empirical versions
+and ask whether the estimates converge — the functional law of large
+numbers.</p>
+<h3 id="definition-5.1-empirical-mean-and-covariance">Definition 5.1
+(empirical mean and covariance)</h3>
+<p><span class="math display">\[
+\bar X_n = \frac1n\sum_{i=1}^n X_i \in H, \qquad
+\widehat{\mathcal C}_n = \frac1n\sum_{i=1}^n \langle X_i - \bar X_n,\
+\cdot\ \rangle\,(X_i - \bar X_n),
+\]</span> so <span class="math inline">\(\widehat{\mathcal C}_n h =
+\frac1n\sum_i \langle X_i - \bar X_n, h\rangle(X_i -
+\bar X_n)\)</span>, with empirical kernel <span
+class="math inline">\(\hat c_n(s,t) = \frac1n\sum_i (X_i(s) - \bar
+X_n(s))(X_i(t) - \bar X_n(t))\)</span>.</p>
+<blockquote>
+<p><strong>Exercise 7 (*necessary).</strong> Show <span
+class="math inline">\(\widehat{\mathcal C}_n\)</span> is positive,
+self-adjoint, and of finite rank <span class="math inline">\(\le
+n-1\)</span>. (Hint: its range lies in <span
+class="math inline">\(\operatorname{span}\{X_i - \bar
+X_n\}\)</span>, and <span class="math inline">\(\sum_i (X_i - \bar X_n)
+= 0\)</span>.)</p>
+</blockquote>
+<h3 id="theorem-5.2-law-of-large-numbers-for-the-mean">Theorem 5.2 (law
+of large numbers for the mean)</h3>
+<p>If <span class="math inline">\(X_1, X_2, \dots\)</span> are i.i.d.
+second-order with mean <span class="math inline">\(\mu\)</span>, then
+<span class="math display">\[
+\mathbb{E}\,\|\bar X_n - \mu\|^2 = \frac1n\,\mathbb{E}\|X - \mu\|^2 \to
+0 ,
+\]</span> so <span class="math inline">\(\bar X_n \to \mu\)</span> in
+mean square (and, by the strong law in Hilbert space, almost
+surely).</p>
+<p><em>Proof.</em> Let <span class="math inline">\(Y_i = X_i -
+\mu\)</span>, so <span class="math inline">\(\mathbb{E}Y_i = 0\)</span>
+and the <span class="math inline">\(Y_i\)</span> are i.i.d. with <span
+class="math inline">\(\mathbb{E}\|Y_i\|^2 =
+\mathbb{E}\|X-\mu\|^2\)</span>. Then <span class="math inline">\(\bar
+X_n - \mu = \frac1n\sum_i
+Y_i\)</span>, and <span class="math display">\[
+\mathbb{E}\Big\|\frac1n\sum_i Y_i\Big\|^2 =
+\frac1{n^2}\sum_{i,j}\mathbb{E}\langle
+Y_i, Y_j\rangle = \frac1{n^2}\sum_i \mathbb{E}\|Y_i\|^2 =
+\frac1n\,\mathbb{E}\|X-\mu\|^2,
+\]</span> because for <span class="math inline">\(i \ne j\)</span>,
+independence and mean-zero give <span
+class="math inline">\(\mathbb{E}\langle Y_i,Y_j
+\rangle = 0\)</span> (computed coordinatewise in an orthonormal basis:
+<span class="math inline">\(\mathbb{E}[Y_{i,k}Y_{j,k}] =
+\mathbb{E}Y_{i,k}\,\mathbb{E}Y_{j,k} = 0\)</span>; the sum–expectation
+interchange is justified in Exercise 8). The right side <span
+class="math inline">\(\to 0\)</span>. The almost-sure statement is the
+strong law of large numbers for i.i.d. integrable random elements of a
+separable Hilbert space (cited). <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="theorem-5.3-consistency-of-the-sample-covariance">Theorem 5.3
+(consistency of the sample covariance)</h3>
+<p>If <span class="math inline">\(\mathbb{E}\|X\|^4 &lt; \infty\)</span>
+and <span class="math inline">\(X_i\)</span> are i.i.d., then <span
+class="math inline">\(\widehat{\mathcal C}_n
+\to \mathcal C\)</span> in Hilbert–Schmidt norm (hence in operator norm)
+as <span class="math inline">\(n\to\infty\)</span>, in probability and
+almost surely.</p>
+<p><em>Proof.</em> We need to show <span
+class="math inline">\(\|\widehat{\mathcal C}_n - \mathcal
+C\|_{\mathrm{HS}}
+\to 0\)</span>. Throughout we identify the integral operators <span
+class="math inline">\(\widehat{\mathcal C}_n\)</span> and <span
+class="math inline">\(\mathcal C\)</span> with their kernels in <span
+class="math inline">\(L^2([0,1]^2)\)</span>, isometrically (Theorem 7.2
+of Ch. 6); Hilbert–Schmidt convergence is <span
+class="math inline">\(L^2([0,1]^2)\)</span>-convergence of kernels.</p>
+<p><em>Step 1 (an algebraic identity).</em> Put <span
+class="math inline">\(U_i := X_i - \mu\)</span> and <span
+class="math inline">\(\bar U := \bar X_n
+- \mu = \frac1n\sum_i U_i\)</span>. Since <span
+class="math inline">\(X_i - \bar X_n = U_i - \bar U\)</span>, expanding
+the empirical kernel and summing (<span
+class="math inline">\(\frac1n\sum_i U_i = \bar U\)</span>), <span
+class="math display">\[
+\hat c_n(s,t) = \frac1n\sum_{i=1}^n U_i(s)U_i(t)\;-\;\bar U(s)\bar U(t)
+.
+\]</span></p>
+<p><em>Step 2 (law of large numbers for the leading term).</em> Let
+<span class="math inline">\(Y_i(s,t) :=
+U_i(s)U_i(t)\)</span>. Each <span class="math inline">\(Y_i\)</span> is
+a random element of the separable Hilbert space <span
+class="math inline">\(L^2([0,1]^2)\)</span> (its pairings with the
+product basis of Ch. 6, Theorem 7.2, are products of pairings of <span
+class="math inline">\(U_i\)</span>, hence measurable), the <span
+class="math inline">\(Y_i\)</span> are i.i.d., and <span
+class="math display">\[
+\mathbb{E}\|Y_i\|^2_{L^2([0,1]^2)}
+= \mathbb{E}\iint U_i(s)^2 U_i(t)^2\,ds\,dt = \mathbb{E}\|U_i\|^4 &lt;
+\infty ,
+\]</span> by Tonelli, and finite because <span
+class="math inline">\(\|U_i\|^4 = \|X_i - \mu\|^4 \le (\|X_i\| +
+\|\mu\|)^4 \le 8(\|X_i\|^4 + \|\mu\|^4)\)</span> (convexity of <span
+class="math inline">\(r \mapsto r^4\)</span>) with <span
+class="math inline">\(\mathbb{E}\|X\|^4 &lt; \infty\)</span>. The mean
+element of <span class="math inline">\(Y_i\)</span> is the covariance
+kernel <span class="math inline">\(c\)</span>: for every <span
+class="math inline">\(g \in L^2([0,1]^2)\)</span>, Fubini (justified by
+<span class="math inline">\(\mathbb{E}\iint
+|Y_i g| \le \mathbb{E}\big[\|Y_i\|\,\|g\|\big] &lt; \infty\)</span>)
+gives <span class="math inline">\(\mathbb{E}\langle Y_i, g\rangle =
+\iint \mathbb{E}[U_i(s)U_i(t)]\,g(s,t)
+= \langle c, g\rangle\)</span>. Now the proof of Theorem 5.2 used
+nothing about <span class="math inline">\(H = L^2[0,1]\)</span> beyond
+its being a separable Hilbert space, so it applies verbatim in <span
+class="math inline">\(L^2([0,1]^2)\)</span>: <span
+class="math display">\[
+\mathbb{E}\,\Big\|\frac1n\sum_i Y_i - c\Big\|^2 =
+\frac1n\,\mathbb{E}\|Y_1 -
+c\|^2 \to 0 ,
+\]</span> where <span class="math inline">\(\mathbb{E}\|Y_1 - c\|^2 \le
+\mathbb{E}\|Y_1\|^2 &lt; \infty\)</span> (expanding the square, <span
+class="math inline">\(\mathbb{E}\|Y_1 - c\|^2 = \mathbb{E}\|Y_1\|^2 -
+\|c\|^2\)</span>).</p>
+<p><em>Step 3 (the centering term is negligible).</em> The kernel <span
+class="math inline">\(\bar U(s)\bar U(t)\)</span> has <span
+class="math inline">\(L^2([0,1]^2)\)</span>-norm <span
+class="math inline">\(\|\bar U\|^2\)</span> (Tonelli: <span
+class="math inline">\(\iint \bar U(s)^2\bar U(t)^2 =
+\|\bar U\|^4\)</span>), and <span class="math inline">\(\mathbb{E}\|\bar
+U\|^2 = \frac1n\mathbb{E}\|X - \mu\|^2 \to
+0\)</span> by Theorem 5.2.</p>
+<p><em>Conclusion.</em> By Steps 1–3 and the triangle inequality, <span
+class="math display">\[
+\mathbb{E}\,\|\hat c_n - c\|_{L^2([0,1]^2)}
+\le \Big(\mathbb{E}\,\Big\|\tfrac1n\textstyle\sum_i Y_i -
+c\Big\|^2\Big)^{1/2}
++ \mathbb{E}\,\|\bar U\|^2 \to 0 ,
+\]</span> using Cauchy–Schwarz on the first term. Convergence of the
+mean of the nonnegative variable <span class="math inline">\(\|\hat c_n
+- c\|\)</span> to <span class="math inline">\(0\)</span> gives
+convergence in probability (Markov’s inequality). The almost-sure
+statement follows from the same decomposition and the strong law of
+large numbers for i.i.d. integrable random elements of a separable
+Hilbert space — the one probabilistic import of this chapter, cited
+already in Theorem 5.2 — applied to the <span
+class="math inline">\(Y_i\)</span> in <span
+class="math inline">\(L^2([0,1]^2)\)</span> and to the <span
+class="math inline">\(U_i\)</span> in <span
+class="math inline">\(H\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>In practice (why FDA is consistent).</strong> Theorems
+5.2–5.3 are the inferential backbone: from a finite sample of curves we
+can estimate the mean function and the covariance operator, and the
+estimates converge to the truth as the sample grows. Because the
+eigenstructure depends continuously on the operator (perturbation theory
+— made precise in Theorem 4.2 of Chapter 10), it follows that the
+<strong>empirical eigenfunctions and eigenvalues converge to the
+population ones</strong> — so estimated functional principal components
+are consistent. The pictures a practitioner makes (mean curve, PC
+curves, scree plot) estimate genuine population quantities.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8 (*necessary).</strong> Prove the cross-term
+identity <span class="math inline">\(\mathbb{E}\langle Y_i, Y_j\rangle =
+0\)</span> for <span class="math inline">\(i \ne j\)</span> used in
+Theorem 5.2, and conclude <span class="math inline">\(\mathbb{E}\|\bar
+X_n - \mu\|^2
+= \tfrac1n\mathbb{E}\|X-\mu\|^2\)</span>.</p>
+<p><strong>Exercise 9.</strong> (Bias of the plug-in covariance.) Show
+that the version using <span class="math inline">\(\bar X_n\)</span>
+satisfies <span class="math inline">\(\mathbb{E}\,\widehat{\mathcal C}_n
+= \frac{n-1}{n}\mathcal
+C\)</span>, so dividing by <span class="math inline">\(n-1\)</span>
+instead of <span class="math inline">\(n\)</span> gives an unbiased
+estimator — the functional analogue of Bessel’s correction. (Hint:
+expand <span class="math inline">\(X_i - \bar X_n =
+(X_i-\mu) - (\bar X_n - \mu)\)</span> and use Theorem 5.2.)</p>
+</blockquote>
+<hr />
+<h2 id="gaussian-random-functions">6. Gaussian random functions</h2>
+<p>The most important model specifies the distribution entirely through
+<span class="math inline">\(\mu\)</span> and <span
+class="math inline">\(\mathcal C\)</span>.</p>
+<h3 id="definition-6.1-gaussian-random-function">Definition 6.1
+(Gaussian random function)</h3>
+<p><span class="math inline">\(X\)</span> is <strong>Gaussian</strong>
+if <span class="math inline">\(\langle X, h\rangle\)</span> is a (real)
+Gaussian random variable for every <span class="math inline">\(h \in
+H\)</span>.</p>
+<h3
+id="proposition-6.2-a-gaussian-is-determined-by-its-mean-and-covariance">Proposition
+6.2 (a Gaussian is determined by its mean and covariance)</h3>
+<p>The distribution of a Gaussian random function is determined by <span
+class="math inline">\((\mu, \mathcal
+C)\)</span>: <span class="math inline">\(\langle X, h\rangle \sim
+\mathcal N(\langle\mu,h\rangle,\ \langle\mathcal C
+h, h\rangle)\)</span>, and joint distributions of <span
+class="math inline">\((\langle X,h_1\rangle, \dots, \langle
+X,h_m\rangle)\)</span> are multivariate normal with the corresponding
+means and covariances <span class="math inline">\(\langle\mathcal C h_i,
+h_j\rangle\)</span>.</p>
+<p><em>Proof.</em> A Gaussian random variable is determined by its mean
+and variance, here <span class="math inline">\(\mathbb{E}\langle
+X,h\rangle = \langle\mu,h\rangle\)</span> and <span
+class="math inline">\(\operatorname{Var}\langle
+X,h\rangle = \langle\mathcal C h,h\rangle\)</span> (Theorem 3.3);
+jointly, any linear combination <span class="math inline">\(\sum_i
+a_i\langle X,h_i\rangle = \langle X, \sum_i a_ih_i\rangle\)</span> is
+Gaussian, which is the definition of joint normality. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-6.3-brownian-motion-is-gaussian">Example 6.3 (Brownian
+motion is Gaussian)</h3>
+<p>Brownian motion is Gaussian with <span class="math inline">\(\mu =
+0\)</span> and <span class="math inline">\(\mathcal C\)</span> the <span
+class="math inline">\(\min(s,t)\)</span> operator. By the spectral
+decomposition (Example 3.5) and the Karhunen–Loève theorem (Theorem 1.3
+of Ch. 10; the Brownian case is worked as Example 5.1 there), it admits
+the representation <span class="math display">\[
+W(t) = \sum_{k=1}^\infty \sqrt{\lambda_k}\,Z_k\, e_k(t)
+= \sum_{k=1}^\infty \frac{\sqrt2\,\sin\big((k-\tfrac12)\pi
+t\big)}{(k-\tfrac12)\pi}\,Z_k,
+\qquad Z_k \overset{\text{iid}}{\sim} \mathcal N(0,1),
+\]</span> its principal components being independent scaled sine waves.
+<span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> For Gaussian data, second-order information
+is <em>all</em> the information — mean and covariance determine
+everything. This is why functional PCA, which captures exactly <span
+class="math inline">\((\mu, \mathcal C)\)</span>, is not merely a
+summary but a <em>complete</em> model in the Gaussian case, and why the
+Karhunen–Loève expansion (next chapter) turns a Gaussian process into a
+sequence of independent Gaussian coordinates <span
+class="math inline">\(Z_k\)</span> — the cleanest possible coordinates
+for inference.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 10.</strong> Show the sum of two independent
+Gaussian random functions is Gaussian with mean <span
+class="math inline">\(\mu_1 + \mu_2\)</span> and covariance operator
+<span class="math inline">\(\mathcal C_1 +
+\mathcal C_2\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-10">7. What we built,
+and the bridge to Chapter 10</h2>
+<p>We made a random function a first-class statistical object:</p>
+<ul>
+<li>a <strong>random element</strong> of <span class="math inline">\(H =
+L^2[0,1]\)</span>, second-order when <span
+class="math inline">\(\mathbb{E}\|X\|^2 &lt;
+\infty\)</span> (§1);</li>
+<li>the <strong>mean function</strong> <span class="math inline">\(\mu =
+\mathbb{E}X\)</span>, with <span class="math inline">\(\mu(t) =
+\mathbb{E}X(t)\)</span> (§2);</li>
+<li>the <strong>covariance operator</strong> <span
+class="math inline">\(\mathcal C\)</span>, the integral operator with
+kernel <span class="math inline">\(c(s,t) =
+\operatorname{Cov}(X(s),X(t))\)</span> (Theorem 3.2), which is
+<strong>compact, positive, self-adjoint, and trace-class</strong>, with
+<span class="math inline">\(\langle\mathcal C h,h\rangle =
+\operatorname{Var}\langle X,h\rangle\)</span> and <span
+class="math inline">\(\operatorname{tr}\mathcal C =
+\mathbb{E}\|X-\mu\|^2\)</span> (Theorems 3.3–3.4) — exactly the spectral
+theorem’s hypotheses;</li>
+<li>the <strong>Mercer decomposition</strong> of <span
+class="math inline">\(c\)</span> and the splitting of total variance
+into component variances <span class="math inline">\(\lambda_k\)</span>
+(§4);</li>
+<li>the <strong>laws of large numbers</strong> making <span
+class="math inline">\(\bar X_n \to \mu\)</span> and <span
+class="math inline">\(\widehat{\mathcal
+C}_n \to \mathcal C\)</span> (§5), so the population objects are
+estimable;</li>
+<li>the <strong>Gaussian</strong> model, determined entirely by <span
+class="math inline">\((\mu, \mathcal C)\)</span> (§6).</li>
+</ul>
+<p><strong>The diagonalization awaits.</strong> We have shown <span
+class="math inline">\(\mathcal C\)</span> is precisely the kind of
+operator Chapter 7 diagonalizes, but we have not yet <em>used</em> the
+eigen-decomposition to represent the random function itself. Chapter 10
+does exactly this: the <strong>Karhunen–Loève expansion</strong> <span
+class="math display">\[
+X = \mu + \sum_k \sqrt{\lambda_k}\,\xi_k\, e_k, \qquad \xi_k =
+\tfrac{1}{\sqrt{\lambda_k}}\langle X-\mu, e_k\rangle,
+\]</span> writes the random function in the eigenbasis of its own
+covariance, with uncorrelated, unit-variance scores <span
+class="math inline">\(\xi_k\)</span>. This is <strong>functional
+principal component analysis</strong>: the optimal orthonormal
+coordinates for functional data, in which the spectral theorem of Part I
+becomes the workhorse of Part II. The Brownian example we have carried
+since Chapter 6 will be its first complete instance.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> By the Cauchy–Schwarz (or Jensen)
+inequality for expectation, <span class="math inline">\(\mathbb{E}\|X\|
+= \mathbb{E}(\|X\|^2)^{1/2} \le (\mathbb{E}\|X\|^2)^{1/2} &lt;
+\infty\)</span>. And <span class="math inline">\(\mathbb{E}\|X\|^2 &lt;
+\infty\)</span> forces <span class="math inline">\(\|X\|^2 &lt;
+\infty\)</span> a.s. (an integrable nonnegative random variable is
+finite a.s.), i.e. <span class="math inline">\(X \in L^2 = H\)</span>
+a.s. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span
+class="math inline">\(\mathbb{E}\int_0^1 |X(t)h(t)|\,dt \le
+\mathbb{E}(\|X\|\,\|h\|) =
+\|h\|\,\mathbb{E}\|X\| &lt; \infty\)</span>, so Fubini applies: <span
+class="math inline">\(\langle\mu,h\rangle =
+\mathbb{E}\langle X,h\rangle = \mathbb{E}\int X(t)h(t)\,dt = \int
+\mathbb{E}[X(t)]
+h(t)\,dt\)</span>. Since this holds for all <span
+class="math inline">\(h\)</span>, <span class="math inline">\(\mu(t) =
+\mathbb{E}X(t)\)</span> a.e. For Brownian motion <span
+class="math inline">\(\mathbb{E}W(t) = 0\)</span> for all <span
+class="math inline">\(t\)</span>, so <span class="math inline">\(\mu
+\equiv 0\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> <em>Self-adjoint:</em> <span
+class="math inline">\(\langle\mathcal C h, g\rangle = \mathbb{E}[\langle
+X,h\rangle\langle X,g\rangle]\)</span> is symmetric in <span
+class="math inline">\(h, g\)</span>, so <span
+class="math inline">\(\langle\mathcal C h, g
+\rangle = \langle\mathcal C g, h\rangle = \langle h, \mathcal C
+g\rangle\)</span> (real scalars). <em>Positive:</em> <span
+class="math inline">\(\langle\mathcal C h, h\rangle = \mathbb{E}[\langle
+X,h
+\rangle^2] \ge 0\)</span>, and since <span
+class="math inline">\(\mathbb{E}\langle X,h\rangle = \langle\mu,h\rangle
+=
+0\)</span> (centered), this equals <span
+class="math inline">\(\operatorname{Var}\langle X,h\rangle\)</span>.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> By Cauchy–Schwarz applied to the random
+variables <span class="math inline">\(X(s), X(t)\)</span> (centered),
+<span class="math inline">\(c(s,t)^2 = \operatorname{Cov}(X(s),X(t))^2
+\le \operatorname{Var}(X(s))
+\operatorname{Var}(X(t)) = c(s,s)c(t,t)\)</span>. Hence <span
+class="math inline">\(\iint c(s,t)^2\,ds\,dt \le \iint
+c(s,s)c(t,t)\,ds\,dt = (\int c(t,t)\,dt)^2 = (\mathbb{E}\|X\|^2)^2 &lt;
+\infty\)</span>, so <span class="math inline">\(c \in
+L^2([0,1]^2)\)</span> and <span class="math inline">\(\mathcal C =
+T_c\)</span> is Hilbert–Schmidt. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> With <span class="math inline">\(X =
+\sum_k Z_k\varphi_k\)</span> (orthonormal <span
+class="math inline">\(\varphi_k\)</span>, independent mean-zero <span
+class="math inline">\(Z_k\)</span>), <span class="math inline">\(\langle
+X, h\rangle = \sum_k Z_k\langle\varphi_k,h\rangle\)</span>, so <span
+class="math inline">\(\langle\mathcal C h, g\rangle = \mathbb{E}[\langle
+X,h\rangle\langle X,g\rangle] =
+\sum_{k,l}\mathbb{E}[Z_kZ_l]\langle\varphi_k,h\rangle\langle\varphi_l,g\rangle
+=
+\sum_k
+\sigma_k^2\langle\varphi_k,h\rangle\langle\varphi_k,g\rangle\)</span>
+(independence kills <span class="math inline">\(k\ne l\)</span>). Thus
+<span class="math inline">\(\mathcal C h = \sum_k\sigma_k^2\langle
+h,\varphi_k\rangle
+\varphi_k\)</span>: eigenfunctions <span
+class="math inline">\(\varphi_k\)</span>, eigenvalues <span
+class="math inline">\(\sigma_k^2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> Each component’s variance fraction is
+<span class="math inline">\(\lambda_k/\sum_j\lambda_j =
+\frac{((k-\frac12)\pi)^{-2}}{1/2} =
+\frac{2}{(k-\frac12)^2\pi^2}\)</span>. For <span
+class="math inline">\(k=1\)</span>: <span
+class="math inline">\(\frac{2}{(1/2)^2\pi^2} = \frac{8}{\pi^2} \approx
+0.811\)</span> — the first PC alone explains about <span
+class="math inline">\(81\%\)</span>. Cumulating: <span
+class="math inline">\(k=2\)</span> adds <span
+class="math inline">\(\frac{2}{(3/2)^2\pi^2}\approx0.090\)</span> (cum.
+<span class="math inline">\(\approx 0.901\)</span>), <span
+class="math inline">\(k=3\)</span> adds <span
+class="math inline">\(\approx0.032\)</span> (<span
+class="math inline">\(\approx0.933\)</span>), <span
+class="math inline">\(k=4\)</span> adds <span
+class="math inline">\(\approx0.017\)</span> (<span
+class="math inline">\(\approx0.9496\)</span> — just short), <span
+class="math inline">\(k=5\)</span> adds <span
+class="math inline">\(\approx0.010\)</span> (<span
+class="math inline">\(\approx0.960\)</span>). So <strong>5
+components</strong> are needed to reach <span
+class="math inline">\(95\%\)</span> — curves drawn from Brownian motion
+are effectively low-dimensional. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> <em>Self-adjoint and positive:</em>
+<span class="math inline">\(\langle\widehat{\mathcal C}_n h, g
+\rangle = \frac1n\sum_i\langle X_i-\bar X_n,h\rangle\langle X_i-\bar
+X_n,g\rangle\)</span> is symmetric in <span
+class="math inline">\(h,g\)</span>, and <span
+class="math inline">\(\langle\widehat{\mathcal C}_n h,h\rangle = \frac1n
+\sum_i\langle X_i-\bar X_n,h\rangle^2 \ge 0\)</span>. <em>Finite
+rank:</em> <span class="math inline">\(\widehat{\mathcal
+C}_n h = \frac1n\sum_i\langle X_i-\bar X_n,h\rangle(X_i-\bar X_n) \in
+\operatorname{span}\{X_i-\bar X_n\}\)</span>, of dimension <span
+class="math inline">\(\le n\)</span>; and since <span
+class="math inline">\(\sum_i(X_i -
+\bar X_n) = 0\)</span> the centered vectors satisfy one linear relation,
+so the rank is <span class="math inline">\(\le n-1\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> For <span class="math inline">\(i \ne
+j\)</span>, <span class="math inline">\(Y_i = X_i - \mu\)</span> and
+<span class="math inline">\(Y_j\)</span> are independent with mean <span
+class="math inline">\(0\)</span>; in coordinates <span
+class="math inline">\(\langle Y_i, Y_j\rangle = \sum_k
+Y_{i,k}Y_{j,k}\)</span> with <span class="math inline">\(Y_{i,k}
+= \langle Y_i, e_k\rangle\)</span>, and <span
+class="math inline">\(\mathbb{E}[Y_{i,k}Y_{j,k}] =
+\mathbb{E}Y_{i,k}\,\mathbb{E}Y_{j,k} = 0\)</span> (functions of
+independent random elements are independent). The interchange <span
+class="math inline">\(\mathbb{E}\sum_k = \sum_k\mathbb{E}\)</span> is
+licensed by Fubini for series (Ch. 5, Facts 4.5), since <span
+class="math inline">\(\sum_k \mathbb{E}|Y_{i,k}Y_{j,k}|
+\le \mathbb{E}\sum_k|Y_{i,k}||Y_{j,k}| \le
+\mathbb{E}\big[\|Y_i\|\|Y_j\|\big] &lt; \infty\)</span> (Cauchy–Schwarz
+in <span class="math inline">\(\ell^2\)</span>, then in <span
+class="math inline">\(L^2(\mathbb P)\)</span>). So <span
+class="math inline">\(\mathbb{E}\langle Y_i,Y_j\rangle = 0\)</span>.
+Then <span class="math inline">\(\mathbb{E}\|\frac1n\sum_i Y_i\|^2 =
+\frac1{n^2}\sum_{i,j}\mathbb{E}\langle Y_i,Y_j\rangle =
+\frac1{n^2}\sum_i
+\mathbb{E}\|Y_i\|^2 = \frac1n\mathbb{E}\|X-\mu\|^2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> Write <span class="math inline">\(U_i =
+X_i - \mu\)</span> (mean <span class="math inline">\(0\)</span>,
+covariance <span class="math inline">\(\mathcal C\)</span>) and <span
+class="math inline">\(\bar U = \bar X_n - \mu = \frac1n\sum_i
+U_i\)</span>. Then <span class="math inline">\(X_i - \bar X_n = U_i -
+\bar U\)</span>, so <span class="math inline">\(\widehat{\mathcal C}_n =
+\frac1n\sum_i \langle U_i - \bar U,\cdot\rangle(U_i -
+\bar U)\)</span>. Taking expectations of <span
+class="math inline">\(\langle\widehat{\mathcal C}_n h, h\rangle =
+\frac1n\sum_i\langle U_i - \bar U, h\rangle^2\)</span> and using <span
+class="math inline">\(\mathbb{E}\langle U_i,h
+\rangle^2 = \langle\mathcal C h,h\rangle\)</span>, <span
+class="math inline">\(\mathbb{E}\langle\bar U,h\rangle^2 =
+\frac1n\langle\mathcal C h,h\rangle\)</span> (Theorem 5.2), and <span
+class="math inline">\(\mathbb{E}[\langle U_i,h
+\rangle\langle\bar U,h\rangle] = \frac1n\langle\mathcal C
+h,h\rangle\)</span>, one gets <span
+class="math inline">\(\mathbb{E}\langle\widehat{\mathcal C}_n h,h\rangle
+= (1 - \tfrac1n)\langle\mathcal
+C h,h\rangle\)</span>. Hence <span
+class="math inline">\(\mathbb{E}\widehat{\mathcal C}_n =
+\frac{n-1}{n}\mathcal C\)</span>, and the divisor <span
+class="math inline">\(n-1\)</span> removes the bias. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> Let <span class="math inline">\(X = X_1
++ X_2\)</span> with <span class="math inline">\(X_1, X_2\)</span>
+independent Gaussian. For any <span class="math inline">\(h\)</span>,
+<span class="math inline">\(\langle X,h\rangle = \langle X_1,h\rangle +
+\langle X_2,h\rangle\)</span> is a sum of independent Gaussians, hence
+Gaussian; so <span class="math inline">\(X\)</span> is Gaussian. Its
+mean is <span class="math inline">\(\mathbb{E}
+\langle X,h\rangle = \langle\mu_1+\mu_2,h\rangle\)</span> and its
+covariance <span class="math inline">\(\langle
+\mathcal C h,h\rangle = \operatorname{Var}\langle X,h\rangle =
+\operatorname{Var}
+\langle X_1,h\rangle + \operatorname{Var}\langle X_2,h\rangle =
+\langle(\mathcal
+C_1+\mathcal C_2)h,h\rangle\)</span> (independence), so <span
+class="math inline">\(\mathcal C = \mathcal C_1 +
+\mathcal C_2\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="08_rkhs.md">Chapter 8: Reproducing kernel Hilbert
+spaces</a> · <a href="README.md">README</a> · → <a
+href="10_karhunen_loeve_fpca.md">Chapter 10: Karhunen–Loève expansion
+&amp; functional PCA</a></p>
+</body>
+</html>

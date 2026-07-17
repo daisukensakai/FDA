@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 7 — Compact Operators and the Spectral Theorem</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-7-compact-operators-and-the-spectral-theorem"
+id="toc-chapter-7-compact-operators-and-the-spectral-theorem">Chapter 7
+— Compact Operators and the Spectral Theorem</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#compact-operators" id="toc-compact-operators">1. Compact
+operators</a>
+<ul>
+<li><a href="#definition-1.1-compact-operator"
+id="toc-definition-1.1-compact-operator">Definition 1.1 (compact
+operator)</a></li>
+<li><a
+href="#proposition-1.2-sequential-characterization-of-compactness"
+id="toc-proposition-1.2-sequential-characterization-of-compactness">Proposition
+1.2 (sequential characterization of compactness)</a></li>
+<li><a href="#proposition-1.3-finite-rank-operators-are-compact"
+id="toc-proposition-1.3-finite-rank-operators-are-compact">Proposition
+1.3 (finite-rank operators are compact)</a></li>
+<li><a href="#definition-1.4-ring"
+id="toc-definition-1.4-ring">Definition 1.4 (ring)</a></li>
+<li><a href="#proposition-1.5-bh-is-a-unital-ring"
+id="toc-proposition-1.5-bh-is-a-unital-ring">Proposition 1.5 (<span
+class="math inline">\(B(H)\)</span> is a unital ring)</a></li>
+<li><a href="#definition-1.6-two-sided-ideal"
+id="toc-definition-1.6-two-sided-ideal">Definition 1.6 (two-sided
+ideal)</a></li>
+<li><a
+href="#theorem-1.7-compact-operators-form-a-closed-two-sided-ideal"
+id="toc-theorem-1.7-compact-operators-form-a-closed-two-sided-ideal">Theorem
+1.7 (compact operators form a closed two-sided ideal)</a></li>
+<li><a href="#theorem-1.8-hilbertschmidt-rightarrow-compact"
+id="toc-theorem-1.8-hilbertschmidt-rightarrow-compact">Theorem 1.8
+(Hilbert–Schmidt <span class="math inline">\(\Rightarrow\)</span>
+compact)</a></li>
+</ul></li>
+<li><a href="#the-spectrum" id="toc-the-spectrum">2. The spectrum</a>
+<ul>
+<li><a href="#definition-2.1-resolvent-set-spectrum-eigenvalues"
+id="toc-definition-2.1-resolvent-set-spectrum-eigenvalues">Definition
+2.1 (resolvent set, spectrum, eigenvalues)</a></li>
+<li><a href="#facts-2.2-cited-basic-spectral-properties"
+id="toc-facts-2.2-cited-basic-spectral-properties">Facts 2.2 (cited:
+basic spectral properties)</a></li>
+<li><a href="#proposition-2.3-self-adjoint-spectra-are-real-eigen-facts"
+id="toc-proposition-2.3-self-adjoint-spectra-are-real-eigen-facts">Proposition
+2.3 (self-adjoint spectra are real; eigen-facts)</a></li>
+<li><a href="#example-2.4-a-self-adjoint-operator-with-no-eigenvalues"
+id="toc-example-2.4-a-self-adjoint-operator-with-no-eigenvalues">Example
+2.4 (a self-adjoint operator with no eigenvalues)</a></li>
+</ul></li>
+<li><a href="#two-lemmas-norm-attainment-and-the-top-eigenvalue"
+id="toc-two-lemmas-norm-attainment-and-the-top-eigenvalue">3. Two
+lemmas: norm attainment and the top eigenvalue</a>
+<ul>
+<li><a
+href="#lemma-3.1-a-self-adjoint-operators-norm-is-attained-on-the-diagonal"
+id="toc-lemma-3.1-a-self-adjoint-operators-norm-is-attained-on-the-diagonal">Lemma
+3.1 (a self-adjoint operator’s norm is attained on the
+diagonal)</a></li>
+<li><a
+href="#lemma-3.2-compact-self-adjoint-operators-have-a-top-eigenvalue"
+id="toc-lemma-3.2-compact-self-adjoint-operators-have-a-top-eigenvalue">Lemma
+3.2 (compact self-adjoint operators have a top eigenvalue)</a></li>
+</ul></li>
+<li><a href="#the-spectral-theorem-for-compact-self-adjoint-operators"
+id="toc-the-spectral-theorem-for-compact-self-adjoint-operators">4. The
+spectral theorem for compact self-adjoint operators</a>
+<ul>
+<li><a href="#theorem-4.1-spectral-theorem"
+id="toc-theorem-4.1-spectral-theorem">Theorem 4.1 (spectral
+theorem)</a></li>
+<li><a href="#corollary-4.2-spectrum-of-a-compact-self-adjoint-operator"
+id="toc-corollary-4.2-spectrum-of-a-compact-self-adjoint-operator">Corollary
+4.2 (spectrum of a compact self-adjoint operator)</a></li>
+</ul></li>
+<li><a
+href="#variational-characterization-optimal-truncation-and-the-calculus"
+id="toc-variational-characterization-optimal-truncation-and-the-calculus">5.
+Variational characterization, optimal truncation, and the calculus</a>
+<ul>
+<li><a href="#theorem-5.1-rayleigh-quotient-and-courantfischer-minmax"
+id="toc-theorem-5.1-rayleigh-quotient-and-courantfischer-minmax">Theorem
+5.1 (Rayleigh quotient and Courant–Fischer min–max)</a></li>
+<li><a href="#theorem-5.2-optimal-low-rank-approximation"
+id="toc-theorem-5.2-optimal-low-rank-approximation">Theorem 5.2 (optimal
+low-rank approximation)</a></li>
+<li><a href="#proposition-5.3-functional-calculus-and-the-square-root"
+id="toc-proposition-5.3-functional-calculus-and-the-square-root">Proposition
+5.3 (functional calculus and the square root)</a></li>
+</ul></li>
+<li><a href="#the-capstone-example-diagonalizing-the-brownian-operator"
+id="toc-the-capstone-example-diagonalizing-the-brownian-operator">6. The
+capstone example: diagonalizing the Brownian operator</a>
+<ul>
+<li><a href="#example-6.1-karhunenloève-expansion-of-brownian-motion"
+id="toc-example-6.1-karhunenloève-expansion-of-brownian-motion">Example
+6.1 (Karhunen–Loève expansion of Brownian motion)</a></li>
+</ul></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-8-and-part-ii"
+id="toc-what-we-built-and-the-bridge-to-chapter-8-and-part-ii">7. What
+we built, and the bridge to Chapter 8 and Part II</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-7-compact-operators-and-the-spectral-theorem">Chapter 7
+— Compact Operators and the Spectral Theorem</h1>
+<p><em>This is the summit of Part I. In finite dimensions the spectral
+theorem diagonalizes every symmetric matrix into an orthonormal basis of
+eigenvectors with real eigenvalues — and that single fact is the engine
+of principal component analysis. We now build its infinite-dimensional
+version. The obstacle is real: a bounded self-adjoint operator on <span
+class="math inline">\(L^2\)</span> can have <strong>no eigenvalues at
+all</strong>. The resolution is to restrict to <strong>compact</strong>
+operators — the ones that squash the (non-compact) unit ball back into a
+compact set — for which everything works exactly as in finite
+dimensions. The covariance operator of Part II is compact, self-adjoint,
+and positive, so the theorem we prove here is, almost word for word,
+functional PCA.</em></p>
+<p><strong>Prerequisites.</strong> <a href="02_normed_banach.md">Chapter
+2</a> (Riesz: unit ball compact <span
+class="math inline">\(\iff\)</span> finite-dimensional), <a
+href="03_hilbert_spaces.md">Chapter 3</a> (orthonormal bases,
+projection), <a href="06_operators_riesz.md">Chapter 6</a> (adjoints,
+self-adjoint/positive operators, Hilbert–Schmidt).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> <strong>Hilbert–Schmidt
+<span class="math inline">\(\Rightarrow\)</span> compact</strong>
+(Theorem 1.8) puts the covariance operator in range. The
+<strong>norm-attainment lemma</strong> <span class="math inline">\(\|T\|
+= \sup_{\|x\|=1}|\langle Tx,x\rangle|\)</span> (Lemma 3.1) plus
+<strong>compactness</strong> force a top eigenvalue <span
+class="math inline">\(\pm\|T\|\)</span> (Lemma 3.2); iterating gives the
+<strong>spectral theorem</strong> (Theorem 4.1): a complete orthonormal
+eigenbasis with real eigenvalues <span class="math inline">\(\lambda_k
+\to 0\)</span>. Its <strong>variational form</strong> (Theorem 5.1) and
+<strong>optimal truncation</strong> (Theorem 5.2) <em>are</em> the
+defining and computational characterizations of PCA.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Recall the finite-dimensional spectral theorem. Over <span
+class="math inline">\(\mathbb{C}\)</span>, a self-adjoint (Hermitian)
+operator <span class="math inline">\(A\)</span> on <span
+class="math inline">\(\mathbb{C}^n\)</span> has an orthonormal basis
+<span class="math inline">\(e_1,\dots,e_n\)</span> of eigenvectors,
+<span class="math inline">\(Ae_k = \lambda_k e_k\)</span>, with real
+<span class="math inline">\(\lambda_k\)</span>, so that <span
+class="math display">\[
+Ax = \sum_{k=1}^n \lambda_k \langle x, e_k\rangle e_k .
+\]</span> The same statement holds over <span
+class="math inline">\(\mathbb{R}\)</span>: if <span
+class="math inline">\(A\)</span> is a real symmetric <span
+class="math inline">\(n\times n\)</span> matrix (<span
+class="math inline">\(A^\top = A\)</span>), then <span
+class="math inline">\(\mathbb{R}^n\)</span> has an orthonormal basis of
+eigenvectors with real eigenvalues, and the same expansion holds with
+the ordinary Euclidean inner product. Functional data analysis works in
+this real setting — covariance operators act on real <span
+class="math inline">\(L^2\)</span> — so the real theorem is the one we
+carry forward; the complex version is recorded for completeness and
+because the proofs run the same way.</p>
+<p>Principal component analysis is this theorem applied to a covariance
+matrix: the <span class="math inline">\(e_k\)</span> are the principal
+directions, the <span class="math inline">\(\lambda_k \ge 0\)</span> the
+variances along them. To do statistics on functions we need the same
+diagonalization for the covariance <em>operator</em> on <span
+class="math inline">\(L^2\)</span>. Two things can go wrong in infinite
+dimensions, and we must handle both:</p>
+<ol type="1">
+<li><strong>Eigenvalues may not exist.</strong> Multiplication by <span
+class="math inline">\(t\)</span> on <span
+class="math inline">\(L^2[0,1]\)</span> is bounded and self-adjoint but
+has <em>no eigenvectors</em> (Example 2.4). So “self-adjoint” alone is
+not enough.</li>
+<li><strong>Even when they exist, they may not form a basis,</strong> or
+may fail to accumulate sensibly.</li>
+</ol>
+<p>Compactness fixes both. We define compact operators (§1), see that
+Hilbert–Schmidt operators — hence covariance operators — are compact
+(§1), develop just enough spectrum language (§2–§3), prove the spectral
+theorem (§4), and read off the variational and approximation
+consequences that are PCA (§5).</p>
+<hr />
+<h2 id="compact-operators">1. Compact operators</h2>
+<h3 id="definition-1.1-compact-operator">Definition 1.1 (compact
+operator)</h3>
+<p>A bounded operator <span class="math inline">\(T : H \to H\)</span>
+(more generally between Banach spaces) is <strong>compact</strong> if
+the image <span class="math inline">\(T(B)\)</span> of the closed unit
+ball <span class="math inline">\(B = \{x : \|x\|\le1\}\)</span> has
+compact closure.</p>
+<blockquote>
+<p><strong>Reading.</strong> Riesz’s theorem (Chapter 2, Theorem 7.3)
+said the unit ball is <em>never</em> compact in infinite dimensions —
+that was the whole obstruction. A compact operator is precisely one that
+<em>repairs</em> this: it carries the non-compact ball into a relatively
+compact set, behaving as if the target were finite-dimensional. Compact
+operators are the bridge over which finite-dimensional intuition crosses
+safely into infinite dimensions.</p>
+</blockquote>
+<h3
+id="proposition-1.2-sequential-characterization-of-compactness">Proposition
+1.2 (sequential characterization of compactness)</h3>
+<p>A bounded operator <span class="math inline">\(T\)</span> is compact
+if and only if every bounded sequence <span
+class="math inline">\((x_n)\)</span> has a subsequence <span
+class="math inline">\((x_{n_k})\)</span> with <span
+class="math inline">\((Tx_{n_k})\)</span> convergent.</p>
+<p><em>Proof.</em> (<span class="math inline">\(\Rightarrow\)</span>)
+Suppose <span class="math inline">\(T\)</span> is compact and <span
+class="math inline">\((x_n)\)</span> is bounded, <span
+class="math inline">\(\|x_n\|\le C\)</span>. If <span
+class="math inline">\(C=0\)</span> the claim is trivial; otherwise <span
+class="math inline">\(y_n := x_n/C\)</span> lies in <span
+class="math inline">\(B\)</span>, so <span
+class="math inline">\((Ty_n)\)</span> has a subsequence converging in
+the compact set <span class="math inline">\(\overline{T(B)}\)</span>
+(Theorem 7.6 of Ch. 1: compact <span
+class="math inline">\(\Rightarrow\)</span> sequentially compact). Thus
+<span class="math inline">\(Tx_{n_k} = C\,Ty_{n_k}\)</span>
+converges.</p>
+<p>(<span class="math inline">\(\Leftarrow\)</span>) Let <span
+class="math inline">\((z_n)\)</span> be a sequence in <span
+class="math inline">\(\overline{T(B)}\)</span>. For each <span
+class="math inline">\(n\)</span> choose <span class="math inline">\(x_n
+\in B\)</span> with <span class="math inline">\(\|z_n - Tx_n\| &lt;
+1/n\)</span>. By hypothesis a subsequence <span
+class="math inline">\((Tx_{n_k})\)</span> converges to some <span
+class="math inline">\(z\in H\)</span>; then <span
+class="math inline">\(z_{n_k}\to z\)</span> as well, and since <span
+class="math inline">\(\overline{T(B)}\)</span> is closed we have <span
+class="math inline">\(z\in\overline{T(B)}\)</span>. Thus <span
+class="math inline">\(\overline{T(B)}\)</span> is sequentially compact,
+hence compact by Theorem 7.6 of Ch. 1. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="proposition-1.3-finite-rank-operators-are-compact">Proposition
+1.3 (finite-rank operators are compact)</h3>
+<p>If the <strong>range</strong> <span
+class="math inline">\(\operatorname{ran}T = \{Tx : x \in H\}\)</span> is
+finite-dimensional, <span class="math inline">\(T\)</span> is
+compact.</p>
+<p><em>Proof.</em> Since <span class="math inline">\(T\)</span> is
+bounded and <span class="math inline">\(\|x\|\le 1\)</span> for <span
+class="math inline">\(x\in B\)</span>, we have <span
+class="math inline">\(\|Tx\|\le\|T\|\)</span>, so <span
+class="math inline">\(T(B)\)</span> is a bounded subset of the
+finite-dimensional space <span
+class="math inline">\(\operatorname{ran}T\)</span>, hence has compact
+closure by Heine–Borel (Corollary 6.4 of Ch. 2). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Remark.</strong> A continuous image of a <em>closed</em> set
+need not be closed (e.g. <span class="math inline">\(x\mapsto
+e^x\)</span> sends <span class="math inline">\(\mathbb{R}\)</span> to
+<span class="math inline">\((0,\infty)\)</span>). What <em>is</em> true
+is that a continuous image of a <em>compact</em> set is compact (Theorem
+7.10 of Ch. 1). So we do not claim <span
+class="math inline">\(T(B)\)</span> itself is closed — only that it has
+compact closure — and that is enough for Definition 1.1.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1 (*necessary).</strong> Show the identity operator
+<span class="math inline">\(I\)</span> on an infinite-dimensional
+Hilbert space is <strong>not</strong> compact. (This is Riesz’s theorem
+restated: <span class="math inline">\(I(B) = B\)</span> is not compact.)
+Conclude compactness is a genuine restriction.</p>
+<p><strong>Exercise 2.</strong> Show the integral operator with
+<strong>degenerate kernel</strong> <span class="math inline">\(k(s,t) =
+\sum_{i=1}^n a_i(s)\overline{b_i(t)}\)</span> (with <span
+class="math inline">\(a_i, b_i \in L^2\)</span>) has rank <span
+class="math inline">\(\le n\)</span>, hence is compact. (Hint: <span
+class="math inline">\((Tf)(s) = \sum_i a_i(s)\langle f,
+b_i\rangle\)</span>.)</p>
+</blockquote>
+<h3 id="definition-1.4-ring">Definition 1.4 (ring)</h3>
+<p>A <strong>ring</strong> is a set <span
+class="math inline">\(R\)</span> with two binary operations <span
+class="math inline">\(+\)</span> (addition) and <span
+class="math inline">\(\cdot\)</span> (multiplication) such that: 1.
+<span class="math inline">\((R,+)\)</span> is an abelian group; 2.
+multiplication is associative: <span class="math inline">\((ab)c =
+a(bc)\)</span>; 3. the distributive laws hold: <span
+class="math inline">\(a(b+c) = ab + ac\)</span> and <span
+class="math inline">\((a+b)c = ac + bc\)</span>.</p>
+<p>If there is an element <span class="math inline">\(1\in R\)</span>
+with <span class="math inline">\(1\cdot a = a\cdot 1 = a\)</span> for
+all <span class="math inline">\(a\)</span>, the ring is
+<strong>unital</strong> (and <span class="math inline">\(1\)</span> is
+its <strong>unit</strong>).</p>
+<h3 id="proposition-1.5-bh-is-a-unital-ring">Proposition 1.5 (<span
+class="math inline">\(B(H)\)</span> is a unital ring)</h3>
+<p>The space <span class="math inline">\(B(H)\)</span> of bounded
+operators on <span class="math inline">\(H\)</span>, with operator
+addition and composition as multiplication, is a unital ring. The unit
+is the identity operator <span class="math inline">\(I\)</span>.</p>
+<p><em>Proof.</em> By Theorem 2.1 of Ch. 6, <span
+class="math inline">\((B(H),+)\)</span> is an abelian group (indeed a
+vector space). Composition is associative: <span
+class="math inline">\(\bigl((ST)R\bigr)x = (ST)(Rx) = S\bigl(T(Rx)
+\bigr) = \bigl(S(TR)\bigr)x\)</span>. Distributivity is linearity of
+operators: <span class="math inline">\(\bigl(S(T+R)\bigr)x = S(Tx+Rx) =
+STx + SRx\)</span>, and likewise on the right. Finally <span
+class="math inline">\(ITx = Tx = TIx\)</span>, so <span
+class="math inline">\(I\)</span> is the unit. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="definition-1.6-two-sided-ideal">Definition 1.6 (two-sided
+ideal)</h3>
+<p>A linear subspace <span class="math inline">\(J\subseteq
+B(H)\)</span> is a <strong>two-sided ideal</strong> of the ring <span
+class="math inline">\(B(H)\)</span> if <span
+class="math inline">\(ST,\,TS\in J\)</span> whenever <span
+class="math inline">\(T\in J\)</span> and <span
+class="math inline">\(S\in B(H)\)</span>.</p>
+<h3
+id="theorem-1.7-compact-operators-form-a-closed-two-sided-ideal">Theorem
+1.7 (compact operators form a closed two-sided ideal)</h3>
+<p>The set <span class="math inline">\(K(H)\)</span> of compact
+operators is a closed two-sided ideal of the ring <span
+class="math inline">\(B(H)\)</span>: it is a closed linear subspace of
+<span class="math inline">\(B(H)\)</span> (in operator norm), and if
+<span class="math inline">\(T\)</span> is compact and <span
+class="math inline">\(S\)</span> is bounded then <span
+class="math inline">\(ST\)</span> and <span
+class="math inline">\(TS\)</span> are compact. In particular, an
+operator-norm limit of compact operators is compact.</p>
+<p><em>Proof.</em> We need to show three things: (i) linear combinations
+of compact operators are compact; (ii) <span
+class="math inline">\(ST\)</span> and <span
+class="math inline">\(TS\)</span> are compact for <span
+class="math inline">\(T\)</span> compact, <span
+class="math inline">\(S\)</span> bounded; (iii) an operator-norm limit
+of compact operators is compact. We use throughout the sequential form
+(Proposition 1.2).</p>
+<p><em>(i).</em> Suppose <span class="math inline">\(T, S\)</span> are
+compact, <span class="math inline">\(\alpha \in \mathbb{F}\)</span>, and
+<span class="math inline">\((x_n)\)</span> is bounded. Since <span
+class="math inline">\(T\)</span> is compact, take a subsequence <span
+class="math inline">\((x_{n_k})\)</span> with <span
+class="math inline">\((Tx_{n_k})\)</span> convergent; it is still
+bounded, so since <span class="math inline">\(S\)</span> is compact,
+take a further subsequence <span
+class="math inline">\((x_{n_{k_j}})_j\)</span> with <span
+class="math inline">\((Sx_{n_{k_j}})\)</span> convergent. A subsequence
+of a convergent sequence converges to the same limit, so <span
+class="math inline">\((Tx_{n_{k_j}})\)</span> still converges; thus
+<span class="math inline">\((\alpha T + S)x_{n_{k_j}} =
+\alpha\,Tx_{n_{k_j}} + Sx_{n_{k_j}}\)</span> converges. Hence <span
+class="math inline">\(\alpha T + S\)</span> is compact.</p>
+<p><em>(ii).</em> Suppose <span class="math inline">\((x_n)\)</span> is
+bounded. Since <span class="math inline">\(T\)</span> is compact, take a
+subsequence with <span class="math inline">\(Tx_{n_k} \to z\)</span>;
+continuity of <span class="math inline">\(S\)</span> (Theorem 1.3 of Ch.
+6) gives <span class="math inline">\(STx_{n_k} \to Sz\)</span>, so <span
+class="math inline">\(ST\)</span> is compact. For <span
+class="math inline">\(TS\)</span>: <span
+class="math inline">\((Sx_n)\)</span> is bounded (by <span
+class="math inline">\(\|S\|\sup_n\|x_n\|\)</span>), so compactness of
+<span class="math inline">\(T\)</span> extracts a subsequence with <span
+class="math inline">\((TSx_{n_k})\)</span> convergent.</p>
+<p><em>(iii).</em> Suppose <span class="math inline">\(T_n \to
+T\)</span> in operator norm with each <span
+class="math inline">\(T_n\)</span> compact, and suppose <span
+class="math inline">\((x_m)\)</span> is bounded, <span
+class="math inline">\(\|x_m\| \le C\)</span>. Extract nested
+subsequences: a subsequence <span
+class="math inline">\((x^{(1)}_m)\)</span> of <span
+class="math inline">\((x_m)\)</span> with <span
+class="math inline">\((T_1 x^{(1)}_m)_m\)</span> convergent, a
+subsequence <span class="math inline">\((x^{(2)}_m)\)</span> of <span
+class="math inline">\((x^{(1)}_m)\)</span> with <span
+class="math inline">\((T_2 x^{(2)}_m)_m\)</span> convergent, and so on;
+the <strong>diagonal sequence</strong> <span class="math inline">\(y_j
+:= x^{(j)}_j\)</span> is, from its <span
+class="math inline">\(n\)</span>-th term on, a subsequence of <span
+class="math inline">\((x^{(n)}_m)\)</span>, so <span
+class="math inline">\((T_n y_j)_j\)</span> converges for <em>every</em>
+<span class="math inline">\(n\)</span>. Suppose <span
+class="math inline">\(\varepsilon &gt; 0\)</span>. Choose <span
+class="math inline">\(n\)</span> with <span class="math inline">\(\|T -
+T_n\| &lt; \varepsilon/(3C)\)</span>, then <span
+class="math inline">\(N\)</span> with <span class="math inline">\(\|T_n
+y_j - T_n y_i\| &lt; \varepsilon/3\)</span> for <span
+class="math inline">\(i,j \ge N\)</span>. For such <span
+class="math inline">\(i,j\)</span>, <span class="math display">\[
+\|Ty_j - Ty_i\|
+\le \|(T - T_n)y_j\| + \|T_n y_j - T_n y_i\| + \|(T_n - T)y_i\|
+&lt; \tfrac{\varepsilon}{3} + \tfrac{\varepsilon}{3} +
+\tfrac{\varepsilon}{3}
+= \varepsilon .
+\]</span> Thus <span class="math inline">\((Ty_j)\)</span> is Cauchy,
+hence convergent by completeness of <span
+class="math inline">\(H\)</span>. So <span
+class="math inline">\(T\)</span> is compact. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p>This closedness gives the decisive criterion: <strong>anything
+approximable in operator norm by finite-rank operators is
+compact.</strong> Hilbert–Schmidt operators are exactly such — which
+lands the covariance operator squarely in the compact class.</p>
+<h3 id="theorem-1.8-hilbertschmidt-rightarrow-compact">Theorem 1.8
+(Hilbert–Schmidt <span class="math inline">\(\Rightarrow\)</span>
+compact)</h3>
+<p>Every Hilbert–Schmidt operator on a separable Hilbert space is
+compact. In particular, every integral operator <span
+class="math inline">\(T_k\)</span> with kernel <span
+class="math inline">\(k \in L^2([a,b]^2)\)</span> is compact on <span
+class="math inline">\(L^2[a,b]\)</span>.</p>
+<p><em>Proof.</em> Choose an orthonormal basis <span
+class="math inline">\((e_j)\)</span> of <span
+class="math inline">\(H\)</span> (it exists by separability, Theorem 4.3
+of Ch. 4) and let <span class="math inline">\(P_N\)</span> be the
+projection onto <span
+class="math inline">\(\operatorname{span}\{e_1,\dots,e_N\}\)</span>.
+Then <span class="math inline">\(T_N := T P_N\)</span> has finite rank
+(its range lies in <span
+class="math inline">\(\operatorname{span}\{Te_1,\dots,Te_N\}\)</span>),
+hence is compact (Proposition 1.3). For any <span
+class="math inline">\(x\)</span>, writing <span class="math inline">\(x
+= \sum_j \langle x, e_j\rangle e_j\)</span>, <span
+class="math display">\[
+\|(T - T_N)x\| = \Big\|T\!\!\sum_{j&gt;N}\langle x,e_j\rangle e_j\Big\|
+\le \sum_{j&gt;N}|\langle x,e_j\rangle|\,\|Te_j\|
+\le \|x\|\Big(\sum_{j&gt;N}\|Te_j\|^2\Big)^{1/2},
+\]</span> by Lemma 1.4 of Ch. 6 (to pass <span
+class="math inline">\(T\)</span> through the tail sum), the triangle
+inequality, Cauchy–Schwarz in <span
+class="math inline">\(\ell^2\)</span> (Theorem 2.1 of Ch. 3), and
+Bessel. Hence <span class="math inline">\(\|T - T_N\| \le
+\big(\sum_{j&gt;N}\|Te_j\|^2
+\big)^{1/2} \to 0\)</span>, since <span class="math inline">\(\sum_j
+\|Te_j\|^2 = \|T\|_{\mathrm{HS}}^2 &lt; \infty\)</span>. So <span
+class="math inline">\(T\)</span> is an operator-norm limit of
+finite-rank operators, hence compact (Theorem 1.7). The
+integral-operator case is Theorem 7.2 of Chapter 6 (<span
+class="math inline">\(T_k\)</span> is HS). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the payoff is now in reach).</strong> The covariance
+operator of a random function with finite total variance has an <span
+class="math inline">\(L^2\)</span> kernel (Chapter 9), hence is
+Hilbert–Schmidt, hence — by Theorem 1.8 — <strong>compact</strong>. It
+is also self-adjoint and positive (its kernel is symmetric and
+positive-definite). The spectral theorem of §4 therefore applies to it
+without reservation, and that is functional PCA. Everything from here is
+making that precise.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Fill in the Bessel/Cauchy–Schwarz step
+in the proof of Theorem 1.8, and conclude <span
+class="math inline">\(\|T - T_N\| \to 0\)</span>. Where is the
+hypothesis <span class="math inline">\(\sum_j\|Te_j\|^2
+&lt; \infty\)</span> used?</p>
+</blockquote>
+<hr />
+<h2 id="the-spectrum">2. The spectrum</h2>
+<h3 id="definition-2.1-resolvent-set-spectrum-eigenvalues">Definition
+2.1 (resolvent set, spectrum, eigenvalues)</h3>
+<p>For <span class="math inline">\(T \in B(H)\)</span> over <span
+class="math inline">\(\mathbb{C}\)</span>, the <strong>resolvent
+set</strong> is <span class="math display">\[
+\rho(T) = \{\lambda \in \mathbb{C} : T - \lambda I \text{ is a bijection
+with bounded inverse}\},
+\]</span> and the <strong>spectrum</strong> is <span
+class="math inline">\(\sigma(T) = \mathbb{C}\setminus\rho(T)\)</span>. A
+scalar <span class="math inline">\(\lambda\)</span> is an
+<strong>eigenvalue</strong> (a point of the <em>point spectrum</em>) if
+<span class="math inline">\(T - \lambda I\)</span> is not injective,
+i.e. <span class="math inline">\(Tx = \lambda x\)</span> for some <span
+class="math inline">\(x \ne 0\)</span>; such <span
+class="math inline">\(x\)</span> is an <strong>eigenvector</strong>, and
+<span class="math inline">\(\ker(T - \lambda I)\)</span> is the
+<strong>eigenspace</strong>.</p>
+<h3 id="facts-2.2-cited-basic-spectral-properties">Facts 2.2 (cited:
+basic spectral properties)</h3>
+<p>For <span class="math inline">\(T \in B(H)\)</span> on a complex
+Hilbert space: <span class="math inline">\(\sigma(T)\)</span> is a
+nonempty closed subset of <span class="math inline">\(\{|\lambda| \le
+\|T\|\}\)</span>. In <strong>finite</strong> dimensions <span
+class="math inline">\(\sigma(T)\)</span> is exactly the set of
+eigenvalues, but in infinite dimensions there can be spectrum that is
+<strong>not</strong> eigenvalues (Example 2.4). <em>(Credit accounting:
+of these facts we ever <strong>use</strong> only the norm bound, and
+that one is proved right here by the Neumann series of Chapter 6: if
+<span class="math inline">\(|\lambda| &gt; \|T\|\)</span> then <span
+class="math inline">\(T - \lambda I = -\lambda(I -
+T/\lambda)\)</span> is invertible by Prop. 2.4 of Ch. 6. Nonemptiness of
+the spectrum — a deeper fact whose proof needs complex analysis — is
+stated for orientation only and cited; no later argument relies on
+it.)</em></p>
+<h3
+id="proposition-2.3-self-adjoint-spectra-are-real-eigen-facts">Proposition
+2.3 (self-adjoint spectra are real; eigen-facts)</h3>
+<p>Let <span class="math inline">\(T \in B(H)\)</span> be self-adjoint.
+Then: 1. <span class="math inline">\(\langle Tx, x\rangle \in
+\mathbb{R}\)</span> for all <span class="math inline">\(x\)</span>; 2.
+every eigenvalue is real; 3. eigenvectors for distinct eigenvalues are
+orthogonal; 4. (cited) <span class="math inline">\(\sigma(T) \subseteq
+\mathbb{R}\)</span>, and if <span class="math inline">\(T\)</span> is
+positive, <span class="math inline">\(\sigma(T)
+   \subseteq [0,\infty)\)</span>.</p>
+<p><em>Proof.</em> (1) <span class="math inline">\(\langle Tx,x\rangle =
+\langle x, Tx\rangle = \overline{\langle Tx,x
+\rangle}\)</span>, so it is real. (2) If <span class="math inline">\(Tx
+= \lambda x\)</span>, <span class="math inline">\(x \ne 0\)</span>, then
+<span class="math inline">\(\lambda\|x\|^2 =
+\langle Tx,x\rangle \in \mathbb{R}\)</span>, so <span
+class="math inline">\(\lambda \in \mathbb{R}\)</span>. (3) If <span
+class="math inline">\(Tx =
+\lambda x\)</span>, <span class="math inline">\(Ty = \mu y\)</span>,
+<span class="math inline">\(\lambda \ne \mu\)</span> (both real), then
+<span class="math inline">\(\lambda\langle x,y
+\rangle = \langle Tx,y\rangle = \langle x,Ty\rangle = \mu\langle
+x,y\rangle\)</span>, so <span class="math inline">\((\lambda -
+\mu)\langle x,y\rangle = 0\)</span> forces <span
+class="math inline">\(\langle x,y\rangle = 0\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<h3 id="example-2.4-a-self-adjoint-operator-with-no-eigenvalues">Example
+2.4 (a self-adjoint operator with no eigenvalues)</h3>
+<blockquote>
+<p><strong>⏭️ Skippable.</strong> Pure motivation (self-adjointness
+alone need not give an eigenvalue ⇒ <em>compactness</em> is the
+hypothesis that rescues the spectral theorem). Never cited later; read
+the one-line moral and move on.</p>
+</blockquote>
+<p>On <span class="math inline">\(L^2[0,1]\)</span> let <span
+class="math inline">\((Mf)(t) = t\,f(t)\)</span> (multiplication by
+<span class="math inline">\(t\)</span>, Example 1.7 of Ch. 6 with <span
+class="math inline">\(\varphi(t) = t\)</span>). It is bounded,
+self-adjoint (<span class="math inline">\(\varphi\)</span> real), and
+positive. Its spectrum is <span class="math inline">\(\sigma(M) =
+[0,1]\)</span>, but it has <strong>no eigenvalues</strong>: <span
+class="math inline">\(Mf = \lambda f\)</span> means <span
+class="math inline">\((t-\lambda)f(t) = 0\)</span> for a.e. <span
+class="math inline">\(t\)</span>, and since <span
+class="math inline">\(t - \lambda \ne 0\)</span> for a.e. <span
+class="math inline">\(t\)</span>, this forces <span
+class="math inline">\(f = 0\)</span> in <span
+class="math inline">\(L^2\)</span>. So a perfectly nice self-adjoint
+operator can be entirely without eigenvectors. The reason is exactly
+that <span class="math inline">\(M\)</span> is <strong>not
+compact</strong> (its spectrum is a whole interval, not a sequence
+tending to <span class="math inline">\(0\)</span>). <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Example 2.4 is why we cannot diagonalize
+all self-adjoint operators: there may be nothing to diagonalize
+<em>with</em>. (The full spectral theorem for bounded self-adjoint
+operators replaces “sum over eigenvalues” by an “integral against a
+projection-valued measure” — beyond our needs.) Compactness is what
+guarantees a genuine eigenbasis, as we now show.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4.</strong> Verify the claims of Example 2.4:
+multiplication by <span class="math inline">\(t\)</span> on <span
+class="math inline">\(L^2[0,1]\)</span> has no eigenvalues, and deduce
+it is not compact. (Hint: a nonzero compact self-adjoint operator
+<em>must</em> have an eigenvalue, by Lemma 3.2.)</p>
+</blockquote>
+<hr />
+<h2 id="two-lemmas-norm-attainment-and-the-top-eigenvalue">3. Two
+lemmas: norm attainment and the top eigenvalue</h2>
+<h3
+id="lemma-3.1-a-self-adjoint-operators-norm-is-attained-on-the-diagonal">Lemma
+3.1 (a self-adjoint operator’s norm is attained on the diagonal)</h3>
+<p>For self-adjoint <span class="math inline">\(T \in B(H)\)</span>,
+<span class="math display">\[
+\|T\| = \sup_{\|x\| = 1} |\langle Tx, x\rangle| .
+\]</span></p>
+<p><em>Proof.</em> Write <span class="math inline">\(M\)</span> for the
+right-hand side. By Cauchy–Schwarz <span class="math inline">\(|\langle
+Tx,x
+\rangle| \le \|Tx\|\,\|x\| \le \|T\|\)</span> for unit <span
+class="math inline">\(x\)</span>, so <span class="math inline">\(M \le
+\|T\|\)</span>. For the reverse, use the self-adjoint polarization
+identity: for all <span class="math inline">\(x,y\)</span>, <span
+class="math display">\[
+\langle T(x+y), x+y\rangle - \langle T(x-y), x-y\rangle =
+4\,\mathrm{Re}\langle Tx, y\rangle ,
+\]</span> (expand, using <span class="math inline">\(\langle Tx,y\rangle
++ \langle Ty,x\rangle = 2\,\mathrm{Re}\langle
+Tx,y\rangle\)</span> by self-adjointness). Bounding each term on the
+left by <span class="math inline">\(M\|\cdot\|^2\)</span> and applying
+the parallelogram law, <span class="math display">\[
+4\,\mathrm{Re}\langle Tx,y\rangle \le M\big(\|x+y\|^2 + \|x-y\|^2\big)
+= 2M\big(\|x\|^2 + \|y\|^2\big).
+\]</span> For unit <span class="math inline">\(x\)</span> with <span
+class="math inline">\(Tx \ne 0\)</span>, set <span
+class="math inline">\(y = Tx/\|Tx\|\)</span> (unit): the left side is
+<span class="math inline">\(4\,\mathrm{Re}\langle Tx, Tx/\|Tx\|\rangle =
+4\|Tx\|\)</span>, the right is <span class="math inline">\(2M(1+1) =
+4M\)</span>, so <span class="math inline">\(\|Tx\| \le M\)</span>.
+Taking the supremum over unit <span class="math inline">\(x\)</span>
+gives <span class="math inline">\(\|T\| \le M\)</span>. Hence <span
+class="math inline">\(\|T\| = M\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Exercise 5.</strong> Show self-adjointness is essential in
+Lemma 3.1: for <span class="math inline">\(T =
+\big(\begin{smallmatrix}0&amp;1\\0&amp;0\end{smallmatrix}\big)\)</span>
+on <span class="math inline">\(\mathbb{F}^2\)</span>, compute <span
+class="math inline">\(\sup_{\|x\|=1}|\langle Tx,x\rangle| =
+\tfrac12\)</span> while <span class="math inline">\(\|T\| =
+1\)</span>.</p>
+</blockquote>
+<h3
+id="lemma-3.2-compact-self-adjoint-operators-have-a-top-eigenvalue">Lemma
+3.2 (compact self-adjoint operators have a top eigenvalue)</h3>
+<p>Let <span class="math inline">\(T \ne 0\)</span> be compact and
+self-adjoint. Then <span class="math inline">\(\|T\|\)</span> or <span
+class="math inline">\(-\|T\|\)</span> is an eigenvalue of <span
+class="math inline">\(T\)</span>; that is, there is a unit vector <span
+class="math inline">\(e\)</span> with <span class="math inline">\(Te =
+\lambda e\)</span> and <span class="math inline">\(|\lambda| =
+\|T\|\)</span>.</p>
+<p><em>Proof.</em> By Lemma 3.1 there are unit vectors <span
+class="math inline">\(x_n\)</span> with <span
+class="math inline">\(|\langle Tx_n, x_n\rangle|
+\to \|T\|\)</span>. Passing to a subsequence, <span
+class="math inline">\(\langle Tx_n, x_n\rangle \to \lambda\)</span> with
+<span class="math inline">\(\lambda \in \mathbb{R}\)</span> (Prop. 2.3)
+and <span class="math inline">\(|\lambda| = \|T\| =: M &gt; 0\)</span>.
+Now <span class="math display">\[
+\|Tx_n - \lambda x_n\|^2 = \|Tx_n\|^2 - 2\lambda\langle Tx_n, x_n\rangle
++ \lambda^2
+\le M^2 - 2\lambda\langle Tx_n, x_n\rangle + M^2 \to 2M^2 - 2\lambda^2 =
+0,
+\]</span> using <span class="math inline">\(\|Tx_n\| \le M\)</span> and
+<span class="math inline">\(\lambda^2 = M^2\)</span>. So <span
+class="math inline">\(Tx_n - \lambda x_n \to 0\)</span>. By compactness,
+a subsequence has <span class="math inline">\(Tx_n \to z\)</span>; then
+<span class="math inline">\(\lambda x_n = Tx_n - (Tx_n -
+\lambda x_n) \to z\)</span>, so (as <span class="math inline">\(\lambda
+\ne 0\)</span>) <span class="math inline">\(x_n \to e :=
+z/\lambda\)</span>, a unit vector. Continuity of <span
+class="math inline">\(T\)</span> gives <span class="math inline">\(Te =
+\lim_n Tx_n = z = \lambda e\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (where compactness earns its keep).</strong> Compare
+with Example 2.4. For the non-compact <span
+class="math inline">\(M\)</span>, the analogous “approximate
+eigenvectors” <span class="math inline">\(x_n\)</span> exist but never
+converge, so no eigenvector is born. Compactness is exactly the
+hypothesis that turns an <em>approximate</em> eigenvector into a
+<em>genuine</em> one — by extracting a convergent subsequence from <span
+class="math inline">\((Tx_n)\)</span>. This is the same
+convexity-vs-compactness theme as the projection theorem (Chapter 3),
+now producing eigenvectors.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 6.</strong> Prove Proposition 2.3(3) directly, and
+give the <span class="math inline">\(2\times2\)</span> Hermitian-matrix
+instance, confirming eigenvectors for distinct eigenvalues are
+orthogonal.</p>
+</blockquote>
+<hr />
+<h2 id="the-spectral-theorem-for-compact-self-adjoint-operators">4. The
+spectral theorem for compact self-adjoint operators</h2>
+<h3 id="theorem-4.1-spectral-theorem">Theorem 4.1 (spectral
+theorem)</h3>
+<p>Let <span class="math inline">\(T\)</span> be a compact self-adjoint
+operator on a Hilbert space <span class="math inline">\(H\)</span>. Then
+there is a finite or countably infinite orthonormal system <span
+class="math inline">\((e_k)\)</span> of eigenvectors, with real
+eigenvalues <span class="math inline">\((\lambda_k)\)</span>, such
+that:</p>
+<ol type="1">
+<li><span class="math inline">\(|\lambda_1| \ge |\lambda_2| \ge \cdots
+&gt; 0\)</span>, and if there are infinitely many, <span
+class="math inline">\(\lambda_k \to 0\)</span>;</li>
+<li><span class="math inline">\((e_k)\)</span> is an orthonormal
+<strong>basis of <span
+class="math inline">\(\overline{\operatorname{ran}T} = (\ker
+T)^\perp\)</span></strong>, and adjoining any orthonormal basis of <span
+class="math inline">\(\ker T\)</span> (eigenvectors for eigenvalue <span
+class="math inline">\(0\)</span>) gives an orthonormal basis of all of
+<span class="math inline">\(H\)</span>;</li>
+<li>for every <span class="math inline">\(x \in H\)</span>, <span
+class="math display">\[
+Tx = \sum_k \lambda_k \langle x, e_k\rangle\, e_k .
+\]</span></li>
+</ol>
+<p><em>Proof.</em> <strong>Construction.</strong> Set <span
+class="math inline">\(H_1 = H\)</span>, <span class="math inline">\(T_1
+= T\)</span>. If <span class="math inline">\(T_1 = 0\)</span> stop.
+Otherwise Lemma 3.2 gives a unit eigenvector <span
+class="math inline">\(e_1\)</span> with <span class="math inline">\(Te_1
+= \lambda_1 e_1\)</span>, <span class="math inline">\(|\lambda_1| =
+\|T\|\)</span>. Let <span class="math inline">\(H_2 =
+\{e_1\}^\perp\)</span> — a closed subspace (Proposition 5.2 of Ch. 3),
+hence itself a Hilbert space. It is <strong><span
+class="math inline">\(T\)</span>-invariant</strong>: if <span
+class="math inline">\(x \perp e_1\)</span> then <span
+class="math inline">\(\langle Tx, e_1\rangle = \langle x, Te_1\rangle =
+\lambda_1\langle x, e_1\rangle =
+0\)</span>, so <span class="math inline">\(Tx \in H_2\)</span>. The
+restriction <span class="math inline">\(T_2 = T|_{H_2}\)</span> is again
+compact (a bounded sequence in <span class="math inline">\(H_2\)</span>
+is bounded in <span class="math inline">\(H\)</span>, and the limit of
+<span class="math inline">\(Tx_{n_k}\)</span> stays in the closed <span
+class="math inline">\(H_2\)</span>), self-adjoint (the defining identity
+holds in particular for <span class="math inline">\(x, y \in
+H_2\)</span>), with <span class="math inline">\(\|T_2\| \le
+\|T\|\)</span> (the supremum runs over a smaller set). Repeat: at stage
+<span class="math inline">\(k\)</span> obtain <span
+class="math inline">\(e_k \in
+\{e_1,\dots,e_{k-1}\}^\perp\)</span>, <span class="math inline">\(Te_k =
+\lambda_k e_k\)</span>, <span class="math inline">\(|\lambda_k| =
+\|T_k\| \le
+|\lambda_{k-1}|\)</span>. The process either <strong>terminates</strong>
+(some <span class="math inline">\(T_{n+1} = 0\)</span> on <span
+class="math inline">\(\{e_1,\dots,e_n\}^\perp\)</span>, so that subspace
+lies in <span class="math inline">\(\ker T\)</span>) or yields an
+infinite orthonormal sequence.</p>
+<p><strong>Eigenvalues tend to <span
+class="math inline">\(0\)</span>.</strong> If infinitely many <span
+class="math inline">\(|\lambda_k| \ge \delta &gt; 0\)</span>, then for
+<span class="math inline">\(k \ne m\)</span>, <span
+class="math inline">\(\|Te_k - Te_m\|^2 = \|\lambda_k e_k - \lambda_m
+e_m\|^2 = \lambda_k^2
++ \lambda_m^2 \ge 2\delta^2\)</span>, so <span
+class="math inline">\((Te_k)\)</span> has no convergent subsequence
+though <span class="math inline">\((e_k)\)</span> is bounded —
+contradicting compactness. Hence <span class="math inline">\(\lambda_k
+\to 0\)</span>.</p>
+<p><strong>Expansion.</strong> For <span class="math inline">\(x \in
+H\)</span> put <span class="math inline">\(r_n = x - \sum_{k=1}^n
+\langle x, e_k\rangle e_k
+\in \{e_1,\dots,e_n\}^\perp = H_{n+1}\)</span>, with <span
+class="math inline">\(\|r_n\| \le \|x\|\)</span> (Bessel). Since <span
+class="math inline">\(Te_k = \lambda_k e_k\)</span>, <span
+class="math display">\[
+Tx - \sum_{k=1}^n \lambda_k\langle x,e_k\rangle e_k = T r_n,
+\qquad \|Tr_n\| = \|T_{n+1}r_n\| \le \|T_{n+1}\|\,\|r_n\| =
+|\lambda_{n+1}|\,\|x\| \to 0.
+\]</span> So <span class="math inline">\(Tx = \sum_k \lambda_k\langle x,
+e_k\rangle e_k\)</span> (in the terminating case the sum is finite and
+<span class="math inline">\(Tr_n = 0\)</span> exactly).</p>
+<p><strong>Basis of <span class="math inline">\((\ker
+T)^\perp\)</span>.</strong> For self-adjoint <span
+class="math inline">\(T\)</span>, <span class="math inline">\(\ker T =
+(\operatorname{ran}
+T)^\perp\)</span> (since <span class="math inline">\(Tx = 0 \iff \langle
+x, Ty\rangle = \langle Tx, y\rangle = 0\
+\forall y\)</span>), so <span class="math inline">\((\ker T)^\perp =
+\overline{\operatorname{ran}T}\)</span>. Each <span
+class="math inline">\(e_k =
+\lambda_k^{-1}Te_k \in \operatorname{ran}T\)</span>, and the expansion
+shows <span class="math inline">\(\operatorname{ran}T \subseteq
+\overline{\operatorname{span}}\{e_k\}\)</span>; conversely if <span
+class="math inline">\(x \perp\)</span> every <span
+class="math inline">\(e_k\)</span> then <span class="math inline">\(Tx =
+\sum_k\lambda_k\cdot0 = 0\)</span>, i.e. <span class="math inline">\(x
+\in \ker T\)</span>. Hence <span class="math inline">\((e_k)\)</span> is
+an orthonormal basis of <span class="math inline">\((\ker
+T)^\perp\)</span>, and <span class="math inline">\(H = \ker T \oplus
+\overline{\operatorname{span}}\{e_k\}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (this is the theorem we came for).</strong> A compact
+self-adjoint operator is diagonal in a suitable orthonormal basis,
+<strong>exactly like a symmetric matrix</strong> — the only new feature
+is that the eigenvalues form a sequence tending to <span
+class="math inline">\(0\)</span> (and <span
+class="math inline">\(\lambda = 0\)</span> may have a large eigenspace,
+<span class="math inline">\(\ker T\)</span>). For a
+<strong>positive</strong> compact self-adjoint operator the eigenvalues
+are <span class="math inline">\(\ge 0\)</span> (Exercise 7), and we
+order them <span class="math inline">\(\lambda_1 \ge \lambda_2 \ge
+\cdots \ge 0\)</span>. When <span class="math inline">\(T\)</span> is
+the covariance operator of a random function, this is precisely: <em>the
+data have an orthonormal basis of principal component functions <span
+class="math inline">\(e_k\)</span>, with variances <span
+class="math inline">\(\lambda_k\)</span> decaying to <span
+class="math inline">\(0\)</span>.</em></p>
+</blockquote>
+<h3
+id="corollary-4.2-spectrum-of-a-compact-self-adjoint-operator">Corollary
+4.2 (spectrum of a compact self-adjoint operator)</h3>
+<p>For compact self-adjoint <span class="math inline">\(T\)</span> on an
+infinite-dimensional <span class="math inline">\(H\)</span>, <span
+class="math inline">\(\sigma(T) = \{0\}
+\cup \{\lambda_k\}\)</span>, each <span class="math inline">\(\lambda_k
+\ne 0\)</span> is an eigenvalue of finite multiplicity, and <span
+class="math inline">\(0 \in \sigma(T)\)</span> (it is the only possible
+accumulation point).</p>
+<p><em>Proof.</em> The <span class="math inline">\(\lambda_k\)</span>
+are eigenvalues by construction; finite multiplicity because an infinite
+orthonormal eigenset for a single <span class="math inline">\(\lambda
+\ne 0\)</span> would contradict <span class="math inline">\(\lambda_k
+\to 0\)</span>. That <span class="math inline">\(0 \in
+\sigma(T)\)</span>: if <span class="math inline">\(0 \in
+\rho(T)\)</span> then <span class="math inline">\(T\)</span> is
+invertible, so <span class="math inline">\(I = T^{-1}T\)</span> would be
+compact (Theorem 1.7) — impossible in infinite dimensions (Exercise 1).
+Any other <span class="math inline">\(\lambda \notin
+\{0\}\cup\{\lambda_k\}\)</span> lies in <span
+class="math inline">\(\rho(T)\)</span>: since <span
+class="math inline">\(\lambda_k \to 0\)</span> and <span
+class="math inline">\(\lambda \ne 0,\lambda_k\)</span>, we have <span
+class="math inline">\(\delta := \min\big(|\lambda|,\, \inf_k|\lambda_k -
+\lambda|\big) &gt; 0\)</span>, and the diagonal operator <span
+class="math inline">\(Sx = \sum_k (\lambda_k - \lambda)^{-1}\langle x,
+e_k\rangle e_k - \lambda^{-1}
+\big(x - \sum_k\langle x, e_k\rangle e_k\big)\)</span> is bounded by
+<span class="math inline">\(1/\delta\)</span>: the two summands are
+orthogonal (<span class="math inline">\(x - \sum_k\langle
+x,e_k\rangle e_k \in \ker T\)</span> by Theorem 4.1(2)), so Pythagoras
+and Parseval give <span class="math inline">\(\|Sx\|^2 \le
+\delta^{-2}\|x\|^2\)</span>. And <span class="math inline">\(S\)</span>
+inverts <span class="math inline">\(T - \lambda I\)</span>: both
+compositions send each <span class="math inline">\(e_k\)</span> to
+itself (there <span class="math inline">\(T - \lambda I\)</span> acts as
+<span class="math inline">\(\lambda_k - \lambda\)</span>) and each
+vector of <span class="math inline">\(\ker T\)</span> (where it acts as
+<span class="math inline">\(-\lambda\)</span>), hence act as the
+identity on <span
+class="math inline">\(\overline{\operatorname{span}}(\{e_k\} \cup \ker
+T) = H\)</span> (Theorem 4.1(2)) by linearity and continuity. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Exercise 7 (*necessary).</strong> Show a positive operator
+has nonnegative eigenvalues, so the eigenvalues of a positive compact
+self-adjoint operator may be ordered <span
+class="math inline">\(\lambda_1
+\ge \lambda_2 \ge \cdots \ge 0\)</span>.</p>
+</blockquote>
+<hr />
+<h2
+id="variational-characterization-optimal-truncation-and-the-calculus">5.
+Variational characterization, optimal truncation, and the calculus</h2>
+<p>The spectral theorem has three consequences that are, almost
+verbatim, the statements of principal component analysis. Throughout,
+<span class="math inline">\(T\)</span> is <strong>compact, positive,
+self-adjoint</strong>, with eigenpairs <span
+class="math inline">\((\lambda_k, e_k)\)</span>, <span
+class="math inline">\(\lambda_1 \ge \lambda_2 \ge
+\cdots \ge 0\)</span>.</p>
+<h3 id="theorem-5.1-rayleigh-quotient-and-courantfischer-minmax">Theorem
+5.1 (Rayleigh quotient and Courant–Fischer min–max)</h3>
+<p><span class="math display">\[
+\lambda_1 = \max_{\|x\|=1}\langle Tx, x\rangle, \qquad
+\lambda_k = \max_{\substack{\|x\|=1\\ x \perp e_1,\dots,e_{k-1}}}\langle
+Tx, x\rangle ,
+\]</span> the maxima attained at <span class="math inline">\(x = e_1,
+\dots, e_k\)</span>. More symmetrically (Courant–Fischer), <span
+class="math inline">\(\lambda_k = \max_{\dim V = k}\ \min_{x\in
+V,\,\|x\|=1}\langle Tx, x\rangle\)</span>.</p>
+<p><em>Proof.</em> Decompose <span class="math inline">\(x = \sum_j
+\langle x,e_j\rangle e_j + x_0\)</span> with <span
+class="math inline">\(x_0 \in
+\ker T\)</span> (Theorem 4.1(2)). By the expansion of Theorem 4.1(3) and
+continuity of the inner product (Proposition 2.6 of Ch. 3), <span
+class="math display">\[
+\langle Tx, x\rangle = \sum_j \lambda_j |\langle x, e_j\rangle|^2 \le
+\lambda_1
+\sum_j |\langle x,e_j\rangle|^2 \le \lambda_1\|x\|^2,
+\]</span> using Bessel in the last step, with equality at <span
+class="math inline">\(x = e_1\)</span>; this proves the <span
+class="math inline">\(\lambda_1\)</span> formula. For <span
+class="math inline">\(\lambda_k\)</span>, restrict to <span
+class="math inline">\(x \perp e_1,\dots,e_{k-1}\)</span>, so <span
+class="math inline">\(\langle x, e_j\rangle = 0\)</span> for <span
+class="math inline">\(j &lt; k\)</span> and the sum starts at <span
+class="math inline">\(j = k\)</span>, giving <span
+class="math inline">\(\langle Tx,x\rangle \le \lambda_k\|x\|^2\)</span>
+with equality at <span class="math inline">\(e_k\)</span>. The
+Courant–Fischer form is proved by the dimension count worked in Exercise
+8. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (this <em>is</em> PCA).</strong> Read <span
+class="math inline">\(\langle Tx, x\rangle\)</span> as “the variance of
+the data in direction <span class="math inline">\(x\)</span>” (Chapter
+10 makes this literal: <span class="math inline">\(\langle \mathcal C x,
+x
+\rangle = \operatorname{Var}\langle X, x\rangle\)</span>). Then Theorem
+5.1 says: the first principal component <span
+class="math inline">\(e_1\)</span> is the <strong>direction of maximal
+variance</strong>; the <span class="math inline">\(k\)</span>-th is the
+direction of maximal variance <strong>among those orthogonal to the
+previous ones</strong>; and the variance captured is <span
+class="math inline">\(\lambda_k\)</span>. This is the textbook
+definition of principal components — now a theorem about a covariance
+operator on a function space.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 8 (*necessary).</strong> Prove the Courant–Fischer
+min–max identity <span class="math inline">\(\lambda_k = \max_{\dim
+V = k}\min_{x\in V,\,\|x\|=1}\langle Tx,x\rangle\)</span>. (Hint: any
+<span class="math inline">\(k\)</span>-dimensional <span
+class="math inline">\(V\)</span> meets <span
+class="math inline">\(\{e_1,\dots,e_{k-1}\}^\perp\)</span>; and <span
+class="math inline">\(V = \operatorname{span}\{e_1,\dots,e_k\}\)</span>
+attains it.)</p>
+</blockquote>
+<h3 id="theorem-5.2-optimal-low-rank-approximation">Theorem 5.2 (optimal
+low-rank approximation)</h3>
+<p>Let <span class="math inline">\(T_n = \sum_{k=1}^n
+\lambda_k\langle\cdot, e_k\rangle e_k\)</span> (the truncation to the
+top <span class="math inline">\(n\)</span> eigencomponents). Then <span
+class="math inline">\(T_n\)</span> is the <strong>best rank-<span
+class="math inline">\(\le n\)</span> approximation</strong> of <span
+class="math inline">\(T\)</span> in both the operator and
+Hilbert–Schmidt norms: <span class="math display">\[
+\|T - T_n\| = |\lambda_{n+1}|, \qquad
+\|T - T_n\|_{\mathrm{HS}}^2 = \sum_{k&gt;n}\lambda_k^2,
+\]</span> and no operator <span class="math inline">\(S\)</span> of rank
+<span class="math inline">\(\le n\)</span> achieves a smaller error in
+either norm (Eckart–Young).</p>
+<p><em>Proof.</em> <span class="math inline">\(T - T_n =
+\sum_{k&gt;n}\lambda_k\langle\cdot,e_k\rangle e_k\)</span> is compact
+self-adjoint with eigenvalues <span
+class="math inline">\(\{\lambda_k\}_{k&gt;n}\)</span>, so its operator
+norm is the top one, <span
+class="math inline">\(|\lambda_{n+1}|\)</span> (Lemma 3.2 applied to
+<span class="math inline">\(T - T_n\)</span>: its norm is the largest
+eigenvalue modulus), and its HS norm squared is <span
+class="math inline">\(\sum_j\|(T-T_n)e_j\|^2 =
+\sum_{k&gt;n}\lambda_k^2\)</span> (computing in the eigenbasis completed
+across <span class="math inline">\(\ker T\)</span>).</p>
+<p><em>Optimality in operator norm.</em> Suppose <span
+class="math inline">\(S\)</span> has rank <span
+class="math inline">\(\le n\)</span>. The restriction of <span
+class="math inline">\(S\)</span> to the <span
+class="math inline">\((n+1)\)</span>-dimensional space <span
+class="math inline">\(E := \operatorname{span}\{e_1,\dots,
+e_{n+1}\}\)</span> has rank <span class="math inline">\(\le n &lt; \dim
+E\)</span>, so by rank–nullity there is <span class="math inline">\(x
+\ne 0\)</span> in <span class="math inline">\(E\)</span> with <span
+class="math inline">\(Sx = 0\)</span>. For such <span
+class="math inline">\(x\)</span>, expanding in the eigenbasis, <span
+class="math inline">\(\|(T-S)x\|^2 = \|Tx\|^2 = \sum_{k\le
+n+1}\lambda_k^2|\langle x,e_k\rangle|^2 \ge
+\lambda_{n+1}^2\|x\|^2\)</span>, forcing <span class="math inline">\(\|T
+- S\| \ge \lambda_{n+1}\)</span>.</p>
+<p><em>Optimality in Hilbert–Schmidt norm</em> is the Mirsky half of the
+Eckart–Young–Mirsky theorem; its standard proof runs through
+singular-value inequalities that this book does not develop, and we
+<strong>cite</strong> it (no later result relies on this half; the
+operator-norm half above and the error formulas are what Chapter 10
+uses). <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (this is dimension reduction).</strong> Theorem 5.2
+is the exact justification of keeping the top <span
+class="math inline">\(n\)</span> principal components: the truncation
+<span class="math inline">\(T_n\)</span> is the <em>optimal</em> <span
+class="math inline">\(n\)</span>-dimensional summary of <span
+class="math inline">\(T\)</span>, and the error it leaves — <span
+class="math inline">\(\sum_{k&gt;n}\lambda_k^2\)</span> in HS norm, or
+in statistical terms the <strong>unexplained variance</strong> <span
+class="math inline">\(\sum_{k&gt;n}\lambda_k\)</span> — is as small as
+any rank-<span class="math inline">\(n\)</span> object can make it. The
+“scree plot” of <span class="math inline">\(\lambda_k\)</span> and the
+rule “retain enough components to explain <span
+class="math inline">\(95\%\)</span> of variance” are this theorem in
+applied dress.</p>
+</blockquote>
+<h3
+id="proposition-5.3-functional-calculus-and-the-square-root">Proposition
+5.3 (functional calculus and the square root)</h3>
+<p>For a positive compact self-adjoint <span
+class="math inline">\(T\)</span> and a function <span
+class="math inline">\(g : [0,\infty) \to
+\mathbb{R}\)</span> with <span class="math inline">\(g(0) = 0\)</span>
+and <span class="math inline">\(\sup_k |g(\lambda_k)| &lt;
+\infty\)</span>, define <span class="math inline">\(g(T)x = \sum_k
+g(\lambda_k)\langle x,e_k\rangle e_k\)</span>. Then <span
+class="math inline">\(g(T)\)</span> is a bounded self-adjoint operator
+with <span class="math inline">\(\|g(T)\| =
+\sup_k|g(\lambda_k)|\)</span>, and <span class="math inline">\(\sqrt{T}
+:=
+g(T)\)</span> with <span class="math inline">\(g = \sqrt{\cdot}\)</span>
+is the unique positive operator with <span class="math inline">\((\sqrt
+T)^2 = T\)</span>.</p>
+<p><em>Proof.</em> The series converges for every <span
+class="math inline">\(x\)</span> by Riesz–Fischer (Theorem 2.3 of Ch. 4:
+the coefficients <span class="math inline">\(g(\lambda_k)\langle x,
+e_k\rangle\)</span> are square-summable since <span
+class="math inline">\(|g(\lambda_k)|\)</span> is bounded and Bessel
+applies), and Parseval gives <span class="math inline">\(\|g(T)x\|^2 =
+\sum_k |g(\lambda_k)|^2|\langle x,e_k\rangle|^2 \le
+\sup_k|g(\lambda_k)|^2\,\|x\|^2\)</span>, with equality approached along
+<span class="math inline">\(x = e_k\)</span>; so <span
+class="math inline">\(g(T)\)</span> is bounded with the stated norm.
+Self-adjointness holds because the coefficients <span
+class="math inline">\(g(\lambda_k)\)</span> are real (<span
+class="math inline">\(\langle g(T)x, y\rangle = \sum_k
+g(\lambda_k)\langle x,e_k\rangle\overline{\langle y,e_k\rangle} =
+\langle x,
+g(T)y\rangle\)</span>, by continuity of the inner product). For <span
+class="math inline">\(g = \sqrt\cdot\)</span> (bounded on <span
+class="math inline">\([0,\lambda_1]\)</span>): <span
+class="math inline">\((\sqrt T)^2 e_k = (\sqrt{\lambda_k})^2 e_k =
+\lambda_k e_k = Te_k\)</span> and both sides vanish on <span
+class="math inline">\(\ker T\)</span>, so <span
+class="math inline">\((\sqrt T)^2 = T\)</span> on <span
+class="math inline">\(\overline{\operatorname{span}}(\{e_k\}\cup\ker T)
+= H\)</span> (Theorem 4.1(2)); positivity is immediate from <span
+class="math inline">\(\sqrt{\lambda_k} \ge 0\)</span> and Parseval.
+Uniqueness: a positive square root commutes with <span
+class="math inline">\(T\)</span> (from <span class="math inline">\(S^2 =
+T\)</span>: <span class="math inline">\(ST = S^3 = TS\)</span>), hence
+preserves each eigenspace and <span class="math inline">\(\ker
+T\)</span>, and must act there as the nonnegative scalar root (carried
+out in Exercise 9). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>In practice.</strong> The square root and, where <span
+class="math inline">\(T\)</span> is invertible on its range, the inverse
+<span class="math inline">\(T^{-1/2}\)</span>, are the <strong>whitening
+/ Mahalanobis</strong> transforms of functional data: <span
+class="math inline">\(T^{-1/2}\)</span> rescales each principal
+direction by <span class="math inline">\(1/\sqrt{\lambda_k}\)</span> to
+make the covariance the identity, exactly as in multivariate statistics
+— but now the “coordinates” are the eigenfunctions <span
+class="math inline">\(e_k\)</span>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> Construct the positive square root <span
+class="math inline">\(\sqrt T\)</span> of a positive compact
+self-adjoint <span class="math inline">\(T\)</span> via the functional
+calculus, and prove it is the unique positive operator with <span
+class="math inline">\((\sqrt T)^2 = T\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="the-capstone-example-diagonalizing-the-brownian-operator">6. The
+capstone example: diagonalizing the Brownian operator</h2>
+<h3 id="example-6.1-karhunenloève-expansion-of-brownian-motion">Example
+6.1 (Karhunen–Loève expansion of Brownian motion)</h3>
+<p>Let <span class="math inline">\(T\)</span> be the integral operator
+on <span class="math inline">\(L^2[0,1]\)</span> with kernel <span
+class="math inline">\(k(s,t) = \min(s,t)\)</span> (Example 5.4 of Ch.
+6): compact (HS, since <span class="math inline">\(k \in L^2\)</span>),
+self-adjoint (real symmetric), positive. Solve <span
+class="math inline">\(Te = \lambda e\)</span>, i.e. <span
+class="math display">\[
+\int_0^1 \min(s,t)\,e(t)\,dt = \lambda\,e(s),
+\qquad\text{i.e.}\qquad \int_0^s t\,e(t)\,dt + s\!\int_s^1 e(t)\,dt =
+\lambda e(s).
+\]</span> For <span class="math inline">\(\lambda \ne 0\)</span> the
+right side of the equation is a continuous function of <span
+class="math inline">\(s\)</span> (integrals of <span
+class="math inline">\(L^1\)</span> functions), so <span
+class="math inline">\(e\)</span> is continuous; feeding that back, the
+right side is then <span class="math inline">\(C^1\)</span>, so <span
+class="math inline">\(e\)</span> is <span
+class="math inline">\(C^1\)</span>, and once more, <span
+class="math inline">\(C^2\)</span> — the standard bootstrap that
+legitimizes differentiating. Differentiating once gives <span
+class="math inline">\(\lambda
+e&#39;(s) = \int_s^1 e(t)\,dt\)</span>; differentiating again, <span
+class="math inline">\(\lambda e&#39;&#39;(s) = -e(s)\)</span>,
+i.e. <span class="math inline">\(e&#39;&#39; + \omega^2 e = 0\)</span>
+with <span class="math inline">\(\omega^2 =
+1/\lambda\)</span>. The boundary conditions fall out of the integral
+equation: at <span class="math inline">\(s=0\)</span>, <span
+class="math inline">\(\lambda e(0) = 0 \Rightarrow e(0) = 0\)</span>; at
+<span class="math inline">\(s=1\)</span>, <span
+class="math inline">\(\lambda e&#39;(1) = \int_1^1 e = 0
+\Rightarrow e&#39;(1) = 0\)</span>. So <span class="math inline">\(e(s)
+= \sin(\omega s)\)</span> with <span class="math inline">\(\cos\omega =
+0\)</span>, giving <span class="math display">\[
+\omega_k = \Big(k - \tfrac12\Big)\pi, \qquad
+\lambda_k = \frac{1}{\big((k-\tfrac12)\pi\big)^2}, \qquad
+e_k(t) = \sqrt2\,\sin\!\Big(\big(k-\tfrac12\big)\pi t\Big), \quad k =
+1,2,\dots
+\]</span> (the <span class="math inline">\(\sqrt2\)</span> normalizes
+<span class="math inline">\(\int_0^1 e_k^2 = 1\)</span>). The
+eigenvalues are positive and <span class="math inline">\(\lambda_k \to
+0\)</span> like <span class="math inline">\(k^{-2}\)</span>, exactly as
+the spectral theorem requires, and the eigenfunctions form an
+orthonormal basis of <strong>all</strong> of <span
+class="math inline">\(L^2[0,1]\)</span> because <span
+class="math inline">\(\ker T
+= \{0\}\)</span>: by the positivity identity of Example 5.4 (Ch. 6),
+<span class="math inline">\(\langle Tf,
+f\rangle = \int_0^1\big(\int_u^1 f\big)^2 du\)</span>, so <span
+class="math inline">\(Tf = 0\)</span> forces <span
+class="math inline">\(\int_u^1 f = 0\)</span> for a.e. <span
+class="math inline">\(u\)</span>, hence <span class="math inline">\(f =
+0\)</span> a.e. By the spectral theorem, <span class="math display">\[
+\min(s,t) = \sum_{k=1}^\infty \lambda_k\, e_k(s)\,e_k(t)
+= \sum_{k=1}^\infty \frac{2\,\sin\!\big((k-\tfrac12)\pi
+s\big)\sin\!\big((k-\tfrac12)\pi t\big)}{\big((k-\tfrac12)\pi\big)^2},
+\]</span> as an identity in <span
+class="math inline">\(L^2([0,1]^2)\)</span> (the Hilbert–Schmidt
+expansion of the kernel, Theorem 7.2 of Ch. 6); Mercer’s theorem —
+previewed in Exercise 10 — upgrades the convergence to uniform. This is
+the <strong>Karhunen–Loève expansion of Brownian motion</strong>
+(Chapter 10): Brownian motion is <span class="math inline">\(W(t) =
+\sum_k \sqrt{\lambda_k}\,Z_k\,e_k(t)\)</span> with i.i.d. standard
+normal <span class="math inline">\(Z_k\)</span> — its principal
+components are sine functions, with variances <span
+class="math inline">\(\lambda_k\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 10 (*necessary).</strong> Verify the <strong>trace
+identity</strong> <span class="math inline">\(\sum_{k=1}^\infty
+\lambda_k =
+\int_0^1 k(s,s)\,ds\)</span> for Example 6.1: show <span
+class="math inline">\(\sum_k \big((k-\tfrac12)\pi\big)^{-2}
+= \tfrac12 = \int_0^1 s\,ds\)</span>. (Use <span
+class="math inline">\(\sum_{k\ge1}(k-\tfrac12)^{-2} = \pi^2/2\)</span>.)
+This previews <strong>Mercer’s theorem</strong>: for a continuous
+positive-definite kernel, <span class="math inline">\(k(s,t) = \sum_k
+\lambda_k e_k(s)\overline{e_k(t)}\)</span> converges uniformly and <span
+class="math inline">\(\sum_k\lambda_k = \int k(s,s)\,ds\)</span> (the
+total variance).</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-8-and-part-ii">7. What
+we built, and the bridge to Chapter 8 and Part II</h2>
+<p>Part I culminates here. We isolated the <strong>compact
+operators</strong> — those that tame the non-compact unit ball (§1) —
+and proved <strong>Hilbert–Schmidt <span
+class="math inline">\(\Rightarrow\)</span> compact</strong>, so integral
+and covariance operators qualify (Theorem 1.8). We saw that
+self-adjointness alone is not enough for eigenvalues (Example 2.4), that
+a self-adjoint operator attains its norm on the diagonal (Lemma 3.1),
+and that <strong>compactness manufactures a top eigenvalue</strong>
+(Lemma 3.2). Iterating gave the <strong>spectral theorem</strong>
+(Theorem 4.1): a compact self-adjoint operator is diagonal in an
+orthonormal eigenbasis with real eigenvalues <span
+class="math inline">\(\lambda_k \to 0\)</span>. Its consequences are PCA
+itself — the <strong>Rayleigh/min–max</strong> characterization of
+eigenvalues as maximal variances (Theorem 5.1) and the
+<strong>optimality of truncation</strong> for dimension reduction
+(Theorem 5.2) — and we diagonalized the <strong>Brownian covariance
+operator</strong> explicitly (Example 6.1), meeting the Karhunen–Loève
+expansion in advance.</p>
+<p><strong>Two roads now open.</strong> Chapter 8 (<strong>reproducing
+kernel Hilbert spaces</strong>) returns to the defect that pointwise
+evaluation is discontinuous on <span class="math inline">\(L^2\)</span>
+(Chapters 1, 5): it builds the Hilbert spaces of genuine functions where
+evaluation <em>is</em> continuous, governed by a positive-definite
+kernel whose eigen-decomposition is exactly the Mercer expansion
+glimpsed in Exercise 10 — the bridge between this spectral theory and
+statistical learning. Then <strong>Part II</strong> begins: a random
+function has a <strong>mean function</strong> and a <strong>covariance
+operator</strong> (Chapter 9), the covariance operator is compact
+positive self-adjoint, and the spectral theorem applied to it is the
+<strong>Karhunen–Loève expansion / functional PCA</strong> (Chapter 10)
+— the optimal coordinates in which to do statistics on functions.
+Everything we built in Part I was for this.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> If <span
+class="math inline">\(I\)</span> were compact, <span
+class="math inline">\(I(B) = B\)</span> would be relatively compact,
+i.e. the closed unit ball would be compact — contradicting Riesz’s
+theorem (Theorem 7.3 of Ch. 2) in infinite dimensions. Equivalently, an
+orthonormal sequence <span class="math inline">\((e_k)\)</span> is
+bounded but <span class="math inline">\(Ie_k = e_k\)</span> has no
+convergent subsequence (<span class="math inline">\(\|e_k - e_m\| =
+\sqrt2\)</span>). So <span class="math inline">\(I\)</span> is not
+compact; compactness genuinely excludes the identity. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> For <span class="math inline">\(k(s,t) =
+\sum_{i=1}^n a_i(s)\overline{b_i(t)}\)</span>, <span
+class="math inline">\((Tf)(s) = \int k(s,t)f(t)\,dt = \sum_{i=1}^n
+a_i(s)\int \overline{b_i(t)}f(t)\,dt
+= \sum_{i=1}^n \langle f, b_i\rangle\, a_i(s)\)</span>, so <span
+class="math inline">\(\operatorname{ran}T \subseteq
+\operatorname{span}\{a_1,\dots,a_n\}\)</span> has dimension <span
+class="math inline">\(\le n\)</span>. A finite-rank operator is compact
+(Proposition 1.3). <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> With <span class="math inline">\(x =
+\sum_j\langle x,e_j\rangle e_j\)</span>, linearity and the triangle
+inequality give <span class="math inline">\(\|T(I-P_N)x\| =
+\|\sum_{j&gt;N}\langle x,e_j\rangle Te_j\|
+\le \sum_{j&gt;N}|\langle x,e_j\rangle|\,\|Te_j\|\)</span>;
+Cauchy–Schwarz on the two sequences <span class="math inline">\((\langle
+x,e_j\rangle)_{j&gt;N}\)</span> and <span
+class="math inline">\((\|Te_j\|)_{j&gt;N}\)</span> bounds this by <span
+class="math inline">\((\sum_{j&gt;N}|\langle
+x,e_j\rangle|^2)^{1/2}(\sum_{j&gt;N}\|Te_j\|^2)^{1/2} \le \|x\|
+(\sum_{j&gt;N}\|Te_j\|^2)^{1/2}\)</span> (Bessel). So <span
+class="math inline">\(\|T - TP_N\| \le (\sum_{j&gt;N}
+\|Te_j\|^2)^{1/2}\)</span>, and this tail of the convergent series <span
+class="math inline">\(\sum_j\|Te_j\|^2 =
+\|T\|_{\mathrm{HS}}^2\)</span> tends to <span
+class="math inline">\(0\)</span> — exactly where finiteness of the HS
+norm is used. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> <span class="math inline">\(Mf = \lambda
+f\)</span> means <span class="math inline">\((t-\lambda)f(t) =
+0\)</span> for a.e. <span class="math inline">\(t\)</span>; the set
+<span class="math inline">\(\{t : t = \lambda\}\)</span> is a single
+point, hence null, so <span class="math inline">\(t - \lambda \ne
+0\)</span> a.e., forcing <span class="math inline">\(f = 0\)</span> in
+<span class="math inline">\(L^2\)</span>. Thus <span
+class="math inline">\(M\)</span> has no eigenvalues. If <span
+class="math inline">\(M\)</span> were compact, being self-adjoint and
+nonzero it would have an eigenvalue by Lemma 3.2 — contradiction. So
+<span class="math inline">\(M\)</span> is not compact. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> For <span class="math inline">\(T =
+\big(\begin{smallmatrix}0&amp;1\\0&amp;0\end{smallmatrix}\big)\)</span>
+and <span class="math inline">\(x = (x_1, x_2)\)</span> with <span
+class="math inline">\(|x_1|^2 + |x_2|^2 = 1\)</span>: <span
+class="math inline">\(Tx = (x_2, 0)\)</span>, so <span
+class="math inline">\(\langle Tx,
+x\rangle = x_2\overline{x_1}\)</span>, and <span
+class="math inline">\(|\langle Tx,x\rangle| = |x_1||x_2| \le
+\tfrac12\)</span> (AM–GM), attained at <span class="math inline">\(|x_1|
+= |x_2| = 1/\sqrt2\)</span>. But <span class="math inline">\(\|T\| =
+1\)</span> (its only nonzero singular value: <span
+class="math inline">\(T^*T = \operatorname{diag}(0,1)\)</span>). So
+<span class="math inline">\(\sup_{\|x\|=1}|\langle Tx,x
+\rangle| = \tfrac12 &lt; 1 = \|T\|\)</span>, and Lemma 3.1 fails —
+because <span class="math inline">\(T\)</span> is not self-adjoint
+(<span class="math inline">\(T^* \ne T\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> If <span class="math inline">\(Tx =
+\lambda x\)</span>, <span class="math inline">\(Ty = \mu y\)</span> with
+<span class="math inline">\(\lambda \ne \mu\)</span> (real by Prop.
+2.3(2)), then <span class="math inline">\(\lambda\langle x,y\rangle =
+\langle Tx, y\rangle = \langle x,
+Ty\rangle = \overline\mu\langle x,y\rangle = \mu\langle
+x,y\rangle\)</span>, so <span class="math inline">\((\lambda -
+\mu)\langle x,y\rangle = 0\)</span> and <span
+class="math inline">\(\langle x,y\rangle = 0\)</span>. For <span
+class="math inline">\(A = \operatorname
+{diag}(1,2)\)</span> on <span
+class="math inline">\(\mathbb{R}^2\)</span>, eigenvectors <span
+class="math inline">\(e_1, e_2\)</span> are orthogonal — the familiar
+fact, now seen as an instance. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7 (positive <span
+class="math inline">\(\Rightarrow\)</span> nonnegative
+eigenvalues).</strong> If <span class="math inline">\(T\)</span> is
+positive and <span class="math inline">\(Te = \lambda e\)</span> with
+<span class="math inline">\(\|e\| = 1\)</span>, then <span
+class="math inline">\(\lambda = \langle Te, e\rangle \ge 0\)</span>.
+Combined with Prop. 2.3(4), <span class="math inline">\(\sigma(T)
+\subseteq [0,\infty)\)</span>, and the spectral eigenvalues may be
+ordered <span class="math inline">\(\lambda_1 \ge \lambda_2 \ge \cdots
+\ge 0\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8 (Courant–Fischer).</strong> Suppose <span
+class="math inline">\(V \subseteq H\)</span> with <span
+class="math inline">\(\dim V = k\)</span>. The linear map <span
+class="math inline">\(V \to \mathbb{F}^{k-1}\)</span>, <span
+class="math inline">\(x \mapsto \big(\langle x, e_1\rangle,
+\dots, \langle x, e_{k-1}\rangle\big)\)</span>, has <span
+class="math inline">\(\dim V = k &gt; k-1\)</span>, so by rank–nullity
+its kernel contains a nonzero <span class="math inline">\(x\)</span> —
+that is, <span class="math inline">\(V\)</span> meets <span
+class="math inline">\(\{e_1,\dots,e_{k-1}\}^\perp\)</span> in a nonzero
+vector. For that <span class="math inline">\(x\)</span>, the Rayleigh
+bound of Theorem 5.1 gives <span class="math inline">\(\langle
+Tx,x\rangle \le \lambda_k\|x\|^2\)</span>, so <span
+class="math inline">\(\min_{x\in V,\|x\|=1}\langle Tx,x\rangle \le
+\lambda_k\)</span> for <em>every</em> <span
+class="math inline">\(k\)</span>-dimensional <span
+class="math inline">\(V\)</span>. Taking <span class="math inline">\(V =
+\operatorname{span}\{e_1,\dots,e_k\}\)</span> achieves <span
+class="math inline">\(\lambda_k\)</span>: on this <span
+class="math inline">\(V\)</span>, <span class="math inline">\(\langle
+Tx,x\rangle = \sum_{j\le k}\lambda_j
+|\langle x,e_j\rangle|^2 \ge \lambda_k\|x\|^2\)</span> (each <span
+class="math inline">\(\lambda_j \ge \lambda_k\)</span> for <span
+class="math inline">\(j \le k\)</span>), with equality at <span
+class="math inline">\(x = e_k\)</span>. Hence <span
+class="math inline">\(\max_{\dim V=k}\min_{x\in V,\|x\|=1}\langle
+Tx,x\rangle = \lambda_k\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9 (the square root).</strong> Define <span
+class="math inline">\(\sqrt T\,x = \sum_k \sqrt{\lambda_k}
+\langle x,e_k\rangle e_k\)</span> (legitimate: <span
+class="math inline">\(\sqrt{\lambda_k} \to 0\)</span>, so <span
+class="math inline">\(\sqrt T\)</span> is even compact). It is
+self-adjoint and positive (diagonal with nonnegative entries), and <span
+class="math inline">\((\sqrt T)^2 x = \sum_k(\sqrt{\lambda_k})^2\langle
+x,e_k\rangle e_k =
+\sum_k\lambda_k\langle x,e_k\rangle e_k = Tx\)</span>. Uniqueness: any
+positive <span class="math inline">\(S\)</span> with <span
+class="math inline">\(S^2 = T\)</span> commutes with <span
+class="math inline">\(T\)</span> (<span class="math inline">\(ST = S^3 =
+TS\)</span>), hence preserves each eigenspace (<span
+class="math inline">\(Tx = \lambda x \Rightarrow T(Sx) = S(Tx) =
+\lambda\,Sx\)</span>). On the finite-dimensional <span
+class="math inline">\(\lambda_k\)</span>-eigenspace, <span
+class="math inline">\(S\)</span> is positive self-adjoint with <span
+class="math inline">\(S^2 = \lambda_k I\)</span>, so by the
+finite-dimensional spectral theorem its eigenvalues <span
+class="math inline">\(\mu \ge 0\)</span> satisfy <span
+class="math inline">\(\mu^2 = \lambda_k\)</span>, forcing <span
+class="math inline">\(S =
+\sqrt{\lambda_k}\,I\)</span> there. On <span class="math inline">\(\ker
+T\)</span>: <span class="math inline">\(\|Sx\|^2 = \langle S^2 x,
+x\rangle =
+\langle Tx, x\rangle = 0\)</span>, so <span
+class="math inline">\(S\)</span> vanishes there. Thus <span
+class="math inline">\(S\)</span> agrees with <span
+class="math inline">\(\sqrt T\)</span> on <span
+class="math inline">\(\{e_k\} \cup \ker T\)</span>, whose closed span is
+<span class="math inline">\(H\)</span> (Theorem 4.1(2)), so <span
+class="math inline">\(S =
+\sqrt T\)</span> by linearity and continuity. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> <span
+class="math inline">\(\sum_{k\ge1}\lambda_k =
+\sum_{k\ge1}\big((k-\tfrac12)\pi\big)^{-2}
+= \pi^{-2}\sum_{k\ge1}(k-\tfrac12)^{-2}\)</span>. Now <span
+class="math inline">\(\sum_{k\ge1}(k-\tfrac12)^{-2} =
+\sum_{\text{odd } m\ge1} (m/2)^{-2} = 4\sum_{\text{odd }m}m^{-2} =
+4\cdot
+\tfrac{\pi^2}{8} = \tfrac{\pi^2}{2}\)</span> (using <span
+class="math inline">\(\sum_{\text{odd}}m^{-2} = \pi^2/8\)</span> from
+Ch. 4, Exercise 6). Hence <span class="math inline">\(\sum_k\lambda_k =
+\pi^{-2}\cdot\tfrac{\pi^2}{2} =
+\tfrac12 = \int_0^1 s\,ds = \int_0^1 \min(s,s)\,ds\)</span>, confirming
+the trace identity. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="06_operators_riesz.md">Chapter 6: Operators, functionals
+&amp; Riesz</a> · <a href="README.md">README</a> · → <a
+href="08_rkhs.md">Chapter 8: Reproducing kernel Hilbert spaces</a></p>
+</body>
+</html>

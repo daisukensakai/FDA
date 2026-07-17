@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 13 — Warping and Group Actions</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-13-warping-and-group-actions"
+id="toc-chapter-13-warping-and-group-actions">Chapter 13 — Warping and
+Group Actions</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#group-actions-and-orbits"
+id="toc-group-actions-and-orbits">1. Group actions and orbits</a>
+<ul>
+<li><a href="#definition-1.1-right-group-action"
+id="toc-definition-1.1-right-group-action">Definition 1.1 (right group
+action)</a></li>
+<li><a href="#definition-1.2-orbit-stabilizer-quotient"
+id="toc-definition-1.2-orbit-stabilizer-quotient">Definition 1.2 (orbit,
+stabilizer, quotient)</a></li>
+<li><a
+href="#proposition-1.3-orbits-partition-same-shape-is-an-equivalence"
+id="toc-proposition-1.3-orbits-partition-same-shape-is-an-equivalence">Proposition
+1.3 (orbits partition; “same shape” is an equivalence)</a></li>
+</ul></li>
+<li><a href="#orbits-as-shapes-examples-and-stabilizers"
+id="toc-orbits-as-shapes-examples-and-stabilizers">2. Orbits as shapes:
+examples and stabilizers</a>
+<ul>
+<li><a href="#definition-2.1-the-shape-of-a-function"
+id="toc-definition-2.1-the-shape-of-a-function">Definition 2.1 (the
+shape of a function)</a></li>
+<li><a href="#example-2.2-the-orbit-of-the-identity-is-gamma"
+id="toc-example-2.2-the-orbit-of-the-identity-is-gamma">Example 2.2 (the
+orbit of the identity is <span
+class="math inline">\(\Gamma\)</span>)</a></li>
+<li><a href="#example-2.3-a-constant-has-a-one-point-orbit"
+id="toc-example-2.3-a-constant-has-a-one-point-orbit">Example 2.3 (a
+constant has a one-point orbit)</a></li>
+<li><a href="#proposition-2.4-stabilizers-and-injectivity"
+id="toc-proposition-2.4-stabilizers-and-injectivity">Proposition 2.4
+(stabilizers and injectivity)</a></li>
+</ul></li>
+<li><a href="#the-quotient-as-shape-space-and-the-obstruction"
+id="toc-the-quotient-as-shape-space-and-the-obstruction">3. The quotient
+as shape space, and the obstruction</a>
+<ul>
+<li><a href="#definition-3.1-amplitude-distance-on-the-quotient"
+id="toc-definition-3.1-amplitude-distance-on-the-quotient">Definition
+3.1 (amplitude distance on the quotient)</a></li>
+<li><a
+href="#proposition-3.2-d_mathrmamp-is-a-metric-when-d-is-invariant-and-orbits-are-closed"
+id="toc-proposition-3.2-d_mathrmamp-is-a-metric-when-d-is-invariant-and-orbits-are-closed">Proposition
+3.2 (<span class="math inline">\(d_{\mathrm{amp}}\)</span> is a metric
+when <span class="math inline">\(d\)</span> is invariant and orbits are
+closed)</a></li>
+<li><a href="#proposition-3.3-pinching-non-closed-orbits"
+id="toc-proposition-3.3-pinching-non-closed-orbits">Proposition 3.3
+(pinching <span class="math inline">\(=\)</span> non-closed
+orbits)</a></li>
+</ul></li>
+<li><a href="#sections-templates-and-alignment-as-projection"
+id="toc-sections-templates-and-alignment-as-projection">4. Sections,
+templates, and alignment as projection</a>
+<ul>
+<li><a href="#definition-4.1-section-alignment-to-a-template"
+id="toc-definition-4.1-section-alignment-to-a-template">Definition 4.1
+(section; alignment to a template)</a></li>
+</ul></li>
+<li><a href="#the-half-density-map-gamma-as-the-positive-unit-sphere"
+id="toc-the-half-density-map-gamma-as-the-positive-unit-sphere">5. The
+half-density map: <span class="math inline">\(\Gamma\)</span> as the
+positive unit sphere</a>
+<ul>
+<li><a
+href="#theorem-5.1-the-half-density-square-root-representation-of-warpings"
+id="toc-theorem-5.1-the-half-density-square-root-representation-of-warpings">Theorem
+5.1 (the half-density / square-root representation of warpings)</a></li>
+<li><a href="#definition-5.2-the-fisherrao-phase-distance-preview"
+id="toc-definition-5.2-the-fisherrao-phase-distance-preview">Definition
+5.2 (the Fisher–Rao phase distance — preview)</a></li>
+<li><a href="#theorem-5.3-warping-acts-on-the-sphere-by-isometries"
+id="toc-theorem-5.3-warping-acts-on-the-sphere-by-isometries">Theorem
+5.3 (warping acts on the sphere by isometries)</a></li>
+</ul></li>
+<li><a href="#why-the-group-structure-is-exactly-what-statistics-needs"
+id="toc-why-the-group-structure-is-exactly-what-statistics-needs">6. Why
+the group structure is exactly what statistics needs</a></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapters-1416"
+id="toc-what-we-built-and-the-bridge-to-chapters-1416">7. What we built,
+and the bridge to Chapters 14–16</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-13-warping-and-group-actions">Chapter 13 — Warping and
+Group Actions</h1>
+<p><em>Part III rebuilds the geometry so that statistics on the
+<strong>shapes</strong> of curves becomes possible. The first task is to
+make “shape” rigorous, and the right language is that of <strong>group
+actions</strong>: the warping group <span
+class="math inline">\(\Gamma\)</span> acts on functions by re-timing,
+and the <strong>orbit</strong> of a function — the set of all its
+re-timings — </em>is<em> its shape. Shapes are points of the
+<strong>quotient</strong> <span class="math inline">\(\mathcal
+F/\Gamma\)</span>. This chapter develops that scaffolding, pinpoints the
+exact obstruction the pinching of Chapter 12 represents (orbits are not
+closed in <span class="math inline">\(L^2\)</span>), and establishes the
+result that makes everything downstream work: the <strong>half-density
+map</strong> <span class="math inline">\(\gamma \mapsto
+\sqrt{\gamma&#39;}\)</span> identifies <span
+class="math inline">\(\Gamma\)</span> with the positive unit sphere of
+<span class="math inline">\(L^2\)</span>, on which <strong>warping acts
+by isometries</strong>. That is the precise sense in which an invariant
+geometry is within reach — the engine of the Fisher–Rao metric (Chapter
+15) and the SRVF (Chapter 16).</em></p>
+<p><strong>Prerequisites.</strong> <a
+href="12_registration_problem.md">Chapter 12</a> (the warping group
+<span class="math inline">\(\Gamma\)</span>, the action <span
+class="math inline">\(f\circ\gamma\)</span>, the wish list, <span
+class="math inline">\(\int\gamma&#39; = 1\)</span>), <a
+href="01_metric_spaces.md">Chapter 1</a> (metrics, closed sets,
+completeness), <a href="03_hilbert_spaces.md">Chapter 3</a> (the unit
+sphere of <span class="math inline">\(L^2\)</span>). Undergraduate group
+theory (groups, actions, equivalence relations).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> <strong>Orbits
+partition</strong> function space into shapes (Proposition 1.3); the
+quotient <span class="math inline">\(\mathcal F/\Gamma\)</span> is the
+<strong>shape space</strong>. The amplitude “distance” <span
+class="math inline">\(d_{\mathrm{amp}}([f],[g]) = \inf_\gamma d(f,
+g\circ\gamma)\)</span> is a metric <strong>iff</strong> <span
+class="math inline">\(d\)</span> is invariant <em>and</em> orbits are
+closed — and under <span class="math inline">\(L^2\)</span> they are
+<strong>not</strong> (Proposition 3.3: pinching = non-closed orbits).
+The repair is the <strong>half-density map</strong> (Theorem 5.1): <span
+class="math inline">\(\Gamma \cong\)</span> positive unit sphere via
+<span class="math inline">\(\sqrt{\gamma&#39;}\)</span>, and warping
+acts there by <strong>isometries</strong> (Theorem 5.3) — the structural
+promise Part III delivers.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>Chapter 12 ended with a wish list: a warping-invariant metric, under
+which shapes (orbits) acquire a genuine distance. Before constructing
+such a metric (Chapter 15), we must set up the objects it will measure.
+Two abstractions do the work:</p>
+<ol type="1">
+<li><strong>The orbit</strong> <span class="math inline">\([f] =
+\{f\circ\gamma : \gamma\in\Gamma\}\)</span> — all re-timings of <span
+class="math inline">\(f\)</span>, i.e. its shape. Registration is the
+search for the best representative of one orbit relative to
+another.</li>
+<li><strong>The quotient</strong> <span class="math inline">\(\mathcal
+F/\Gamma\)</span> — the set of orbits, the <strong>shape space</strong>
+on which the amplitude metric lives.</li>
+</ol>
+<p>The group structure of <span class="math inline">\(\Gamma\)</span>
+(Chapter 12) is exactly what makes orbits an <em>equivalence</em> and
+the quotient well defined. But the <span
+class="math inline">\(L^2\)</span> geometry makes the quotient
+ill-behaved (orbits are not closed — the geometric face of pinching), so
+we also identify the coordinate change — <span
+class="math inline">\(\gamma \mapsto \sqrt{\gamma&#39;}\)</span> — that
+will fix it. This chapter is the bridge from “we want an invariant
+metric” to “here is the space on which one exists.”</p>
+<p>Throughout, <span class="math inline">\(\mathcal F\)</span> is a
+space of functions on <span class="math inline">\([0,1]\)</span> on
+which <span class="math inline">\(\Gamma\)</span> acts by <span
+class="math inline">\(f\cdot\gamma = f\circ\gamma\)</span> (for
+definiteness, the absolutely continuous functions — <span
+class="math inline">\(f&#39; \in L^1\)</span> and <span
+class="math inline">\(f(t) = f(0) + \int_0^t f&#39;\)</span>, Ch. 5
+Facts 4.6 — which Chapter 16 identifies as exactly the natural domain of
+the SRVF).</p>
+<hr />
+<h2 id="group-actions-and-orbits">1. Group actions and orbits</h2>
+<h3 id="definition-1.1-right-group-action">Definition 1.1 (right group
+action)</h3>
+<p>A group <span class="math inline">\(G\)</span> <strong>acts on the
+right</strong> of a set <span class="math inline">\(X\)</span> if there
+is a map <span class="math inline">\(X\times G \to X\)</span>, <span
+class="math inline">\((x,g)\mapsto x\cdot g\)</span>, with <span
+class="math inline">\(x\cdot e = x\)</span> (identity <span
+class="math inline">\(e\)</span>) and <span
+class="math inline">\((x\cdot g)\cdot h =
+x\cdot(gh)\)</span> for all <span class="math inline">\(g,h\in
+G\)</span>.</p>
+<p>For us <span class="math inline">\(G = \Gamma\)</span>, <span
+class="math inline">\(X = \mathcal F\)</span>, and <span
+class="math inline">\(f\cdot\gamma = f\circ\gamma\)</span>; this is a
+right action (Proposition 2.2 of Chapter 12).</p>
+<h3 id="definition-1.2-orbit-stabilizer-quotient">Definition 1.2 (orbit,
+stabilizer, quotient)</h3>
+<p>The <strong>orbit</strong> of <span class="math inline">\(x\)</span>
+is <span class="math inline">\([x] = \{x\cdot g : g\in G\}\)</span>. The
+<strong>stabilizer</strong> of <span class="math inline">\(x\)</span> is
+<span class="math inline">\(G_x = \{g\in G : x\cdot g = x\}\)</span>, a
+subgroup. The set of orbits is the <strong>quotient</strong> <span
+class="math inline">\(X/G\)</span>, with <strong>canonical
+projection</strong> <span class="math inline">\(\pi : X \to
+X/G\)</span>, <span class="math inline">\(\pi(x) = [x]\)</span>.</p>
+<h3
+id="proposition-1.3-orbits-partition-same-shape-is-an-equivalence">Proposition
+1.3 (orbits partition; “same shape” is an equivalence)</h3>
+<p>The relation <span class="math inline">\(x \sim y \iff y = x\cdot
+g\)</span> for some <span class="math inline">\(g\in G\)</span> is an
+equivalence relation, whose classes are the orbits. Hence the orbits
+<strong>partition</strong> <span class="math inline">\(X\)</span>, and
+<span class="math inline">\(X/G\)</span> is the set of classes.</p>
+<p><em>Proof.</em> <em>Reflexive:</em> <span class="math inline">\(x =
+x\cdot e\)</span>. <em>Symmetric:</em> if <span class="math inline">\(y
+= x\cdot g\)</span> then <span class="math inline">\(x = y\cdot
+g^{-1}\)</span> (using the inverse, available because <span
+class="math inline">\(G\)</span> is a group). <em>Transitive:</em> if
+<span class="math inline">\(y =
+x\cdot g\)</span> and <span class="math inline">\(z = y\cdot h\)</span>
+then <span class="math inline">\(z = x\cdot(gh)\)</span>. Equivalence
+classes of <span class="math inline">\(\sim\)</span> are exactly the
+orbits, and equivalence classes always partition. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (why a <em>group</em>).</strong> Proposition 1.3 uses
+all three group axioms: identity (reflexivity), inverses (symmetry),
+closure under products (transitivity). This is precisely why “shape” —
+sameness up to re-timing — is a clean equivalence: <span
+class="math inline">\(\Gamma\)</span> is a group, so its orbits
+genuinely partition. If <span class="math inline">\(\Gamma\)</span> were
+merely a semigroup (no inverses), “same shape” would not be symmetric,
+and there would be no shape space. The group structure of warpings is
+not a technicality; it is what makes the entire elastic framework
+coherent.</p>
+</blockquote>
+<hr />
+<h2 id="orbits-as-shapes-examples-and-stabilizers">2. Orbits as shapes:
+examples and stabilizers</h2>
+<h3 id="definition-2.1-the-shape-of-a-function">Definition 2.1 (the
+shape of a function)</h3>
+<p>The <strong>shape</strong> of <span class="math inline">\(f \in
+\mathcal F\)</span> is its orbit <span class="math inline">\([f] =
+\{f\circ\gamma :
+\gamma\in\Gamma\}\)</span> — all functions obtained from <span
+class="math inline">\(f\)</span> by re-timing. Two functions have the
+<strong>same shape</strong> iff <span class="math inline">\(f =
+g\circ\gamma\)</span> for some <span
+class="math inline">\(\gamma\in\Gamma\)</span>.</p>
+<h3 id="example-2.2-the-orbit-of-the-identity-is-gamma">Example 2.2 (the
+orbit of the identity is <span
+class="math inline">\(\Gamma\)</span>)</h3>
+<p>Take the identity ramp <span class="math inline">\(\iota(t) =
+t\)</span>. Its orbit is <span class="math display">\[
+[\iota] = \{\iota\circ\gamma : \gamma\in\Gamma\} = \{\gamma :
+\gamma\in\Gamma\} = \Gamma .
+\]</span> So the warping group, viewed inside <span
+class="math inline">\(\mathcal F\)</span>, <em>is</em> the orbit of the
+identity function. Every warping is “the identity, re-timed.” This
+identification — <span class="math inline">\(\Gamma\)</span> as a subset
+of function space — is the seed of the phase analysis: warpings are
+themselves functions, and statistics on phase will be statistics on this
+orbit (Chapter 17). <span class="math inline">\(\square\)</span></p>
+<h3 id="example-2.3-a-constant-has-a-one-point-orbit">Example 2.3 (a
+constant has a one-point orbit)</h3>
+<p>If <span class="math inline">\(f \equiv c\)</span> is constant, then
+<span class="math inline">\(f\circ\gamma = c\)</span> for every <span
+class="math inline">\(\gamma\)</span>, so <span
+class="math inline">\([f] =
+\{c\}\)</span> is a single point: a constant has no phase. At the
+opposite extreme, a strictly monotone or generically-featured curve has
+a “large” orbit, one copy of <span
+class="math inline">\(\Gamma\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<h3 id="proposition-2.4-stabilizers-and-injectivity">Proposition 2.4
+(stabilizers and injectivity)</h3>
+<p>If <span class="math inline">\(f\)</span> is injective (e.g. strictly
+monotone), its stabilizer is trivial, <span
+class="math inline">\(\Gamma_f =
+\{\gamma_{\mathrm{id}}\}\)</span>, and the orbit map <span
+class="math inline">\(\gamma \mapsto f\circ\gamma\)</span> is a
+bijection <span class="math inline">\(\Gamma \to [f]\)</span>. If <span
+class="math inline">\(f\)</span> is constant on a subinterval, <span
+class="math inline">\(\Gamma_f\)</span> is nontrivial (warpings
+supported on that interval fix <span
+class="math inline">\(f\)</span>).</p>
+<p><em>Proof.</em> If <span class="math inline">\(f\)</span> is
+injective and <span class="math inline">\(f\circ\gamma = f\)</span>,
+then <span class="math inline">\(f(\gamma(t)) = f(t)\)</span> for all
+<span class="math inline">\(t\)</span> forces <span
+class="math inline">\(\gamma(t) = t\)</span>, so <span
+class="math inline">\(\gamma = \gamma_{\mathrm{id}}\)</span>; thus <span
+class="math inline">\(\Gamma_f\)</span> is trivial and <span
+class="math inline">\(\gamma\mapsto f\circ\gamma\)</span> is injective
+(and onto <span class="math inline">\([f]\)</span> by definition). If
+<span class="math inline">\(f\)</span> is constant on <span
+class="math inline">\([a,b]\)</span>, any <span
+class="math inline">\(\gamma\)</span> that maps <span
+class="math inline">\([a,b]\)</span> onto itself and is the identity
+outside leaves <span class="math inline">\(f\circ\gamma = f\)</span>,
+giving a nontrivial stabilizer. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> The stabilizer measures the “internal
+symmetry” of a curve under re-timing: trivial for generic curves (no
+re-timing leaves them unchanged), large where the curve is flat
+(re-timing within a flat does nothing). For generic functional data,
+stabilizers are trivial, so the orbit is a faithful copy of <span
+class="math inline">\(\Gamma\)</span> and the phase <span
+class="math inline">\(\gamma\)</span> aligning two curves is
+<em>unique</em> — which is what we want for a well-defined
+phase/amplitude split (Chapter 17). Flat regions, where phase is
+genuinely ambiguous, are the degenerate case to watch.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1.</strong> Prove the relation <span
+class="math inline">\(f \sim g \iff g = f\circ\gamma\)</span> is an
+equivalence relation, naming where each group axiom is used.</p>
+<p><strong>Exercise 2.</strong> Verify <span
+class="math inline">\([\iota] = \Gamma\)</span> for the identity ramp
+and <span class="math inline">\([c] = \{c\}\)</span> for a constant, and
+describe the orbit of a single bump function.</p>
+<p><strong>Exercise 3.</strong> Show an injective <span
+class="math inline">\(f\)</span> has trivial stabilizer, and exhibit an
+<span class="math inline">\(f\)</span> (with a flat) whose stabilizer is
+infinite.</p>
+</blockquote>
+<hr />
+<h2 id="the-quotient-as-shape-space-and-the-obstruction">3. The quotient
+as shape space, and the obstruction</h2>
+<p>The amplitude distance of Chapter 12’s wish list lives on the
+quotient.</p>
+<h3 id="definition-3.1-amplitude-distance-on-the-quotient">Definition
+3.1 (amplitude distance on the quotient)</h3>
+<p>Given a distance <span class="math inline">\(d\)</span> on <span
+class="math inline">\(\mathcal F\)</span>, define on the quotient <span
+class="math inline">\(\mathcal F/\Gamma\)</span> <span
+class="math display">\[
+d_{\mathrm{amp}}([f], [g]) = \inf_{\gamma\in\Gamma} d\big(f,\
+g\circ\gamma\big) .
+\]</span></p>
+<p>For this to be a genuine metric — in particular for <span
+class="math inline">\(d_{\mathrm{amp}}([f],[g]) = 0
+\Rightarrow [f] = [g]\)</span> — two conditions are needed.</p>
+<h3
+id="proposition-3.2-d_mathrmamp-is-a-metric-when-d-is-invariant-and-orbits-are-closed">Proposition
+3.2 (<span class="math inline">\(d_{\mathrm{amp}}\)</span> is a metric
+when <span class="math inline">\(d\)</span> is invariant and orbits are
+closed)</h3>
+<p>Suppose <span class="math inline">\(d\)</span> is <strong><span
+class="math inline">\(\Gamma\)</span>-invariant</strong> (<span
+class="math inline">\(d(f\circ\gamma, g\circ\gamma) = d(f,g)\)</span>)
+and each orbit <span class="math inline">\([g]\)</span> is
+<strong>closed</strong> in <span class="math inline">\((\mathcal F,
+d)\)</span>. Then <span class="math inline">\(d_{\mathrm{amp}}\)</span>
+is a metric on <span class="math inline">\(\mathcal
+F/\Gamma\)</span>.</p>
+<p><em>Proof.</em> <em>Well defined on orbits:</em> replacing <span
+class="math inline">\(f\)</span> by <span
+class="math inline">\(f\circ\eta\)</span> leaves the infimum unchanged,
+since <span class="math inline">\(d(f\circ\eta, g\circ\gamma) = d(f,
+g\circ\gamma\circ
+\eta^{-1})\)</span> by invariance and <span
+class="math inline">\(\gamma\circ\eta^{-1}\)</span> ranges over all of
+<span class="math inline">\(\Gamma\)</span>; likewise for <span
+class="math inline">\(g\)</span> (directly from the definition).
+<em>Symmetry</em> and <em>triangle inequality</em> follow from
+invariance (Exercise 9 of Chapter 12). <em>Definiteness:</em> if <span
+class="math inline">\(d_{\mathrm{amp}}([f],[g]) = 0\)</span>, there are
+<span class="math inline">\(\gamma_n\)</span> with <span
+class="math inline">\(d(f, g\circ\gamma_n)\to0\)</span>, so <span
+class="math inline">\(f\)</span> is in the closure of the orbit <span
+class="math inline">\([g]\)</span>; if <span
+class="math inline">\([g]\)</span> is closed, <span
+class="math inline">\(f\in[g]\)</span>, i.e. <span
+class="math inline">\([f]=[g]\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Two hypotheses, two failures of <span
+class="math inline">\(L^2\)</span>. Invariance fails (Chapter 12,
+Proposition 4.1). And — the subtler one — <strong>orbits are not
+closed</strong> under <span class="math inline">\(L^2\)</span>, which is
+the geometric content of pinching, as we now show.</p>
+</blockquote>
+<h3 id="proposition-3.3-pinching-non-closed-orbits">Proposition 3.3
+(pinching <span class="math inline">\(=\)</span> non-closed orbits)</h3>
+<p>Under the <span class="math inline">\(L^2\)</span> distance, <span
+class="math inline">\(\Gamma\)</span>-orbits are <strong>not
+closed</strong>: for <span class="math inline">\(g\in C[0,1]\)</span>
+with <span class="math inline">\(g(0) = 0\)</span> and <span
+class="math inline">\(g \not\equiv 0\)</span>, the zero function lies in
+the <span class="math inline">\(L^2\)</span>-closure of the orbit <span
+class="math inline">\([g]\)</span> but not in <span
+class="math inline">\([g]\)</span>. Consequently <span
+class="math inline">\(d_{\mathrm{amp}}\)</span> built from <span
+class="math inline">\(L^2\)</span> is only a
+<strong>pseudometric</strong> — distinct shapes can have amplitude
+“distance” <span class="math inline">\(0\)</span>.</p>
+<p><em>Proof.</em> By the pinching theorem (Theorem 4.3 of Chapter 12),
+<span class="math inline">\(\inf_{\gamma}\|g\circ
+\gamma - 0\|_{L^2} = 0\)</span>, so <span class="math inline">\(0 \in
+\overline{[g]}\)</span>. But <span class="math inline">\(0 \notin
+[g]\)</span>: every <span class="math inline">\(g\circ
+\gamma\)</span> is a re-timing of <span
+class="math inline">\(g\not\equiv0\)</span>, hence not the zero function
+(warping cannot create or destroy nonzero values, only relocate them).
+So <span class="math inline">\([g]\)</span> is not closed, and <span
+class="math inline">\(d_{\mathrm{amp}}([0],[g]) = \inf_\gamma\|0 -
+g\circ\gamma\| = 0\)</span> although <span
+class="math inline">\([0]\ne[g]\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the obstruction, geometrically).</strong> Pinching
+is now a clean topological statement: the <span
+class="math inline">\(L^2\)</span>-orbits of <span
+class="math inline">\(\Gamma\)</span> are not closed, so the quotient
+<span class="math inline">\(L^2/\Gamma\)</span> is not Hausdorff and
+<span class="math inline">\(d_{\mathrm{amp}}\)</span> collapses distinct
+shapes to distance <span class="math inline">\(0\)</span>. <strong>We
+need a geometry in which (i) warping acts by isometries (invariance) and
+(ii) orbits are closed.</strong> Remarkably, a single change of
+coordinates achieves both — and §5 reveals it.</p>
+</blockquote>
+<hr />
+<h2 id="sections-templates-and-alignment-as-projection">4. Sections,
+templates, and alignment as projection</h2>
+<p>To <em>do</em> statistics we pick representatives — one function per
+orbit.</p>
+<h3 id="definition-4.1-section-alignment-to-a-template">Definition 4.1
+(section; alignment to a template)</h3>
+<p>A <strong>section</strong> of <span class="math inline">\(\pi :
+\mathcal F \to \mathcal F/\Gamma\)</span> is a choice of one
+representative per orbit. In practice a section is induced by a
+<strong>template</strong> <span class="math inline">\(\mu\)</span>:
+align each <span class="math inline">\(f\)</span> to <span
+class="math inline">\(\mu\)</span> by <span class="math display">\[
+\gamma_f^\star = \arg\min_{\gamma\in\Gamma} d(f\circ\gamma,\ \mu),
+\qquad \tilde f = f\circ\gamma_f^\star,
+\]</span> taking the aligned <span class="math inline">\(\tilde
+f\)</span> as the representative (its <strong>amplitude</strong>) and
+<span class="math inline">\(\gamma_f
+^\star\)</span> as the <strong>phase</strong>.</p>
+<blockquote>
+<p><strong>Reading (alignment is projection onto an orbit).</strong>
+Registering <span class="math inline">\(f\)</span> to a template <span
+class="math inline">\(\mu\)</span> is finding the point of the orbit
+<span class="math inline">\([f]\)</span> closest to <span
+class="math inline">\(\mu\)</span> — <em>projection onto the orbit</em>.
+This echoes Chapter 3’s projection theorem, with one crucial difference:
+orbits are <strong>not</strong> linear subspaces (nor convex), so the
+clean existence/uniqueness of Chapter 3 does not transfer for free.
+Existence of the minimizer needs the orbit to be <strong>closed</strong>
+(and the geometry to supply compactness), which <span
+class="math inline">\(L^2\)</span> denies (Proposition 3.3) but the SRVF
+geometry restores (Chapter 16). The template <span
+class="math inline">\(\mu\)</span> is itself estimated — the
+<strong>Karcher/Fréchet mean</strong> of the orbits (Chapter 18) —
+closing the loop between alignment and averaging.</p>
+</blockquote>
+<hr />
+<h2 id="the-half-density-map-gamma-as-the-positive-unit-sphere">5. The
+half-density map: <span class="math inline">\(\Gamma\)</span> as the
+positive unit sphere</h2>
+<p>We now turn the prophetic fact <span
+class="math inline">\(\int_0^1\gamma&#39; = 1\)</span> (Chapter 12,
+Proposition 2.3) into the coordinate system that geometrizes <span
+class="math inline">\(\Gamma\)</span> and, in §5.2, makes warping act by
+isometries.</p>
+<h3
+id="theorem-5.1-the-half-density-square-root-representation-of-warpings">Theorem
+5.1 (the half-density / square-root representation of warpings)</h3>
+<p>The map <span class="math display">\[
+\Phi : \Gamma \to L^2[0,1], \qquad \Phi(\gamma) = \sqrt{\gamma&#39;} =:
+\psi,
+\]</span> is a bijection from <span
+class="math inline">\(\Gamma\)</span> onto the <strong>positive part of
+the unit sphere</strong> <span class="math display">\[
+\mathcal S_+ = \big\{\psi \in L^2[0,1] : \psi &gt; 0 \text{ a.e.},\
+\|\psi\|_{L^2} = 1\big\},
+\]</span> with inverse <span class="math inline">\(\psi \mapsto
+\gamma\)</span>, <span class="math inline">\(\gamma(t) = \int_0^t
+\psi(s)^2\,ds\)</span>. The identity warping corresponds to the constant
+<span class="math inline">\(\psi \equiv 1\)</span>.</p>
+<p>(Regularity convention: here and for the rest of Part III, <span
+class="math inline">\(\Gamma\)</span> denotes the warpings that are
+<strong>absolutely continuous with <span
+class="math inline">\(\gamma&#39; &gt; 0\)</span> a.e.</strong> — the
+natural class for the elastic theory, and the one for which <span
+class="math inline">\(\Phi\)</span> is exactly a bijection. Smooth
+diffeomorphisms are the special case of continuous <span
+class="math inline">\(\gamma&#39;\)</span>; every formula below reads
+the same for both. The change-of-variables formula <span
+class="math inline">\(\int h(\gamma(t))
+\gamma&#39;(t)\,dt = \int h(s)\,ds\)</span>, used constantly from here
+on, is the familiar calculus substitution for smooth <span
+class="math inline">\(\gamma\)</span> and, for the absolutely continuous
+class, the substitution theorem of Lebesgue theory — a companion of Ch.
+5, Facts 4.6, which we likewise cite.)</p>
+<p><em>Proof.</em> For <span
+class="math inline">\(\gamma\in\Gamma\)</span> (with <span
+class="math inline">\(\gamma&#39; &gt; 0\)</span>), <span
+class="math inline">\(\psi = \sqrt{\gamma&#39;} &gt; 0\)</span> and
+<span class="math inline">\(\|\psi\|^2 = \int_0^1\gamma&#39; =
+1\)</span> (Chapter 12, Proposition 2.3), so <span
+class="math inline">\(\psi\in\mathcal
+S_+\)</span>. Conversely, for <span
+class="math inline">\(\psi\in\mathcal S_+\)</span>, set <span
+class="math inline">\(\gamma(t) = \int_0^t\psi^2\)</span>; then <span
+class="math inline">\(\gamma(0)=0\)</span>, <span
+class="math inline">\(\gamma(1)=\|\psi\|^2=1\)</span>, <span
+class="math inline">\(\gamma&#39; = \psi^2 &gt; 0\)</span>, so <span
+class="math inline">\(\gamma\in\Gamma\)</span> and <span
+class="math inline">\(\sqrt{\gamma&#39;} = \psi\)</span>. The two
+constructions invert each other, and <span class="math inline">\(\gamma_
+{\mathrm{id}}&#39; = 1\)</span> gives <span
+class="math inline">\(\psi\equiv1\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (warpings become sphere points).</strong> A warping
+is an awkward object — a nonlinear, constrained, monotone function. Its
+square-root derivative <span class="math inline">\(\psi =
+\sqrt{\gamma&#39;}\)</span> is a <strong>point on the unit sphere of
+<span class="math inline">\(L^2\)</span></strong>, an object whose
+geometry we understand completely (Chapter 3). The nonlinear group <span
+class="math inline">\(\Gamma\)</span> is thereby coordinatized by a
+piece of a sphere, and the curvature of “the space of warpings” becomes
+the (known, constant) curvature of the sphere. This is the first and
+simplest instance of the square-root velocity idea: <em>replace a
+function by the square root of its derivative, and a hard geometry
+becomes a round one.</em></p>
+</blockquote>
+<h3 id="definition-5.2-the-fisherrao-phase-distance-preview">Definition
+5.2 (the Fisher–Rao phase distance — preview)</h3>
+<p>Because warpings live on the unit sphere via <span
+class="math inline">\(\Phi\)</span>, they inherit the sphere’s geodesic
+(great-circle) distance: for <span
+class="math inline">\(\gamma_1,\gamma_2\in\Gamma\)</span> with <span
+class="math inline">\(\psi_i =
+\sqrt{\gamma_i&#39;}\)</span>, <span class="math display">\[
+d_{\mathrm{phase}}(\gamma_1, \gamma_2) = \arccos\!\big\langle \psi_1,
+\psi_2\big\rangle
+= \arccos\!\int_0^1 \sqrt{\gamma_1&#39;(t)\,\gamma_2&#39;(t)}\,dt \;\in
+[0, \tfrac\pi2).
+\]</span> This is the <strong>Fisher–Rao distance on <span
+class="math inline">\(\Gamma\)</span></strong> — the metric on
+<em>phase</em> promised in Chapter 12’s wish list, item (4). (We derive
+it properly in Chapter 15 — Definition 3.1 and Proposition 6.2 there;
+here it is the sphere’s distance read through <span
+class="math inline">\(\Phi\)</span>.)</p>
+<p>The decisive structural fact is that warping acts on the sphere by
+<em>isometries</em>.</p>
+<h3 id="theorem-5.3-warping-acts-on-the-sphere-by-isometries">Theorem
+5.3 (warping acts on the sphere by isometries)</h3>
+<p>For <span class="math inline">\(\psi\in L^2\)</span> and <span
+class="math inline">\(\gamma\in\Gamma\)</span>, define the action <span
+class="math display">\[
+(\psi, \gamma) \;\longmapsto\; \psi * \gamma :=
+(\psi\circ\gamma)\,\sqrt{\gamma&#39;} .
+\]</span> This is a right action of <span
+class="math inline">\(\Gamma\)</span> on <span
+class="math inline">\(L^2\)</span> that <strong>preserves the <span
+class="math inline">\(L^2\)</span> norm and inner product</strong>:
+<span class="math inline">\(\|\psi*\gamma\| = \|\psi\|\)</span> and
+<span class="math inline">\(\langle \psi_1*\gamma,\ \psi_2*
+\gamma\rangle = \langle\psi_1,\psi_2\rangle\)</span>. In particular it
+maps the unit sphere to itself, and on <span
+class="math inline">\(\Gamma \cong \mathcal S_+\)</span> it is
+right-composition: if <span class="math inline">\(\psi_i =
+\sqrt{\gamma_i&#39;}\)</span> then <span class="math inline">\(\psi_1 *
+\gamma_2 = \sqrt{(\gamma_1\circ\gamma_2)&#39;}\)</span>.</p>
+<p><em>Proof.</em> <em>Isometry:</em> by the change of variables <span
+class="math inline">\(s = \gamma(t)\)</span>, <span
+class="math inline">\(ds = \gamma&#39;(t)\,
+dt\)</span>, <span class="math display">\[
+\langle\psi_1*\gamma, \psi_2*\gamma\rangle = \int_0^1
+\psi_1(\gamma(t))\psi_2(\gamma(t))
+\,\gamma&#39;(t)\,dt = \int_0^1 \psi_1(s)\psi_2(s)\,ds =
+\langle\psi_1,\psi_2\rangle,
+\]</span> so norms and inner products are preserved (take <span
+class="math inline">\(\psi_1=\psi_2\)</span> for the norm).
+<em>Action:</em> <span class="math inline">\((\psi*\gamma_1)*\gamma_2 =
+((\psi\circ\gamma_1)\sqrt{\gamma_1&#39;})\circ
+\gamma_2 \cdot\sqrt{\gamma_2&#39;} =
+(\psi\circ\gamma_1\circ\gamma_2)(\sqrt{\gamma_1&#39;}
+\circ\gamma_2)\sqrt{\gamma_2&#39;} =
+(\psi\circ(\gamma_1\gamma_2))\sqrt{(\gamma_1\gamma_2)
+&#39;}\)</span> using the chain rule <span
+class="math inline">\((\gamma_1\circ\gamma_2)&#39; =
+(\gamma_1&#39;\circ\gamma_2)\gamma_2&#39;\)</span>; this is <span
+class="math inline">\(\psi*(\gamma_1\gamma_2)\)</span>, and <span
+class="math inline">\(\psi*\gamma_{\mathrm{id}} = \psi\)</span>. The
+group-law identity is the case <span class="math inline">\(\psi =
+\sqrt{\gamma_1&#39;}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the structural promise of Part III).</strong>
+Theorem 5.3 is the whole point of the chapter, and the reason elastic
+FDA works. In the <strong>square-root</strong> coordinates <span
+class="math inline">\(\psi\)</span>, the warping group acts on <span
+class="math inline">\(L^2\)</span> by <strong>isometries</strong> —
+exactly item (1) of the wish list, which the <span
+class="math inline">\(L^2\)</span> action on functions failed (Chapter
+12, Proposition 4.1). Warping, the operation that <em>distorted</em>
+<span class="math inline">\(L^2\)</span> distances and enabled pinching,
+becomes a <em>rigid rotation</em> of the sphere. The consequences
+cascade through Part III: because the action is by isometries, the <span
+class="math inline">\(L^2\)</span> distance on <span
+class="math inline">\(\psi\)</span>’s <strong>is</strong>
+warping-invariant; orbits become closed (rotations of a sphere are
+nice); the quotient acquires a genuine metric; and pinching is
+impossible (Chapter 12, Exercise 8). The square-root velocity transform
+of Chapter 16 applies exactly this idea to the <em>data</em> functions
+<span class="math inline">\(f\)</span> — replacing <span
+class="math inline">\(f\)</span> by <span class="math inline">\(q =
+\operatorname
+{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span> — so that the same isometric
+action aligns curves of any shape. Theorem 5.3, restricted to warpings,
+is the template.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 4.</strong> Verify the half-density bijection <span
+class="math inline">\(\Phi\)</span> (Theorem 5.1) and compute <span
+class="math inline">\(\psi = \sqrt{\gamma&#39;}\)</span> for <span
+class="math inline">\(\gamma_a(t) = t^a\)</span>; where does it sit on
+the sphere as <span class="math inline">\(a\)</span> varies?</p>
+<p><strong>Exercise 5.</strong> Show the composition law in <span
+class="math inline">\(\psi\)</span>-coordinates: <span
+class="math inline">\(\sqrt{(\gamma_1
+\circ\gamma_2)&#39;} =
+(\sqrt{\gamma_1&#39;}\circ\gamma_2)\sqrt{\gamma_2&#39;}\)</span>.</p>
+<p><strong>Exercise 6.</strong> Prove Theorem 5.3’s isometry property by
+the change of variables, and conclude the action sends <span
+class="math inline">\(\mathcal S_+\)</span> into itself.</p>
+</blockquote>
+<hr />
+<h2 id="why-the-group-structure-is-exactly-what-statistics-needs">6. Why
+the group structure is exactly what statistics needs</h2>
+<p>Collecting the threads, the group action delivers precisely the
+operations the rest of Part III requires:</p>
+<ul>
+<li><strong>partition into shapes</strong> (Proposition 1.3) — so “shape
+space” <span class="math inline">\(\mathcal F/\Gamma\)</span> is well
+defined and statistics on shapes makes sense;</li>
+<li><strong>transitivity within an orbit</strong> — any re-timing of
+<span class="math inline">\(f\)</span> is reachable from any other, so
+alignment can move freely along the orbit (Exercise 10);</li>
+<li><strong>invariance descends</strong> (Proposition 3.2) — an
+invariant metric on <span class="math inline">\(\mathcal F\)</span>
+pushes down to a metric on shapes;</li>
+<li><strong>inverses give symmetry</strong> — the phase distance is
+symmetric because <span class="math inline">\(\gamma^{-1}
+\in\Gamma\)</span> (Chapter 12), and one can undo any alignment;</li>
+<li><strong>closure gives chaining</strong> — compose alignments, build
+group means of warpings (Chapter 18);</li>
+<li>and the <strong>half-density map</strong> turns all of this from
+abstract group theory into concrete sphere geometry, on which warping
+acts by isometries (Theorem 5.3).</li>
+</ul>
+<blockquote>
+<p><strong>Exercise 7.</strong> Show <span
+class="math inline">\(d_{\mathrm{amp}}\)</span> from the <span
+class="math inline">\(L^2\)</span> distance is only a pseudometric by
+exhibiting distinct orbits <span class="math inline">\([0]\)</span> and
+<span class="math inline">\([g]\)</span> (<span
+class="math inline">\(g(0)=0\)</span>, <span
+class="math inline">\(g\ne0\)</span>) with <span
+class="math inline">\(d_{\mathrm{amp}}([0],[g]) = 0\)</span>
+(pinching).</p>
+<p><strong>Exercise 8.</strong> Show directly that <span
+class="math inline">\(0 \in \overline{[g]}^{\,L^2}\)</span> but <span
+class="math inline">\(0\notin[g]\)</span>, so the orbit is not <span
+class="math inline">\(L^2\)</span>-closed.</p>
+<p><strong>Exercise 9.</strong> Exhibit a sequence <span
+class="math inline">\(\gamma_n\in\Gamma\)</span> converging uniformly to
+a non-invertible monotone limit (a “degenerate warping”), showing <span
+class="math inline">\(\Gamma\)</span> is <strong>incomplete</strong>
+under the sup metric; relate the limit to pinching.</p>
+<p><strong>Exercise 10 (*necessary).</strong> Show the action is
+transitive on each orbit: for <span class="math inline">\(f, g\)</span>
+with <span class="math inline">\([f]=[g]\)</span> there is <span
+class="math inline">\(\gamma\)</span> with <span class="math inline">\(g
+= f\circ\gamma\)</span>, unique if <span
+class="math inline">\(f\)</span> is injective.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapters-1416">7. What we built,
+and the bridge to Chapters 14–16</h2>
+<p>We erected the geometric scaffolding of elastic FDA:</p>
+<ul>
+<li><strong>group actions, orbits, and the quotient</strong> — making
+<em>shape</em> $= $ orbit and <em>shape space</em> <span
+class="math inline">\(= \mathcal F/\Gamma\)</span> rigorous
+(§1–§2);</li>
+<li>the <strong>amplitude distance</strong> <span
+class="math inline">\(d_{\mathrm{amp}} = \inf_\gamma d(\cdot, \cdot\circ
+\gamma)\)</span> on the quotient, a metric <strong>iff</strong> <span
+class="math inline">\(d\)</span> is invariant and orbits are closed
+(§3), with <strong>pinching identified as non-closed orbits</strong>
+(Proposition 3.3);</li>
+<li><strong>alignment as projection onto an orbit</strong>, and
+templates/sections (§4);</li>
+<li>the <strong>half-density map</strong> <span
+class="math inline">\(\Gamma \cong \mathcal S_+\)</span> (Theorem 5.1),
+the <strong>phase distance</strong> as great-circle distance (Definition
+5.2), and the decisive <strong>Theorem 5.3: warping acts by isometries
+in square-root coordinates</strong> — the structural promise that an
+invariant geometry exists (§5).</li>
+</ul>
+<p><strong>The path is now clear.</strong> Chapter 14 completes the
+autopsy of the <span class="math inline">\(L^2\)</span> approach, making
+fully explicit why no fix within the function-space geometry can work —
+the defect is intrinsic to comparing values at fixed times. Chapter 15
+then constructs the <strong>Fisher–Rao metric</strong>: the (essentially
+unique) Riemannian metric on functions that is invariant to warping,
+with its origin in information geometry; we will see that on warpings it
+is exactly the spherical metric of Definition 5.2, and that its
+invariance is Theorem 5.3 in differential form. Chapter 16 introduces
+the <strong>square-root velocity transform</strong> <span
+class="math inline">\(q =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span>, which extends the
+half-density map from warpings to <em>all</em> curves, flattening
+Fisher–Rao into the ordinary <span class="math inline">\(L^2\)</span>
+metric and turning warping into the isometric action of Theorem 5.3 — at
+which point Part I’s Hilbert-space machinery returns, now measuring
+shape. The unit vector <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span> has become the center
+of gravity of the whole theory.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> Reflexive: <span class="math inline">\(f
+= f\circ\gamma_{\mathrm{id}}\)</span> (identity). Symmetric: <span
+class="math inline">\(g
+= f\circ\gamma \Rightarrow f = g\circ\gamma^{-1}\)</span> (inverse
+exists, <span class="math inline">\(\Gamma\)</span> a group).
+Transitive: <span class="math inline">\(g = f\circ\gamma_1\)</span>,
+<span class="math inline">\(h = g\circ\gamma_2 \Rightarrow h =
+f\circ(\gamma_1
+\circ\gamma_2)\)</span> (closure). So <span
+class="math inline">\(\sim\)</span> is an equivalence whose classes are
+orbits. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span class="math inline">\([\iota] =
+\{\iota\circ\gamma\} = \{\gamma : \gamma\in\Gamma\} =
+\Gamma\)</span> since <span class="math inline">\(\iota\circ\gamma =
+\gamma\)</span>. <span class="math inline">\([c] = \{c\circ\gamma\} =
+\{c\}\)</span> since <span class="math inline">\(c\circ\gamma =
+c\)</span>. A single bump <span class="math inline">\(b\)</span> has
+orbit <span class="math inline">\(\{b\circ\gamma\}\)</span> = all curves
+with one bump of the same height but with the bump’s location and width
+re-timed — “the same bump, on every schedule.” <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> Injective <span
+class="math inline">\(f\)</span>: <span
+class="math inline">\(f\circ\gamma = f \Rightarrow f(\gamma(t)) = f(t)
+\Rightarrow \gamma(t) = t\)</span> (injectivity), so <span
+class="math inline">\(\Gamma_f = \{\gamma_{\mathrm{id}}\}\)</span>.
+Nontrivial example: <span class="math inline">\(f = 0\)</span> on <span
+class="math inline">\([0,\tfrac12]\)</span> and <span
+class="math inline">\(f(t) = t-\tfrac12\)</span> on <span
+class="math inline">\([\tfrac12,1]\)</span>; any <span
+class="math inline">\(\gamma\)</span> mapping <span
+class="math inline">\([0,\tfrac12]\)</span> onto itself and equal to the
+identity on <span class="math inline">\([\tfrac12,1]\)</span> satisfies
+<span class="math inline">\(f\circ\gamma = f\)</span>, an infinite
+stabilizer. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> For <span
+class="math inline">\(\gamma\in\Gamma\)</span>, <span
+class="math inline">\(\psi = \sqrt{\gamma&#39;} &gt; 0\)</span> and
+<span class="math inline">\(\|\psi\|^2 =
+\int\gamma&#39; = 1\)</span>, so <span
+class="math inline">\(\psi\in\mathcal S_+\)</span>; conversely <span
+class="math inline">\(\gamma(t) = \int_0^t\psi^2\)</span> recovers <span
+class="math inline">\(\gamma\in\Gamma\)</span> with <span
+class="math inline">\(\sqrt{\gamma&#39;} = \psi\)</span>. For <span
+class="math inline">\(\gamma_a(t) = t^a\)</span>: <span
+class="math inline">\(\gamma_a&#39; = a t^{a-1}\)</span>, so <span
+class="math inline">\(\psi_a(t) = \sqrt a\, t^{(a-1)/2}\)</span>, a unit
+vector (<span class="math inline">\(\int_0^1 a t^{a-1} = 1\)</span>). As
+<span class="math inline">\(a\to\infty\)</span>, <span
+class="math inline">\(\psi_a\)</span> concentrates near <span
+class="math inline">\(t=1\)</span>; as <span
+class="math inline">\(a\to0\)</span>, near <span
+class="math inline">\(t=0\)</span> — approaching the boundary <span
+class="math inline">\(\partial\mathcal S_+\)</span> (where <span
+class="math inline">\(\psi\)</span> hits <span
+class="math inline">\(0\)</span>), i.e. the degenerate/pinching
+warpings. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> Chain rule: <span
+class="math inline">\((\gamma_1\circ\gamma_2)&#39;(t) =
+\gamma_1&#39;(\gamma_2(t))
+\gamma_2&#39;(t)\)</span>, so <span
+class="math inline">\(\sqrt{(\gamma_1\circ\gamma_2)&#39;} =
+\sqrt{\gamma_1&#39;(\gamma_2)}\,
+\sqrt{\gamma_2&#39;} =
+(\sqrt{\gamma_1&#39;}\circ\gamma_2)\sqrt{\gamma_2&#39;}\)</span>, which
+is exactly <span class="math inline">\(\psi_1 * \gamma_2\)</span> with
+<span class="math inline">\(\psi_1 = \sqrt{\gamma_1&#39;}\)</span>.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> <span
+class="math inline">\(\langle\psi_1*\gamma, \psi_2*\gamma\rangle =
+\int_0^1 \psi_1(\gamma
+(t))\psi_2(\gamma(t))\gamma&#39;(t)\,dt\)</span>; substitute <span
+class="math inline">\(s=\gamma(t)\)</span>, <span
+class="math inline">\(ds = \gamma&#39;(t)dt\)</span> (valid as <span
+class="math inline">\(\gamma\in\Gamma\)</span> is an increasing
+bijection): <span class="math inline">\(= \int_0^1\psi_1(s)\psi_2(s)
+\,ds = \langle\psi_1,\psi_2\rangle\)</span>. With <span
+class="math inline">\(\psi_1=\psi_2\)</span>, <span
+class="math inline">\(\|\psi*\gamma\| = \|\psi\|\)</span>, so unit
+vectors map to unit vectors: the action preserves <span
+class="math inline">\(\mathcal S_+\)</span> (positivity is preserved
+since <span class="math inline">\(\psi\circ\gamma &gt; 0\)</span> and
+<span class="math inline">\(\sqrt{\gamma&#39;} &gt; 0\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> By Proposition 3.3 (pinching), <span
+class="math inline">\(d_{\mathrm{amp}}([0],[g]) =
+\inf_\gamma\|0 - g\circ\gamma\|_{L^2} = \inf_\gamma\|g\circ\gamma\| =
+0\)</span> for <span class="math inline">\(g(0)=0\)</span>, <span
+class="math inline">\(g\ne0\)</span>, while <span
+class="math inline">\([0] = \{0\} \ne [g]\)</span>. So <span
+class="math inline">\(d_{\mathrm{amp}}\)</span> vanishes between
+distinct orbits — only a pseudometric. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> The pinching warpings <span
+class="math inline">\(\gamma_\delta\)</span> (Chapter 12, Theorem 4.3)
+give <span class="math inline">\(g\circ\gamma_\delta \to 0\)</span> in
+<span class="math inline">\(L^2\)</span>, so <span
+class="math inline">\(0\in\overline{[g]}\)</span>. But <span
+class="math inline">\(0\notin[g]\)</span>: each <span
+class="math inline">\(g\circ\gamma\)</span> takes the same set of values
+as <span class="math inline">\(g\)</span> (just at re-timed arguments),
+so if <span class="math inline">\(g\not\equiv0\)</span> then <span
+class="math inline">\(g\circ\gamma\not\equiv0\)</span>. Hence <span
+class="math inline">\([g]\)</span> is not <span
+class="math inline">\(L^2\)</span>-closed. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> <span class="math inline">\(\gamma_n(t)
+= t^n \in \Gamma\)</span> converges pointwise to the discontinuous limit
+<span class="math inline">\(\gamma_\infty(t) = 0\)</span> for <span
+class="math inline">\(t&lt;1\)</span>, <span
+class="math inline">\(\gamma_\infty(1)=1\)</span> — a degenerate,
+non-invertible monotone map (it collapses <span
+class="math inline">\([0,1)\)</span> to <span
+class="math inline">\(0\)</span>). Although the convergence is not
+uniform here, a slight modification (e.g. <span
+class="math inline">\(\gamma_n\)</span> piecewise linear with a knot
+approaching the corner) gives a uniformly Cauchy sequence whose limit is
+a non-strictly-increasing map outside <span
+class="math inline">\(\Gamma\)</span>. Either way <span
+class="math inline">\(\Gamma\)</span> is <strong>incomplete</strong>:
+its limits include the pinching maps, which is the analytic root of
+Theorem 4.3 of Chapter 12 (the infimum is approached at the degenerate
+boundary, not attained in <span class="math inline">\(\Gamma\)</span>).
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> If <span class="math inline">\([f] =
+[g]\)</span> then by definition <span class="math inline">\(g =
+f\circ\gamma\)</span> for some <span
+class="math inline">\(\gamma\in\Gamma\)</span> — transitivity within the
+orbit. If <span class="math inline">\(f\)</span> is injective and <span
+class="math inline">\(g =
+f\circ\gamma = f\circ\gamma&#39;\)</span>, then <span
+class="math inline">\(f(\gamma(t)) = f(\gamma&#39;(t))\)</span> gives
+<span class="math inline">\(\gamma =
+\gamma&#39;\)</span> (injectivity), so the aligning warping is unique.
+<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="12_registration_problem.md">Chapter 12: The registration
+problem</a> · <a href="README.md">README</a> · → <a
+href="14_why_l2_fails.md">Chapter 14: Why the <span
+class="math inline">\(L^2\)</span> metric fails</a></p>
+</body>
+</html>

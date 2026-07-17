@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 14 — Why the $L^2$ Metric Fails</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    html { font-size: 18px; }
+    body { max-width: 820px; margin: 2rem auto; padding: 0 1rem;
+           font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+           color: #1a1a1a; }
+    h1, h2, h3 { font-family: -apple-system, system-ui, sans-serif; line-height: 1.25; }
+    h1 { font-size: 1.9rem; border-bottom: 2px solid #ddd; padding-bottom: .3rem; }
+    h2 { margin-top: 2.4rem; }
+    h3 { margin-top: 1.8rem; color: #a11; }
+    code { background: #f4f4f4; padding: .1em .3em; border-radius: 3px; }
+    pre  { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    blockquote { border-left: 4px solid #cdcdcd; margin-left: 0; padding: .2rem 1rem;
+                 background: #fafafa; color: #333; }
+    a { color: #06c; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: .35rem .6rem; }
+    /* let long display equations scroll instead of overflowing the column */
+    .math.display { overflow-x: auto; overflow-y: hidden; }
+    #TOC { background: #fafafa; border: 1px solid #eee; padding: 1rem 1.5rem;
+           border-radius: 6px; }
+    @media print { a { color: #000; } }
+  </style>
+  <script defer="" src="mathjax/tex-svg-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#chapter-14-why-the-l2-metric-fails"
+id="toc-chapter-14-why-the-l2-metric-fails">Chapter 14 — Why the <span
+class="math inline">\(L^2\)</span> Metric Fails</a>
+<ul>
+<li><a href="#orientation" id="toc-orientation">0. Orientation</a></li>
+<li><a href="#the-root-cause-warping-is-not-an-isometry-of-l2"
+id="toc-the-root-cause-warping-is-not-an-isometry-of-l2">1. The root
+cause: warping is not an isometry of <span
+class="math inline">\(L^2\)</span></a>
+<ul>
+<li><a
+href="#proposition-1.1-c_gamma-is-bounded-and-invertible-with-c_gamma-1-c_gamma-1"
+id="toc-proposition-1.1-c_gamma-is-bounded-and-invertible-with-c_gamma-1-c_gamma-1">Proposition
+1.1 (<span class="math inline">\(C_\gamma\)</span> is bounded and
+invertible, with <span class="math inline">\(C_\gamma^{-1} =
+C_{\gamma^{-1}}\)</span>)</a></li>
+<li><a
+href="#proposition-1.2-c_gamma-is-unitary-iff-gamma-gamma_mathrmid"
+id="toc-proposition-1.2-c_gamma-is-unitary-iff-gamma-gamma_mathrmid">Proposition
+1.2 (<span class="math inline">\(C_\gamma\)</span> is unitary iff <span
+class="math inline">\(\gamma = \gamma_{\mathrm{id}}\)</span>)</a></li>
+</ul></li>
+<li><a
+href="#the-impossibility-theorem-no-invariant-inner-product-on-values"
+id="toc-the-impossibility-theorem-no-invariant-inner-product-on-values">2.
+The impossibility theorem: no invariant inner product on values</a>
+<ul>
+<li><a
+href="#theorem-2.1-no-nonzero-warping-invariant-inner-product-on-function-values"
+id="toc-theorem-2.1-no-nonzero-warping-invariant-inner-product-on-function-values">Theorem
+2.1 (no nonzero warping-invariant inner product on function
+values)</a></li>
+<li><a
+href="#corollary-2.2-any-invariant-metric-is-non-flat-or-non-value-based"
+id="toc-corollary-2.2-any-invariant-metric-is-non-flat-or-non-value-based">Corollary
+2.2 (any invariant metric is non-flat or non-value-based)</a></li>
+</ul></li>
+<li><a href="#the-catalogue-of-failures-unified"
+id="toc-the-catalogue-of-failures-unified">3. The catalogue of failures,
+unified</a>
+<ul>
+<li><a href="#proposition-3.1-the-operator-view-of-pinching"
+id="toc-proposition-3.1-the-operator-view-of-pinching">Proposition 3.1
+(the operator view of pinching)</a></li>
+</ul></li>
+<li><a href="#where-invariance-lives-the-square-root-of-the-derivative"
+id="toc-where-invariance-lives-the-square-root-of-the-derivative">4.
+Where invariance lives: the square root of the derivative</a>
+<ul>
+<li><a href="#the-chain-rule-as-a-transformation-law"
+id="toc-the-chain-rule-as-a-transformation-law">The chain rule as a
+transformation law</a></li>
+<li><a href="#definition-4.1-square-root-velocity-function-srvf-preview"
+id="toc-definition-4.1-square-root-velocity-function-srvf-preview">Definition
+4.1 (square-root velocity function, SRVF — preview)</a></li>
+<li><a
+href="#theorem-4.2-the-srvf-turns-warping-into-an-isometry-the-q-distance-is-invariant"
+id="toc-theorem-4.2-the-srvf-turns-warping-into-an-isometry-the-q-distance-is-invariant">Theorem
+4.2 (the SRVF turns warping into an isometry; the <span
+class="math inline">\(q\)</span>-distance is invariant)</a></li>
+<li><a href="#example-4.3-the-invariance-watched-in-action"
+id="toc-example-4.3-the-invariance-watched-in-action">Example 4.3 (the
+invariance, watched in action)</a></li>
+</ul></li>
+<li><a href="#why-register-then-analyze-is-not-a-cure"
+id="toc-why-register-then-analyze-is-not-a-cure">5. Why “register, then
+analyze” is not a cure</a></li>
+<li><a href="#what-we-built-and-the-bridge-to-chapter-15"
+id="toc-what-we-built-and-the-bridge-to-chapter-15">6. What we built,
+and the bridge to Chapter 15</a></li>
+<li><a href="#appendix-a-solutions-to-the-exercises"
+id="toc-appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="chapter-14-why-the-l2-metric-fails">Chapter 14 — Why the <span
+class="math inline">\(L^2\)</span> Metric Fails</h1>
+<p><em>Chapter 12 catalogued the symptoms — non-invariance, pinching,
+blurred means, inflated PCA — and Chapter 13 gave them a geometric face
+(non-closed orbits). This chapter delivers the
+<strong>diagnosis</strong>: a single root cause and a precise
+impossibility theorem. The cause is that the warping group does
+<strong>not act by isometries</strong> on <span
+class="math inline">\((L^2, \|\cdot\|)\)</span> — the composition
+operator <span class="math inline">\(C_\gamma : f \mapsto
+f\circ\gamma\)</span> is not unitary. The impossibility is sharper:
+<strong>no nonzero inner-product metric on function values can be made
+warping-invariant at all</strong>, so the defect cannot be patched
+within the function-space geometry — Part III is necessary, not
+optional. Then comes the resolution in embryo: invariance is impossible
+on the values <span class="math inline">\(f\)</span>, but possible on
+the <strong>square root of the derivative</strong> <span
+class="math inline">\(q = \operatorname{sgn}(f&#39;)
+\sqrt{|f&#39;|}\)</span>, for which the warping action </em>is* an
+isometry and <span class="math inline">\(\|q_f - q_g\|\)</span>
+<em>is</em> warping-invariant. That single change of representation is
+the door into Fisher–Rao (Chapter 15) and the SRVF (Chapter 16).*</p>
+<p><strong>Prerequisites.</strong> <a
+href="06_operators_riesz.md">Chapter 6</a> (bounded operators, adjoints,
+unitary operators, multiplication operators), <a
+href="12_registration_problem.md">Chapter 12</a> (non-invariance,
+pinching), <a href="13_warping_group_actions.md">Chapter 13</a> (the
+isometric <span class="math inline">\(\sqrt{}\)</span>-action, Theorem
+5.3). Undergraduate calculus (chain rule, change of variables).</p>
+<blockquote>
+<p><strong>The spine of the chapter.</strong> The composition operator
+<span class="math inline">\(C_\gamma\)</span> is <strong>not
+unitary</strong> (Proposition 1.2) — the operator-theoretic root cause.
+The <strong>impossibility theorem</strong> (Theorem 2.1): no nonzero
+weighted-<span class="math inline">\(L^2\)</span> inner product on
+function <em>values</em> is <span
+class="math inline">\(\Gamma\)</span>-invariant, so no patch exists. The
+<strong>resolution</strong> (Theorem 4.2): under <span
+class="math inline">\(q =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span>, warping acts by
+isometry and <span class="math inline">\(\|q_f - q_g\|\)</span> is
+invariant — invariance lives on derivatives, not values.</p>
+</blockquote>
+<hr />
+<h2 id="orientation">0. Orientation</h2>
+<p>We have seen <em>that</em> the <span
+class="math inline">\(L^2\)</span> approach to registration fails
+(Chapter 12) and <em>where</em> it fails topologically (Chapter 13). The
+remaining question is <em>why</em>, at the deepest level — and whether
+some cleverer choice within the same Hilbert-space geometry might rescue
+it. This chapter answers: no. The failures are not independent
+pathologies to be patched one by one; they are facets of one fact, that
+warping is not an isometry of <span class="math inline">\((L^2,
+\|\cdot\|)\)</span>. And the obstruction is rigid: we will prove that
+<em>no</em> inner-product metric comparing function values can be
+warping-invariant. Invariance must therefore be sought in a different
+representation of the curve, and the chain rule points unmistakably to
+the derivative — specifically its square root. By the chapter’s end we
+will have, as a motivated discovery rather than a definition handed
+down, the object on which all of Part III is built.</p>
+<p>Throughout, <span class="math inline">\(C_\gamma\)</span> denotes the
+<strong>composition (re-timing) operator</strong> <span
+class="math inline">\(C_\gamma f =
+f\circ\gamma\)</span>, and <span class="math inline">\(\Gamma\)</span>
+is the warping group (Chapters 12–13).</p>
+<hr />
+<h2 id="the-root-cause-warping-is-not-an-isometry-of-l2">1. The root
+cause: warping is not an isometry of <span
+class="math inline">\(L^2\)</span></h2>
+<h3
+id="proposition-1.1-c_gamma-is-bounded-and-invertible-with-c_gamma-1-c_gamma-1">Proposition
+1.1 (<span class="math inline">\(C_\gamma\)</span> is bounded and
+invertible, with <span class="math inline">\(C_\gamma^{-1} =
+C_{\gamma^{-1}}\)</span>)</h3>
+<p>For <span class="math inline">\(\gamma\in\Gamma\)</span> with <span
+class="math inline">\(\gamma&#39;\)</span> bounded above and below
+(e.g. a <span class="math inline">\(C^1\)</span> diffeomorphism — ample
+for the diagnosis), <span class="math inline">\(C_\gamma : L^2 \to
+L^2\)</span> is a bounded linear bijection with inverse <span
+class="math inline">\(C_{\gamma^{-1}}\)</span>, and <span
+class="math display">\[
+\|C_\gamma f\|^2 = \int_0^1 f(\gamma(t))^2\,dt = \int_0^1
+f(s)^2\,\frac{1}{\gamma&#39;(\gamma^{-1}(s))}\,ds .
+\]</span></p>
+<p><em>Proof.</em> Linearity: composition acts pointwise on values,
+<span class="math inline">\(C_\gamma(\alpha f + g)
+= (\alpha f + g)\circ\gamma = \alpha (f\circ\gamma) +
+g\circ\gamma\)</span>. (<span class="math inline">\(C_\gamma\)</span> is
+also well defined on a.e.-classes: under the standing bounds on <span
+class="math inline">\(\gamma&#39;\)</span>, both <span
+class="math inline">\(\gamma\)</span> and <span
+class="math inline">\(\gamma^{-1}\)</span> are Lipschitz, and a
+Lipschitz map sends null sets to null sets — scale an interval cover by
+the Lipschitz constant, Definition 2.1 of Ch. 5.) The displayed identity
+is the change of variables <span class="math inline">\(s =
+\gamma(t)\)</span> (Chapter 12, Proposition 4.1); it shows <span
+class="math inline">\(\|C_\gamma f\|^2 = \int f^2/
+(\gamma&#39;\circ\gamma^{-1})\)</span>, finite because <span
+class="math inline">\(1/(\gamma&#39;\circ\gamma^{-1}) \in
+L^\infty\)</span> for a fixed smooth <span
+class="math inline">\(\gamma\)</span> with <span
+class="math inline">\(\gamma&#39; &gt; 0\)</span> bounded below — so
+<span class="math inline">\(C_\gamma\)</span> is bounded. <span
+class="math inline">\(C_\gamma C_{\gamma^{-1}} =
+C_{\gamma^{-1}\circ\gamma} = C_{\gamma_{\mathrm
+{id}}} = I\)</span> (Chapter 13), so <span
+class="math inline">\(C_\gamma\)</span> is invertible with the stated
+inverse. <span class="math inline">\(\blacksquare\)</span></p>
+<h3
+id="proposition-1.2-c_gamma-is-unitary-iff-gamma-gamma_mathrmid">Proposition
+1.2 (<span class="math inline">\(C_\gamma\)</span> is unitary iff <span
+class="math inline">\(\gamma = \gamma_{\mathrm{id}}\)</span>)</h3>
+<p>The adjoint satisfies <span class="math inline">\(C_\gamma^* C_\gamma
+= M_{w}\)</span>, multiplication by <span class="math inline">\(w =
+1/(\gamma&#39;
+\circ\gamma^{-1})\)</span>. Hence <span
+class="math inline">\(C_\gamma\)</span> is <strong>unitary</strong>
+(norm-preserving) if and only if <span class="math inline">\(\gamma =
+\gamma_{\mathrm{id}}\)</span>.</p>
+<p><em>Proof.</em> For <span class="math inline">\(f, g\)</span>, using
+the change of variables, <span class="math display">\[
+\langle C_\gamma f, g\rangle = \int_0^1 f(\gamma(t))g(t)\,dt = \int_0^1
+f(s)\,g(\gamma^{-1}(s))\,\frac{1}{\gamma&#39;(\gamma^{-1}(s))}\,ds =
+\langle f,\ M_{w}\,C_{\gamma^{-1}} g\rangle,
+\]</span> so <span class="math inline">\(C_\gamma^* = M_w
+C_{\gamma^{-1}}\)</span> and <span class="math inline">\(C_\gamma^*
+C_\gamma = M_w C_{\gamma^{-1}}
+C_\gamma = M_w\)</span>. <span class="math inline">\(C_\gamma\)</span>
+is unitary iff <span class="math inline">\(C_\gamma^*C_\gamma =
+I\)</span>, i.e. <span class="math inline">\(w \equiv
+1\)</span>, i.e. <span class="math inline">\(\gamma&#39;\circ\gamma^{-1}
+\equiv 1\)</span>, i.e. <span class="math inline">\(\gamma&#39; \equiv
+1\)</span>, i.e. <span class="math inline">\(\gamma =
+\gamma_{\mathrm{id}}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (the one sentence behind every failure).</strong>
+<strong>The warping group acts on <span class="math inline">\((L^2,
+\|\cdot\|)\)</span> by bounded invertible operators that are not
+isometries</strong> — <span class="math inline">\(C_\gamma^* C_\gamma =
+M_w \ne I\)</span>. Every pathology of Chapters 12–13 flows from this
+single operator equation. The “extra” factor <span
+class="math inline">\(w = 1/(\gamma&#39;\circ\gamma^{-1})\)</span> is
+the local stretching of the clock; because it is not <span
+class="math inline">\(1\)</span>, warping inflates or deflates <span
+class="math inline">\(L^2\)</span> length, and — since <span
+class="math inline">\(w\)</span> can be made enormous or tiny — it can
+pump the norm toward <span class="math inline">\(0\)</span> (pinching)
+or distort any distance (non-invariance). The cure must somehow absorb
+that factor <span class="math inline">\(w\)</span>. The chain rule will
+show <span class="math inline">\(\sqrt{\gamma&#39;}\)</span> absorbs
+exactly <span class="math inline">\(\sqrt{w}\)</span>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 1.</strong> Verify <span
+class="math inline">\(C_\gamma^* = M_w C_{\gamma^{-1}}\)</span> with
+<span class="math inline">\(w = 1/(\gamma&#39;\circ
+\gamma^{-1})\)</span>, and hence <span class="math inline">\(C_\gamma^*
+C_\gamma = M_w\)</span>; conclude unitarity forces <span
+class="math inline">\(\gamma = \gamma_{\mathrm{id}}\)</span>.</p>
+<p><strong>Exercise 2.</strong> Using <span
+class="math inline">\(\|C_\gamma f\|^2 = \int
+f^2/(\gamma&#39;\circ\gamma^{-1})\)</span>, find a warping and an <span
+class="math inline">\(f\)</span> making <span
+class="math inline">\(\|C_\gamma f\|\)</span> large, and another making
+it small — exhibiting both inflation and deflation of <span
+class="math inline">\(L^2\)</span> length.</p>
+</blockquote>
+<hr />
+<h2
+id="the-impossibility-theorem-no-invariant-inner-product-on-values">2.
+The impossibility theorem: no invariant inner product on values</h2>
+<p>One might hope to <em>replace</em> the <span
+class="math inline">\(L^2\)</span> inner product by a cleverer weighted
+one, <span class="math inline">\(\langle f, g\rangle_w = \int_0^1
+f(t)g(t)\,w(t)\,dt\)</span>, chosen so that warping becomes an isometry.
+It cannot be done.</p>
+<h3
+id="theorem-2.1-no-nonzero-warping-invariant-inner-product-on-function-values">Theorem
+2.1 (no nonzero warping-invariant inner product on function values)</h3>
+<p>Let <span class="math inline">\(w \ge 0\)</span> be measurable and
+locally integrable on <span class="math inline">\((0,1)\)</span>
+(integrable on every closed subinterval). The weighted inner product
+<span class="math inline">\(\langle f, g
+\rangle_w = \int fg\,w\)</span> is invariant under the warping action,
+<span class="math display">\[
+\langle f\circ\gamma,\ g\circ\gamma\rangle_w = \langle f, g\rangle_w
+\quad \text{for all continuous } f, g \text{ and all smooth }
+\gamma\in\Gamma,
+\]</span> <strong>if and only if <span class="math inline">\(w \equiv
+0\)</span> a.e.</strong> No nontrivial inner-product metric comparing
+function values is warping-invariant.</p>
+<p><em>Proof.</em> If <span class="math inline">\(w = 0\)</span> a.e.,
+both sides vanish for all <span class="math inline">\(f, g\)</span> — so
+we need to show the converse. Suppose invariance holds.</p>
+<p><em>Step 1 (interval masses transform).</em> Suppose <span
+class="math inline">\(\gamma \in \Gamma\)</span> is smooth and <span
+class="math inline">\([a,b] \subset (0,1)\)</span>. Take <span
+class="math inline">\(f = g = \tau_\delta\)</span>, the continuous
+trapezoid of Theorem 7.1(3) of Ch. 5 that is <span
+class="math inline">\(1\)</span> on <span
+class="math inline">\([a+\delta, b-\delta]\)</span> and <span
+class="math inline">\(0\)</span> outside <span
+class="math inline">\((a,b)\)</span>. Then <span class="math inline">\(f
+g = \tau_\delta^2 \to \mathbf 1_{(a,b)}\)</span> pointwise as <span
+class="math inline">\(\delta
+\to 0\)</span>, with <span class="math inline">\(0 \le \tau_\delta^2 \le
+\mathbf 1_{(a,b)}\)</span>; likewise <span
+class="math inline">\((f\circ\gamma)(g\circ\gamma) \to \mathbf
+1_{(\gamma^{-1}(a),\gamma^{-1}(b))}\)</span> dominated by an interval
+indicator. Both dominating functions times <span
+class="math inline">\(w\)</span> are integrable (local integrability),
+so DCT (Theorem 4.3 of Ch. 5) applied to the invariance identity gives
+<span class="math display">\[
+\int_{\gamma^{-1}(a)}^{\gamma^{-1}(b)} w \;=\; \int_a^b w
+\qquad\text{for every } [a,b] \subset (0,1) \text{ and smooth } \gamma
+\in \Gamma .
+\]</span></p>
+<p><em>Step 2 (all intervals carry the same mass).</em> <span
+class="math inline">\(\Gamma\)</span> is transitive on ordered pairs of
+interior points: given <span class="math inline">\(a &lt; b\)</span> and
+<span class="math inline">\(c &lt; d\)</span> in <span
+class="math inline">\((0,1)\)</span>, the piecewise linear increasing
+bijection through <span class="math inline">\((c, a)\)</span> and <span
+class="math inline">\((d, b)\)</span>, with its two corners rounded to
+make it a diffeomorphism, is a smooth <span class="math inline">\(\gamma
+\in \Gamma\)</span> with <span class="math inline">\(\gamma(c) =
+a\)</span>, <span class="math inline">\(\gamma(d) = b\)</span>,
+i.e. <span class="math inline">\(\gamma^{-1}(a) = c\)</span>, <span
+class="math inline">\(\gamma^{-1}(b) =
+d\)</span>. By Step 1, <span class="math inline">\(\int_c^d w = \int_a^b
+w\)</span>: <strong>every</strong> closed subinterval of <span
+class="math inline">\((0,1)\)</span> carries the same <span
+class="math inline">\(w\)</span>-mass <span class="math inline">\(\mu
+\ge 0\)</span>.</p>
+<p><em>Step 3 (the common mass is zero).</em> Additivity over <span
+class="math inline">\([\tfrac14,\tfrac12] \cup
+[\tfrac12,\tfrac34] = [\tfrac14,\tfrac34]\)</span> gives <span
+class="math inline">\(\mu + \mu = \mu\)</span>, so <span
+class="math inline">\(\mu = 0\)</span>. Thus <span
+class="math inline">\(\int_a^b w = 0\)</span> for every subinterval;
+since <span class="math inline">\(w \ge 0\)</span>, Facts 3.3 of Ch. 5
+gives <span class="math inline">\(w = 0\)</span> a.e. on every
+subinterval, hence a.e. on <span class="math inline">\((0,1)\)</span>
+(Exercise 1 of Ch. 5: a countable union of null sets is null). <span
+class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading (Part III is necessary, not optional).</strong> This
+is the chapter’s hardest negative result and the justification for
+everything that follows. It says the failure of <span
+class="math inline">\(L^2\)</span> is <strong>not</strong> a defect of
+one particular weight: <em>the entire family of inner-product metrics on
+function values is incompatible with warping invariance.</em> You cannot
+reweight, rescale, or otherwise tune the value-comparison metric into
+invariance. The interval-mass rule of Step 1 — whose infinitesimal form
+is the pointwise transformation rule <span class="math inline">\(w(u) =
+w(\gamma(u))\,\gamma&#39;(u)\)</span> — demands that the weight scale by
+the local time-stretch <span class="math inline">\(\gamma&#39;\)</span>
+under every warping, and no fixed weight can do that for all <span
+class="math inline">\(\gamma\)</span> at once. The only way out is to
+compare something other than values — and the transformation rule itself
+tells us what: an object that <strong>already carries a factor of <span
+class="math inline">\(\gamma&#39;\)</span></strong>, so that a square
+root of it transforms by <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span> and the metric can be
+invariant. That object is the derivative.</p>
+</blockquote>
+<h3
+id="corollary-2.2-any-invariant-metric-is-non-flat-or-non-value-based">Corollary
+2.2 (any invariant metric is non-flat or non-value-based)</h3>
+<p>A warping-invariant metric on functions cannot be a
+(constant-coefficient) Hilbert norm on the values <span
+class="math inline">\(f\)</span>. It must either vary with the base
+function — a <strong>Riemannian metric</strong> <span
+class="math inline">\(\langle\cdot,\cdot\rangle_f\)</span> depending on
+<span class="math inline">\(f\)</span> (the Fisher–Rao route, Chapter
+15) — or be a flat metric on a <strong>transformed
+representation</strong> of <span class="math inline">\(f\)</span> (the
+SRVF route, Chapter 16). These turn out to be the same metric in two
+guises.</p>
+<p><em>Proof.</em> Theorem 2.1 rules out the only remaining option, a
+fixed weighted-<span class="math inline">\(L^2\)</span> norm on values.
+<span class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<h2 id="the-catalogue-of-failures-unified">3. The catalogue of failures,
+unified</h2>
+<p>Every symptom is now a corollary of “<span
+class="math inline">\(C_\gamma\)</span> is not unitary” (<span
+class="math inline">\(C_\gamma^*C_\gamma
+= M_w \ne I\)</span>). The table makes the diagnosis explicit.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Symptom (where)</th>
+<th>Mechanism via <span class="math inline">\(C_\gamma^*C_\gamma =
+M_w\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Non-invariance</strong> of <span
+class="math inline">\(\|f\circ\gamma - g\circ\gamma\|\)</span> (Ch. 12,
+Prop. 4.1)</td>
+<td><span class="math inline">\(\|C_\gamma h\|^2 = \langle M_w h,
+h\rangle \ne \|h\|^2\)</span> for <span class="math inline">\(h =
+f-g\)</span></td>
+</tr>
+<tr>
+<td><strong>Pinching</strong>, <span
+class="math inline">\(\inf_\gamma\|C_\gamma f\| = 0\)</span> (Ch. 12,
+Thm 4.3)</td>
+<td><span class="math inline">\(w =
+1/(\gamma&#39;\circ\gamma^{-1})\)</span> can be driven to <span
+class="math inline">\(0\)</span> where <span class="math inline">\(f \ne
+0\)</span></td>
+</tr>
+<tr>
+<td><strong>Non-closed orbits</strong> (Ch. 13, Prop. 3.3)</td>
+<td>the non-isometric action lets the orbit approach <span
+class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td><strong>Asymmetry</strong> of greedy alignment (Ch. 12, §4)</td>
+<td><span class="math inline">\(C_\gamma\)</span> and <span
+class="math inline">\(C_{\gamma^{-1}}\)</span> weight differently (<span
+class="math inline">\(w\)</span> vs <span
+class="math inline">\(1/w\)</span>)</td>
+</tr>
+<tr>
+<td><strong>Blurred mean</strong> <span class="math inline">\(\bar f \to
+g*p\)</span> (Ch. 12, Prop. 5.1)</td>
+<td><span class="math inline">\(L^2\)</span> Fréchet mean of an
+orbit-family lies off the orbit</td>
+</tr>
+<tr>
+<td><strong>PCA spectrum inflation</strong> (Ch. 10, §7)</td>
+<td>phase is a <em>nonlinear</em> group action; <span
+class="math inline">\(L^2\)</span>/PCA is <em>linear</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposition-3.1-the-operator-view-of-pinching">Proposition 3.1
+(the operator view of pinching)</h3>
+<p>For <span class="math inline">\(f\in C[0,1]\)</span> with <span
+class="math inline">\(f(0)=0\)</span>, <span
+class="math inline">\(\inf_{\gamma\in\Gamma}\|C_\gamma f\|_{L^2} =
+0\)</span>.</p>
+<p><em>Proof.</em> This restates Theorem 4.3 of Chapter 12: <span
+class="math inline">\(\|C_\gamma f\| =
+\|f\circ\gamma\|\)</span>, and the pinching warpings <span
+class="math inline">\(\gamma_\delta\)</span> constructed there drive it
+to <span class="math inline">\(0\)</span>. In the weight picture, <span
+class="math inline">\(\gamma_\delta\)</span> makes <span
+class="math inline">\(\gamma&#39;\)</span> huge on <span
+class="math inline">\(\gamma_\delta^{-1}(\{f \text{ large}\})\)</span>,
+i.e. the weight <span class="math inline">\(w =
+1/(\gamma&#39;\circ\gamma^{-1})\)</span> tiny where <span
+class="math inline">\(f\)</span> is large — the operator equation <span
+class="math inline">\(C_\gamma^*C_\gamma = M_w\)</span> read as a recipe
+for norm collapse. <span class="math inline">\(\blacksquare\)</span></p>
+<blockquote>
+<p><strong>Reading.</strong> Read top to bottom, the table says: <em>one
+operator equation, six disasters.</em> This is the value of finding the
+root cause — it converts a bewildering list of failures into a single
+statement, and it tells us precisely what a repair must achieve:
+<strong>make warping unitary.</strong> The last row is worth a separate
+note: even if we somehow rescued the metric, PCA would still struggle,
+because a time-shift is a <em>nonlinear</em> path through function space
+(Chapter 10, Example 7.1), and no <em>linear</em> method represents it
+compactly. The elastic framework addresses both — an invariant metric
+<em>and</em> a nonlinear separation of phase from amplitude.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 3.</strong> Prove Theorem 2.1’s key step in detail:
+that <span class="math inline">\(\int fg\,w_1 =
+\int fg\,w_2\)</span> for all test <span
+class="math inline">\(f,g\)</span> forces <span
+class="math inline">\(w_1 = w_2\)</span> a.e. (a “fundamental lemma of
+the calculus of variations”).</p>
+<p><strong>Exercise 4.</strong> Recast pinching operator-theoretically:
+show <span class="math inline">\(\inf_\gamma\|C_\gamma
+f\| = 0\)</span> by choosing <span class="math inline">\(w =
+1/(\gamma&#39;\circ\gamma^{-1})\)</span> concentrated away from the
+support of <span class="math inline">\(f\)</span>.</p>
+</blockquote>
+<hr />
+<h2 id="where-invariance-lives-the-square-root-of-the-derivative">4.
+Where invariance lives: the square root of the derivative</h2>
+<p>Theorem 2.1 told us the weight must scale by <span
+class="math inline">\(\gamma&#39;\)</span>. The chain rule produces
+exactly such an object.</p>
+<h3 id="the-chain-rule-as-a-transformation-law">The chain rule as a
+transformation law</h3>
+<p>For <span class="math inline">\(\gamma\in\Gamma\)</span>, <span
+class="math display">\[
+(f\circ\gamma)&#39; = (f&#39;\circ\gamma)\cdot\gamma&#39; .
+\]</span> So under warping the <strong>derivative</strong> <span
+class="math inline">\(f&#39;\)</span> transforms with the very factor
+<span class="math inline">\(\gamma&#39;\)</span> that Theorem 2.1
+demanded — and a quantity built to carry <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span> will transform by an
+<em>isometry</em>. Define it.</p>
+<h3
+id="definition-4.1-square-root-velocity-function-srvf-preview">Definition
+4.1 (square-root velocity function, SRVF — preview)</h3>
+<p>For an absolutely continuous <span class="math inline">\(f\)</span>
+(so <span class="math inline">\(f&#39; \in L^1\)</span>, Ch. 5 Facts 4.6
+— precisely the condition that puts <span
+class="math inline">\(q_f\)</span> in <span
+class="math inline">\(L^2\)</span>, since <span
+class="math inline">\(\int|q_f|^2 = \int|f&#39;|\)</span>), the
+<strong>square-root velocity function (SRVF)</strong> is <span
+class="math display">\[
+q_f(t) = \operatorname{sgn}\!\big(f&#39;(t)\big)\sqrt{|f&#39;(t)|} \;\in
+L^2[0,1],
+\]</span> with <span class="math inline">\(q_f = 0\)</span> where <span
+class="math inline">\(f&#39; = 0\)</span>. (Note $|q_f|^2 = |f’| $; and
+<span class="math inline">\(q_f\)</span> ignores additive constants in
+<span class="math inline">\(f\)</span>, since it depends only on <span
+class="math inline">\(f&#39;\)</span>.)</p>
+<h3
+id="theorem-4.2-the-srvf-turns-warping-into-an-isometry-the-q-distance-is-invariant">Theorem
+4.2 (the SRVF turns warping into an isometry; the <span
+class="math inline">\(q\)</span>-distance is invariant)</h3>
+<p>For <span class="math inline">\(f\)</span> as above and <span
+class="math inline">\(\gamma\in\Gamma\)</span>, <span
+class="math display">\[
+q_{f\circ\gamma} = (q_f\circ\gamma)\,\sqrt{\gamma&#39;} ,
+\]</span> and consequently, for any <span class="math inline">\(f,
+g\)</span>, <span class="math display">\[
+\big\|q_{f\circ\gamma} - q_{g\circ\gamma}\big\|_{L^2} = \big\|q_f -
+q_g\big\|_{L^2}
+\qquad\text{for all } \gamma\in\Gamma .
+\]</span> Thus <span class="math inline">\(d_q(f,g) := \|q_f -
+q_g\|_{L^2}\)</span> is <strong>warping-invariant</strong>: warping acts
+on the SRVFs by the isometry of Theorem 5.3 of Chapter 13.</p>
+<p><em>Proof.</em> By the chain rule, <span
+class="math inline">\((f\circ\gamma)&#39; =
+(f&#39;\circ\gamma)\gamma&#39;\)</span>; since <span
+class="math inline">\(\gamma&#39; &gt; 0\)</span>, <span
+class="math inline">\(\operatorname{sgn}((f&#39;\circ\gamma)\gamma&#39;)
+= \operatorname{sgn}(f&#39;
+\circ\gamma)\)</span> and <span
+class="math inline">\(|(f&#39;\circ\gamma)\gamma&#39;| =
+|f&#39;\circ\gamma|\,\gamma&#39;\)</span>, so <span
+class="math display">\[
+q_{f\circ\gamma} =
+\operatorname{sgn}(f&#39;\circ\gamma)\sqrt{|f&#39;\circ\gamma|\,\gamma&#39;}
+= \big(\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\big)\!\circ\gamma\
+\cdot \sqrt{\gamma&#39;}
+= (q_f\circ\gamma)\sqrt{\gamma&#39;} .
+\]</span> This is exactly the action <span class="math inline">\(q_f *
+\gamma\)</span> of Chapter 13 (Theorem 5.3), which is an <span
+class="math inline">\(L^2\)</span>-isometry. The map <span
+class="math inline">\(\psi \mapsto
+(\psi\circ\gamma)\sqrt{\gamma&#39;}\)</span> is linear in <span
+class="math inline">\(\psi\)</span>, so <span
+class="math inline">\(q_{f\circ\gamma} - q_{g\circ\gamma} = ((q_f -
+q_g)\circ\gamma)\sqrt{\gamma&#39;}\)</span>, and <span
+class="math display">\[
+\|q_{f\circ\gamma} - q_{g\circ\gamma}\|^2 = \big\|((q_f -
+q_g)\circ\gamma)\sqrt{\gamma&#39;}\big\|^2
+= \int_0^1 (q_f - q_g)^2(\gamma(t))\,\gamma&#39;(t)\,dt = \int_0^1 (q_f
+- q_g)^2(s)\,ds = \|q_f - q_g\|^2 . \quad\blacksquare
+\]</span></p>
+<blockquote>
+<p><strong>Reading (the resolution, discovered not decreed).</strong>
+Compare Theorem 4.2 with Theorem 2.1. On the <em>values</em> <span
+class="math inline">\(f\)</span>, no inner-product metric can be
+invariant. On the <em>square-root velocities</em> <span
+class="math inline">\(q_f\)</span>, the <strong>ordinary <span
+class="math inline">\(L^2\)</span> metric is already invariant</strong>
+— because warping acts on the <span class="math inline">\(q\)</span>’s
+by an honest isometry (a “rotation” weighted by <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span>, the unit-sphere
+action of Chapter 13). The factor of <span
+class="math inline">\(\gamma&#39;\)</span> that Theorem 2.1 said the
+weight must carry is carried instead by the representation: the SRVF
+<em>builds <span class="math inline">\(\sqrt{\gamma&#39;}\)</span> into
+the object</em>. This is the entire idea of elastic FDA in one identity.
+Three remarks anchor it: - <strong>What <span
+class="math inline">\(d_q\)</span> measures.</strong> Since <span
+class="math inline">\(q_f\)</span> depends only on <span
+class="math inline">\(f&#39;\)</span>, <span
+class="math inline">\(d_q(f,g) = 0 \iff f -
+  g\)</span> is constant: the <span
+class="math inline">\(q\)</span>-distance compares <em>shape</em> (the
+pattern of rise and fall), ignoring absolute vertical level —
+appropriate, since level is amplitude handled separately. -
+<strong>Invariance, not yet quotient.</strong> Theorem 4.2 gives
+invariance under <em>simultaneous</em> warping (wish-list item 1). The
+full <strong>amplitude distance</strong> between <em>shapes</em> is the
+quotient <span class="math inline">\(\inf_\gamma\|q_f -
+(q_g\circ\gamma)\sqrt{\gamma&#39;}
+  \|\)</span> (Chapter 17) — and because the action is now isometric,
+this infimum is a genuine metric with <strong>no pinching</strong> (the
+orbits of the isometric action are closed). - <strong>Why no
+contradiction with Theorem 2.1.</strong> <span class="math inline">\(f
+\mapsto q_f\)</span> is <em>nonlinear</em> (a square root), so <span
+class="math inline">\(d_q\)</span> is <strong>not</strong> an
+inner-product norm on the values <span class="math inline">\(f\)</span>;
+Theorem 2.1 is not violated, it is <em>circumvented</em> by leaving the
+linear value-space.</p>
+</blockquote>
+<h3 id="example-4.3-the-invariance-watched-in-action">Example 4.3 (the
+invariance, watched in action)</h3>
+<p>Take <span class="math inline">\(f(t) = t\)</span> and <span
+class="math inline">\(g \equiv 0\)</span> on <span
+class="math inline">\([0,1]\)</span>. Their SRVFs are <span
+class="math inline">\(q_f \equiv 1\)</span> (<span
+class="math inline">\(f&#39; \equiv 1\)</span>) and <span
+class="math inline">\(q_g \equiv 0\)</span>, so <span
+class="math inline">\(d_q(f,g) = \|q_f - q_g\| = 1\)</span>. Now warp
+both by <span class="math inline">\(\gamma(t) = t^2\)</span>: the warped
+curve <span class="math inline">\(f\circ\gamma = t^2\)</span> has
+derivative <span class="math inline">\(2t \ge 0\)</span>, so <span
+class="math inline">\(q_{f\circ\gamma}(t) = \sqrt{2t}\)</span> —
+precisely <span class="math inline">\((q_f\circ\gamma)
+\sqrt{\gamma&#39;} = 1\cdot\sqrt{2t}\)</span>, as Theorem 4.2 predicts —
+while <span class="math inline">\(g\circ\gamma
+= g\)</span> keeps <span class="math inline">\(q = 0\)</span>. The <span
+class="math inline">\(q\)</span>-distance is unchanged: <span
+class="math display">\[
+\|q_{f\circ\gamma} - q_{g\circ\gamma}\|^2 = \int_0^1 2t\,dt = 1 =
+d_q(f,g)^2 .
+\]</span> Contrast the raw <span class="math inline">\(L^2\)</span>
+distance on the same pair: <span class="math inline">\(\|f - g\|^2 =
+\int_0^1 t^2 =
+\tfrac13\)</span>, but <span class="math inline">\(\|f\circ\gamma -
+g\circ\gamma\|^2 = \int_0^1 t^4 = \tfrac15\)</span> (Example 4.2 of
+Chapter 12). The value metric bends with the clock; the SRVF metric does
+not. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Exercise 5 (*necessary).</strong> Prove the identity <span
+class="math inline">\(q_{f\circ\gamma} =
+(q_f\circ\gamma)\sqrt{\gamma&#39;}\)</span> carefully, justifying the
+sign and absolute-value steps for increasing <span
+class="math inline">\(\gamma\)</span>.</p>
+<p><strong>Exercise 6.</strong> Deduce the invariance <span
+class="math inline">\(\|q_{f\circ\gamma} - q_{g\circ\gamma}\| =
+\|q_f - q_g\|\)</span> from Exercise 5 via change of variables.</p>
+<p><strong>Exercise 7.</strong> Compute <span
+class="math inline">\(q_f\)</span> for <span class="math inline">\(f(t)
+= t^2\)</span> (so <span class="math inline">\(f&#39; = 2t\)</span>) and
+for an affine <span class="math inline">\(f(t) = a + bt\)</span>; verify
+<span class="math inline">\(d_q(f, f + c) = 0\)</span> for constants
+<span class="math inline">\(c\)</span>.</p>
+<p><strong>Exercise 8.</strong> Show <span
+class="math inline">\(\|q_f\|^2 = \int_0^1 |f&#39;|\)</span> (the total
+variation of monotone <span class="math inline">\(f\)</span>), and
+interpret: the SRVF norm measures cumulative motion, not vertical
+level.</p>
+</blockquote>
+<hr />
+<h2 id="why-register-then-analyze-is-not-a-cure">5. Why “register, then
+analyze” is not a cure</h2>
+<p>A common practical workaround is two-step: first align the curves by
+<em>some</em> criterion, then run ordinary <span
+class="math inline">\(L^2\)</span> statistics on the aligned curves.
+Theorem 2.1 explains why this is, at best, a heuristic.</p>
+<ul>
+<li><strong>The alignment step is ill-posed under <span
+class="math inline">\(L^2\)</span>.</strong> Minimizing <span
+class="math inline">\(\|f\circ\gamma -
+\mu\|\)</span> over <span class="math inline">\(\Gamma\)</span> has no
+minimizer (pinching, Proposition 3.1), so practitioners add penalties or
+constraints on <span class="math inline">\(\gamma\)</span> — choices
+that are <em>ad hoc</em> and change the answer. The criterion is not
+intrinsic.</li>
+<li><strong>The two steps use inconsistent geometries.</strong>
+Alignment implicitly uses one notion of discrepancy; the subsequent
+PCA/mean uses <span class="math inline">\(L^2\)</span>. There is no
+single distance making both coherent, so quantities like “distance
+between two registered curves” or “variance of the aligned sample” are
+not well-defined metric objects.</li>
+<li><strong>Inference is invalid.</strong> Without a metric on shapes,
+there is no proper Fréchet mean, no proper notion of variance, no
+consistent confidence statements about shape. The blurred-mean and
+inflated-PCA pathologies persist in disguise.</li>
+</ul>
+<blockquote>
+<p><strong>Reading (the principled alternative).</strong> The cure is
+not a better <em>procedure</em> but a better <em>geometry</em>: a single
+warping-invariant metric under which alignment, distance, mean, and PCA
+are all defined and mutually consistent. Theorem 4.2 has shown such a
+metric exists — <span class="math inline">\(d_q\)</span> and its
+quotient — and Theorem 2.1 has shown it <em>must</em> live on a
+transformed representation. The next chapters build it properly: Chapter
+15 derives the <strong>Fisher–Rao metric</strong> whose flattening is
+<span class="math inline">\(d_q\)</span>, explaining <em>why</em> the
+square root is forced (information geometry), and Chapter 16 develops
+the <strong>SRVF</strong> as a complete, invertible representation, with
+the full amplitude/phase separation in Chapter 17.</p>
+</blockquote>
+<blockquote>
+<p><strong>Exercise 9.</strong> For a two-point shift family <span
+class="math inline">\(\{g(\cdot - \tau_1), g(\cdot -
+\tau_2)\}\)</span>, argue the <span class="math inline">\(L^2\)</span>
+Fréchet mean (minimizer of <span class="math inline">\(\sum_i\|f -
+g(\cdot -
+\tau_i)\|^2\)</span>) is the average <span
+class="math inline">\(\tfrac12(g(\cdot-\tau_1) +
+g(\cdot-\tau_2))\)</span>, which is <strong>not</strong> a shift of
+<span class="math inline">\(g\)</span> — the mean leaves the shape
+family, unlike a registered (elastic) mean.</p>
+<p><strong>Exercise 10.</strong> Explain why adding a roughness penalty
+on <span class="math inline">\(\gamma\)</span> to the <span
+class="math inline">\(L^2\)</span> alignment objective makes the
+minimizer well-defined but <strong>penalty-dependent</strong> and
+<strong>non-invariant</strong>, so it does not yield a metric on
+shapes.</p>
+</blockquote>
+<hr />
+<h2 id="what-we-built-and-the-bridge-to-chapter-15">6. What we built,
+and the bridge to Chapter 15</h2>
+<p>We completed the diagnosis of the <span
+class="math inline">\(L^2\)</span> approach to registration:</p>
+<ul>
+<li>the <strong>root cause</strong>: the composition operator <span
+class="math inline">\(C_\gamma\)</span> is bounded and invertible but
+<strong>not unitary</strong>, <span
+class="math inline">\(C_\gamma^*C_\gamma = M_w \ne I\)</span>
+(Propositions 1.1–1.2);</li>
+<li>the <strong>impossibility theorem</strong>: <em>no</em> nonzero
+inner-product metric on function values is warping-invariant (Theorem
+2.1), so the defect cannot be patched within the value geometry
+(Corollary 2.2);</li>
+<li>the <strong>unified catalogue</strong>: every symptom
+(non-invariance, pinching, asymmetry, blurred mean, PCA inflation) as a
+consequence of the non-isometric action (§3);</li>
+<li>the <strong>resolution in embryo</strong>: the chain rule makes the
+<strong>square root of the derivative</strong> <span
+class="math inline">\(q_f =
+\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|}\)</span> transform by an
+isometry, so <span class="math inline">\(\|q_f - q_g\|\)</span>
+<em>is</em> warping-invariant (Theorem 4.2) — invariance impossible on
+values is possible on derivatives, without contradiction because <span
+class="math inline">\(f\mapsto q_f\)</span> is nonlinear;</li>
+<li>the argument that <strong>two-step “register then analyze” is a
+heuristic</strong>, not a metric-consistent method (§5).</li>
+</ul>
+<p><strong>Now we build the invariant geometry properly.</strong>
+Theorem 4.2 produced <span class="math inline">\(d_q\)</span> almost by
+luck — a square root that happened to absorb <span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span>. Chapter 15 reveals
+this is no accident: there is an essentially <strong>unique</strong>
+Riemannian metric on functions invariant under warping, the
+<strong>Fisher–Rao metric</strong>, descending from the geometry of
+probability distributions (the Fisher information), and the SRVF is
+exactly the change of variables that <strong>flattens</strong> it into
+the <span class="math inline">\(L^2\)</span> metric — turning the curved
+invariant metric into the round, computable <span
+class="math inline">\(d_q\)</span>. We will see that the phase distance
+<span
+class="math inline">\(\arccos\int\sqrt{\gamma_1&#39;\gamma_2&#39;}\)</span>
+glimpsed in Chapter 13 is the Fisher–Rao geodesic distance, and that the
+“square root” recurring throughout (<span
+class="math inline">\(\sqrt{\gamma&#39;}\)</span>, <span
+class="math inline">\(\sqrt{|f&#39;|}\)</span>) is the half-density of
+information geometry. With the metric in hand, Chapter 16 makes the SRVF
+a complete representation and Chapter 17 separates amplitude from phase
+— at last doing statistics on the shapes of curves.</p>
+<hr />
+<h2 id="appendix-a-solutions-to-the-exercises">Appendix A — Solutions to
+the exercises</h2>
+<p><strong>Exercise 1.</strong> From <span class="math inline">\(\langle
+C_\gamma f, g\rangle = \int f(\gamma(t))g(t)\,dt\)</span>, substitute
+<span class="math inline">\(s = \gamma(t)\)</span>: <span
+class="math inline">\(= \int
+f(s)g(\gamma^{-1}(s))\,\frac{1}{\gamma&#39;(\gamma^
+{-1}(s))}\,ds = \langle f,\ M_w C_{\gamma^{-1}}g\rangle\)</span> with
+<span class="math inline">\(w = 1/(\gamma&#39;\circ
+\gamma^{-1})\)</span>. So <span class="math inline">\(C_\gamma^* = M_w
+C_{\gamma^{-1}}\)</span>, and <span
+class="math inline">\(C_\gamma^*C_\gamma = M_w
+C_{\gamma^{-1}}C_\gamma = M_w\)</span>. Unitary <span
+class="math inline">\(\iff C_\gamma^*C_\gamma = I \iff w \equiv 1
+\iff \gamma&#39;\equiv1 \iff \gamma = \gamma_{\mathrm{id}}\)</span>.
+<span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 2.</strong> <span class="math inline">\(\|C_\gamma
+f\|^2 = \int f^2/(\gamma&#39;\circ\gamma^{-1})\)</span>. <em>Large:</em>
+take <span class="math inline">\(f\)</span> concentrated near a point
+<span class="math inline">\(s_0\)</span> where <span
+class="math inline">\(\gamma&#39;(\gamma^{-1}(s_0))\)</span> is small
+(clock slow, so <span class="math inline">\(1/\gamma&#39;\)</span>
+large) — the norm inflates. <em>Small:</em> take <span
+class="math inline">\(f\)</span> near a point where <span
+class="math inline">\(\gamma&#39;\)</span> is large (clock fast) — the
+norm deflates. Both occur for any non-identity <span
+class="math inline">\(\gamma\)</span> (whose <span
+class="math inline">\(\gamma&#39;\)</span> is both <span
+class="math inline">\(&lt;1\)</span> and <span
+class="math inline">\(&gt;1\)</span> somewhere, since <span
+class="math inline">\(\int\gamma&#39; = 1\)</span>). <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 3.</strong> Let <span class="math inline">\(h := w_1
+- w_2\)</span> (locally integrable). For any <span
+class="math inline">\([a,b] \subset
+(0,1)\)</span>, take <span class="math inline">\(f = g =
+\tau_\delta\)</span>, the trapezoid of Theorem 7.1(3) of Ch. 5
+approximating <span class="math inline">\(\mathbf 1_{[a,b]}\)</span>:
+then <span class="math inline">\(fg = \tau_\delta^2 \to \mathbf
+1_{(a,b)}\)</span> pointwise, dominated by an interval indicator times
+<span class="math inline">\(|h| \in
+L^1_{\mathrm{loc}}\)</span>, so DCT gives <span
+class="math inline">\(\int_a^b h = \lim_\delta \int \tau_\delta^2 h
+= 0\)</span>. Hence <span class="math inline">\(H(x) := \int_{1/2}^x h
+\equiv 0\)</span>, and <span class="math inline">\(h = H&#39; =
+0\)</span> a.e. by the Lebesgue fundamental theorem of calculus (Facts
+4.6 of Ch. 5). Thus <span class="math inline">\(w_1 = w_2\)</span> a.e.
+— the “fundamental lemma” in its <span
+class="math inline">\(L^1_{\mathrm{loc}}\)</span> form. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 4.</strong> Pinching operator-theoretically: <span
+class="math inline">\(\|C_\gamma f\|^2 = \int f^2 w\)</span> with <span
+class="math inline">\(w = 1/(\gamma&#39;\circ\gamma^{-1})\)</span>.
+Using the pinching warpings <span
+class="math inline">\(\gamma_\delta\)</span> of Chapter 12 (which make
+<span class="math inline">\(\gamma_\delta&#39;\)</span> huge on the
+support of <span class="math inline">\(f\)</span>, hence <span
+class="math inline">\(w\)</span> tiny there), <span
+class="math inline">\(\int f^2 w \to 0\)</span>. So <span
+class="math inline">\(\inf_\gamma\|C_\gamma f\| = 0\)</span>: the
+operator can shrink any <span class="math inline">\(f\)</span> (with
+<span class="math inline">\(f(0)=0\)</span>) to norm zero. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 5.</strong> <span
+class="math inline">\((f\circ\gamma)&#39; =
+(f&#39;\circ\gamma)\gamma&#39;\)</span> (chain rule). As <span
+class="math inline">\(\gamma&#39;
+&gt; 0\)</span>: <span
+class="math inline">\(\operatorname{sgn}((f&#39;\circ\gamma)\gamma&#39;)
+= \operatorname{sgn}(f&#39;\circ\gamma)
+= \operatorname{sgn}(f&#39;)\circ\gamma\)</span>, and <span
+class="math inline">\(\sqrt{|(f&#39;\circ\gamma)\gamma&#39;|} =
+\sqrt{|f&#39;\circ\gamma|}\sqrt{\gamma&#39;} =
+(\sqrt{|f&#39;|}\circ\gamma)\sqrt{\gamma&#39;}\)</span>. Multiplying,
+<span class="math inline">\(q_{f\circ\gamma} =
+(\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|})\circ\gamma\cdot
+\sqrt{\gamma&#39;} = (q_f\circ\gamma)\sqrt{\gamma&#39;}\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 6.</strong> <span
+class="math inline">\(\|q_{f\circ\gamma} - q_{g\circ\gamma}\|^2 =
+\|((q_f - q_g)\circ
+\gamma)\sqrt{\gamma&#39;}\|^2 = \int (q_f -
+q_g)^2(\gamma(t))\gamma&#39;(t)\,dt\)</span>; substitute <span
+class="math inline">\(s = \gamma(t)\)</span>, <span
+class="math inline">\(ds = \gamma&#39;(t)dt\)</span>: <span
+class="math inline">\(= \int(q_f - q_g)^2(s)\,ds = \|q_f -
+q_g\|^2\)</span>. <span class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 7.</strong> <span class="math inline">\(f(t) =
+t^2\)</span>: <span class="math inline">\(f&#39; = 2t \ge 0\)</span>, so
+<span class="math inline">\(q_f(t) = \sqrt{2t}\)</span>. Affine <span
+class="math inline">\(f(t)
+= a + bt\)</span>: <span class="math inline">\(f&#39; = b\)</span>,
+<span class="math inline">\(q_f =
+\operatorname{sgn}(b)\sqrt{|b|}\)</span> (a constant function). For
+<span class="math inline">\(f + c\)</span> (<span
+class="math inline">\(c\)</span> constant): <span
+class="math inline">\((f+c)&#39; = f&#39;\)</span>, so <span
+class="math inline">\(q_{f+c} = q_f\)</span> and <span
+class="math inline">\(d_q(f, f+c) =
+\|q_f - q_f\| = 0\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 8.</strong> <span class="math inline">\(\|q_f\|^2 =
+\int_0^1 (\operatorname{sgn}(f&#39;)\sqrt{|f&#39;|})^2 = \int_0^1
+|f&#39;|\)</span>, the total variation of <span
+class="math inline">\(f\)</span> (the cumulative absolute motion). For
+monotone <span class="math inline">\(f\)</span> this is <span
+class="math inline">\(|f(1) - f(0)|\)</span>. So the SRVF norm measures
+how much the curve <em>moves</em>, not how high it sits — it is blind to
+additive constants, consistent with Exercise 7. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 9.</strong> <span class="math inline">\(\sum_i\|f -
+g(\cdot-\tau_i)\|^2\)</span> is minimized (over all <span
+class="math inline">\(f\in L^2\)</span>) by the arithmetic mean <span
+class="math inline">\(f^\star = \tfrac1n\sum_i g(\cdot-\tau_i)\)</span>
+(the <span class="math inline">\(L^2\)</span> Fréchet mean is the
+ordinary mean). For two shifts this is <span
+class="math inline">\(\tfrac12(g(\cdot-\tau_1) +
+g(\cdot-\tau_2))\)</span>, a sum of two shifted copies — generally
+<strong>not</strong> of the form <span
+class="math inline">\(g(\cdot-\tau)\)</span>, so it leaves the shape
+family (e.g. it has two bumps where <span
+class="math inline">\(g\)</span> has one). An elastic mean, by contrast,
+stays a shift of <span class="math inline">\(g\)</span>. <span
+class="math inline">\(\blacksquare\)</span></p>
+<p><strong>Exercise 10.</strong> Adding <span
+class="math inline">\(\lambda\,\mathrm{Pen}(\gamma)\)</span> (e.g. <span
+class="math inline">\(\lambda\int(\gamma&#39; -
+1)^2\)</span>) to <span class="math inline">\(\|f\circ\gamma -
+\mu\|^2\)</span> makes the objective coercive in <span
+class="math inline">\(\gamma\)</span>, so a minimizer exists — but the
+minimizer depends on <span class="math inline">\(\lambda\)</span> and on
+the chosen penalty, so different analysts get different alignments; and
+the combined objective is not warping-invariant (the penalty singles out
+<span class="math inline">\(\gamma_{\mathrm{id}}\)</span>), so it does
+not descend to a metric on orbits. It is a regularized heuristic, not an
+intrinsic distance. <span
+class="math inline">\(\blacksquare\)</span></p>
+<hr />
+<p>← <a href="13_warping_group_actions.md">Chapter 13: Warping &amp;
+group actions</a> · <a href="README.md">README</a> · → <a
+href="15_fisher_rao_metric.md">Chapter 15: The Fisher–Rao metric</a></p>
+</body>
+</html>
